@@ -186,10 +186,15 @@
   .work b { display: block; font-weight: 600; letter-spacing: -0.02em; font-size: 16px; margin-bottom: 4px; }
   .work span { font-size: 14px; color: var(--muted); }
 
-  .future { margin-top: 32px; display: flex; align-items: center; gap: 18px; border: 1px dashed rgba(227,146,87,0.5); border-radius: var(--r); padding: 20px 24px; }
+  .extras { margin-top: 32px; border: 1px dashed rgba(227,146,87,0.5); border-radius: var(--r); padding: 24px; }
+  .extras-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
+  .extras-head p { font-size: 15px; color: var(--muted); }
   .future-tag { flex: none; font-family: var(--mono); font-size: 12.5px; color: var(--bg); background: var(--accent); border-radius: 999px; padding: 5px 12px; }
-  .future p { font-size: 15.5px; color: var(--muted); }
-  .future b { color: var(--text); font-weight: 600; }
+  .extras-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 0; }
+  .extras-grid div { padding: 4px 20px 4px 0; min-width: 0; }
+  .extras-grid div + div { padding-left: 20px; border-left: 1px solid var(--line); }
+  .extras-grid b { display: block; font-weight: 600; letter-spacing: -0.02em; font-size: 16px; margin-bottom: 4px; }
+  .extras-grid span { font-size: 14px; color: var(--muted); line-height: 1.5; }
   /* Qué van a ver */
   .see { margin-top: 48px; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.3fr); gap: 56px; align-items: start; }
   .promise { background: var(--accent-soft); border: 1px solid rgba(227,146,87,0.35); border-radius: var(--r); padding: 32px 30px; }
@@ -320,6 +325,8 @@
     .svc-grid { grid-template-columns: minmax(0,1fr); }
     .work { grid-template-columns: repeat(2, minmax(0,1fr)); }
     .work div:nth-child(3) { padding-left: 0; border-left: none; }
+    .extras-grid { grid-template-columns: repeat(2, minmax(0,1fr)); row-gap: 18px; }
+    .extras-grid div:nth-child(3) { padding-left: 0; border-left: none; }
     .see { grid-template-columns: minmax(0,1fr); gap: 32px; }
     .opt { grid-template-columns: minmax(0,1fr); gap: 24px; }
     .start { grid-template-columns: minmax(0,1fr); gap: 32px; }
@@ -364,7 +371,9 @@
     .work { grid-template-columns: minmax(0,1fr); }
     .work div, .work div + div { padding: 18px 0 0; border-left: none; }
     .see-item { grid-template-columns: minmax(0,1fr); gap: 6px; }
-    .future { flex-direction: column; align-items: flex-start; gap: 12px; padding: 20px; }
+    .extras { padding: 20px; }
+    .extras-grid { grid-template-columns: minmax(0,1fr); gap: 14px; }
+    .extras-grid div, .extras-grid div + div { padding: 14px 0 0; border-left: none; border-top: 1px solid var(--line); }
     .opt { padding: 28px 22px; }
     .cases { grid-template-columns: minmax(0,1fr); gap: 32px; }
     .case, .case + .case { padding: 0; border-left: none; }
@@ -652,9 +661,14 @@
       <div class="rv" style="--i:2"><b>Reunión mensual</b><span>Repasamos números y definimos juntos qué productos empujar.</span></div>
       <div class="rv" style="--i:3"><b>Grupo de WhatsApp</b><span>Contacto directo con el equipo, en horario laboral.</span></div>
     </div>
-    <div class="future rv">
-      <span class="future-tag">A futuro</span>
-      <p><b>TikTok.</b> Con el mismo material que grabamos, sumar TikTok cuando la tienda y la medición estén en orden. Se presupuesta aparte, cuando lo quieran sumar.</p>
+    <div class="extras rv">
+      <div class="extras-head"><span class="future-tag">A definir</span><p>Se suman cuando los quieran y se cotizan en el momento, aparte del fee.</p></div>
+      <div class="extras-grid">
+        <div><b>Manejo de redes</b><span>Publicación en Instagram, respuestas a comentarios y mensajes.</span></div>
+        <div><b>Influencers y creadores</b><span>Cocineros, nutricionistas y cuentas de familia, según la campaña.</span></div>
+        <div><b>TikTok</b><span>Con el mismo material grabado, cuando la tienda y la medición estén en orden.</span></div>
+        <div><b>Email para la recompra</b><span>Que quien ya compró vuelva a llenar el freezer.</span></div>
+      </div>
     </div>
   </div>
 </section>
