@@ -161,11 +161,18 @@
   .claim p { color: var(--muted); font-size: 15.5px; }
 
   /* Propuesta */
-  .svc-grid { margin-top: 48px; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+  .svc-grid { margin-top: 16px; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
   .svc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; min-width: 0; display: flex; flex-direction: column; transition: transform .5s var(--ease), border-color .5s var(--ease); }
   .svc:hover { transform: translateY(-4px); border-color: var(--line-2); }
   .svc .media img { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
   .svc .media img.contain { object-fit: contain; background: #fff; padding: 12px 0; }
+  .svc-wide { margin-top: 48px; display: grid; grid-template-columns: minmax(0,0.9fr) minmax(0,1.1fr); }
+  .svc-wide .media { position: relative; min-height: 360px; }
+  .svc-wide .media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; aspect-ratio: auto; }
+  .svc-wide .svc-body { padding: 40px 40px 42px; align-self: center; }
+  .svc-wide h3 { font-size: 30px; }
+  .svc-wide .checks { grid-template-columns: 1fr 1fr; gap: 12px 28px; }
+  .svc-grid .svc-body { border-top: 3px solid var(--accent); height: 100%; }
   .svc-body { padding: 26px 26px 28px; }
   .svc-tag { font-family: var(--mono); font-size: 12.5px; color: var(--accent); margin-bottom: 10px; }
   .svc h3 { font-weight: 600; letter-spacing: -0.025em; font-size: 24px; line-height: 1.12; margin-bottom: 10px; }
@@ -316,8 +323,9 @@
     .next { position: static; }
   }
   @media (min-width: 641px) and (max-width: 1000px) {
-    .svc { display: grid; grid-template-columns: 40% minmax(0,1fr); }
-    .svc .media img { height: 100%; aspect-ratio: auto; }
+    .svc-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .svc-grid .svc-body { padding: 22px 18px 24px; }
+    .svc-grid .svc h3 { font-size: 20px; }
   }
   @media (max-width: 640px) {
     .wrap { padding: 0 18px; }
@@ -344,6 +352,11 @@
     .claim { grid-template-columns: minmax(0,1fr); gap: 8px; }
     .claim p { grid-column: auto; }
     .svc-body { padding: 24px 20px 26px; }
+    .svc-wide { grid-template-columns: minmax(0,1fr); }
+    .svc-wide .media { min-height: 0; aspect-ratio: 4/3; }
+    .svc-wide .svc-body { padding: 26px 20px 28px; }
+    .svc-wide .checks { grid-template-columns: minmax(0,1fr); }
+    .svc-wide h3 { font-size: 24px; }
     .work { grid-template-columns: minmax(0,1fr); }
     .work div, .work div + div { padding: 18px 0 0; border-left: none; }
     .see-item { grid-template-columns: minmax(0,1fr); gap: 6px; }
@@ -566,11 +579,26 @@
 <section>
   <div class="wrap">
     <div class="eyebrow rv">La propuesta</div>
-    <h2 class="d rv">Publicidad para la casa y <span class="lt">para el negocio</span></h2>
-    <p class="lead rv">Un solo equipo para Facebook, Instagram y Google, con un camino para quien compra en la tienda y otro para el restaurante que busca proveedor.</p>
+    <h2 class="d rv">Contenido y publicidad, <span class="lt">un solo equipo</span></h2>
+    <p class="lead rv">Grabamos, editamos y lo ponemos a vender en Facebook, Instagram y Google, con un camino para quien compra en la tienda y otro para el restaurante que busca proveedor.</p>
+    <article class="svc svc-wide rv">
+      <div class="media"><img src="img/plato-cerdo.webp" alt="Dos milanesas El Origen con risotto" width="896" height="1200" loading="lazy"></div>
+      <div class="svc-body">
+        <div class="svc-tag">Contenido</div>
+        <h3>Grabación y edición todos los meses</h3>
+        <p class="goal">Material nuevo con la planta, el producto y la cocina, pensado desde el guion para vender.</p>
+        <ul class="checks">
+          <li>Una jornada de grabación por mes, de hasta 4 horas</li>
+          <li>Guiones antes de cada jornada</li>
+          <li>8 videos editados por mes, de hasta 60 segundos</li>
+          <li>Versiones para anuncios y para Instagram</li>
+          <li>Subtítulos, cortes y placas de producto</li>
+          <li>Todo el material queda para El Origen</li>
+        </ul>
+      </div>
+    </article>
     <div class="svc-grid">
       <article class="svc rv">
-        <div class="media"><img src="img/plato-cerdo.webp" alt="Dos milanesas El Origen con risotto" width="896" height="1200" loading="lazy" style="object-position:50% 55%"></div>
         <div class="svc-body">
           <div class="svc-tag">Facebook e Instagram</div>
           <h3>Anuncios con el mensaje propio</h3>
@@ -585,7 +613,6 @@
         </div>
       </article>
       <article class="svc rv" style="--i:1">
-        <div class="media"><img class="contain" src="img/packs-1kg.webp" alt="Packs de 1 kg de milanesas El Origen de pollo, nalga y peceto" width="900" height="900" loading="lazy"></div>
         <div class="svc-body">
           <div class="svc-tag">Google</div>
           <h3>Búsquedas, productos y mapa</h3>
@@ -600,7 +627,6 @@
         </div>
       </article>
       <article class="svc rv" style="--i:2">
-        <div class="media"><img src="img/cocina-gastro.webp" alt="Cocina profesional preparando milanesas" width="1400" height="594" loading="lazy"></div>
         <div class="svc-body">
           <div class="svc-tag">Mensaje y medición</div>
           <h3>Saber qué vende y por qué</h3>
@@ -609,7 +635,7 @@
             <li>Cuántas ventas trajo cada anuncio</li>
             <li>En qué paso de la tienda se va la gente</li>
             <li>Textos y piezas gráficas de los anuncios</li>
-            <li>Guiones y guías de qué grabar</li>
+            <li>Ventas de Meta y Google sin contarlas dos veces</li>
             <li>Promociones coordinadas con la tienda</li>
           </ul>
         </div>
@@ -675,25 +701,25 @@
   <div class="wrap">
     <div class="eyebrow rv">Inversión</div>
     <h2 class="d rv">Un solo fee, <span class="lt">todo adentro</span></h2>
-    <p class="lead rv">Facebook, Instagram y Google, para la tienda y para gastronomía.</p>
+    <p class="lead rv">Contenido, Facebook, Instagram y Google, sin adicionales por grabación ni por edición.</p>
     <div class="price-card rv">
       <div class="price-main">
-        <div class="price-top"><span class="price-name">Facebook e Instagram + Google</span><span class="badge">Todo incluido</span></div>
+        <div class="price-top"><span class="price-name">Contenido + Facebook e Instagram + Google</span><span class="badge">Todo incluido</span></div>
         <div class="amount"><span class="cur">USD</span><span class="val">1.150</span><span class="per">por mes</span></div>
-        <p class="per-day">Son unos <b>USD 38 por día</b> por la publicidad para la tienda y para gastronomía.</p>
+        <p class="per-day">Son unos <b>USD 38 por día</b> por el contenido y la publicidad, para la tienda y para gastronomía.</p>
       </div>
       <ul class="incl">
+        <li>Jornada de grabación mensual</li>
+        <li>8 videos editados por mes</li>
         <li>Facebook e Instagram</li>
-        <li>Google</li>
-        <li>Tienda y gastronomía</li>
-        <li>Perfil de Google Maps</li>
-        <li>Textos, piezas y guiones</li>
+        <li>Google y perfil de Maps</li>
+        <li>Textos y piezas gráficas</li>
         <li>Panel, reporte y reunión</li>
       </ul>
       <div class="conds">
         <div><b>Inversión en publicidad aparte</b><span>La pagan directo a Meta y a Google. La definimos juntos con los números de la tienda.</span></div>
         <div><b>Sin permanencia mínima</b><span>El fee se abona por mes adelantado.</span></div>
-        <div><b>Las cuentas son de El Origen</b><span>Con todo su historial, siempre a su nombre.</span></div>
+        <div><b>Todo queda para El Origen</b><span>Las cuentas, su historial y el material grabado.</span></div>
       </div>
     </div>
   </div>
@@ -706,8 +732,9 @@
       <div>
         <div class="step rv"><div class="step-n">1</div><h3>Sus números</h3><p>Con los datos de la tienda y de los anuncios medimos dónde se pierde cada venta.</p></div>
         <div class="step rv"><div class="step-n">2</div><h3>Medición en orden</h3><p>Que cada venta y cada consulta quede registrada y se sepa de dónde vino.</p></div>
-        <div class="step rv"><div class="step-n">3</div><h3>El mensaje nuevo</h3><p>Salen los anuncios con las cadenas, el precio por kilo y la línea para gastronomía.</p></div>
-        <div class="step rv"><div class="step-n">4</div><h3>Ajuste semanal</h3><p>Revisamos qué vende, cortamos lo que no y lo charlamos todos los meses.</p></div>
+        <div class="step rv"><div class="step-n">3</div><h3>Primera jornada</h3><p>Grabamos en la planta y en la cocina, con los guiones del mensaje nuevo.</p></div>
+        <div class="step rv"><div class="step-n">4</div><h3>El mensaje nuevo</h3><p>Salen los anuncios con lo grabado, las cadenas, el precio por kilo y la línea para gastronomía.</p></div>
+        <div class="step rv"><div class="step-n">5</div><h3>Ajuste semanal</h3><p>Revisamos qué vende, cortamos lo que no y lo charlamos todos los meses.</p></div>
       </div>
     </div>
   </div>
