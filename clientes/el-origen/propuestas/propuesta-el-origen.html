@@ -209,20 +209,30 @@
   .case p { color: var(--muted); font-size: 15px; max-width: 30ch; }
 
   /* Inversión */
-  .price-panel { margin-top: 44px; background: var(--paper); color: var(--navy); border-radius: calc(var(--r) + 6px); padding: 48px; display: grid; grid-template-columns: minmax(0,0.95fr) minmax(0,1.05fr); gap: 56px; align-items: start; }
-  .price-top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
-  .price-name { font-family: var(--mono); font-size: 12.5px; color: var(--navy-muted); }
+
+  /* Inversión: tarjeta centrada */
+  .price-sec { text-align: center; }
+  .price-sec h2.d, .price-sec .lead { margin-left: auto; margin-right: auto; }
+  .price-card { position: relative; margin: 48px auto 0; max-width: 920px; background: var(--paper); color: var(--navy); border-radius: 24px; overflow: hidden; box-shadow: 0 40px 100px rgba(3,12,22,0.5); }
+  .price-card::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: linear-gradient(90deg, var(--accent), #F1B98D); }
+  .price-main { padding: 52px 48px 40px; }
+  .price-top { display: inline-flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center; }
+  .price-name { font-size: 14px; font-weight: 500; color: var(--navy-muted); }
   .badge { font-size: 12.5px; font-weight: 600; color: #fff; background: var(--green); border-radius: 999px; padding: 5px 12px; }
-  .amount { font-family: var(--mono); font-weight: 500; letter-spacing: -0.06em; font-size: clamp(56px, 6.4vw, 88px); line-height: 0.9; margin: 6px 0 16px; color: var(--navy); display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
-  .amount small { font-family: var(--font); font-size: 18px; font-weight: 500; letter-spacing: 0; color: var(--navy-muted); white-space: nowrap; }
-  .per-day { font-size: 16px; color: var(--navy-muted); max-width: 40ch; }
-  .per-day b { color: var(--navy); }
-  .price-panel .checks li { color: var(--navy); }
-  .price-panel .checks li::before { border-color: var(--green); }
-  .price-panel .checks { grid-template-columns: 1fr 1fr; gap: 14px 24px; }
-  .conds { margin-top: 30px; padding-top: 24px; border-top: 1px solid #E2D9C9; display: grid; gap: 12px; }
-  .conds p { font-size: 14.5px; color: var(--navy-muted); }
-  .conds b { color: var(--navy); font-weight: 600; }
+  .amount { display: flex; justify-content: center; align-items: baseline; gap: 10px; margin: 22px 0 14px; color: var(--navy); line-height: 0.9; }
+  .amount .cur { font-size: clamp(22px, 2.4vw, 30px); font-weight: 600; letter-spacing: -0.02em; color: var(--navy-muted); align-self: flex-start; margin-top: 0.35em; }
+  .amount .val { font-size: clamp(72px, 9vw, 112px); font-weight: 600; letter-spacing: -0.055em; font-variant-numeric: tabular-nums; }
+  .amount .per { font-size: 18px; font-weight: 500; color: var(--navy-muted); white-space: nowrap; }
+  .per-day { font-size: 17px; color: var(--navy-muted); max-width: 46ch; margin: 0 auto; }
+  .per-day b { color: var(--navy); font-weight: 600; }
+  .incl { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px 28px; padding: 32px 48px; border-top: 1px solid #E6DED0; text-align: left; }
+  .incl li { position: relative; padding-left: 26px; font-size: 15.5px; line-height: 1.4; color: var(--navy); }
+  .incl li::before { content: ''; position: absolute; left: 2px; top: 0.32em; width: 13px; height: 7px; border-left: 2px solid var(--green); border-bottom: 2px solid var(--green); transform: rotate(-45deg); }
+  .conds { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); background: #EFEAE1; text-align: left; }
+  .conds div { padding: 24px 28px 26px; }
+  .conds div + div { border-left: 1px solid #E0D7C7; }
+  .conds b { display: block; font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 4px; }
+  .conds span { font-size: 14px; color: var(--navy-muted); line-height: 1.5; }
 
   /* Cómo empezamos */
   .start { margin-top: 48px; display: grid; grid-template-columns: minmax(0,1fr); max-width: 820px; }
@@ -301,8 +311,8 @@
     .work div:nth-child(3) { padding-left: 0; border-left: none; }
     .see { grid-template-columns: minmax(0,1fr); gap: 32px; }
     .opt { grid-template-columns: minmax(0,1fr); gap: 24px; }
-    .price-panel { grid-template-columns: minmax(0,1fr); gap: 36px; }
     .start { grid-template-columns: minmax(0,1fr); gap: 32px; }
+    .incl { grid-template-columns: repeat(2, minmax(0,1fr)); }
     .next { position: static; }
   }
   @media (min-width: 641px) and (max-width: 1000px) {
@@ -342,10 +352,12 @@
     .case, .case + .case { padding: 0; border-left: none; }
     .case + .case { padding-top: 32px; border-top: 1px solid var(--line-2); }
     .case-n { font-size: 54px; }
-    .price-panel { padding: 30px 22px; }
-    .price-panel .checks { grid-template-columns: minmax(0,1fr); }
-    .amount { font-size: 56px; }
     .foot-links { text-align: left; }
+    .price-main { padding: 40px 22px 30px; }
+    .incl { grid-template-columns: minmax(0,1fr); padding: 26px 24px; }
+    .conds { grid-template-columns: minmax(0,1fr); }
+    .conds div + div { border-left: none; border-top: 1px solid #E0D7C7; }
+    .amount { flex-wrap: wrap; }
     .bar { grid-template-columns: 76px minmax(0,1fr); }
     .bar-track { margin-right: 60px; }
   }
@@ -659,31 +671,29 @@
   </div>
 </section>
 
-<section>
+<section class="price-sec">
   <div class="wrap">
     <div class="eyebrow rv">Inversión</div>
     <h2 class="d rv">Un solo fee, <span class="lt">todo adentro</span></h2>
     <p class="lead rv">Facebook, Instagram y Google, para la tienda y para gastronomía.</p>
-    <div class="price-panel rv">
-      <div>
+    <div class="price-card rv">
+      <div class="price-main">
         <div class="price-top"><span class="price-name">Facebook e Instagram + Google</span><span class="badge">Todo incluido</span></div>
-        <div class="amount">USD 1.150<small>por mes</small></div>
-        <p class="per-day">Son unos <b>USD 38 por día</b> por la publicidad en Facebook, Instagram y Google, para la tienda y para gastronomía.</p>
+        <div class="amount"><span class="cur">USD</span><span class="val">1.150</span><span class="per">por mes</span></div>
+        <p class="per-day">Son unos <b>USD 38 por día</b> por la publicidad para la tienda y para gastronomía.</p>
       </div>
-      <div>
-        <ul class="checks">
-          <li>Publicidad en Facebook e Instagram</li>
-          <li>Publicidad en Google</li>
-          <li>Tienda y gastronomía</li>
-          <li>Perfil de Google Maps</li>
-          <li>Textos, piezas y guiones</li>
-          <li>Panel, reporte y reunión mensual</li>
-        </ul>
-        <div class="conds">
-          <p><b>La inversión en publicidad va aparte</b> y la pagan directo a Meta y a Google. La definimos con ustedes cuando veamos los números de la tienda.</p>
-          <p><b>Sin permanencia mínima.</b> El fee se abona por mes adelantado.</p>
-          <p><b>Las cuentas y su historial son de El Origen.</b></p>
-        </div>
+      <ul class="incl">
+        <li>Facebook e Instagram</li>
+        <li>Google</li>
+        <li>Tienda y gastronomía</li>
+        <li>Perfil de Google Maps</li>
+        <li>Textos, piezas y guiones</li>
+        <li>Panel, reporte y reunión</li>
+      </ul>
+      <div class="conds">
+        <div><b>Inversión en publicidad aparte</b><span>La pagan directo a Meta y a Google. La definimos juntos con los números de la tienda.</span></div>
+        <div><b>Sin permanencia mínima</b><span>El fee se abona por mes adelantado.</span></div>
+        <div><b>Las cuentas son de El Origen</b><span>Con todo su historial, siempre a su nombre.</span></div>
       </div>
     </div>
   </div>
