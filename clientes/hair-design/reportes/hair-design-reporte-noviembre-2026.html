@@ -194,6 +194,9 @@
   .canal.w { background: rgba(201,123,43,0.12); color: var(--warn); }
   @media (max-width: 900px) { .funnel.five { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 480px) { .funnel.five { grid-template-columns: 1fr; } }
+  .split3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .split3 .camp-detail-card .big { font-family: 'Fraunces', serif; font-size: 30px; font-weight: 600; color: var(--ink); letter-spacing: -0.02em; line-height: 1; margin-bottom: 14px; }
+  @media (max-width: 900px) { .split3 { grid-template-columns: 1fr; gap: 12px; } }
 </style>
 </head>
 <body>
@@ -216,8 +219,8 @@
   <h1>La tienda online<br><em>pasó de 2 a 27 ventas.</em></h1>
   <p class="hero-sub">Noviembre cerró con 27 ventas pagadas en la tienda online, contra 2 en octubre. Las dos fechas especiales, el Cyber (que la tienda extendió hasta el 11) y Black Friday, concentraron 18 de esas ventas, y la tienda siguió vendiendo entre una y otra. En paralelo, los anuncios de turnos abrieron 199 conversaciones por WhatsApp y el reconocimiento llegó a 115.099 personas a menos de 5 km del salón.</p>
   <div class="hero-stats">
-    <div class="hero-stat"><div class="k">Ventas en la tienda</div><div class="v good">27</div><div class="delta">2 en octubre</div></div>
-    <div class="hero-stat"><div class="k">Retorno de los anuncios</div><div class="v star-c">3,51x</div><div class="delta">2,61x solo por clic</div></div>
+    <div class="hero-stat"><div class="k">Facturación por anuncios</div><div class="v good">$1.676.119</div><div class="delta">21 ventas de la campaña de ventas</div></div>
+    <div class="hero-stat"><div class="k">ROAS tienda</div><div class="v star-c">3,51x</div><div class="delta">Sobre $477.047 invertidos</div></div>
     <div class="hero-stat"><div class="k">Conversaciones de turnos</div><div class="v">199</div><div class="delta">$1.497 cada una</div></div>
     <div class="hero-stat"><div class="k">Personas en la zona</div><div class="v">115.099</div><div class="delta">A 5 km del salón</div></div>
   </div>
@@ -227,16 +230,11 @@
   <div class="sec-head"><span class="num">01 / PUNTO DE PARTIDA</span><h2>Lo que <em>armamos en noviembre.</em></h2></div>
   <p class="section-lede">Es el primer reporte mensual. Turnos y reconocimiento corren desde el 3 de septiembre, y la tienda online tiene campaña desde el 16 de septiembre. Noviembre fue el mes en que la tienda pasó a ser el foco, con dos fechas especiales en el medio. Armamos cuatro tandas de anuncios para la tienda y dos pruebas en turnos, y seguimos los resultados por anuncio durante todo el mes para mover la inversión hacia lo que vendía.</p>
 
-  <div class="metrics-row">
-    <div class="metric-card accent-blue"><div class="label">Inversión total</div><div class="value">$823.147</div><div class="sub">$429.114 en octubre</div></div>
-    <div class="metric-card accent-good"><div class="label">Tienda online</div><div class="value">$477.047</div><div class="sub">Cyber, tienda y Black</div></div>
-    <div class="metric-card accent-green"><div class="label">Turnos WhatsApp</div><div class="value">$297.889</div><div class="sub">199 conversaciones</div></div>
-    <div class="metric-card"><div class="label">Reconocimiento</div><div class="value">$48.210</div><div class="sub">5 km del salón</div></div>
-    <div class="metric-card accent-good"><div class="label">Ventas tienda</div><div class="value">27</div><div class="sub">Pagadas, todo el mes</div></div>
-  </div>
+  <div class="split3"><div class="camp-detail-card" style="border-top:3px solid var(--sage);"><div class="ckicker">Tienda online · campañas de ventas</div><div class="big">$1.676.119</div><div style="font-size:12.5px; color:var(--ash); margin-bottom:10px;">Facturación de las ventas que trajeron los anuncios</div><div class="ccd-mini"><span>Inversión</span><span>$477.047</span></div><div class="ccd-mini"><span>ROAS</span><span>3,51x</span></div><div class="ccd-mini"><span>Ventas con anuncio</span><span>21</span></div><div class="ccd-mini"><span>Ventas en la tienda</span><span>27</span></div></div><div class="camp-detail-card" style="border-top:3px solid var(--star);"><div class="ckicker">Turnos por WhatsApp</div><div class="big">199</div><div style="font-size:12.5px; color:var(--ash); margin-bottom:10px;">Conversaciones abiertas con el salón</div><div class="ccd-mini"><span>Inversión</span><span>$297.889</span></div><div class="ccd-mini"><span>Costo por conversación</span><span>$1.497</span></div><div class="ccd-mini"><span>En octubre</span><span>158 a $1.515</span></div></div><div class="camp-detail-card" style="border-top:3px solid var(--ink-soft);"><div class="ckicker">Reconocimiento en la zona</div><div class="big">115.099</div><div style="font-size:12.5px; color:var(--ash); margin-bottom:10px;">Personas a 5 km del salón que vieron los anuncios</div><div class="ccd-mini"><span>Inversión</span><span>$48.210</span></div><div class="ccd-mini"><span>Veces que lo vio cada una</span><span>1,65</span></div><div class="ccd-mini"><span>Costo cada mil impresiones</span><span>$254</span></div></div></div>
+  <p style="font-size:13px; color:var(--ash); margin:14px 0 24px; font-family:'JetBrains Mono',monospace;">Inversión total del mes en Meta: $823.147 ($429.114 en octubre). El ROAS se calcula solo con la inversión de las campañas de ventas de la tienda: turnos y reconocimiento tienen otro objetivo.</p>
 
   <div class="chart-wrap" style="margin-top:8px;">
-    <div class="chart-title">Inversión en la tienda y ventas por día · Noviembre 2026</div>
+    <div class="chart-title">Inversión de la campaña de ventas y ventas de la tienda por día · Noviembre 2026</div>
     <div style="position:relative; height:280px; width:100%;"><canvas id="dailyChart"></canvas></div>
   </div>
 
@@ -252,26 +250,43 @@
   <div class="sec-head"><span class="num">02 / VENTAS</span><h2>Las ventas, <em>fecha por fecha.</em></h2></div>
   <p class="section-lede">Contamos como venta cada pedido de la tienda con el pago aprobado. En octubre fueron 2; en noviembre, 27. Las fechas especiales pesaron, pero la tienda también vendió con precios de lista.</p>
 
+  <div class="metrics-row">
+    <div class="metric-card accent-blue"><div class="label">Inversión campaña de ventas</div><div class="value">$477.047</div><div class="sub">Cyber, tienda y Black</div></div>
+    <div class="metric-card accent-good"><div class="label">Facturación por anuncios</div><div class="value">$1.676.119</div><div class="sub">21 ventas</div></div>
+    <div class="metric-card accent-green"><div class="label">ROAS</div><div class="value">3,51x</div><div class="sub">2,61x solo por clic</div></div>
+    <div class="metric-card"><div class="label">Ticket promedio</div><div class="value">$83.806</div><div class="sub">Ventas con anuncio</div></div>
+    <div class="metric-card"><div class="label">Ventas en la tienda</div><div class="value">27</div><div class="sub">2 en octubre</div></div>
+  </div>
+  <p style="font-size:14.5px; color:var(--ink); line-height:1.6; max-width:820px; margin-bottom:28px;"><strong>ROAS:</strong> por cada $1 invertido en la campaña de ventas de la tienda, volvieron $3,51 en ventas generadas por esa campaña ($2,61 si contamos solo las compras que entraron por clic en el anuncio).</p>
+
   <div class="table-wrap">
     <table class="camp-table">
-      <thead><tr><th>Tramo</th><th>Qué corrió</th><th>Inversión tienda</th><th>Ventas tienda</th><th>Con anuncio</th><th>Facturado con anuncio</th><th>Retorno</th></tr></thead>
+      <thead><tr><th>Tramo</th><th>Qué corrió</th><th>Inversión campaña de ventas</th><th>Ventas tienda</th><th>Ventas con anuncio</th><th>Facturación por anuncios</th><th>ROAS</th></tr></thead>
       <tbody><tr><td><div class="camp-name">Cyber Monday</div><div class="camp-type">02 al 04 nov</div></td><td style="font-size:12.5px;">Campaña Cyber: 10 anuncios por categoría con los precios de oferta</td><td class="mono">$67.501</td><td class="mono"><strong>6</strong></td><td class="mono">3</td><td class="mono">$133.491</td><td class="mono">1,98x</td></tr><tr><td><div class="camp-name">Cyber extendido</div><div class="camp-type">05 al 11 nov</div></td><td style="font-size:12.5px;">La tienda sostuvo los descuentos: la campaña siguió al aire</td><td class="mono">$82.161</td><td class="mono"><strong>5</strong></td><td class="mono">4</td><td class="mono">$334.313</td><td class="mono num-good">4,07x</td></tr><tr><td><div class="camp-name">Precios de lista</div><div class="camp-type">12 al 23 nov</div></td><td style="font-size:12.5px;">Campaña de tienda permanente, sin descuentos, 9 anuncios con 6 ángulos</td><td class="mono">$210.002</td><td class="mono"><strong>9</strong></td><td class="mono">7</td><td class="mono">$683.299</td><td class="mono num-good">3,25x</td></tr><tr><td><div class="camp-name">Black Friday</div><div class="camp-type">24 al 30 nov</div></td><td style="font-size:12.5px;">10 anuncios con 12% OFF, en feed e historias</td><td class="mono">$117.382</td><td class="mono"><strong>7</strong></td><td class="mono">7</td><td class="mono">$525.015</td><td class="mono num-good">4,47x</td></tr><tr><td><div class="camp-name">Noviembre</div><div class="camp-type">Mes completo</div></td><td style="font-size:12.5px;">El 01/11 no hubo campaña de tienda al aire</td><td class="mono"><strong>$477.047</strong></td><td class="mono"><strong>27</strong></td><td class="mono"><strong>21</strong></td><td class="mono"><strong>$1.676.119</strong></td><td class="mono num-good">3,51x</td></tr></tbody>
     </table>
   </div>
 
-  <div style="margin-top:24px; padding:20px 24px; background:var(--paper); border-left:3px solid var(--sage); border-radius:0 4px 4px 0;"><div style="font-family:'JetBrains Mono',monospace; font-size:9.5px; letter-spacing:0.14em; text-transform:uppercase; color:var(--sage-deep); margin-bottom:8px;">Lectura del mes</div><p style="font-size:14.5px; color:var(--ink); line-height:1.6; max-width:820px;">Las dos fechas especiales sumaron <strong>18 ventas en 17 días</strong>. El resto del mes, con precios de lista, sumó 9 en 13 días. Cyber Monday fue el arranque más fuerte en cantidad (6 ventas en 3 días) y Black Friday el de mejor retorno: 4,47x, con 6 de sus 7 ventas con anuncio por clic directo.</p><p style="font-size:14.5px; color:var(--ink); line-height:1.6; max-width:820px; margin-top:10px;">Durante Black Friday los anuncios llevaron 97 visitas por día a la tienda, contra 83 del 12 al 23, y los carritos pasaron de 4 a 15 por día.</p><p style="font-size:14.5px; color:var(--ink); line-height:1.6; max-width:820px; margin-top:10px;">Retorno de los anuncios: por cada $1 invertido en anuncios de la tienda volvieron $3,51 en ventas que Meta vincula a esos anuncios ($2,61 si contamos solo las de clic directo). La inversión en anuncios de la tienda fue de $477.047.</p><p style="font-size:14.5px; color:var(--ink); line-height:1.6; max-width:820px; margin-top:10px;">Dejamos afuera una compra de $912.473 del 5 de noviembre (tramo Cyber extendido), muy por encima del ticket habitual, para no inflar el resultado: con ella, el retorno del mes sería 5,43x.</p></div>
+  <div style="margin-top:24px; padding:20px 24px; background:var(--paper); border-left:3px solid var(--sage); border-radius:0 4px 4px 0;"><div style="font-family:'JetBrains Mono',monospace; font-size:9.5px; letter-spacing:0.14em; text-transform:uppercase; color:var(--sage-deep); margin-bottom:8px;">Lectura del mes</div><p style="font-size:14.5px; color:var(--ink); line-height:1.6; max-width:820px;">Las dos fechas especiales sumaron <strong>18 ventas en 17 días</strong>. El resto del mes, con precios de lista, sumó 9 en 13 días. Cyber Monday fue el arranque más fuerte en cantidad (6 ventas en 3 días) y Black Friday el de mejor ROAS: 4,47x, con 6 de sus 7 ventas con anuncio por clic directo.</p><p style="font-size:14.5px; color:var(--ink); line-height:1.6; max-width:820px; margin-top:10px;">Durante Black Friday los anuncios llevaron 97 visitas por día a la tienda, contra 83 del 12 al 23, y los carritos pasaron de 4 a 15 por día.</p><p style="font-size:14.5px; color:var(--ink); line-height:1.6; max-width:820px; margin-top:10px;">Dejamos afuera de la facturación y del ROAS una compra de $912.473 del 5 de noviembre (tramo Cyber extendido), muy por encima del ticket habitual, para no inflar el resultado: con ella, la facturación por anuncios sería $2.588.592 y el ROAS del mes 5,43x.</p></div>
 
   <div class="camp-detail">
     <div class="camp-detail-card">
-      <div class="ckicker">Qué vendieron los anuncios · 21 ventas</div>
-      <div class="origen"><div class="o"><span>Lumino Liss (alisado)</span><b>10 · $910.882</b><div class="t"><div class="f s" style="width:100.0%"></div></div></div><div class="o"><span>Notas frizz: Glanz, Lumino y Karseell</span><b>4 · $454.612</b><div class="t"><div class="f" style="width:40.0%"></div></div></div><div class="o"><span>Glanz</span><b>3 · $180.249</b><div class="t"><div class="f" style="width:30.0%"></div></div></div><div class="o"><span>Wella</span><b>3 · $72.659 + compra puntual</b><div class="t"><div class="f" style="width:30.0%"></div></div></div><div class="o"><span>Toda la tienda (Black)</span><b>1 · $57.717</b><div class="t"><div class="f" style="width:10.0%"></div></div></div></div>
-      <p style="font-size:14px; color:var(--ash); line-height:1.6; margin-top:16px;">Lumino Liss fue el producto del mes: vendió en el Cyber, con precios de lista y en Black Friday, 10 ventas por $910.882. El anuncio de Notas frizz, que muestra la rutina completa, fue el que mejor funcionó sin descuento.</p>
+      <div class="ckicker">Facturación por anuncios, por tramo</div>
+      <div class="origen"><div class="o"><span>Cyber (02 al 11 nov)</span><b>$467.805 · ROAS 3,13x</b><div class="t"><div class="f" style="width:68.5%"></div></div></div><div class="o"><span>Precios de lista (12 al 23 nov)</span><b>$683.299 · ROAS 3,25x</b><div class="t"><div class="f" style="width:100.0%"></div></div></div><div class="o"><span>Black Friday (24 al 30 nov)</span><b>$525.015 · ROAS 4,47x</b><div class="t"><div class="f s" style="width:76.8%"></div></div></div></div>
+      <p style="font-size:14px; color:var(--ash); line-height:1.6; margin-top:16px;">Total del mes: $1.676.119 sobre $477.047 invertidos en la campaña de ventas.</p>
     </div>
     <div class="camp-detail-card" style="background:var(--ink); color:var(--cream); border-color:transparent;">
       <div class="ckicker" style="color:rgba(244,239,230,0.5);">Cómo lo contamos</div>
       <div class="ctitle" style="color:var(--cream);">Ventas pagadas, <em style="color:var(--sage);">no estimadas.</em></div>
-      <p style="color:rgba(244,239,230,0.75); font-size:14.5px; line-height:1.6; margin-top:14px;">Las 27 ventas son pedidos con el pago aprobado. De esas, <strong>21 tuvieron un anuncio de por medio</strong>: 12 por clic en el anuncio y 9 de personas que vieron el anuncio sin tocarlo y compraron en la tienda dentro de las 24 horas siguientes. Las otras 6 llegaron por otros caminos.</p>
-      <p style="color:rgba(244,239,230,0.65); font-size:13px; line-height:1.6; margin-top:12px;">Solo por clic, el retorno del mes es 2,61x ($1.243.835 sobre $477.047). Es la lectura más conservadora.</p>
+      <p style="color:rgba(244,239,230,0.75); font-size:14.5px; line-height:1.6; margin-top:14px;">Las 27 ventas son pedidos con el pago aprobado. De esas, <strong>21 tuvieron un anuncio de por medio</strong>: 12 por clic en el anuncio y 9 de personas que vieron el anuncio sin tocarlo y compraron en la tienda dentro de las 24 horas siguientes. Las otras 6 llegaron por otros caminos y no entran en la facturación por anuncios.</p>
+      <p style="color:rgba(244,239,230,0.65); font-size:13px; line-height:1.6; margin-top:12px;">Solo por clic, el ROAS del mes es 2,61x ($1.243.835 sobre $477.047). Es la lectura más conservadora.</p>
+    </div>
+  </div>
+
+  <div class="camp-detail" style="grid-template-columns:1fr;">
+    <div class="camp-detail-card">
+      <div class="ckicker">Qué vendieron los anuncios · 21 ventas</div>
+      <div class="origen"><div class="o"><span>Lumino Liss (alisado)</span><b>10 · $910.882</b><div class="t"><div class="f s" style="width:100.0%"></div></div></div><div class="o"><span>Notas frizz: Glanz, Lumino y Karseell</span><b>4 · $454.612</b><div class="t"><div class="f" style="width:40.0%"></div></div></div><div class="o"><span>Glanz</span><b>3 · $180.249</b><div class="t"><div class="f" style="width:30.0%"></div></div></div><div class="o"><span>Wella</span><b>3 · $72.659 + compra puntual</b><div class="t"><div class="f" style="width:30.0%"></div></div></div><div class="o"><span>Toda la tienda (Black)</span><b>1 · $57.717</b><div class="t"><div class="f" style="width:10.0%"></div></div></div></div>
+      <p style="font-size:14px; color:var(--ash); line-height:1.6; margin-top:16px;">Lumino Liss fue el producto del mes: vendió en el Cyber, con precios de lista y en Black Friday, 10 ventas por $910.882. El anuncio de Notas frizz, que muestra la rutina completa, fue el que mejor funcionó sin descuento.</p>
     </div>
   </div>
 
@@ -346,18 +361,18 @@
 </section>
 
 <section id="numero">
-  <div class="sec-head"><span class="num">05 / EL NÚMERO</span><h2>27 ventas <em>en la tienda online.</em></h2></div>
+  <div class="sec-head"><span class="num">05 / EL NÚMERO</span><h2>$1.676.119 <em>vendidos por anuncios.</em></h2></div>
   <div class="roas-block">
     <div>
-      <div class="roas-number">27</div>
-      <div class="roas-label">Ventas pagadas · noviembre 2026</div>
+      <div class="roas-number">3,51x</div>
+      <div class="roas-label">ROAS de la campaña de ventas · noviembre 2026</div>
       <div class="roas-pair">
-        <div class="roas-mini"><div class="k">Retorno de los anuncios</div><div class="v sage">3,51x</div></div>
-        <div class="roas-mini"><div class="k">Conversaciones turnos</div><div class="v">199</div></div>
+        <div class="roas-mini"><div class="k">Facturación por anuncios</div><div class="v sage">$1.676.119</div></div>
+        <div class="roas-mini"><div class="k">Inversión campaña de ventas</div><div class="v">$477.047</div></div>
       </div>
     </div>
     <div>
-      <p class="roas-desc">En noviembre la tienda online pasó de 2 ventas a <strong>27</strong>, con Cyber Monday y Black Friday como picos y ventas también con precios de lista. Los turnos sumaron <strong>199 conversaciones</strong> por WhatsApp y cerraron el mes con su mejor costo.</p>
+      <p class="roas-desc">En noviembre la campaña de ventas de la tienda facturó <strong>$1.676.119</strong> con $477.047 de inversión, y la tienda pasó de 2 ventas a <strong>27</strong>, con Cyber Monday y Black Friday como picos y ventas también con precios de lista. Los turnos sumaron <strong>199 conversaciones</strong> por WhatsApp y cerraron el mes con su mejor costo.</p>
     </div>
   </div>
 
