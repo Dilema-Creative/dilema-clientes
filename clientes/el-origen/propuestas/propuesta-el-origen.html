@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="theme-color" content="#0E1F31">
-<title>El Origen · Diagnóstico y propuesta · Dilema creative</title>
+<title>El Origen · Diagnóstico y auditoría · Dilema creative</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
@@ -142,6 +142,121 @@
   .evidence li { list-style: none; font-size: 14.5px; color: var(--text); line-height: 1.5; padding-left: 16px; position: relative; }
   .evidence li + li { margin-top: 12px; }
   .evidence li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 6px; height: 6px; border-radius: 2px; background: var(--accent); }
+
+  /* Auditoría: hallazgos */
+  .audit-sum { margin-top: 36px; display: flex; gap: 10px 28px; flex-wrap: wrap; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+  .audit-sum b { color: var(--text); font-weight: 500; }
+  .fnds { margin-top: 28px; }
+  .fnd { display: grid; grid-template-columns: 64px minmax(0,1.05fr) minmax(0,0.95fr); gap: 36px; padding: 38px 0; border-top: 1px solid var(--line-2); }
+  .fnd:last-child { border-bottom: 1px solid var(--line-2); }
+  .fnd-n { font-family: var(--mono); font-weight: 500; font-size: 30px; line-height: 1; letter-spacing: -0.04em; color: var(--accent); }
+  .fnd-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .fnd-tags span { font-family: var(--mono); font-size: 12px; border-radius: 999px; padding: 4px 11px; border: 1px solid var(--line-2); color: var(--muted); }
+  .fnd-tags .hi { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+  .fnd h3 { font-weight: 600; letter-spacing: -0.025em; font-size: 25px; line-height: 1.14; margin-bottom: 12px; }
+  .fnd p { color: var(--muted); font-size: 15.5px; }
+  .fnd p + p { margin-top: 10px; }
+  .fnd .lbl { display: block; font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--soft); margin-bottom: 6px; }
+  .fix { background: var(--surface); border-radius: var(--r); padding: 22px 24px; align-self: start; }
+  .fix .lbl { color: var(--accent); }
+  .fix p { color: var(--text); font-size: 15px; }
+
+  /* Lo que falta con las métricas */
+  .tocheck { margin-top: 40px; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+  .tocheck div { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 22px 22px 24px; min-width: 0; }
+  .tocheck b { display: block; font-weight: 600; letter-spacing: -0.02em; font-size: 17px; line-height: 1.25; margin-bottom: 6px; }
+  .tocheck span { font-size: 14.5px; color: var(--muted); }
+
+  /* Método */
+  .method { margin-top: 44px; display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); border-top: 1px solid var(--line-2); }
+  .method div { padding: 24px 20px 4px 0; min-width: 0; }
+  .method div + div { padding-left: 20px; border-left: 1px solid var(--line); }
+  .method b { display: block; font-family: var(--mono); font-weight: 500; font-size: 34px; letter-spacing: -0.05em; line-height: 1; color: var(--accent); margin-bottom: 10px; }
+  .method span { font-size: 14.5px; color: var(--muted); line-height: 1.45; display: block; }
+
+  /* Lo bueno del lanzamiento */
+  .wins { margin-top: 20px; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; }
+  .wins div { border: 1px solid var(--line); border-radius: var(--r); padding: 20px 20px 22px; min-width: 0; }
+  .wins b { display: block; font-weight: 600; letter-spacing: -0.02em; font-size: 16.5px; margin-bottom: 4px; }
+  .wins span { font-size: 14.5px; color: var(--muted); }
+  .wins-note { margin-top: 18px; font-size: 15px; color: var(--muted); max-width: 80ch; }
+  .wins-note b { color: var(--text); font-weight: 600; }
+
+  /* Tabla contra la competencia */
+  .score-wrap { margin-top: 44px; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
+  .score { width: 100%; min-width: 820px; border-collapse: collapse; font-size: 14.5px; }
+  .score th, .score td { padding: 15px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  .score tr:last-child td { border-bottom: none; }
+  .score thead th { font-family: var(--mono); font-weight: 500; font-size: 12.5px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--soft); background: rgba(0,0,0,0.12); }
+  .score tbody th { font-weight: 500; color: var(--muted); width: 210px; }
+  .score td { color: var(--text); font-variant-numeric: tabular-nums; }
+  .score .eo { background: var(--accent-soft); }
+  .score thead .eo { color: var(--accent); }
+  .score .bad { color: #F2A07A; }
+  .score .good { color: #8FD6B4; }
+
+  /* Prioridades */
+  .prio { margin-top: 40px; counter-reset: p; }
+  .prio li { list-style: none; display: grid; grid-template-columns: 64px minmax(0,1fr) auto; gap: 24px; align-items: baseline; padding: 24px 0; border-top: 1px solid var(--line-2); }
+  .prio li:last-child { border-bottom: 1px solid var(--line-2); }
+  .prio .n { font-family: var(--mono); font-size: 30px; font-weight: 500; letter-spacing: -0.04em; color: var(--accent); }
+  .prio h3 { font-weight: 600; letter-spacing: -0.025em; font-size: 23px; line-height: 1.2; }
+  .prio p { color: var(--muted); font-size: 15.5px; margin-top: 6px; }
+  .prio .area { font-family: var(--mono); font-size: 12.5px; color: var(--soft); white-space: nowrap; }
+
+  /* Encabezado de área */
+  .area-head { display: flex; align-items: baseline; gap: 18px; margin-bottom: 18px; }
+  .area-num { font-family: var(--mono); font-size: 13px; color: var(--bg); background: var(--accent); border-radius: 999px; padding: 4px 12px; }
+
+  /* Gráfico ancho de barras */
+  .chart.wide { margin-top: 40px; }
+  .chart.wide .bar { grid-template-columns: 150px minmax(0,1fr); }
+  .chart.wide .bar-track { margin-right: 96px; }
+  .chart.wide .bar-name { white-space: normal; line-height: 1.25; }
+  .chart.wide .bar-name small { display: block; font-size: 12.5px; color: var(--soft); }
+
+  /* Ideas de surtido */
+  .ideas { margin-top: 40px; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+  .idea { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 24px 24px 26px; min-width: 0; }
+  .idea .k { font-family: var(--mono); font-size: 12.5px; color: var(--accent); margin-bottom: 10px; display: block; }
+  .idea h3 { font-weight: 600; letter-spacing: -0.025em; font-size: 20px; line-height: 1.2; margin-bottom: 8px; }
+  .idea p { color: var(--muted); font-size: 14.5px; }
+  .idea p b { color: var(--text); font-weight: 600; }
+
+  /* Antes y después del catálogo */
+  .ba { margin-top: 40px; display: grid; grid-template-columns: minmax(0,0.75fr) minmax(0,2.25fr); gap: 24px; align-items: start; }
+  .ba-col .lbl { display: block; font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--soft); margin-bottom: 12px; }
+  .ba-col.after .lbl { color: var(--accent); }
+  .ba-before { display: grid; gap: 12px; }
+  .ba-before img { border-radius: 12px; background: #fff; width: 100%; aspect-ratio: 1/1; object-fit: cover; opacity: .92; }
+  .ba-after { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+  .ba-after img { border-radius: 14px; width: 100%; aspect-ratio: 4/5; object-fit: cover; box-shadow: 0 24px 60px rgba(3,12,22,0.45); }
+  .ba-cap { margin-top: 14px; font-size: 13.5px; color: var(--soft); }
+
+  .pairs { margin-top: 40px; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px; }
+  .pair { display: grid; gap: 10px; align-content: start; min-width: 0; }
+  .pair .t { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--soft); }
+  .pair .t.a { color: var(--accent); margin-top: 8px; }
+  .pair img { border-radius: 12px; width: 100%; aspect-ratio: 1/1; object-fit: cover; background: #fff; max-width: 220px; }
+  .pair img.mk { aspect-ratio: 4/5; max-width: none; box-shadow: 0 24px 60px rgba(3,12,22,0.45); }
+  /* Voz del cliente */
+  .quotes { margin-top: 40px; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+  .quote { background: var(--surface); border-radius: var(--r); padding: 24px 24px 22px; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+  .quote q { font-weight: 500; letter-spacing: -0.02em; font-size: 20px; line-height: 1.3; quotes: "“" "”"; }
+  .quote span { font-family: var(--mono); font-size: 12.5px; color: var(--soft); }
+  .themes { margin-top: 28px; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); border-top: 1px solid var(--line); }
+  .themes div { padding: 20px 18px 0 0; min-width: 0; }
+  .themes div + div { padding-left: 18px; border-left: 1px solid var(--line); }
+  .themes b { display: block; font-family: var(--mono); font-weight: 500; font-size: 30px; letter-spacing: -0.04em; color: var(--accent); line-height: 1; margin-bottom: 8px; }
+  .themes span { font-size: 14.5px; color: var(--muted); }
+
+  /* Ideas de video */
+  .vids { margin-top: 40px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
+  .vid { border: 1px solid var(--line-2); border-radius: var(--r); padding: 24px; min-width: 0; display: grid; grid-template-columns: 44px minmax(0,1fr); gap: 4px 16px; }
+  .vid .n { grid-row: 1 / 4; font-family: var(--mono); color: var(--accent); font-size: 15px; padding-top: 4px; }
+  .vid .hook { font-weight: 600; letter-spacing: -0.025em; font-size: 20px; line-height: 1.25; }
+  .vid p { color: var(--muted); font-size: 14.5px; }
+  .vid .tag { font-family: var(--mono); font-size: 12px; color: var(--soft); margin-top: 6px; }
 
   /* Competencia */
   .comp-grid { margin-top: 44px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0 56px; }
@@ -320,6 +435,19 @@
     .chart-grid { grid-template-columns: minmax(0,1fr); }
     .row { grid-template-columns: 160px minmax(0,1fr); }
     .row .evidence { grid-column: 2 / 3; }
+    .fnd { grid-template-columns: 52px minmax(0,1fr); gap: 20px 24px; }
+    .fnd .fix { grid-column: 2 / 3; }
+    .tocheck { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .method { grid-template-columns: repeat(3, minmax(0,1fr)); row-gap: 20px; }
+    .method div:nth-child(4) { padding-left: 0; border-left: none; }
+    .wins { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .ideas { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .ba { grid-template-columns: minmax(0,1fr); }
+    .ba-before { grid-template-columns: repeat(2, minmax(0,1fr)); max-width: 420px; }
+    .quotes { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .themes { grid-template-columns: repeat(2, minmax(0,1fr)); row-gap: 18px; }
+    .themes div:nth-child(3) { padding-left: 0; border-left: none; }
+    .vids { grid-template-columns: minmax(0,1fr); }
     .claim { grid-template-columns: 100px minmax(0,1fr); }
     .claim p { grid-column: 2 / 3; }
     .svc-grid { grid-template-columns: minmax(0,1fr); }
@@ -358,6 +486,28 @@
     .row { grid-template-columns: minmax(0,1fr); gap: 16px; padding: 34px 0; }
     .row .evidence { grid-column: auto; }
     .row-n { font-size: 52px; }
+    .fnd { grid-template-columns: minmax(0,1fr); gap: 14px; padding: 32px 0; }
+    .fnd .fix { grid-column: auto; }
+    .fnd h3 { font-size: 22px; }
+    .tocheck { grid-template-columns: minmax(0,1fr); }
+    .method { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .method div, .method div + div { padding: 18px 12px 0 0; border-left: none; }
+    .method b { font-size: 28px; }
+    .wins { grid-template-columns: minmax(0,1fr); }
+    .prio li { grid-template-columns: 44px minmax(0,1fr); gap: 14px; }
+    .prio .area { grid-column: 2; }
+    .prio h3 { font-size: 20px; }
+    .ideas { grid-template-columns: minmax(0,1fr); }
+    .ba-after { grid-template-columns: minmax(0,1fr); max-width: 360px; }
+    .pairs { grid-template-columns: minmax(0,1fr); gap: 36px; }
+    .pair { max-width: 360px; }
+    .pair img { max-width: 160px; }
+    .quotes { grid-template-columns: minmax(0,1fr); }
+    .themes { grid-template-columns: minmax(0,1fr); }
+    .themes div, .themes div + div { padding: 14px 0 0; border-left: none; }
+    .vid { grid-template-columns: 32px minmax(0,1fr); padding: 20px; }
+    .chart.wide .bar { grid-template-columns: 104px minmax(0,1fr); }
+    .chart.wide .bar-track { margin-right: 84px; }
     .comp-grid { grid-template-columns: minmax(0,1fr); }
     .comp h3 { flex-direction: column; align-items: flex-start; gap: 2px; }
     .claim { grid-template-columns: minmax(0,1fr); gap: 8px; }
@@ -396,7 +546,7 @@
 <nav>
   <div class="wrap">
     <span class="lockup">Dilema <em>creative</em><sup>*</sup></span>
-    <span class="nav-right">Diagnóstico para <b>El Origen</b></span>
+    <span class="nav-right">Diagnóstico y auditoría · <b>El Origen</b> · 01/12/2026</span>
   </div>
 </nav>
 
@@ -404,39 +554,54 @@
   <div class="wrap">
     <div class="hero-grid">
       <div>
-        <div class="hero-for">Diagnóstico para El Origen</div>
-        <h1 class="d split">Su tienda, su publicidad y <span class="lt">la competencia</span></h1>
-        <p class="hero-sub">Lo que vimos en su tienda, sus anuncios y cuatro competidores, y cómo lo trabajaríamos.</p>
+        <div class="hero-for">Diagnóstico y auditoría · 01/12/2026</div>
+        <h1 class="d split">Lo que hoy les está <span class="lt">costando ventas</span></h1>
+        <p class="hero-sub">Nos pidieron que fuéramos francos. Revisamos la tienda, los anuncios, el catálogo y 867 opiniones de clientes de la categoría, contra cuatro competidores. Esto es lo que mejoraríamos, en orden.</p>
       </div>
       <figure class="hero-fig">
         <div class="frame"><img src="img/packs-hero.webp" alt="Packs de milanesas El Origen de nalga, pollo, peceto y cerdo" width="1600" height="678"></div>
       </figure>
     </div>
     <div class="facts">
-      <div class="fact rv" style="--i:0"><div class="fact-n mono"><span class="count" data-to="33">33</span>%</div><div class="fact-l">Menos por kilo que P Milas en peceto, y hasta 37% en cerdo.</div></div>
-      <div class="fact rv" style="--i:1"><div class="fact-n mono"><span class="count" data-to="6">6</span></div><div class="fact-l">Cadenas de supermercados que venden El Origen y que no aparecen en sus anuncios.</div></div>
-      <div class="fact rv" style="--i:2"><div class="fact-n mono"><span class="count" data-to="171">171</span></div><div class="fact-l">Opiniones de clientes en los productos de P Milas. En los de El Origen, todavía ninguna.</div></div>
-      <div class="fact rv" style="--i:3"><div class="fact-n mono"><span class="count" data-to="0">0</span></div><div class="fact-l">Marcas con anuncios en Google cuando un restaurante busca proveedor de milanesas.</div></div>
+      <div class="fact rv" style="--i:0"><div class="fact-n mono"><span class="count" data-to="33">33</span>%</div><div class="fact-l">Menos por kilo que P Milas en peceto, y hasta 37% en cerdo, sin contar el envío.</div></div>
+      <div class="fact rv" style="--i:1"><div class="fact-n mono">$<span class="count" data-to="46800">46.800</span></div><div class="fact-l">Lo mínimo que paga un cliente nuevo para probar, con envío ($42.600 con el 10% de primera compra). En P Milas y Pané, unos $30.000 con envío gratis.</div></div>
+      <div class="fact rv" style="--i:2"><div class="fact-n mono"><span class="count" data-to="0">0</span></div><div class="fact-l">Opiniones de clientes en la tienda. P Milas tiene 171 en sus productos.</div></div>
+      <div class="fact rv" style="--i:3"><div class="fact-n mono"><span class="count" data-to="6">6</span></div><div class="fact-l">Cadenas de supermercados donde están sus productos. No aparecen en ningún anuncio.</div></div>
     </div>
   </div>
 </header>
 
 <section>
   <div class="wrap">
+    <div class="eyebrow rv">Cómo lo hicimos</div>
+    <h2 class="d rv">Todo desde afuera, <span class="lt">sin acceso a sus cuentas</span></h2>
+    <p class="lead rv">Miramos lo mismo que ve un cliente y lo comparamos con la competencia: la biblioteca pública de anuncios de Meta, el planificador de Google, el código público de la tienda y las opiniones publicadas. Cuáles anuncios llegan a más gente es una estimación con datos públicos; con sus métricas sumamos la segunda parte.</p>
+    <div class="method">
+      <div class="rv"><b class="mono">5</b><span>Marcas comparadas: El Origen, P Milas, Pané, Breaders y Unión Ganadera.</span></div>
+      <div class="rv" style="--i:1"><b class="mono">+140</b><span>Anuncios activos revisados en Facebook, Instagram y Google.</span></div>
+      <div class="rv" style="--i:2"><b class="mono">867</b><span>Opiniones de clientes de la categoría leídas, en tiendas y Google Maps.</span></div>
+      <div class="rv" style="--i:3"><b class="mono">+70</b><span>Búsquedas de Google medidas: cuánta gente busca y cuánto cuesta cada clic.</span></div>
+      <div class="rv" style="--i:4"><b class="mono">2</b><span>Recorridas de la tienda, en celular y computadora: 25/11 y 01/12.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
     <h2 class="d rv">Lo que ya tienen <span class="lt">a favor</span></h2>
-    <p class="lead rv">Producto, precio, góndola y planta. La propuesta está pensada para que eso se vea donde se decide la compra.</p>
+    <p class="lead rv">Antes de lo que hay que corregir, lo que está bien: producto, precio, góndola y planta. Hoy eso casi no se ve donde se decide la compra.</p>
     <div class="bento">
       <article class="tile t-prod rv">
         <div class="media"><img src="img/plato-nalga.webp" alt="Milanesa El Origen a la napolitana con papas fritas" width="900" height="1200" loading="lazy"></div>
         <div class="tile-body">
           <h3>Más carne, menos pan</h3>
-          <p>Cortes enteros de nalga, peceto, pollo y cerdo, sin soja ni rellenos. Una de las críticas que más se repite en las reseñas de la competencia es el exceso de pan rallado.</p>
+          <p>Cortes enteros de nalga, peceto, pollo y cerdo, sin soja ni aditivos. "Más pan que carne" es la queja que más se repite en las opiniones de la competencia.</p>
         </div>
       </article>
       <article class="tile t-gondola rv" style="--i:1">
         <div class="tile-body">
           <h3>En la góndola de las grandes cadenas</h3>
-          <p>Carrefour, Coto, Makro, Día, La Anónima y Vital venden El Origen. Es el respaldo más fuerte de la marca.</p>
+          <p>Según su web, sus productos están en Carrefour, Coto, Makro, Día, La Anónima y Vital. Es el respaldo más fuerte de la marca, y ninguna marca de la categoría lo cuenta.</p>
           <div class="logos">
             <span><img src="img/cadena-1.webp" alt="Carrefour" width="240" height="193" loading="lazy"></span>
             <span><img src="img/cadena-2.webp" alt="Coto" width="240" height="79" loading="lazy"></span>
@@ -460,30 +625,83 @@
           <p>Tienda online para el hogar y una línea para gastronomía con flota refrigerada propia.</p>
         </div>
         <div class="tile-body">
-          <h3>Un lanzamiento en marcha</h3>
-          <p>Anuncios con creadores de contenido, campaña para gastronomía y la tienda funcionando.</p>
+          <h3>Un tercio menos que las premium</h3>
+          <p>Contra P Milas y Pané, un tercio menos por kilo, con la misma promesa de calidad.</p>
         </div>
       </article>
     </div>
+    <h3 class="rv" style="margin-top:64px;font-weight:600;letter-spacing:-0.025em;font-size:24px">Lo que el lanzamiento hizo bien</h3>
+    <div class="wins">
+      <div class="rv"><b>Creadores que llegan</b><span>Son 4 de los 6 anuncios de la marca con más alcance, según la biblioteca pública de Meta.</span></div>
+      <div class="rv" style="--i:1"><b>Gastronomía con anuncios</b><span>Es la única de las cinco marcas con publicidad para restaurantes y comercios.</span></div>
+      <div class="rv" style="--i:2"><b>Productos en Google</b><span>En nuestra búsqueda de "milanesas congeladas" del 01/12, sus productos aparecieron con foto y precio en los primeros lugares.</span></div>
+      <div class="rv" style="--i:3"><b>Seguimiento a quien no compró</b><span>Hay anuncios para quien vio un producto, lo agregó al carrito o empezó a pagar.</span></div>
+    </div>
+    <p class="wins-note rv"><b>Y la tienda se está moviendo:</b> entre el 25/11 y hoy cambiaron las fotos de las cajas de 4 kg, sumaron un calculador de envío en el carrito y una barra que avisa cuánto falta para el envío gratis. Todo lo que sigue está revisado al 01/12.</p>
   </div>
 </section>
 
-<section class="band">
+<section>
   <div class="wrap">
-    <div class="eyebrow rv">Precio por kilo</div>
-    <h2 class="d rv">Calidad de góndola, <span class="lt">un tercio menos por kilo</span></h2>
-    <p class="lead rv">Contra las marcas premium la diferencia es grande. Es un argumento que ellas no tienen.</p>
+    <div class="eyebrow rv">Frente a la competencia</div>
+    <h2 class="d rv">Dónde ganan y <span class="lt">dónde pierden</span></h2>
+    <p class="lead rv">Lo que ve un cliente que compara las cinco marcas antes de comprar.</p>
+    <div class="score-wrap rv">
+      <table class="score">
+        <thead><tr><th></th><th class="eo">El Origen</th><th>P Milas</th><th>Pané</th><th>Breaders</th></tr></thead>
+        <tbody>
+          <tr><th>Precio por kilo de peceto</th><td class="eo good">$26.000</td><td>$39.000</td><td>$41.765</td><td>$31.995</td></tr>
+          <tr><th>Para probar por primera vez</th><td class="eo bad">$46.800 con envío (2 kg)</td><td>$30.000, envío gratis</td><td>$29.412, envío gratis</td><td>Compra mínima $69.990</td></tr>
+          <tr><th>Envío gratis</th><td class="eo bad">Desde 8 kg</td><td>Siempre (CABA y Norte)</td><td>Envío estándar gratis</td><td>Desde $69.990</td></tr>
+          <tr><th>Envío explicado antes del pago</th><td class="eo bad">A medias: $4.800 en el carrito o al pagar, no en la portada</td><td>Gratis, desde la portada</td><td>Sí, en la página del producto</td><td>Mínimo en la portada</td></tr>
+          <tr><th>Opiniones de clientes</th><td class="eo bad">0</td><td class="good">171</td><td>0 en la tienda</td><td>4 testimonios</td></tr>
+          <tr><th>WhatsApp en la tienda</th><td class="eo bad">No</td><td>Sí</td><td>Sí</td><td>Sí</td></tr>
+          <tr><th>Productos</th><td class="eo">12</td><td>16</td><td>25</td><td>201 (34 sin TACC)</td></tr>
+          <tr><th>Respaldo que muestran</th><td class="eo">SENASA, solo en el pie de la tienda</td><td>Los Petersen e ingredientes con origen</td><td>Locales y chef</td><td>SENASA en la portada</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="footnote">Precios publicados en las tiendas online el 01/12/2026, en el formato que sale más barato por kilo de cada marca. Unión Ganadera no tiene tienda propia: vende en supermercados. Breaders vende pollo más barato y cerdo casi igual que El Origen; la diferencia grande es contra P Milas y Pané.</p>
+  </div>
+</section>
+
+<section class="band" id="auditoria">
+  <div class="wrap">
+    <div class="eyebrow rv">Auditoría</div>
+    <h2 class="d rv">Las cinco cosas <span class="lt">que más pesan</span></h2>
+    <p class="lead rv">Ordenadas por lo que creemos que más pesa. Con sus números lo confirmamos o lo reordenamos. Abajo, el detalle de cada área con lo que vimos y lo que haríamos.</p>
+    <ol class="prio">
+      <li class="rv"><span class="n">01</span><div><h3>Probar sale caro, y el envío aparece tarde</h3><p>Un cliente nuevo paga como mínimo $46.800 ($42.600 con el descuento de primera compra). Los $4.800 de envío no figuran en la portada ni en la página del producto: aparecen en el carrito o al pagar.</p></div><span class="area">Oferta y tienda</span></li>
+      <li class="rv"><span class="n">02</span><div><h3>Lo que solo El Origen puede decir no está en los anuncios</h3><p>Las cadenas, el precio por kilo y la planta. Los anuncios dicen "calidad", igual que P Milas y Pané.</p></div><span class="area">Comunicación</span></li>
+      <li class="rv"><span class="n">03</span><div><h3>Los creadores llegan a mucha gente, pero el producto aparece tarde</h3><p>En los dos videos de creadores con más alcance, el pack aparece recién entre los 15 y los 40 segundos, y varios anuncios llevan a la página donde no se puede comprar.</p></div><span class="area">Videos y campañas</span></li>
+      <li class="rv"><span class="n">04</span><div><h3>El catálogo, mal aprovechado</h3><p>Fotos que no dicen kilos ni precio por kilo, y un video de creador con los productos pegados abajo.</p></div><span class="area">Catálogo</span></li>
+      <li class="rv"><span class="n">05</span><div><h3>La medición no deja ver todo</h3><p>Una parte de las visitas no queda registrada, y Facebook y Google deciden a quién mostrar los anuncios con datos incompletos.</p></div><span class="area">Medición</span></li>
+    </ol>
+    <div class="promise rv" style="margin-top:40px">
+      <p>Si solo hacen tres cosas este mes</p>
+      <span>1. El primer envío gratis en lugar del 10% de primera compra, y el costo de envío dicho en la portada y en cada producto. 2. Cada anuncio para la casa, directo al producto que muestra. 3. Pedirles una opinión a quienes ya compraron.</span>
+    </div>
+    <p class="footnote"><a href="#propuesta" style="color:var(--accent)">Cómo lo resolvemos y cuánto sale ↓</a></p>
+  </div>
+</section>
+
+<!-- 1. OFERTA -->
+<section>
+  <div class="wrap">
+    <div class="area-head rv"><span class="area-num">1</span><span class="eyebrow" style="margin:0">Oferta y productos</span></div>
+    <h2 class="d rv">El mejor precio por kilo, <span class="lt">la entrada más cara</span></h2>
+    <p class="lead rv">El Origen gana por kilo, pero para probarlo hay que pagar más que en cualquier otra marca de la tienda online, salvo Breaders.</p>
     <div class="chart-head rv">
-      <p>El mejor precio por kilo de cada marca en su tienda online</p>
+      <p>Precio por kilo en cada tienda online, 01/12/2026</p>
       <div class="legend"><span><i style="background:var(--accent)"></i>El Origen</span><span><i style="background:rgba(244,241,234,0.22)"></i>Competencia</span></div>
     </div>
-    <div class="chart-grid" role="img" aria-label="Precio por kilo de milanesas de peceto, pollo y cerdo: El Origen 26.000, 18.000 y 19.000; P Milas 39.000, 28.000 y 30.000; Pané 40.000, 28.235 y 28.824; Breaders 31.995, 18.995 y 19.995 pesos">
+    <div class="chart-grid" role="img" aria-label="Precio por kilo de milanesas de peceto, pollo y cerdo: El Origen 26.000, 18.000 y 19.000; P Milas 39.000, 28.000 y 30.000; Pané 41.765, 29.412 y 29.412; Breaders 31.995, 16.495 y 19.995 pesos">
       <div class="chart rv">
         <h3>Peceto</h3><div class="save">33% menos que P Milas</div>
         <div class="bars">
           <div class="bar is-eo"><span class="bar-name">El Origen</span><div class="bar-track"><div class="bar-fill" data-v="26000"></div></div></div>
           <div class="bar"><span class="bar-name">P Milas</span><div class="bar-track"><div class="bar-fill" data-v="39000"></div></div></div>
-          <div class="bar"><span class="bar-name">Pané</span><div class="bar-track"><div class="bar-fill" data-v="40000"></div></div></div>
+          <div class="bar"><span class="bar-name">Pané</span><div class="bar-track"><div class="bar-fill" data-v="41765"></div></div></div>
           <div class="bar"><span class="bar-name">Breaders</span><div class="bar-track"><div class="bar-fill" data-v="31995"></div></div></div>
         </div>
       </div>
@@ -492,8 +710,8 @@
         <div class="bars">
           <div class="bar is-eo"><span class="bar-name">El Origen</span><div class="bar-track"><div class="bar-fill" data-v="18000"></div></div></div>
           <div class="bar"><span class="bar-name">P Milas</span><div class="bar-track"><div class="bar-fill" data-v="28000"></div></div></div>
-          <div class="bar"><span class="bar-name">Pané</span><div class="bar-track"><div class="bar-fill" data-v="28235"></div></div></div>
-          <div class="bar"><span class="bar-name">Breaders</span><div class="bar-track"><div class="bar-fill" data-v="18995"></div></div></div>
+          <div class="bar"><span class="bar-name">Pané</span><div class="bar-track"><div class="bar-fill" data-v="29412"></div></div></div>
+          <div class="bar"><span class="bar-name">Breaders</span><div class="bar-track"><div class="bar-fill" data-v="16495"></div></div></div>
         </div>
       </div>
       <div class="chart rv" style="--i:2">
@@ -501,100 +719,340 @@
         <div class="bars">
           <div class="bar is-eo"><span class="bar-name">El Origen</span><div class="bar-track"><div class="bar-fill" data-v="19000"></div></div></div>
           <div class="bar"><span class="bar-name">P Milas</span><div class="bar-track"><div class="bar-fill" data-v="30000"></div></div></div>
-          <div class="bar"><span class="bar-name">Pané</span><div class="bar-track"><div class="bar-fill" data-v="28824"></div></div></div>
+          <div class="bar"><span class="bar-name">Pané</span><div class="bar-track"><div class="bar-fill" data-v="29412"></div></div></div>
           <div class="bar"><span class="bar-name">Breaders</span><div class="bar-track"><div class="bar-fill" data-v="19995"></div></div></div>
         </div>
       </div>
     </div>
-    <p class="footnote">Precio de lista por kilo el 25/11/2026, en el formato de cada marca que sale más barato por kilo (en El Origen, la caja de 4 kg). No incluye envío.</p>
+    <p class="footnote">Precio publicado por kilo el 01/12/2026, en el formato que sale más barato de cada marca (en El Origen, la caja de 4 kg), sin envío. En pollo Breaders es más barato (pack con ajo) y en cerdo está casi igual: la diferencia grande es contra P Milas y Pané.</p>
+    <div class="chart wide rv" role="img" aria-label="Lo mínimo que paga un cliente nuevo, con envío: El Origen 46.800, Breaders 69.990, P Milas 30.000, Pané 29.412 pesos">
+      <h3>Lo mínimo para probar, con envío</h3><div class="save">El Origen: Combo Dúo de 2 kg ($42.000) más $4.800 de envío</div>
+      <div class="bars">
+        <div class="bar is-eo"><span class="bar-name">El Origen<small>2 kg</small></span><div class="bar-track"><div class="bar-fill" data-v="46800"></div></div></div>
+        <div class="bar"><span class="bar-name">Breaders<small>compra mínima</small></span><div class="bar-track"><div class="bar-fill" data-v="69990"></div></div></div>
+        <div class="bar"><span class="bar-name">P Milas<small>1 kg, envío gratis</small></span><div class="bar-track"><div class="bar-fill" data-v="30000"></div></div></div>
+        <div class="bar"><span class="bar-name">Pané<small>1 kg, envío gratis</small></span><div class="bar-track"><div class="bar-fill" data-v="29412"></div></div></div>
+      </div>
+    </div>
+    <div class="fnds">
+      <div class="fnd rv">
+        <div class="fnd-n">1.1</div>
+        <div>
+          <div class="fnd-tags"><span class="hi">Prioridad alta</span><span>Oferta</span></div>
+          <h3>El primer pedido tiene dos frenos</h3>
+          <p><span class="lbl">Qué vimos</span>La compra mínima es de 2 kg ($42.000) y el envío de $4.800 no figura en la portada ni en la página del producto. Esta semana sumaron un calculador en el carrito, pero el botón de la página del producto lleva directo al pago y lo saltea. Google, en cambio, ya muestra ese costo en sus fichas de producto. Hoy el incentivo para el primer pedido es un 10% de descuento, unos $4.200 en el Combo Dúo.</p>
+        </div>
+        <div class="fix"><span class="lbl">Qué haríamos</span><p>Cambiar el 10% del primer pedido por el primer envío gratis: cuesta casi lo mismo y saca la fricción más fuerte. Y decir el costo de envío desde la portada y en cada producto, como P Milas, Pané y Breaders.</p></div>
+      </div>
+      <div class="fnd rv">
+        <div class="fnd-n">1.2</div>
+        <div>
+          <div class="fnd-tags"><span>Prioridad media</span><span>Oferta</span></div>
+          <h3>El envío gratis queda lejos</h3>
+          <p><span class="lbl">Qué vimos</span>Desde 8 kg, o sea entre $144.000 y $208.000 de compra. Breaders lo da desde $69.990 y P Milas siempre. La tienda ya muestra cuánto falta para llegar, y eso está bien.</p>
+        </div>
+        <div class="fix"><span class="lbl">Qué haríamos</span><p>Revisar desde cuánto es gratis, con el costo real de cada entrega. Un escalón intermedio, por monto o por kilos, puede subir la compra promedio sin regalar el envío. Lo calculamos con sus números.</p></div>
+      </div>
+      <div class="fnd rv">
+        <div class="fnd-n">1.3</div>
+        <div>
+          <div class="fnd-tags"><span>Prioridad media</span><span>Oferta</span></div>
+          <h3>Promociones que se contradicen</h3>
+          <p><span class="lbl">Qué vimos</span>Hay cuatro promociones de 10% distintas y los 12 productos tienen precio tachado. "Cómo comprar" promete 10% por transferencia, pero al pagar esa opción no está. Y las cuotas se dicen distinto en la portada ("con todas las tarjetas") y en la página del producto ("con tarjeta de crédito").</p>
+        </div>
+        <div class="fix"><span class="lbl">Qué haríamos</span><p>Una sola promoción clara por vez, igual en la tienda, en los anuncios y en Google.</p></div>
+      </div>
+    </div>
+    <h3 class="rv" style="margin-top:72px;font-weight:600;letter-spacing:-0.025em;font-size:26px">Ideas para vender más con lo que ya fabrican</h3>
+    <div class="ideas">
+      <div class="idea rv"><span class="k">Recompra</span><h3>El Freezer Lleno, todos los meses</h3><p>Ya se vende como "solución mensual", pero es una compra suelta. Un plan mensual con aviso de reposición. <b>Ninguna de las cuatro marcas lo tiene.</b></p></div>
+      <div class="idea rv" style="--i:1"><span class="k">Entrada</span><h3>Armá tu caja de 2 kg</h3><p>Las bolsas de 500 g ya existen: vienen en el Combo Variedad Total. Que el cliente elija sus cortes para el primer pedido, sin productos nuevos.</p></div>
+      <div class="idea rv" style="--i:2"><span class="k">Temporada</span><h3>Diciembre y vacaciones</h3><p>Un combo para las fiestas o para la casa de verano. <b>Ninguna de las cuatro marcas comparadas tiene una promo de fin de año en su portada.</b></p></div>
+    </div>
+    <p class="footnote">Lo que la categoría pide y hoy no tienen, como sin TACC o guarniciones, queda para charlar con la planta.</p>
   </div>
 </section>
 
-<section>
+<!-- 2. TIENDA -->
+<section class="band">
   <div class="wrap">
+    <div class="area-head rv"><span class="area-num">2</span><span class="eyebrow" style="margin:0">Tienda</span></div>
     <h2 class="d rv">El camino del cliente, <span class="lt">paso a paso</span></h2>
-    <p class="lead rv">Hicimos la compra de un cliente nuevo, desde que busca hasta que paga. En cada paso hay algo que hoy la frena.</p>
+    <p class="lead rv">Recorrimos la compra de un cliente nuevo, desde que busca hasta el momento de pagar. En cada paso hay algo que hoy la frena.</p>
     <div class="journey">
       <div class="track" aria-hidden="true"><i></i></div>
-      <div class="stage" style="--si:0"><div class="stage-n">1</div><h3>Busca en Google</h3><p>No hay perfil en Google Maps. Cerca aparecen Pané y Breaders.</p></div>
-      <div class="stage" style="--si:1"><div class="stage-n">2</div><h3>Ve un anuncio</h3><p>El mensaje de calidad es el mismo de la competencia. Las cadenas y el precio por kilo todavía no están.</p></div>
-      <div class="stage" style="--si:2"><div class="stage-n">3</div><h3>Entra a comprar</h3><p>Algunos anuncios llevan a la página de la empresa, donde no se puede comprar.</p></div>
-      <div class="stage" style="--si:3"><div class="stage-n">4</div><h3>Mira el producto</h3><p>No dice cuántas milanesas trae ni cuánto sale el kilo.</p></div>
-      <div class="stage" style="--si:4"><div class="stage-n">5</div><h3>Arma el pedido</h3><p>El costo de envío aparece recién después de dejar sus datos y el DNI.</p></div>
-      <div class="stage" style="--si:5"><div class="stage-n">6</div><h3>Paga</h3><p>Cuotas y descuentos con condiciones distintas según dónde se lean.</p></div>
+      <div class="stage" style="--si:0"><div class="stage-n">1</div><h3>Busca</h3><p>Encuentra sus productos en Google, pero no hay perfil en Google Maps: ahí aparecen otras marcas.</p></div>
+      <div class="stage" style="--si:1"><div class="stage-n">2</div><h3>Ve un anuncio</h3><p>Dice "calidad", como la competencia. Las cadenas y el precio por kilo no están.</p></div>
+      <div class="stage" style="--si:2"><div class="stage-n">3</div><h3>Hace clic</h3><p>Unos 15 anuncios para la casa llevan a la página de la empresa, donde no se puede comprar.</p></div>
+      <div class="stage" style="--si:3"><div class="stage-n">4</div><h3>Mira el producto</h3><p>Ve el plato y la caja, pero no cuántas milanesas trae, el precio por kilo ni opiniones.</p></div>
+      <div class="stage" style="--si:4"><div class="stage-n">5</div><h3>Arma el pedido</h3><p>El envío ($4.800) no está en la portada ni en el producto. Aparece en el carrito, que el botón del producto saltea.</p></div>
+      <div class="stage" style="--si:5"><div class="stage-n">6</div><h3>Va a pagar</h3><p>Le prometieron descuento por transferencia, pero esa opción no está. Y le piden el DNI.</p></div>
     </div>
-    <p class="footnote">Todo esto se ve desde afuera, sin acceso a sus cuentas. Con los datos de la tienda y de los anuncios medimos cuánta gente se pierde en cada paso.</p>
+    <div class="fnds" style="margin-top:56px">
+      <div class="fnd rv">
+        <div class="fnd-n">2.1</div>
+        <div>
+          <div class="fnd-tags"><span class="hi">Prioridad alta</span><span>Tienda</span></div>
+          <h3>La página del producto no contesta lo que el cliente pregunta</h3>
+          <p><span class="lbl">Qué vimos</span>La caja de 4 kg ya muestra la milanesa servida y las bolsas, y eso mejoró. Pero no dice cuántas milanesas trae, cuánto sale el kilo ni los tiempos de cocción. En las opiniones de la categoría se repiten quejas como "1kg son 3 milanesas", hay reclamos por milanesas que llegan pegadas, y "milanesas al horno tiempo y temperatura" se busca 170 veces por mes.</p>
+        </div>
+        <div class="fix"><span class="lbl">Qué haríamos</span><p>Cada página de producto con cantidad de milanesas, precio por kilo y por milanesa, tiempos para horno, sartén y freidora de aire, y si vienen separadas.</p></div>
+      </div>
+      <div class="fnd rv">
+        <div class="fnd-n">2.2</div>
+        <div>
+          <div class="fnd-tags"><span class="hi">Prioridad alta</span><span>Tienda</span></div>
+          <h3>Falta quien hable bien del producto</h3>
+          <p><span class="lbl">Qué vimos</span>Ninguna opinión de clientes en los 12 productos. P Milas tiene 171 y se ven en cada producto. Tampoco hay WhatsApp para consultar antes de pagar, y los otros tres lo tienen.</p>
+        </div>
+        <div class="fix"><span class="lbl">Qué haríamos</span><p>Pedirles la opinión a quienes ya compraron, después de cada entrega. Un botón de WhatsApp en cada producto y en el carrito. Y las cadenas y la planta al lado del botón de compra.</p></div>
+      </div>
+      <div class="fnd rv">
+        <div class="fnd-n">2.3</div>
+        <div>
+          <div class="fnd-tags"><span>Prioridad media</span><span>Tienda</span></div>
+          <h3>Detalles que restan confianza</h3>
+          <p><span class="lbl">Qué vimos</span>Los términos y condiciones tienen campos de plantilla sin completar, como "[NÚMERO DE CUIT]". El botón "Contactarme ahora" no lleva a ningún lado. La portada dice "un sola caja". En el celular, el precio queda fuera de la primera pantalla del producto, y tocar la foto abre la imagen suelta y saca al cliente de la tienda.</p>
+        </div>
+        <div class="fix"><span class="lbl">Qué haríamos</span><p>Una pasada de prolijidad antes de sumar tráfico: cada uno de estos detalles es un motivo para no dejar los datos de la tarjeta.</p></div>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="band">
-  <div class="wrap">
-    <h2 class="d rv">Tres lugares con ventas <span class="lt">para sumar</span></h2>
-    <div class="rows">
-      <div class="row rv">
-        <div class="row-n mono"><span class="count" data-to="8">8</span> kg<small>Desde ahí el envío es gratis, y el cliente se entera al final</small></div>
-        <div>
-          <h3>El envío, la última sorpresa</h3>
-          <p>En congelados el envío pesa en la decisión: cuánto cuesta y desde cuánto es gratis. Hoy el cliente lo descubre después de cargar sus datos.</p>
-          <p class="opp"><b>La oportunidad:</b> que sepa cuánto paga en total antes de decidir.</p>
-        </div>
-        <ul class="evidence"><li>El costo no aparece en el carrito, ni con el código postal cargado.</li><li>Breaders lo dice claro: envío gratis desde $69.990.</li></ul>
-      </div>
-      <div class="row rv">
-        <div class="row-n mono"><span class="count" data-to="6">6</span><small>Grandes cadenas venden El Origen</small></div>
-        <div>
-          <h3>El mejor argumento, todavía guardado</h3>
-          <p>Los anuncios hablan de calidad y cortes seleccionados, como P Milas y Pané. Lo que solo El Origen puede decir, estar en las grandes cadenas y costar un tercio menos por kilo que las premium, todavía no aparece.</p>
-          <p class="opp"><b>La oportunidad:</b> un mensaje que la competencia no puede copiar.</p>
-        </div>
-        <ul class="evidence"><li>Revisamos más de 140 anuncios activos de las cinco marcas el 25/11/2026.</li><li>Las cadenas y el precio por kilo no aparecen en los de El Origen.</li></ul>
-      </div>
-      <div class="row rv">
-        <div class="row-n mono"><span class="count" data-to="0">0</span><small>Marcas con anuncios cuando un restaurante busca proveedor</small></div>
-        <div>
-          <h3>La venta a gastronomía, sin competencia en Google</h3>
-          <p>La página para gastronomía está bien armada: costo por porción, gramaje parejo y flota refrigerada propia. Cuando un restaurante busca proveedor en Google, no aparece nadie.</p>
-          <p class="opp"><b>La oportunidad:</b> ser el primero que encuentra el comercio que busca proveedor.</p>
-        </div>
-        <ul class="evidence"><li>"comprar milanesas por mayor": sin anuncios de ninguna marca.</li><li>La línea para gastronomía hoy se promociona en Facebook e Instagram.</li></ul>
-      </div>
-    </div>
-    <p class="footnote">Búsquedas hechas el 25/11/2026 desde Buenos Aires. Google muestra resultados distintos según la persona y el momento: lo confirmamos con los datos de sus cuentas.</p>
-  </div>
-</section>
-
+<!-- 3. CATÁLOGO -->
 <section>
   <div class="wrap">
-    <h2 class="d rv">Lo que hace <span class="lt">la competencia</span></h2>
-    <p class="lead rv">Lo que vimos el mismo día en Facebook, Instagram, Google y sus tiendas.</p>
-    <div class="comp-grid">
-      <div class="comp rv"><h3>P Milas <span>Meta y Google</span></h3><p>Vende con la cara de los Petersen, pauta en Google y tiene 171 opiniones de clientes en sus productos.</p></div>
-      <div class="comp rv" style="--i:1"><h3>Pané <span>Meta</span></h3><p>"Freezer resuelto" y envío en una hora. Renueva anuncios casi todas las semanas y tiene 4 locales.</p></div>
-      <div class="comp rv"><h3>Breaders <span>Meta y Google</span></h3><p>Anuncios por barrio, el sello sanitario en la portada y envío gratis con mínimo claro.</p></div>
-      <div class="comp rv" style="--i:1"><h3>Unión Ganadera <span>Meta</span></h3><p>Marca y humor, sin tienda propia: vende en supermercados y por revendedores.</p></div>
+    <div class="area-head rv"><span class="area-num">3</span><span class="eyebrow" style="margin:0">Catálogo</span></div>
+    <h2 class="d rv">Fotos que tienen que <span class="lt">vender solas</span></h2>
+    <p class="lead rv">El catálogo son todos sus productos cargados en Facebook, Instagram y Google, con foto y precio. Cuando alguien visitó la tienda o busca milanesas, la plataforma elige sola qué producto mostrarle. En esos anuncios, la foto es lo único que el cliente ve para decidir.</p>
+    <div class="pairs rv">
+      <div class="pair"><span class="t">Hoy</span><img src="img/hoy-nalga-plato.webp" alt="Foto actual de la caja de nalga: milanesa en un plato" width="600" height="600" loading="lazy"><span class="t a">Así lo haríamos</span><img class="mk" src="img/maqueta-nalga-4x5.webp" alt="Maqueta: milanesas de nalga, caja de 4 kg, 24.000 pesos el kilo, envío gratis desde 8 kg" width="720" height="900" loading="lazy"></div>
+      <div class="pair"><span class="t">Hoy</span><img src="img/hoy-pollo-plato.webp" alt="Foto actual de la caja de pollo: milanesa en un plato" width="600" height="600" loading="lazy"><span class="t a">Así lo haríamos</span><img class="mk" src="img/maqueta-pollo-4x5.webp" alt="Maqueta: milanesas de pollo, caja de 4 kg, 18.000 pesos el kilo" width="720" height="900" loading="lazy"></div>
+      <div class="pair"><span class="t">Hoy</span><img src="img/hoy-variedad.webp" alt="Foto actual del Combo Variedad Total: cuatro bolsas de 500 g sobre fondo blanco" width="600" height="600" loading="lazy"><span class="t a">Así lo haríamos</span><img class="mk" src="img/maqueta-variedad-4x5.webp" alt="Maqueta: los 4 cortes en un combo de 2 kg, 22.500 pesos el kilo" width="720" height="900" loading="lazy"></div>
     </div>
-    <p class="pull rv">Todos dicen calidad. El Origen puede decir algo más: está en las grandes cadenas <span class="lt">y cuesta un tercio menos que las premium.</span></p>
+    <p class="ba-cap">Maquetas hechas con sus fotos actuales y los precios publicados al 01/12, en formato vertical para Reels e Historias. Cambia lo que se ve en los anuncios y en el catálogo; las fotos de la tienda quedan como están.</p>
+    <div class="fnds" style="margin-top:56px">
+      <div class="fnd rv">
+        <div class="fnd-n">3.1</div>
+        <div>
+          <div class="fnd-tags"><span class="hi">Prioridad alta</span><span>Catálogo</span></div>
+          <h3>Las fotos no dicen kilos ni precio por kilo</h3>
+          <p><span class="lbl">Qué vimos</span>Los 8 combos son bolsas sobre fondo blanco, parecidas entre sí. Las cajas muestran un plato. Ninguna foto dice cuánto trae ni cuánto sale el kilo, que es justamente donde El Origen gana. Todas son cuadradas, y en Reels e Historias la pantalla es vertical.</p>
+        </div>
+        <div class="fix"><span class="lbl">Qué haríamos</span><p>Fotos pensadas para el anuncio, como las de arriba: el producto cocido, los kilos y el precio por kilo a la vista, en versión cuadrada y vertical.</p></div>
+      </div>
+      <div class="fnd rv">
+        <div class="fnd-n">3.2</div>
+        <div>
+          <div class="fnd-tags"><span>Prioridad media</span><span>Catálogo</span></div>
+          <h3>El catálogo pegado a un video de creador</h3>
+          <p><span class="lbl">Qué vimos</span>El 01/12 nos apareció un anuncio de creador con una tira de productos del catálogo abajo del video. El video tiene pocos segundos para enganchar, y la tira le compite la atención. Además, si hay venta, no se sabe si la trajo el video o la tira.</p>
+        </div>
+        <div class="fix"><span class="lbl">Qué haríamos</span><p>El video solo, y el catálogo en sus propios anuncios. Con sus números vemos cuánto vendieron unos y otros.</p></div>
+      </div>
+      <div class="fnd rv">
+        <div class="fnd-n">3.3</div>
+        <div>
+          <div class="fnd-tags"><span>Prioridad media</span><span>Catálogo</span></div>
+          <h3>A quien ya visitó la tienda, siempre la misma imagen</h3>
+          <p><span class="lbl">Qué vimos</span>Los anuncios para quien vio un producto o dejó el carrito son tres imágenes fijas. P Milas tiene uno de carrito activo desde abril, y La Milanga, otra marca de milanesas congeladas, salió el 30/11 con anuncios de catálogo que muestran productos con precio.</p>
+        </div>
+        <div class="fix"><span class="lbl">Qué haríamos</span><p>Que a cada cliente le aparezca el producto que miró, con las fotos nuevas y el precio por kilo.</p></div>
+      </div>
+      <div class="fnd rv">
+        <div class="fnd-n">3.4</div>
+        <div>
+          <div class="fnd-tags"><span>Prioridad media</span><span>Google</span></div>
+          <h3>En Google, una caja de $104.000 al lado de bolsas de $10.000</h3>
+          <p><span class="lbl">Qué vimos</span>En nuestra búsqueda de "milanesas congeladas" del 01/12 aparecieron sus productos en los primeros lugares, y eso está muy bien. Pero compiten con paquetes de 500 g de supermercado de $6.790 a $19.500, y una caja de $104.000 parece cara sin el precio por kilo. En los resultados sin pagar solo aparecen las cajas de 4 kg.</p>
+        </div>
+        <div class="fix"><span class="lbl">Qué haríamos</span><p>Que en Google la caja compita por lo que vale el kilo, no por el total, y que el combo de 2 kg sea la puerta de entrada.</p></div>
+      </div>
+    </div>
   </div>
 </section>
 
+<!-- 4. COMUNICACIÓN -->
 <section class="band">
   <div class="wrap">
-    <h2 class="d rv">Lo que vamos a <span class="lt">contar siempre</span></h2>
-    <p class="lead rv">Cada anuncio y cada página de producto se apoya en alguna de estas cuatro ideas.</p>
+    <div class="area-head rv"><span class="area-num">4</span><span class="eyebrow" style="margin:0">Comunicación</span></div>
+    <h2 class="d rv">Lo que dicen los clientes <span class="lt">de la categoría</span></h2>
+    <p class="lead rv">Leímos 867 opiniones de clientes de las otras marcas. Lo que se quejan y lo que piden es justo lo que El Origen puede responder.</p>
+    <div class="quotes">
+      <div class="quote rv"><q>La mitad era peso de pan rallado</q><span>Opinión en Google Maps</span></div>
+      <div class="quote rv" style="--i:1"><q>1kg son 3 milanesas</q><span>Opinión en Google Maps</span></div>
+      <div class="quote rv" style="--i:2"><q>Por favor, nunca bajen la calidad para ganar margen</q><span>Opinión en una tienda online</span></div>
+      <div class="quote rv"><q>Cada dos meses hago un pedido grande para llenar el freezer</q><span>Opinión en Google Maps</span></div>
+      <div class="quote rv" style="--i:1"><q>Garantizado que los nenes lo comen</q><span>Opinión en Google Maps</span></div>
+      <div class="quote rv" style="--i:2"><q>Pude conocer el interior de la planta y es un lujo</q><span>Opinión en Google Maps</span></div>
+    </div>
+    <div class="themes">
+      <div class="rv"><b class="mono">19</b><span>opiniones se quejan de "más pan que carne", la mayoría sobre Breaders.</span></div>
+      <div class="rv" style="--i:1"><b class="mono">13</b><span>tienen miedo a que bajen la calidad o dicen que ya la bajaron.</span></div>
+      <div class="rv" style="--i:2"><b class="mono">50</b><span>hablan de llenar el freezer y de compras grandes.</span></div>
+      <div class="rv" style="--i:3"><b class="mono">45</b><span>dicen "me resuelve" o "me salva" la comida de todos los días.</span></div>
+    </div>
+    <p class="footnote">Conteos aproximados sobre 867 opiniones de P Milas, Pané y Breaders, en sus tiendas y en Google Maps.</p>
+    <div class="fnds" style="margin-top:56px">
+      <div class="fnd rv">
+        <div class="fnd-n">4.1</div>
+        <div>
+          <div class="fnd-tags"><span class="hi">Prioridad alta</span><span>Mensaje</span></div>
+          <h3>Los anuncios dicen lo mismo que la competencia</h3>
+          <p><span class="lbl">Qué vimos</span>"100% carne, cortes seleccionados y el rebozado justo" es casi lo mismo que "carne seleccionada" de P Milas e "ingredientes reales" de Pané. En los anuncios para la casa, la planta aparece en boca de los creadores o al final de los videos, y las cadenas no aparecen.</p>
+        </div>
+        <div class="fix"><span class="lbl">Qué haríamos</span><p>Responder lo que piden los clientes con lo que solo El Origen tiene. Las cuatro ideas de abajo.</p></div>
+      </div>
+    </div>
     <div class="claims">
-      <div class="claim rv"><div class="k">Respaldo</div><h3>La milanesa de las grandes cadenas, ahora en tu casa</h3><p>Carrefour, Coto, Makro, Día, La Anónima y Vital, con envío a domicilio.</p></div>
-      <div class="claim rv"><div class="k">Precio</div><h3>Calidad premium, un tercio menos por kilo</h3><p>Comparado con P Milas y Pané, con el número a la vista.</p></div>
-      <div class="claim rv"><div class="k">Producto</div><h3>Más carne, menos pan</h3><p>Cortes enteros, sin soja ni rellenos, de una planta habilitada por SENASA.</p></div>
-      <div class="claim rv"><div class="k">Negocio</div><h3>Para tu freezer y para tu cocina</h3><p>La misma milanesa para la compra del mes y para la carta de un restaurante.</p></div>
+      <div class="claim rv"><div class="k">Respaldo</div><h3>No podemos bajar la calidad: nos controlan las cadenas</h3><p>Responde al miedo a que la calidad baje. Ninguna marca habla de auditorías de cadenas. A confirmar con ustedes qué auditorías tienen y si se puede nombrar a cada cadena.</p></div>
+      <div class="claim rv"><div class="k">Producto</div><h3>Pagás un kilo. ¿Cuánto es carne?</h3><p>Responde a "más pan que carne", con el corte entero a la vista y la cantidad de milanesas por bolsa.</p></div>
+      <div class="claim rv"><div class="k">Precio</div><h3>Calidad premium, un tercio menos por kilo</h3><p>El precio por kilo y por milanesa, sin decir "barato". Comparado con las marcas premium.</p></div>
+      <div class="claim rv"><div class="k">Freezer</div><h3>Una caja y el freezer resuelto todo el mes</h3><p>Es lo que ya hacen los clientes de la categoría, y lo que resuelve la caja de 4 kg.</p></div>
     </div>
   </div>
 </section>
 
+<!-- 5. VIDEOS -->
 <section>
   <div class="wrap">
-    <div class="eyebrow rv">La propuesta</div>
+    <div class="area-head rv"><span class="area-num">5</span><span class="eyebrow" style="margin:0">Videos con creadores</span></div>
+    <h2 class="d rv">Buenos creadores, <span class="lt">el producto llega tarde</span></h2>
+    <p class="lead rv">Los videos de creadores son de lo que más alcance tiene la marca. El contenido está; lo que falta es editarlo para vender.</p>
+    <div class="fnds">
+      <div class="fnd rv">
+        <div class="fnd-n">5.1</div>
+        <div>
+          <div class="fnd-tags"><span class="hi">Prioridad alta</span><span>Videos</span></div>
+          <h3>Videos largos y el pack a mitad de camino</h3>
+          <p><span class="lbl">Qué vimos</span>Los dos videos de creadores con más alcance duran 1:13 y 1:46. En uno el pack aparece cerca del segundo 40, y en el otro cerca del 15. Los primeros 3 segundos no tienen texto en pantalla, y mucha gente mira sin sonido. Breaders pone subtítulos grandes desde el primer segundo.</p>
+        </div>
+        <div class="fix"><span class="lbl">Qué haríamos</span><p>Versiones de 15 a 20 segundos de los mismos videos, con el producto y el texto en los primeros 3 segundos. Se hace con el material que ya tienen.</p></div>
+      </div>
+      <div class="fnd rv">
+        <div class="fnd-n">5.2</div>
+        <div>
+          <div class="fnd-tags"><span>Prioridad media</span><span>Videos</span></div>
+          <h3>Detalles que restan</h3>
+          <p><span class="lbl">Qué vimos</span>El texto del anuncio de una creadora dice "pedido de mínimo 4Kg", pero la tienda permite comprar desde 2 kg. Un video sobre ser "el anfitrión de la noche" sale con un texto sobre llegar a casa con hambre. Y los videos de marca y para gastronomía no muestran la planta real, justo en una categoría donde el cliente quiere ver de dónde sale lo que come.</p>
+        </div>
+        <div class="fix"><span class="lbl">Qué haríamos</span><p>Que cada video y su texto digan lo mismo que la tienda. Y la planta real, grabada.</p></div>
+      </div>
+    </div>
+    <h3 class="rv" style="margin-top:72px;font-weight:600;letter-spacing:-0.025em;font-size:26px">Videos que nadie en la categoría está haciendo</h3>
+    <p class="lead rv" style="margin-top:8px">El arranque de cada uno sale de lo que dicen los clientes.</p>
+    <div class="vids">
+      <div class="vid rv"><span class="n">01</span><div class="hook">"Esto es lo que hay detrás de tu milanesa"</div><p>La planta real: el corte, el rebozado, el frío. Ninguna marca muestra su fábrica.</p><div class="tag">Confianza · gente nueva</div></div>
+      <div class="vid rv" style="--i:1"><span class="n">02</span><div class="hook">"¿Cuántas milanesas trae tu kilo?"</div><p>Abrir una bolsa y contarlas en cámara, con el precio por milanesa.</p><div class="tag">Precio · quien compara</div></div>
+      <div class="vid rv"><span class="n">03</span><div class="hook">"Del freezer a la sartén, sin descongelar"</div><p>Reloj en pantalla, con el tiempo real de cocción.</p><div class="tag">Practicidad · día de semana</div></div>
+      <div class="vid rv" style="--i:1"><span class="n">04</span><div class="hook">"Garantizado que los nenes lo comen"</div><p>Una mamá o un papá real con el Combo Kids.</p><div class="tag">Familias</div></div>
+    </div>
+    <p class="footnote">Son cuatro de los ocho que armamos; los otros, con los guiones, en la reunión. El 02 necesita el dato real de la planta: cuántas milanesas trae cada bolsa.</p>
+  </div>
+</section>
+
+<!-- 6. CAMPAÑAS -->
+<section class="band">
+  <div class="wrap">
+    <div class="area-head rv"><span class="area-num">6</span><span class="eyebrow" style="margin:0">Campañas</span></div>
+    <h2 class="d rv">Dónde poner la plata <span class="lt">de cada canal</span></h2>
+    <p class="lead rv">En Google se busca poco: sirve para no perder a quien ya decidió. El volumen para crecer está en Facebook e Instagram.</p>
+    <div class="chart wide rv" data-unit="busq" role="img" aria-label="Búsquedas por mes en Argentina: competencia 3.800, cocción 2.800, precio y kilo 900, sin TACC 590, compra de congeladas 550, por mayor 100">
+      <h3>En Google se busca poco. Estas son las búsquedas que importan</h3><div class="save">Búsquedas por mes en todo el país (El Origen entrega en AMBA) · planificador de Google, 01/12/2026</div>
+      <div class="bars">
+        <div class="bar"><span class="bar-name">Buscan a la competencia<small>Breaders, P Milas, Pané</small></span><div class="bar-track"><div class="bar-fill" data-v="3800"></div></div></div>
+        <div class="bar"><span class="bar-name">Cómo cocinarlas<small>horno, freidora de aire</small></span><div class="bar-track"><div class="bar-fill" data-v="2800"></div></div></div>
+        <div class="bar is-eo"><span class="bar-name">Precio y kilo<small>"kilo de milanesa"</small></span><div class="bar-track"><div class="bar-fill" data-v="900"></div></div></div>
+        <div class="bar"><span class="bar-name">Sin TACC</span><div class="bar-track"><div class="bar-fill" data-v="590"></div></div></div>
+        <div class="bar"><span class="bar-name">Comprar congeladas<small>todas las frases juntas</small></span><div class="bar-track"><div class="bar-fill" data-v="550"></div></div></div>
+        <div class="bar"><span class="bar-name">Por mayor<small>milanesas</small></span><div class="bar-track"><div class="bar-fill" data-v="100"></div></div></div>
+      </div>
+    </div>
+    <p class="footnote">Todo lo que es comprar milanesas congeladas suma unas 550 búsquedas por mes ("milanesas congeladas" sola, 320). Por eso Google sirve para no perder al que ya quiere comprar, y el volumen está en Facebook e Instagram. En naranja, donde el precio por kilo es el argumento. Lo de cocción va a las páginas de producto y a los videos, no a anuncios.</p>
+    <div class="fnds">
+      <div class="fnd rv">
+        <div class="fnd-n">6.1</div>
+        <div>
+          <div class="fnd-tags"><span class="hi">Prioridad alta</span><span>Facebook e Instagram</span></div>
+          <h3>Anuncios que llevan adonde no se puede comprar</h3>
+          <p><span class="lbl">Qué vimos</span>Unos 15 anuncios para la casa llevan a la página de la empresa, entre ellos 4 de las 5 versiones del video de la nutricionista, que es de los mejor armados. Aunque su objetivo sea llegar a más gente, quien quiere comprar cae donde no puede. Y dos anuncios pagos dicen "link en bio", que obliga a ir a Instagram a buscarlo.</p>
+        </div>
+        <div class="fix"><span class="lbl">Qué haríamos</span><p>Cada anuncio para la casa, directo al producto que muestra. Los anuncios ordenados por objetivo: comprar en la tienda, consultas de gastronomía y quien visitó y no compró.</p></div>
+      </div>
+      <div class="fnd rv">
+        <div class="fnd-n">6.2</div>
+        <div>
+          <div class="fnd-tags"><span>Prioridad media</span><span>Google</span></div>
+          <h3>En Google, pelear donde El Origen gana</h3>
+          <p><span class="lbl">Qué vimos</span>La compra de congeladas suma unas 550 búsquedas por mes. Son más los que buscan el precio del kilo de milanesa o directamente a la competencia, y ahí el precio por kilo de El Origen es el mejor argumento. En su propia marca ya tienen anuncio, y está bien.</p>
+        </div>
+        <div class="fix"><span class="lbl">Qué haríamos</span><p>Estar donde el que busca compara precios, con el precio por kilo a la vista, y no pagar clics que no compran.</p></div>
+      </div>
+      <div class="fnd rv">
+        <div class="fnd-n">6.3</div>
+        <div>
+          <div class="fnd-tags"><span>Prioridad media</span><span>Gastronomía</span></div>
+          <h3>El restaurante no busca proveedor en Google</h3>
+          <p><span class="lbl">Qué vimos</span>"Proveedor de milanesas para restaurantes", "para rotisería" o "para comedor" no se buscan en Google. Lo poco que se busca es para revender.</p>
+        </div>
+        <div class="fix"><span class="lbl">Qué haríamos</span><p>Al restaurante, llegarle directo: por Facebook e Instagram y escribiéndole uno por uno. Google, solo para quien busca revender.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. MEDICIÓN Y REDES -->
+<section>
+  <div class="wrap">
+    <div class="area-head rv"><span class="area-num">7</span><span class="eyebrow" style="margin:0">Medición y redes</span></div>
+    <h2 class="d rv">Lo que no se mide bien, <span class="lt">no se puede mejorar</span></h2>
+    <div class="fnds">
+      <div class="fnd rv">
+        <div class="fnd-n">7.1</div>
+        <div>
+          <div class="fnd-tags"><span class="hi">Prioridad alta</span><span>Medición</span></div>
+          <h3>Facebook y Google deciden con datos incompletos</h3>
+          <p><span class="lbl">Qué vimos</span>La tienda les avisa a Facebook y a Google cuándo alguien entra, agrega al carrito o compra, y con eso deciden a quién mostrarle los anuncios. Hoy no les avisa todo: una parte de las visitas que llegan de los anuncios no queda registrada, y en el código público de la tienda hay dos cuentas de publicidad de Google distintas, así que no está claro cuál aprende de las ventas. Es como un vendedor que no anota todas las ventas. Esta semana ya corrigieron una parte.</p>
+        </div>
+        <div class="fix"><span class="lbl">Qué haríamos</span><p>Dejarlo en orden antes de subir la inversión. Con sus números les mostramos cuánto se pierde y el detalle de cada falla.</p></div>
+      </div>
+      <div class="fnd rv">
+        <div class="fnd-n">7.2</div>
+        <div>
+          <div class="fnd-tags"><span>Prioridad media</span><span>Redes y Maps</span></div>
+          <h3>Un Instagram que no todos pueden ver y sin lugar en el mapa</h3>
+          <p><span class="lbl">Qué vimos</span>El 25/11 el perfil de Instagram estaba restringido a mayores de 18: quien llega desde la web, sin iniciar sesión, no lo puede ver. Tampoco hay perfil en Google Maps, donde Pané y Breaders aparecen con cientos de opiniones.</p>
+        </div>
+        <div class="fix"><span class="lbl">Qué haríamos</span><p>Revisar la restricción de edad. Y el perfil de Google Maps, con fotos de la planta y del producto.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEGUNDA PARTE -->
+<section class="band">
+  <div class="wrap">
+    <div class="eyebrow rv">Segunda parte</div>
+    <h2 class="d rv">Lo que vamos a mirar <span class="lt">con sus números</span></h2>
+    <p class="lead rv">Todo lo anterior se ve desde afuera. Con las métricas que nos pasan completamos el diagnóstico con datos de sus cuentas y se lo presentamos en una reunión de 30 minutos.</p>
+    <div class="tocheck">
+      <div class="rv"><b>Dónde se va la gente</b><span>De la visita al carrito, al pago y a la compra, paso por paso, en celular y en computadora.</span></div>
+      <div class="rv" style="--i:1"><b>Cuánto cuesta cada venta</b><span>Por anuncio: creadores, catálogo, seguimiento y gastronomía, cada uno por separado.</span></div>
+      <div class="rv" style="--i:2"><b>Catálogo pegado o aparte</b><span>Cuánto vendieron los anuncios con los productos abajo contra los que muestran solo el video.</span></div>
+      <div class="rv"><b>Qué se paga en Google</b><span>Las búsquedas reales que trajeron clics y cuáles no son clientes.</span></div>
+      <div class="rv" style="--i:1"><b>Cuánto se pierde en la medición</b><span>Los pedidos de la tienda contra las ventas que informan Facebook y Google.</span></div>
+      <div class="rv" style="--i:2"><b>Envío y zonas</b><span>Cuántos pedidos llegan a 8 kg, desde dónde compran y cuánto cuesta cada entrega.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SI LO HACEMOS JUNTOS -->
+<section id="propuesta">
+  <div class="wrap">
+    <div class="eyebrow rv">Si lo hacemos juntos</div>
     <h2 class="d rv">Contenido y publicidad, <span class="lt">un solo equipo</span></h2>
-    <p class="lead rv">Grabamos, editamos y lo ponemos a vender en Facebook, Instagram y Google, con un camino para quien compra en la tienda y otro para el restaurante que busca proveedor.</p>
+    <p class="lead rv">Corregimos lo de la auditoría, grabamos, editamos y lo ponemos a vender en Facebook, Instagram y Google, con un camino para quien compra en la tienda y otro para el restaurante.</p>
     <article class="svc svc-wide rv">
       <div class="media"><img src="img/plato-cerdo.webp" alt="Dos milanesas El Origen con risotto" width="896" height="1200" loading="lazy"></div>
       <div class="svc-body">
@@ -605,8 +1063,8 @@
           <li>Una jornada de grabación por mes, de hasta 4 horas</li>
           <li>Guiones antes de cada jornada</li>
           <li>8 videos editados por mes, de hasta 60 segundos</li>
-          <li>Versiones para anuncios y para Instagram</li>
-          <li>Subtítulos, cortes y placas de producto</li>
+          <li>Versiones cortas de los videos de creadores</li>
+          <li>Fotos del catálogo pensadas para anunciar</li>
           <li>Todo el material queda para El Origen</li>
         </ul>
       </div>
@@ -618,10 +1076,10 @@
           <h3>Anuncios con el mensaje propio</h3>
           <p class="goal">Ventas en la tienda y consultas de gastronomía, cada una con su anuncio.</p>
           <ul class="checks">
-            <li>Anuncios para la tienda online</li>
+            <li>Videos de creadores, sin productos pegados</li>
+            <li>El catálogo en sus propios anuncios</li>
+            <li>El producto que miró, para quien no compró</li>
             <li>Anuncios para restaurantes y comercios</li>
-            <li>Anuncios para quien entró y no compró</li>
-            <li>La misma promoción en anuncios y tienda</li>
             <li>Anuncios nuevos todos los meses</li>
           </ul>
         </div>
@@ -630,10 +1088,10 @@
         <div class="svc-body">
           <div class="svc-tag">Google</div>
           <h3>Búsquedas, productos y mapa</h3>
-          <p class="goal">Estar arriba cuando buscan milanesas congeladas, un proveedor o la marca.</p>
+          <p class="goal">Estar donde El Origen gana: precio por kilo, la competencia y la propia marca.</p>
           <ul class="checks">
-            <li>Los productos con foto y precio en Google</li>
-            <li>Anuncios para quien busca proveedor</li>
+            <li>Los productos con precio por kilo</li>
+            <li>Anuncios para quien compara precios</li>
             <li>Primeros cuando buscan "El Origen"</li>
             <li>Perfil de Google Maps a nombre de la marca</li>
             <li>Cortar las búsquedas que no son clientes</li>
@@ -648,9 +1106,9 @@
           <ul class="checks">
             <li>Cuántas ventas trajo cada anuncio</li>
             <li>En qué paso de la tienda se va la gente</li>
-            <li>Textos y piezas gráficas de los anuncios</li>
-            <li>Ventas de Meta y Google sin contarlas dos veces</li>
-            <li>Promociones coordinadas con la tienda</li>
+            <li>Textos e imágenes de los anuncios</li>
+            <li>Ventas de Facebook y Google sin contarlas dos veces</li>
+            <li>Una promoción por vez, igual en todos lados</li>
           </ul>
         </div>
       </article>
@@ -662,7 +1120,7 @@
       <div class="rv" style="--i:3"><b>Grupo de WhatsApp</b><span>Contacto directo con el equipo, en horario laboral.</span></div>
     </div>
     <div class="extras rv">
-      <div class="extras-head"><span class="future-tag">A definir</span><p>Se suman cuando los quieran y se cotizan en el momento, aparte del fee.</p></div>
+      <div class="extras-head"><span class="future-tag">A definir</span><p>Se suman cuando los quieran y se cotizan en el momento, aparte del pago mensual.</p></div>
       <div class="extras-grid">
         <div><b>Manejo de redes</b><span>Publicación en Instagram, respuestas a comentarios y mensajes.</span></div>
         <div><b>Influencers y creadores</b><span>Cocineros, nutricionistas y cuentas de familia, según la campaña.</span></div>
@@ -679,7 +1137,7 @@
     <div class="see">
       <div class="promise rv">
         <p>No prometemos un número de ventas sin haber visto sus datos.</p>
-        <span>Les mostramos con números dónde se pierde cada venta, qué cambiamos y cuánto costó cada resultado.</span>
+        <span>Lo que sí: al mes saben cuánto cuesta cada venta y qué anuncio la trajo. Y deciden con números, sin permanencia.</span>
       </div>
       <div>
         <div class="see-item rv"><b>Antes de invertir más</b><p>Dónde se pierde cada venta, con números<span>Del anuncio al pago, paso por paso.</span></p></div>
@@ -696,13 +1154,13 @@
       <div>
         <span class="flag">Opcional · se presupuesta aparte</span>
         <h3 style="margin-top:18px">La tienda, lista para recibir la publicidad</h3>
-        <p>Lo que vimos en el camino del cliente tiene arreglo. Si quieren, les presupuestamos los ajustes para que cada visita que trae la publicidad tenga más chances de terminar en compra.</p>
+        <p>Los puntos de la tienda (envío, páginas de producto, opiniones, WhatsApp) son trabajo sobre la web, no sobre la publicidad, y pesan en cuánto rinde cada peso de pauta. Si quieren, se los presupuestamos aparte.</p>
       </div>
       <ul>
         <li>Envío y total a la vista</li>
         <li>Páginas de producto completas</li>
-        <li>Promociones claras y únicas</li>
-        <li>Contacto directo por WhatsApp</li>
+        <li>Opiniones de clientes</li>
+        <li>WhatsApp en cada producto y el carrito</li>
       </ul>
     </div>
   </div>
@@ -713,9 +1171,9 @@
     <h2 class="d rv">Resultados con <span class="lt">clientes actuales</span></h2>
     <p class="lead rv">Clientes de Dilema de rubros distintos, con el mismo método y datos de sus cuentas.</p>
     <div class="cases">
-      <div class="case rv"><div class="case-who"><b>Friotex</b>Fábrica de equipamiento gastronómico</div><div class="case-n mono"><span class="count" data-to="1508">1.508</span></div><p>consultas en un mes desde Facebook, Instagram y Google, con el costo por consulta 19% más bajo que el mes anterior.</p></div>
-      <div class="case rv" style="--i:1"><div class="case-who"><b>Tres Mares</b>Tienda de tecnología</div><div class="case-n mono"><span class="count" data-to="19.8" data-dec="1">19,8</span>x</div><p>de retorno en Google en octubre: por cada peso invertido volvieron casi 20 en ventas.</p></div>
-      <div class="case rv" style="--i:2"><div class="case-who"><b>Click It Care</b>Marca nueva, tienda propia</div><div class="case-n mono"><span class="count" data-to="8">8</span>x</div><p>de retorno en su tercer mes, arrancando de cero, sin historial ni audiencia.</p></div>
+      <div class="case rv"><div class="case-who"><b>Friotex</b>Fábrica de equipamiento gastronómico</div><div class="case-n mono"><span class="count" data-to="1508">1.508</span></div><p>contactos en un mes (formularios y WhatsApp) desde Facebook, Instagram y Google, con el costo por contacto 19% más bajo que el mes anterior.</p></div>
+      <div class="case rv" style="--i:1"><div class="case-who"><b>Tres Mares</b>Tienda de tecnología</div><div class="case-n mono"><span class="count" data-to="18">18</span>x</div><p>de retorno en Google en octubre, su mejor mes, y 8x de promedio en ocho meses.</p></div>
+      <div class="case rv" style="--i:2"><div class="case-who"><b>Click It Care</b>Marca nueva, tienda propia</div><div class="case-n mono"><span class="count" data-to="8">8</span>x</div><p>de retorno sobre las ventas de la tienda en su tercer mes, como marca nueva.</p></div>
     </div>
   </div>
 </section>
@@ -723,25 +1181,25 @@
 <section class="price-sec">
   <div class="wrap">
     <div class="eyebrow rv">Inversión</div>
-    <h2 class="d rv">Un solo fee, <span class="lt">todo adentro</span></h2>
+    <h2 class="d rv">Un solo pago mensual, <span class="lt">todo adentro</span></h2>
     <p class="lead rv">Contenido, Facebook, Instagram y Google, sin adicionales por grabación ni por edición.</p>
     <div class="price-card rv">
       <div class="price-main">
         <div class="price-top"><span class="price-name">Contenido + Facebook e Instagram + Google</span><span class="badge">Todo incluido</span></div>
         <div class="amount"><span class="cur">USD</span><span class="val">1.150</span><span class="per">por mes</span></div>
-        <p class="per-day">Son unos <b>USD 38 por día</b> por el contenido y la publicidad, para la tienda y para gastronomía.</p>
+        <p class="per-day">Son unos <b>USD 38 por día</b> por el contenido y el manejo de la publicidad, para la tienda y para gastronomía.</p>
       </div>
       <ul class="incl">
         <li>Jornada de grabación mensual</li>
         <li>8 videos editados por mes</li>
         <li>Facebook e Instagram</li>
         <li>Google y perfil de Maps</li>
-        <li>Textos y piezas gráficas</li>
+        <li>Imágenes y fotos del catálogo</li>
         <li>Panel, reporte y reunión</li>
       </ul>
       <div class="conds">
         <div><b>Inversión en publicidad aparte</b><span>La pagan directo a Meta y a Google. La definimos juntos con los números de la tienda.</span></div>
-        <div><b>Sin permanencia mínima</b><span>El fee se abona por mes adelantado.</span></div>
+        <div><b>Sin permanencia mínima</b><span>Se abona por mes adelantado.</span></div>
         <div><b>Todo queda para El Origen</b><span>Las cuentas, su historial y el material grabado.</span></div>
       </div>
     </div>
@@ -753,11 +1211,12 @@
     <h2 class="d rv">Cómo <span class="lt">empezamos</span></h2>
     <div class="start">
       <div>
-        <div class="step rv"><div class="step-n">1</div><h3>Sus números</h3><p>Con los datos de la tienda y de los anuncios medimos dónde se pierde cada venta.</p></div>
+        <div class="step rv"><div class="step-n">1</div><h3>Sus números</h3><p>Con las métricas que nos pasan completamos el diagnóstico y se lo presentamos en una reunión de 30 minutos: dónde se pierde cada venta.</p></div>
         <div class="step rv"><div class="step-n">2</div><h3>Medición en orden</h3><p>Que cada venta y cada consulta quede registrada y se sepa de dónde vino.</p></div>
-        <div class="step rv"><div class="step-n">3</div><h3>Primera jornada</h3><p>Grabamos en la planta y en la cocina, con los guiones del mensaje nuevo.</p></div>
-        <div class="step rv"><div class="step-n">4</div><h3>El mensaje nuevo</h3><p>Salen los anuncios con lo grabado, las cadenas, el precio por kilo y la línea para gastronomía.</p></div>
-        <div class="step rv"><div class="step-n">5</div><h3>Ajuste semanal</h3><p>Revisamos qué vende, cortamos lo que no y lo charlamos todos los meses.</p></div>
+        <div class="step rv"><div class="step-n">3</div><h3>Lo que se corrige sin grabar</h3><p>Versiones cortas de los videos de creadores, el catálogo aparte con fotos nuevas y cada anuncio llevando a la tienda.</p></div>
+        <div class="step rv"><div class="step-n">4</div><h3>Primera jornada</h3><p>Grabamos en la planta y en la cocina, con los guiones del mensaje nuevo.</p></div>
+        <div class="step rv"><div class="step-n">5</div><h3>El mensaje nuevo</h3><p>Salen los anuncios con lo grabado, el respaldo de las cadenas, el precio por kilo y la línea para gastronomía.</p></div>
+        <div class="step rv"><div class="step-n">6</div><h3>Ajuste semanal</h3><p>Revisamos qué vende, cortamos lo que no y lo charlamos todos los meses.</p></div>
       </div>
     </div>
   </div>
@@ -807,14 +1266,14 @@
 
     // Barras de precio por kilo: ancho proporcional al máximo de cada corte
     document.querySelectorAll('.chart').forEach(function (c) {
-      var fills = c.querySelectorAll('.bar-fill'), max = 0;
+      var fills = c.querySelectorAll('.bar-fill'), max = 0, busq = c.dataset.unit === 'busq';
       fills.forEach(function (f) { max = Math.max(max, +f.dataset.v); });
       fills.forEach(function (f, i) {
         var v = +f.dataset.v, pct = Math.round(v / max * 100);
         f.style.width = pct + '%';
         f.parentNode.parentNode.style.setProperty('--bi', i);
         var lab = document.createElement('span');
-        lab.className = 'bar-val'; lab.textContent = '$' + v.toLocaleString('es-AR'); lab.style.left = pct + '%';
+        lab.className = 'bar-val'; lab.textContent = busq ? v.toLocaleString('es-AR') + ' / mes' : '$' + v.toLocaleString('es-AR'); lab.style.left = pct + '%';
         f.parentNode.appendChild(lab);
       });
     });
