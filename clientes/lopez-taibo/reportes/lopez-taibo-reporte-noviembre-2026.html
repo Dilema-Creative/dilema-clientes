@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>López Taibo · Noviembre y plan de diciembre</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Sistema de reportes de Dilema: un solo tema claro, secciones numeradas y alternadas */
+:root{
+  --ink:#0E2A47;--ink-soft:#1B3A5C;--sage:#4FA27E;--sage-deep:#2F7D5E;
+  --cream:#F4EFE6;--paper:#FAF6EE;--paper-2:#EFE8D9;
+  --black:#14161A;--ash:#6B6257;--line:#D9CFBC;--bad:#B23A2B;--warn:#C97B2B;
+  --display:'Fraunces',Georgia,'Times New Roman',serif;
+  --body:'Inter',system-ui,-apple-system,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:72px}
+body{background:var(--paper);color:var(--black);font-family:var(--body);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--ink)}
+.in{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--ink);color:var(--cream)}
+nav .in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px}
+.brand{font-family:var(--display);font-size:19px;font-weight:500}
+.brand em{color:var(--sage);font-style:italic}
+.tag{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--sage);border-radius:4px;padding:4px 8px;white-space:nowrap}
+.hero{padding-block:72px 64px;background:radial-gradient(600px 340px at 92% 0,rgba(79,162,126,.09),transparent 70%),var(--paper);border-bottom:1px solid var(--line)}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ash);display:flex;align-items:center;gap:14px}
+.kicker::after{content:"";width:80px;height:1px;background:var(--line)}
+h1{font-family:var(--display);font-weight:500;font-size:clamp(44px,7.4vw,92px);line-height:.95;letter-spacing:-.03em;color:var(--ink);margin-top:22px;text-wrap:balance}
+h1 em{display:block;color:var(--sage);font-style:italic}
+.lede{font-family:var(--display);font-style:italic;font-size:clamp(18px,2.2vw,22px);line-height:1.4;color:var(--ash);margin-top:24px;max-width:680px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:44px}
+.stat{background:var(--paper);padding:18px 20px;min-width:0}
+.k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ash)}
+.v{font-family:var(--display);font-weight:600;font-size:clamp(25px,3vw,32px);letter-spacing:-.02em;color:var(--ink);margin-top:4px;font-variant-numeric:tabular-nums}
+.d{font-size:13px;color:var(--sage-deep);font-weight:500}
+.d.flat{color:var(--ash);font-weight:400}
+section{padding-block:68px;border-bottom:1px solid var(--line)}
+section.cream{background:var(--cream)}
+section.dark{background:var(--ink);color:var(--cream);border-bottom-color:var(--ink)}
+.num{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ash)}
+.dark .num,.dark .k{color:#A9BBCB}
+h2{font-family:var(--display);font-weight:500;font-size:clamp(30px,4vw,48px);line-height:1.04;letter-spacing:-.022em;color:var(--ink);margin-top:12px;max-width:800px;text-wrap:balance}
+h2 em{color:var(--sage);font-style:italic}
+.dark h2{color:var(--cream)}
+.sub{max-width:680px;margin-top:16px}
+.dark .sub{color:#D5DEE6}
+h3{font-family:var(--display);font-weight:500;font-size:21px;line-height:1.2;color:var(--ink)}
+.tw{margin-top:32px;border:1px solid var(--line);border-radius:6px;overflow-x:auto;background:var(--paper)}
+table{border-collapse:collapse;width:100%;min-width:620px;font-variant-numeric:tabular-nums}
+th{font-family:var(--mono);font-weight:500;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;text-align:right;color:var(--ash);background:var(--paper-2);padding:11px 14px;white-space:nowrap}
+td{padding:13px 14px;border-top:1px solid var(--line);text-align:right;color:var(--black)}
+th:first-child,td:first-child{text-align:left}
+td:first-child{font-weight:500;color:var(--ink)}
+td small{display:block;font-size:12px;font-weight:400;color:var(--ash)}
+tr.tot td{background:var(--paper-2);font-weight:600}
+.callout{margin-top:28px;border-left:4px solid var(--sage);background:var(--paper);padding:18px 22px;border-radius:0 6px 6px 0;max-width:820px}
+.callout.warn{border-left-color:var(--warn)}
+.callout .k{margin-bottom:6px}
+.cream .callout{background:#FBF8F1}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px;margin-top:32px;align-items:start}
+.chart{min-width:0}
+.chart svg{display:block;width:100%;height:auto}
+.chart svg text{font-family:var(--mono);font-size:11px;fill:var(--ash)}
+.chart svg text.val{font-family:var(--display);font-size:17px;font-weight:600;fill:var(--ink)}
+.chart rect.bar{fill:var(--ink)}
+.chart rect.bar.last{fill:var(--warn)}
+.chart rect.bar:hover{fill:var(--sage-deep)}
+.cap{font-size:13px;color:var(--ash);margin-top:8px}
+.list{display:grid;gap:14px;margin-top:28px;max-width:820px}
+.list li{list-style:none;padding-left:20px;position:relative}
+.list li::before{content:"";position:absolute;left:0;top:.72em;width:10px;height:1px;background:var(--sage-deep)}
+.split{display:flex;height:34px;gap:2px;margin-top:32px;border-radius:4px;overflow:hidden}
+.split i{display:block;min-width:0}
+.leg{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:12px;font-size:13px;color:#D5DEE6}
+.leg span{display:flex;align-items:center;gap:7px}
+.leg b{width:10px;height:10px;border-radius:2px;display:block}
+.dark .tw{border-color:#35506C;background:var(--ink-soft)}
+.dark th{background:#16324F;color:#A9BBCB}
+.dark td{border-top-color:#35506C;color:var(--cream)}
+.dark td:first-child{color:var(--cream)}
+.dark td small{color:#A9BBCB}
+.dark tr.tot td{background:#16324F}
+.proj{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:32px}
+.proj>div{background:var(--paper);padding:20px;min-width:0}
+th.l{text-align:left}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:32px}
+.step{background:var(--cream);padding:22px;min-width:0}
+.step .k{color:var(--sage-deep);margin-bottom:8px}
+.step p{font-size:14px;margin-top:8px}
+.ask{counter-reset:a;display:grid;gap:14px;margin-top:28px;max-width:820px}
+.ask li{list-style:none;counter-increment:a;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px}
+.ask li::before{content:counter(a);font-family:var(--display);font-weight:600;font-size:20px;color:var(--sage-deep);line-height:1.2}
+footer{background:var(--ink);color:#A9BBCB;padding-block:26px;font-size:13px}
+footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:820px){
+  .stats{grid-template-columns:1fr 1fr}
+  .two,.steps,.proj{grid-template-columns:1fr}
+  .hero{padding-block:48px}section{padding-block:48px}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="in"><span class="brand">Dilema <em>creative</em></span><span class="tag">López Taibo · Nov 2026</span></div></nav>
+
+<header class="hero"><div class="in">
+  <div class="kicker">Google Ads y tienda · Reporte de noviembre</div>
+  <h1>Google sostuvo sus ventas <em>y el mes cerró en alza.</em></h1>
+  <p class="lede">La tienda vendió 47 pedidos: 20% menos que octubre, que tuvo el Día de la Madre, y 42% más que septiembre. Google trajo 26, los mismos que en octubre, y los últimos cinco días fueron los mejores del mes.</p>
+  <div class="stats">
+    <div class="stat"><div class="k">Pedidos de la tienda</div><div class="v">47</div><div class="d flat">+42% vs. sep · −20% vs. oct (Día de la Madre)</div></div>
+    <div class="stat"><div class="k">Ventas por Google</div><div class="v">26</div><div class="d">Igual que octubre</div></div>
+    <div class="stat"><div class="k">Por cada $1 en Google</div><div class="v">$4,49</div><div class="d">en ventas de gente que no buscaba López Taibo por nombre (antes $3,40)</div></div>
+    <div class="stat"><div class="k">Inversión Google</div><div class="v">$884 mil</div><div class="d flat">+19% (antes $746 mil)</div></div>
+  </div>
+  <p class="cap" style="margin-top:14px">Período: 1 al 30 de noviembre contra 1 al 31 de octubre. Ventas = pedidos pagos de Tiendanube, cada uno contado una sola vez, en el canal que lo trajo. Inversión de Google Ads, en pesos.</p>
+</div></header>
+
+<section><div class="in">
+  <div class="num">01 / Qué pasó</div>
+  <h2>Las mismas ventas, <em>con más peso fuera de la marca</em></h2>
+  <p class="sub">Google trajo 26 pedidos por $8,21 M, con un retorno de 9,3x. La búsqueda de marca vendió menos que en octubre y el catálogo de calzado vendió más y con mejor retorno.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Campaña</th><th>Inversión oct</th><th>Inversión nov</th><th>Ventas oct</th><th>Ventas nov</th><th>Ingresos nov</th><th>ROAS oct</th><th>ROAS nov</th></tr></thead>
+    <tbody>
+<tr><td>Catálogo de calzado</td><td>$435 mil</td><td>$333 mil</td><td>8</td><td>7</td><td>$1,89 M</td><td>4,6x</td><td>5,7x</td></tr>
+<tr><td>Más vendidos<small>Del 5 al 24/11, después se sumó a calzado</small></td><td>-</td><td>$158 mil</td><td>-</td><td>2</td><td>$0,61 M</td><td>-</td><td>3,9x</td></tr>
+<tr><td>Búsqueda de marca</td><td>$78 mil</td><td>$138 mil</td><td>17</td><td>14</td><td>$4,86 M</td><td>71,0x</td><td>35,2x</td></tr>
+<tr><td>Locales y turistas<small>Incluye Microcentro</small></td><td>$209 mil</td><td>$124 mil</td><td>1</td><td>2</td><td>$0,38 M</td><td>1,3x</td><td>3,1x</td></tr>
+<tr><td>Videos de calzado en YouTube y Google<small>Demand Gen, AMBA</small></td><td>$25 mil</td><td>$132 mil</td><td>0</td><td>1</td><td>$0,47 M</td><td>0,0x</td><td>3,6x</td></tr>
+<tr class="tot"><td>Total Google</td><td>$746 mil</td><td>$884 mil</td><td>26</td><td>26</td><td>$8,21 M</td><td>10,4x</td><td>9,3x</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">Octubre, cruzado con los pedidos de Tiendanube: calzado queda en 4,6x (el reporte anterior usaba el dato de Google, 7,5x).</p>
+  <div class="callout">
+    <div class="k">Lectura del mes</div>
+    <p>Las campañas de catálogo (calzado y más vendidos) vendieron <b>9 pedidos con 5,1x</b>, contra 8 y 4,6x en octubre. Marca pasó de 17 a 14 ventas: cada visita costó $79 (antes $48) y la sostuvimos porque es la campaña que más vende. <b>Sin contar a quienes buscaban López Taibo por nombre, cada $1 en Google trajo $4,49 en ventas (antes $3,40)</b>, que es el número que usamos para decidir cuánto sumar.</p>
+  </div>
+  <div class="callout">
+    <div class="k">Octubre, cruzado con Tiendanube</div>
+    <p>En octubre informamos el dato de Google al 29/10 y quedamos en cruzarlo con Tiendanube. Ya está hecho: octubre completo da <b>26 ventas y 10,4x</b>, y este reporte compara contra esa base. Cada venta es un pedido pagado, contado una sola vez y en un solo canal.</p>
+    <p style="margin-top:10px">De los 26 pedidos de Google de noviembre, <b>14 tienen el clic de Google registrado en el pedido</b> y 12 se asignan porque Google registró una compra del mismo monto y el mismo día. El panel de Google muestra 20 porque cuenta cada compra en el día del clic y todavía no suma algunas de fin de mes.</p>
+  </div>
+</div></section>
+
+<section class="cream"><div class="in">
+  <div class="num">02 / Cómo vino el mes</div>
+  <h2>Arrancó lento y <em>terminó con el mejor tramo</em></h2>
+  <div class="two">
+    <div class="chart">
+      <svg viewBox="0 0 520 256" role="img" aria-label="Pedidos por día de la tienda en cada tramo de noviembre">
+        <line x1="10" y1="210" x2="510" y2="210" stroke="#D9CFBC"/>
+        <rect class="bar" x="22" y="128" width="76" height="82" rx="4"><title>1 al 4/11: 5 pedidos en 4 días, 3 por Google</title></rect>
+        <rect class="bar" x="123" y="145" width="76" height="65" rx="4"><title>5 al 11/11: 7 pedidos en 7 días, 2 por Google</title></rect>
+        <rect class="bar" x="224" y="98" width="76" height="112" rx="4"><title>12 al 18/11: 12 pedidos en 7 días, 7 por Google</title></rect>
+        <rect class="bar" x="325" y="117" width="76" height="93" rx="4"><title>19 al 25/11: 10 pedidos en 7 días, 6 por Google</title></rect>
+        <rect class="bar last" x="426" y="40" width="76" height="170" rx="4"><title>26 al 30/11: 13 pedidos en 5 días, 8 por Google</title></rect>
+        <text class="val" x="60" y="120" text-anchor="middle">1,2</text>
+        <text class="val" x="161" y="137" text-anchor="middle">1,0</text>
+        <text class="val" x="262" y="90" text-anchor="middle">1,7</text>
+        <text class="val" x="363" y="109" text-anchor="middle">1,4</text>
+        <text class="val" x="464" y="32" text-anchor="middle">2,6</text>
+        <text x="60" y="230" text-anchor="middle">1 al 4</text>
+        <text x="60" y="246" text-anchor="middle">Cyber 2 al 4</text>
+        <text x="161" y="230" text-anchor="middle">5 al 11</text>
+        <text x="262" y="230" text-anchor="middle">12 al 18</text>
+        <text x="363" y="230" text-anchor="middle">19 al 25</text>
+        <text x="464" y="230" text-anchor="middle">26 al 30</text>
+        <text x="464" y="246" text-anchor="middle">Black Friday</text>
+      </svg>
+      <p class="cap">Pedidos pagos por día en la tienda, por tramo de noviembre. Como se acordó, López Taibo no se sumó con promociones al Cyber ni a Black Friday.</p>
+    </div>
+    <div>
+      <p>Del 1 al 11 la tienda vendió 12 pedidos en 11 días, un ritmo parecido al de septiembre. Desde el 12 el ritmo subió, y del 26 al 30 llegaron <b>13 pedidos en cinco días, 8 de ellos por Google</b>, con $133 mil invertidos en Google en esos días.</p>
+      <ul class="list">
+        <li><b>Cyber (2 al 4/11).</b> Sin promoción propia, como se acordó, sumamos presencia en calzado el 2 y el 3. Esos dos días calzado invirtió $73 mil sin ventas propias; del 1 al 4 la tienda tuvo 5 pedidos, 3 por Google.</li>
+        <li><b>Black Friday (27 al 30/11).</b> Sin promoción, como se acordó, y fue el tramo más fuerte del mes.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tw"><table>
+    <thead><tr><th>Tramo</th><th>Días</th><th>Pedidos tienda</th><th>Por día</th><th>Por Google</th><th>Inversión Google</th><th>ROAS Google</th></tr></thead>
+    <tbody>
+<tr><td>1 al 4 nov<small>Cyber 2 al 4</small></td><td>4</td><td>5</td><td>1,2</td><td>3</td><td>$169 mil</td><td>5,2x</td></tr>
+<tr><td>5 al 11 nov</td><td>7</td><td>7</td><td>1,0</td><td>2</td><td>$200 mil</td><td>2,6x</td></tr>
+<tr><td>12 al 18 nov</td><td>7</td><td>12</td><td>1,7</td><td>7</td><td>$197 mil</td><td>10,8x</td></tr>
+<tr><td>19 al 25 nov</td><td>7</td><td>10</td><td>1,4</td><td>6</td><td>$186 mil</td><td>11,3x</td></tr>
+<tr><td>26 al 30 nov<small>Black Friday</small></td><td>5</td><td>13</td><td>2,6</td><td>8</td><td>$133 mil</td><td>19,6x</td></tr>
+<tr class="tot"><td>Noviembre</td><td>30</td><td>47</td><td>1,6</td><td>26</td><td>$884 mil</td><td>9,3x</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="dark"><div class="in">
+  <div class="num">03 / El plan de noviembre</div>
+  <h2>Qué ejecutamos <em>y qué ajustamos</em></h2>
+  <p class="sub">En octubre propusimos hasta ARS 1,2 M por etapas. Se invirtieron $884 mil. Desde el 4/11 decidimos sostener calzado en $14.300 y locales en $4.000 por día (el plan preveía $20.000 y $6.000), para sumar inversión recién cuando las ventas confirmaran la recuperación. La reserva del 16/11 quedó guardada: la condición era calzado en 5x y daba 3,0x.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Destino</th><th>Plan</th><th>Real</th><th class="l">Qué pasó</th></tr></thead>
+    <tbody>
+      <tr><td>Catálogo de calzado</td><td>$600 mil<small>$20.000 por día</small></td><td>$491 mil<small>Calzado $333 mil + más vendidos $158 mil</small></td><td style="text-align:left">Desde el 4/11 lo sostuvimos en $14.300 por día. Del 5 al 24/11 probamos una campaña propia para los 24 modelos más vendidos; el 24/11 concentramos todo en calzado con el cambio de catálogo.</td></tr>
+      <tr><td>Presencia en Cyber<small>2 al 4/11</small></td><td>$60 mil<small>+$20.000 por día</small></td><td>2 y 3/11<small>$73 mil esos dos días (incluido en calzado)</small></td><td style="text-align:left">Calzado no sumó ventas esos dos días. El 4 volvimos al presupuesto base.</td></tr>
+      <tr><td>Búsqueda de marca</td><td>$90 mil</td><td>$138 mil</td><td style="text-align:left">Cada visita salió más cara. La sostuvimos porque es la que más vende: vendió 14 pedidos.</td></tr>
+      <tr><td>Videos de calzado<small>YouTube y Google (Demand Gen)</small></td><td>$130 mil</td><td>$132 mil</td><td style="text-align:left">Según lo previsto. Su primera venta directa llegó el 30/11.</td></tr>
+      <tr><td>Locales y turistas</td><td>$180 mil</td><td>$124 mil</td><td style="text-align:left">Desde el 4/11 quedó en $4.000 por día y bajó el costo de cada "cómo llegar" (sección 04).</td></tr>
+      <tr><td>Reserva<small>Se decidía el 16/11</small></td><td>$140 mil</td><td>No se usó</td><td style="text-align:left">La condición era calzado en 5x o más. Del 1 al 15 daba 3,0x, así que la guardamos.</td></tr>
+      <tr class="tot"><td>Total</td><td>$1,2 M</td><td>$884 mil</td><td style="text-align:left">74% del tope, por las decisiones de arriba</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap" style="color:#A9BBCB">Desde que calzado volvió a $14.300 por día (24 al 30/11) vendió 3 pedidos.</p>
+</div></section>
+
+<section><div class="in">
+  <div class="num">04 / Locales</div>
+  <h2>Más visitas al local <em>por menos plata</em></h2>
+  <p class="sub">La campaña de locales busca que la gente llegue a Corrientes y a Alvear. En noviembre, con las ubicaciones de los dos locales vinculadas todo el mes, trajo más pedidos de "cómo llegar" y más llamadas que en octubre, con 40% menos inversión.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Locales y turistas</th><th>Octubre</th><th>Noviembre</th><th>Cambio</th></tr></thead>
+    <tbody>
+      <tr><td>Inversión</td><td>$209 mil</td><td>$124 mil</td><td>−40%</td></tr>
+      <tr><td>Pedidos de "cómo llegar"</td><td>555</td><td>680</td><td>+23%</td></tr>
+      <tr><td>Llamadas</td><td>29</td><td>40</td><td>+38%</td></tr>
+      <tr class="tot"><td>Costo por "cómo llegar" o llamada</td><td>$358</td><td>$173</td><td>−52%</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">Datos de Google. Además, esta campaña trajo 2 pedidos online en el mes.</p>
+</div></section>
+
+<section class="cream"><div class="in">
+  <div class="num">05 / Meta</div>
+  <h2>El punto de partida <em>para diciembre</em></h2>
+  <p class="sub">Desde el 1/12 llevamos Meta. Para arrancar, cruzamos sus compras con los pedidos de la tienda, igual que con Google. Meta informa 26 compras en noviembre (3,3x). 16 también las registró Google; las 10 que son solo de Meta dan 1,4x, y hay 8 pedidos que reclaman los dos sin clic registrado en la tienda (si fueran de Meta, 18 pedidos y 2,4x). Desde diciembre la medimos contra la tienda.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Meta</th><th>Septiembre</th><th>Octubre</th><th>Noviembre</th></tr></thead>
+    <tbody>
+      <tr><td>Inversión</td><td>$1,53 M</td><td>$2,53 M</td><td>$2,64 M</td></tr>
+      <tr><td>Compras que informa Meta</td><td>14</td><td>38</td><td>26</td></tr>
+      <tr><td>Retorno que informa Meta</td><td>2,6x</td><td>4,9x</td><td>3,3x</td></tr>
+      <tr><td>Pedidos solo de Meta</td><td>11</td><td>27</td><td>10</td></tr>
+      <tr><td>Pedidos que reclaman Meta y Google<small>Sin clic registrado en la tienda</small></td><td>1</td><td>0</td><td>8</td></tr>
+      <tr class="tot"><td>Retorno contra la tienda<small>Solo Meta, y sumando los compartidos</small></td><td>2,0x a 2,1x</td><td>3,7x</td><td>1,4x a 2,4x</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tw"><table>
+    <thead><tr><th>Toda la tienda</th><th>Septiembre</th><th>Octubre</th><th>Noviembre</th></tr></thead>
+    <tbody>
+      <tr><td>Pedidos pagos</td><td>33</td><td>59</td><td>47</td></tr>
+      <tr><td>Por Google</td><td>17</td><td>26</td><td>26</td></tr>
+      <tr><td>Por Meta</td><td>11</td><td>27</td><td>10</td></tr>
+      <tr><td>Sin pauta<small>Instagram orgánico, visitas directas y otras</small></td><td>5</td><td>6</td><td>11</td></tr>
+      <tr><td>Inversión total en pauta</td><td>$2,33 M</td><td>$3,28 M</td><td>$3,53 M</td></tr>
+      <tr class="tot"><td>Ventas de la tienda por peso invertido</td><td>4,4x</td><td>6,1x</td><td>4,4x</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout">
+    <div class="k">Qué nos dice</div>
+    <p>Meta concentra 75% de la inversión en pauta, así que es donde más pesa medir bien. Desde diciembre ordenamos la cuenta por línea de producto, sumamos el catálogo y la seguimos todos los días contra las ventas de la tienda, igual que Google.</p>
+  </div>
+</div></section>
+
+<section><div class="in">
+  <div class="num">06 / Qué hicimos</div>
+  <h2>Lo que quedó <em>hecho</em> en noviembre</h2>
+  <ul class="list">
+    <li><b>Presencia en Cyber</b> el 2 y el 3, como estaba previsto, y vuelta a la base el 4.</li>
+    <li><b>Anuncios alineados con la política de envío:</b> el 4/11 actualizamos textos y extensiones con "Envío gratis desde $300.000", tal como lo aplica la tienda.</li>
+    <li><b>Campaña de más vendidos:</b> del 5 al 24/11 probamos darles presupuesto propio a los 24 modelos que más venden. Vendió 2 pedidos con 3,9x. El 24/11 concentramos ese presupuesto en calzado, junto con el cambio de catálogo.</li>
+    <li><b>Catálogo nuevo (Hombre, Mujer, Sale):</b> el 24/11 pasamos las campañas de catálogo y 20 enlaces de los anuncios a las categorías nuevas, para que el cambio de la tienda no cortara los anuncios. En esa semana calzado vendió 3 pedidos.</li>
+    <li><b>Revisión de la tienda</b> (envíos, checkout y fichas) con los arreglos de coherencia que ustedes aplicaron, como la página de información de envíos.</li>
+    <li><b>Contenido:</b> guía de contenido el 12/11 y plan de 23 videos para diciembre y enero el 25/11.</li>
+    <li><b>Meta conectado</b> el 30/11 para tomar la cuenta el 1/12 con las ventas de la tienda ya cruzadas.</li>
+  </ul>
+</div></section>
+
+<section class="dark"><div class="in">
+  <div class="num">07 / Diciembre</div>
+  <h2>Navidad, Meta <em>y una sola cuenta de ventas</em></h2>
+  <div class="steps">
+    <div class="step"><div class="k">Google</div><h3>Calzado y Navidad</h3><p>Calzado sigue en $14.300 por día: 3 pedidos en la última semana. El 2/12, con la semana completa, revisamos cuánto invierte Google en cada venta de calzado. Marca y locales siguen cubiertos para las compras de regalo.</p></div>
+    <div class="step"><div class="k">Meta</div><h3>Ordenar por línea</h3><p>Campañas por línea de producto (calzado, indumentaria y accesorios), catálogo con las categorías nuevas, enlaces a la tienda nueva y los videos de noviembre de Hugo y Mauro.</p></div>
+    <div class="step"><div class="k">7 de diciembre</div><h3>Lectura de los videos de calzado</h3><p>Con seis semanas al aire medimos si la campaña de videos en YouTube y Google sumó búsquedas y compras de marca en AMBA contra el interior. Si da bien, la abrimos a todo el país.</p></div>
+  </div>
+  <p class="cap" style="color:#A9BBCB;margin-top:16px">Todas las ventas, de Meta y de Google, se miden contra los pedidos de Tiendanube, cada una una sola vez.</p>
+</div></section>
+
+<section><div class="in">
+  <div class="num">08 / Qué necesitamos</div>
+  <h2>Para que diciembre <em>rinda</em></h2>
+  <ol class="ask">
+    <li><span><b>Mantener saldo en Google Ads todo diciembre.</b> La cuenta es prepaga: si se queda sin saldo, los anuncios se frenan en las semanas de más compras de regalo.</span></li>
+    <li><span><b>Los videos del plan que faltan:</b> Stilo, Lessin, Weston, los dos de regalo de Navidad, Cartera Cross y Morral Chico. Son los que más necesitamos para Meta este mes.</span></li>
+    <li><span><b>Avisarnos antes de cambios en la tienda que tocan los anuncios:</b> borrar categorías viejas, cambiar medios de pago o el monto del envío gratis. Así ajustamos los anuncios el mismo día.</span></li>
+  </ol>
+</div></section>
+
+<footer><div class="in"><span>Dilema Creative para López Taibo</span><span>Datos al 30/11/2026</span></div></footer>
+</body>
+</html>

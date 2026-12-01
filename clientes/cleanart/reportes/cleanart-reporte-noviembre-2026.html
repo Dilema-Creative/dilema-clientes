@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>CleanArt · Noviembre 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Sistema editorial de Dilema Creative: un solo tema claro, secciones que alternan papel / crema / navy */
+:root{
+  --ink:#0E2A47; --ink-soft:#1B3A5C; --sage:#4FA27E; --sage-deep:#2F7D5E;
+  --cream:#F4EFE6; --paper:#FAF6EE; --paper-2:#EFE8D9;
+  --black:#14161A; --ash:#6B6257; --line:#D9CFBC; --warn:#C97B2B;
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  color-scheme:light;
+}
+body{background:var(--paper);color:var(--black);font-family:var(--body);font-size:15px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--ink)}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--ink);color:var(--cream)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px}
+.brand{font-family:var(--display);font-size:20px;font-weight:500;color:var(--cream)}
+.brand em{color:var(--sage);font-style:italic}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--sage);color:var(--cream);padding:4px 10px;border-radius:3px;white-space:nowrap}
+header{background:var(--paper);background-image:radial-gradient(circle at 92% 0%,rgba(79,162,126,.09),transparent 45%);border-bottom:1px solid var(--line)}
+header .wrap{padding-block:64px 56px;display:grid;gap:28px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ash);display:flex;align-items:center;gap:12px}
+.kicker::after{content:"";width:80px;height:1px;background:var(--line)}
+h1{font-family:var(--display);font-weight:500;font-size:clamp(44px,7vw,96px);line-height:.92;letter-spacing:-.035em;color:var(--ink);margin:0;text-wrap:balance}
+h1 em{font-style:italic;color:var(--sage)}
+.lead{font-family:var(--display);font-style:italic;font-size:clamp(18px,2.2vw,22px);color:var(--ash);max-width:62ch;margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.stat{background:var(--paper);padding:18px 18px 16px;display:grid;gap:4px;min-width:0}
+.k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ash)}
+.v{font-family:var(--display);font-weight:600;font-size:clamp(24px,3vw,32px);letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+.s{font-size:12.5px;color:var(--ash)}
+section{border-bottom:1px solid var(--line)}
+section .wrap{padding-block:64px;display:grid;gap:28px}
+section.cream{background:var(--cream)}
+section.dark{background:var(--ink);color:var(--cream)}
+.head{display:grid;gap:8px}
+.num{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ash)}
+.dark .num{color:#9FB3C8}
+h2{font-family:var(--display);font-weight:500;font-size:clamp(28px,3.6vw,46px);line-height:1.02;letter-spacing:-.025em;color:var(--ink);margin:0;text-wrap:balance}
+.dark h2{color:var(--cream)}
+h2 em{font-style:italic;color:var(--sage)}
+p{margin:0;max-width:68ch}
+.callout{border-left:4px solid var(--sage);background:var(--paper);padding:18px 22px;display:grid;gap:6px;border-radius:0 6px 6px 0}
+.cream .callout{background:var(--paper)}
+.callout .k{color:var(--sage-deep)}
+.callout p{font-size:15.5px}
+.chart{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:18px;overflow-x:auto}
+.chart svg{display:block;width:100%;min-width:560px;height:auto}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ash)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.sw{width:12px;height:12px;border-radius:2px;display:inline-block}
+.table-wrap{border:1px solid var(--line);border-radius:6px;overflow-x:auto;background:var(--paper)}
+table{width:100%;border-collapse:collapse;min-width:620px;font-variant-numeric:tabular-nums}
+th{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ash);background:var(--paper-2);text-align:left;padding:12px 14px;font-weight:500}
+td{padding:14px;border-top:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right}
+td b{color:var(--ink)}
+.pill{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:20px;white-space:nowrap}
+.p-good{background:#DDEFE5;color:var(--sage-deep)}
+.p-mid{background:#F3E4CF;color:#8A5418}
+.p-new{background:#DCE4EE;color:var(--ink-soft)}
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.term{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:16px;display:grid;gap:10px;align-content:start;min-width:0}
+.term h3{margin:0;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--sage-deep);font-weight:500}
+.term ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.term li{display:flex;justify-content:space-between;gap:12px;font-size:14px}
+.term li span:last-child{font-family:var(--mono);font-size:12px;color:var(--ash);white-space:nowrap}
+.done{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;background:rgba(244,239,230,.18);border:1px solid rgba(244,239,230,.18);border-radius:6px;overflow:hidden}
+.done div{background:var(--ink);padding:20px;display:grid;gap:6px;align-content:start;min-width:0}
+.done h3{margin:0;font-family:var(--display);font-weight:500;font-size:19px;color:var(--cream)}
+.done p{color:#C9D3DE;font-size:14px}
+.next{display:grid;gap:12px;counter-reset:n;padding:0;margin:0;list-style:none}
+.next li{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+.next li::before{counter-increment:n;content:counter(n,decimal-leading-zero);font-family:var(--mono);font-size:12px;color:var(--sage-deep);padding-top:3px}
+.next li.urgent{border-color:var(--warn)}
+.next li.urgent::before{color:var(--warn)}
+.next b{color:var(--ink)}
+.ask{border:1px solid #E6C9A3;border-left:4px solid var(--warn);background:#FBF3E8;padding:18px 22px;border-radius:0 6px 6px 0;display:grid;gap:10px}
+.ask .k{color:#8A5418}
+.ask ul{margin:0;padding-left:18px;display:grid;gap:8px}
+.ask li{max-width:74ch}
+.ask b{color:var(--ink)}
+footer .wrap{padding-block:32px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ash)}
+@media (max-width:720px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  header .wrap{padding-block:44px 40px}
+  section .wrap{padding-block:48px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+
+<style>*{box-sizing:border-box}body{margin:0}</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <span class="brand">Dilema <em>creative</em></span>
+    <span class="tag">CleanArt · Noviembre 2026</span>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <div class="kicker">Reporte mensual · Google Ads · 1 al 30 de noviembre</div>
+    <h1>Más pedidos de presupuesto,<br><em>cada uno más barato</em></h1>
+    <p class="lead">En noviembre entraron 59 pedidos de presupuesto por el formulario del sitio, contra 42 en octubre, con una inversión apenas menor. El costo de cada pedido bajó de $5.067 a $3.519, y los clics al botón de WhatsApp pasaron de 95 a 130.</p>
+    <div class="stats">
+      <div class="stat"><span class="k">Inversión</span><span class="v">$207.650</span><span class="s">octubre: $212.824</span></div>
+      <div class="stat"><span class="k">Pedidos de presupuesto</span><span class="v">59</span><span class="s">formulario del sitio · octubre: 42</span></div>
+      <div class="stat"><span class="k">Costo por pedido</span><span class="v">$3.519</span><span class="s">octubre: $5.067</span></div>
+      <div class="stat"><span class="k">Clics a WhatsApp</span><span class="v">130</span><span class="s">octubre: 95</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="cream">
+  <div class="wrap">
+    <div class="head"><span class="num">01 / Cómo venimos</span><h2>De menos de 10 pedidos por semana a <em>más de 12</em></h2></div>
+    <div class="chart">
+      <svg viewBox="0 0 720 300" role="img" aria-label="Pedidos de presupuesto y costo por pedido por semana, del 28 de septiembre al 29 de noviembre">
+      <g font-family="JetBrains Mono, monospace" font-size="10" fill="#6B6257">
+      <line x1="60" y1="240" x2="700" y2="240" stroke="#D9CFBC"/>
+      <text x="50" y="244" text-anchor="end">0</text>
+      <line x1="60" y1="212" x2="700" y2="212" stroke="#E7DFCF"/>
+      <text x="50" y="216" text-anchor="end">5</text>
+      <line x1="60" y1="185" x2="700" y2="185" stroke="#E7DFCF"/>
+      <text x="50" y="189" text-anchor="end">10</text>
+      <line x1="60" y1="158" x2="700" y2="158" stroke="#E7DFCF"/>
+      <text x="50" y="162" text-anchor="end">15</text>
+      <line x1="60" y1="130" x2="700" y2="130" stroke="#E7DFCF"/>
+      <text x="50" y="134" text-anchor="end">20</text>
+      </g>
+      <g>
+      <rect x="76" y="185" width="40" height="55" rx="2" fill="#0E2A47"/>
+      <rect x="147" y="202" width="40" height="38" rx="2" fill="#0E2A47"/>
+      <rect x="218" y="190" width="40" height="50" rx="2" fill="#0E2A47"/>
+      <rect x="289" y="212" width="40" height="28" rx="2" fill="#0E2A47"/>
+      <rect x="360" y="136" width="40" height="104" rx="2" fill="#0E2A47"/>
+      <rect x="431" y="163" width="40" height="77" rx="2" fill="#0E2A47"/>
+      <rect x="502" y="174" width="40" height="66" rx="2" fill="#0E2A47"/>
+      <rect x="573" y="158" width="40" height="82" rx="2" fill="#0E2A47"/>
+      <rect x="645" y="163" width="40" height="77" rx="2" fill="#0E2A47"/>
+      </g>
+      <g font-family="Fraunces, Georgia, serif" font-size="16" font-weight="600" fill="#0E2A47" text-anchor="middle">
+      <text x="96" y="177">10</text>
+      <text x="167" y="194">7</text>
+      <text x="238" y="182">9</text>
+      <text x="309" y="204">5</text>
+      <text x="380" y="128">19</text>
+      <text x="451" y="155">14</text>
+      <text x="522" y="166">12</text>
+      <text x="593" y="150">15</text>
+      <text x="664" y="155">14</text>
+      </g>
+      <polyline fill="none" stroke="#4FA27E" stroke-width="2.5" points="96,81 167,65 238,83 309,50 380,100 451,95 522,86 593,94 664,97"/>
+      <g fill="#4FA27E">
+      <circle cx="96" cy="81" r="4"/>
+      <circle cx="167" cy="65" r="4"/>
+      <circle cx="238" cy="83" r="4"/>
+      <circle cx="309" cy="50" r="4"/>
+      <circle cx="380" cy="100" r="4"/>
+      <circle cx="451" cy="95" r="4"/>
+      <circle cx="522" cy="86" r="4"/>
+      <circle cx="593" cy="94" r="4"/>
+      <circle cx="664" cy="97" r="4"/>
+      </g>
+      <g font-family="JetBrains Mono, monospace" font-size="10" fill="#2F7D5E" text-anchor="middle">
+      <text x="96" y="71">$5.314</text>
+      <text x="167" y="55">$7.766</text>
+      <text x="238" y="73">$5.155</text>
+      <text x="309" y="40">$10.093</text>
+      <text x="380" y="90">$2.504</text>
+      <text x="451" y="85">$3.324</text>
+      <text x="522" y="76">$4.628</text>
+      <text x="593" y="84">$3.400</text>
+      <text x="664" y="87">$2.899</text>
+      </g>
+      <g font-family="JetBrains Mono, monospace" font-size="10" fill="#6B6257" text-anchor="middle">
+      <text x="96" y="262">28/9-4/10</text>
+      <text x="167" y="262">5-11/10</text>
+      <text x="238" y="262">12-18/10</text>
+      <text x="309" y="262">19-25/10</text>
+      <text x="380" y="262">26/10-1/11</text>
+      <text x="451" y="262">2-8/11</text>
+      <text x="522" y="262">9-15/11</text>
+      <text x="593" y="262">16-22/11</text>
+      <text x="664" y="262">23-29/11</text>
+      </g>
+      </svg>
+      <div class="legend" style="margin-top:12px">
+        <span><i class="sw" style="background:#0E2A47"></i>Pedidos por semana</span>
+        <span><i class="sw" style="background:#4FA27E"></i>Costo por pedido</span>
+      </div>
+    </div>
+    <div class="callout">
+      <span class="k">Lectura del mes</span>
+      <p>Desde la semana del 26/10 la campaña se sostiene entre <b>12 y 19 pedidos por semana</b>, contra 5 a 10 en las semanas anteriores, con una inversión semanal parecida (entre $40.592 y $55.534). Los clics al sitio subieron de 352 a 474 y cada uno costó $438 (octubre: $605). El lunes 30 sumó 4 pedidos más.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head"><span class="num">02 / Por grupo de anuncios</span><h2>"Empresa de limpieza" <em>hace el trabajo</em></h2></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Grupo</th><th class="n">Inversión</th><th class="n">Clics</th><th class="n">Pedidos</th><th class="n">Costo por pedido</th><th>Lectura</th></tr></thead>
+        <tbody>
+          <tr><td><b>Empresa de limpieza</b></td><td class="n">$199.820</td><td class="n">454</td><td class="n">56</td><td class="n">$3.568</td><td><span class="pill p-good">La base</span> Casi toda la inversión y los pedidos.</td></tr>
+          <tr><td><b>Limpieza de oficinas</b></td><td class="n">$5.964</td><td class="n">16</td><td class="n">3</td><td class="n">$1.988</td><td><span class="pill p-mid">Poca entrega</span> Sin página propia en el sitio.</td></tr>
+          <tr><td><b>Limpieza de edificios</b></td><td class="n">$1.866</td><td class="n">4</td><td class="n">0</td><td class="n">-</td><td><span class="pill p-mid">Poca entrega</span> Sin página propia en el sitio.</td></tr>
+          <tr><td><b>Total</b></td><td class="n"><b>$207.650</b></td><td class="n"><b>474</b></td><td class="n"><b>59</b></td><td class="n"><b>$3.519</b></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="color:var(--ash);font-size:13.5px">Pedidos = formularios de presupuesto enviados desde el sitio. Los 130 clics al botón de WhatsApp se cuentan aparte: abren la conversación, y la consulta efectiva la confirma el equipo comercial. Los anuncios salen de lunes a viernes, de 8 a 18.</p>
+    <div class="callout">
+      <span class="k">Dónde está el techo</span>
+      <p>De cada 100 búsquedas posibles salimos en <b>17</b>: en 47 nos ganó otro anuncio y en 36 se terminó el presupuesto del día. Para ganarle a otro anuncio cuenta mucho la nota de calidad que Google le pone al anuncio y a la página: las páginas por servicio que arrancamos en diciembre apuntan a eso.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cream">
+  <div class="wrap">
+    <div class="head"><span class="num">03 / Qué busca quien pide presupuesto</span><h2>Búsquedas que <em>terminaron en pedido</em></h2></div>
+    <div class="terms">
+      <div class="term"><h3>Sin zona: 19 pedidos</h3><ul>
+        <li><span>empresas de limpieza</span><span>8</span></li><li><span>empresa de limpieza</span><span>7</span></li><li><span>empresas de limpieza buenos aires</span><span>2</span></li><li><span>empresa de limpieza de bancos</span><span>1</span></li><li><span>limpieza de oficina</span><span>1</span></li>
+      </ul></div>
+      <div class="term"><h3>CABA: 7 pedidos</h3><ul>
+        <li><span>empresas de limpieza caba</span><span>4</span></li><li><span>empresas de limpieza capital federal</span><span>1</span></li><li><span>empresas de limpieza en capital federal</span><span>1</span></li><li><span>nombres de empresas de limpieza en capital federal</span><span>1</span></li>
+      </ul></div>
+      <div class="term"><h3>Conurbano y provincia: 12 pedidos</h3><ul>
+        <li><span>empresas de limpieza zona oeste</span><span>2</span></li><li><span>empresa de limpieza zona oeste</span><span>1</span></li><li><span>empresa de limpieza zona sur</span><span>1</span></li><li><span>empresas de limpieza quilmes</span><span>1</span></li><li><span>empresas de limpieza en quilmes</span><span>1</span></li><li><span>empresa de limpieza lomas de zamora</span><span>1</span></li><li><span>5 zonas más</span><span>5</span></li>
+      </ul></div>
+      <div class="term"><h3>Buscaban a otra empresa: 7 pedidos</h3><ul>
+        <li><span>neteja limpieza</span><span>1</span></li><li><span>myl empresa de limpieza</span><span>1</span></li><li><span>ecolavado empresa de limpieza</span><span>1</span></li><li><span>lara limpieza integral</span><span>1</span></li><li><span>mil mopas empresa de limpieza</span><span>1</span></li><li><span>empresa eco clean</span><span>1</span></li><li><span>pullmen empresa de limpieza</span><span>1</span></li>
+      </ul></div>
+    </div>
+    <div class="callout">
+      <span class="k">Lo que nos dice</span>
+      <p>De los 45 pedidos con búsqueda visible, <b>7 buscaron en CABA y 12 en conurbano y provincia</b> (zona oeste, zona sur, Quilmes, La Plata, Tigre). Otros 19 buscaron sin decir zona, y 7 llegaron de personas que buscaban a otra empresa de limpieza por nombre y terminaron pidiendo presupuesto a CleanArt.</p>
+    </div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap">
+    <div class="head"><span class="num">04 / Qué hicimos en noviembre</span><h2>De los anuncios <em>a la presencia en Google</em></h2></div>
+    <div class="done">
+      <div><h3>Análisis de búsqueda</h3><p>Medimos con el Planificador de Google cuánto se busca limpieza para empresas ("empresas de limpieza caba", 2.400 búsquedas por mes), en qué búsquedas aparece CleanArt y con qué nota de calidad. Lo presentamos en la reunión del 17/11.</p></div>
+      <div><h3>Ficha de Google</h3><p>Armamos la ficha de CleanArt con su categoría, descripción y servicios, elegidos según las empresas que hoy aparecen primeras en el mapa. Está en verificación.</p></div>
+      <div><h3>Campaña de marca</h3><p>Activada el 30/11 con ocho formas de buscar el nombre (cleanart, clean art, cleanart limpieza, cleanartdos y otras), para que quien busca CleanArt encuentre el sitio primero y no un negocio de nombre parecido.</p></div>
+      <div><h3>Relevamiento técnico del sitio</h3><p>Revisamos qué leen Google y los buscadores de inteligencia artificial en cada página de cleanartdos.com: las páginas comparten el mismo título y un buscador de IA (Perplexity) tiene el acceso bloqueado. Los dos puntos van en el plan.</p></div>
+      <div><h3>Plan de páginas por servicio</h3><p>Oficinas, final de obra, fábricas y depósitos, y consorcios, en ese orden según lo que ya se invierte en cada búsqueda. Cada página sirve para el orgánico y como destino de los anuncios.</p></div>
+      <div><h3>Campaña de búsqueda sostenida</h3><p>Desde el 26/10 la campaña venía entre 12 y 19 pedidos por semana, así que mantuvimos su estructura y la seguimos semana a semana: el costo por pedido bajó de $5.067 a $3.519.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head"><span class="num">05 / Próximos pasos</span><h2>Lo que viene en <em>diciembre</em></h2></div>
+    <div class="ask">
+      <span class="k">Para arrancar en diciembre necesitamos</span>
+      <ul>
+        <li><b>Acceso al sitio.</b> Que sumen nuestra cuenta de equipo a la administración de cleanartdos.com (Cloudflare) o nos pongan en contacto con quien lo administra. Con eso publicamos las páginas por servicio y conectamos Search Console.</li>
+        <li><b>Verificación de la ficha de Google.</b> Google pide un video corto grabado por alguien de CleanArt: personal con uniforme, equipamiento y algo que muestre la dirección. Les pasamos la guía paso a paso.</li>
+        <li><b>Qué pedidos fueron empresas.</b> Que el equipo comercial nos marque cuáles de los 59 pedidos fueron empresas con una necesidad real, para que la campaña busque más de esos.</li>
+      </ul>
+    </div>
+    <ol class="next">
+      <li><div><b>Arranca el trabajo de presencia en Google.</b> La ficha de Google de CleanArt, con reseñas de clientes actuales apenas quede pública, y páginas por servicio empezando por oficinas y final de obra, que también usamos como destino de los anuncios.</div></li>
+      <li><div><b>Final de obra.</b> Google califica de 1 a 10 qué tan bien responden el anuncio y la página a cada búsqueda, y a final de obra hoy le pone 3, en parte porque el sitio no tiene una página para ese servicio. Con la página nueva la volvemos a empujar.</div></li>
+      <li><div><b>Campaña de marca.</b> Medimos sus primeras semanas: cuántas búsquedas de CleanArt toma y si terminan en pedido.</div></li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span>Dilema Creative · Reporte para CleanArt</span><span>Datos de Google Ads · 1 al 30/11/2026</span></div>
+</footer>
+
+</body>
+</html>

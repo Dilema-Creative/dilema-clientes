@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Copicyn · Noviembre 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Sistema editorial de Dilema Creative: un solo tema claro, secciones que alternan papel / crema / navy */
+:root{
+  --ink:#0E2A47; --ink-soft:#1B3A5C; --sage:#4FA27E; --sage-deep:#2F7D5E;
+  --cream:#F4EFE6; --paper:#FAF6EE; --paper-2:#EFE8D9;
+  --black:#14161A; --ash:#6B6257; --line:#D9CFBC; --warn:#C97B2B;
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  color-scheme:light;
+}
+body{background:var(--paper);color:var(--black);font-family:var(--body);font-size:15px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--ink)}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--ink);color:var(--cream)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px}
+.brand{font-family:var(--display);font-size:20px;font-weight:500;color:var(--cream)}
+.brand em{color:var(--sage);font-style:italic}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--sage);color:var(--cream);padding:4px 10px;border-radius:3px;white-space:nowrap}
+header{background:var(--paper);background-image:radial-gradient(circle at 92% 0%,rgba(79,162,126,.09),transparent 45%);border-bottom:1px solid var(--line)}
+header .wrap{padding-block:64px 56px;display:grid;gap:28px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ash);display:flex;align-items:center;gap:12px}
+.kicker::after{content:"";width:80px;height:1px;background:var(--line)}
+h1{font-family:var(--display);font-weight:500;font-size:clamp(44px,7vw,96px);line-height:.92;letter-spacing:-.035em;color:var(--ink);margin:0;text-wrap:balance}
+h1 em{font-style:italic;color:var(--sage)}
+.lead{font-family:var(--display);font-style:italic;font-size:clamp(18px,2.2vw,22px);color:var(--ash);max-width:62ch;margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.stat{background:var(--paper);padding:18px 18px 16px;display:grid;gap:4px;min-width:0}
+.k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ash)}
+.v{font-family:var(--display);font-weight:600;font-size:clamp(24px,3vw,32px);letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+.s{font-size:12.5px;color:var(--ash)}
+section{border-bottom:1px solid var(--line)}
+section .wrap{padding-block:64px;display:grid;gap:28px}
+section.cream{background:var(--cream)}
+section.dark{background:var(--ink);color:var(--cream)}
+.head{display:grid;gap:8px}
+.num{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ash)}
+.dark .num{color:#9FB3C8}
+h2{font-family:var(--display);font-weight:500;font-size:clamp(28px,3.6vw,46px);line-height:1.02;letter-spacing:-.025em;color:var(--ink);margin:0;text-wrap:balance}
+.dark h2{color:var(--cream)}
+h2 em{font-style:italic;color:var(--sage)}
+p{margin:0;max-width:68ch}
+.callout{border-left:4px solid var(--sage);background:var(--paper);padding:18px 22px;display:grid;gap:6px;border-radius:0 6px 6px 0}
+.cream .callout{background:var(--paper)}
+.callout .k{color:var(--sage-deep)}
+.callout p{font-size:15.5px}
+.chart{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:18px;overflow-x:auto}
+.chart svg{display:block;width:100%;min-width:560px;height:auto}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ash)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.sw{width:12px;height:12px;border-radius:2px;display:inline-block}
+.table-wrap{border:1px solid var(--line);border-radius:6px;overflow-x:auto;background:var(--paper)}
+table{width:100%;border-collapse:collapse;min-width:620px;font-variant-numeric:tabular-nums}
+th{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ash);background:var(--paper-2);text-align:left;padding:12px 14px;font-weight:500}
+td{padding:14px;border-top:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right}
+td b{color:var(--ink)}
+.pill{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:20px;white-space:nowrap}
+.p-good{background:#DDEFE5;color:var(--sage-deep)}
+.p-mid{background:#F3E4CF;color:#8A5418}
+.p-new{background:#DCE4EE;color:var(--ink-soft)}
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.term{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:16px;display:grid;gap:10px;align-content:start;min-width:0}
+.term h3{margin:0;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--sage-deep);font-weight:500}
+.term ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.term li{display:flex;justify-content:space-between;gap:12px;font-size:14px}
+.term li span:last-child{font-family:var(--mono);font-size:12px;color:var(--ash);white-space:nowrap}
+.done{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;background:rgba(244,239,230,.18);border:1px solid rgba(244,239,230,.18);border-radius:6px;overflow:hidden}
+.done div{background:var(--ink);padding:20px;display:grid;gap:6px;align-content:start;min-width:0}
+.done h3{margin:0;font-family:var(--display);font-weight:500;font-size:19px;color:var(--cream)}
+.done p{color:#C9D3DE;font-size:14px}
+.next{display:grid;gap:12px;counter-reset:n;padding:0;margin:0;list-style:none}
+.next li{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+.next li::before{counter-increment:n;content:counter(n,decimal-leading-zero);font-family:var(--mono);font-size:12px;color:var(--sage-deep);padding-top:3px}
+.next li.urgent{border-color:var(--warn)}
+.next li.urgent::before{color:var(--warn)}
+.next b{color:var(--ink)}
+.ask{border:1px solid #E6C9A3;border-left:4px solid var(--warn);background:#FBF3E8;padding:18px 22px;border-radius:0 6px 6px 0;display:grid;gap:10px}
+.ask .k{color:#8A5418}
+.ask ul{margin:0;padding-left:18px;display:grid;gap:8px}
+.ask li{max-width:74ch}
+.ask b{color:var(--ink)}
+footer .wrap{padding-block:32px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ash)}
+@media (max-width:720px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  header .wrap{padding-block:44px 40px}
+  section .wrap{padding-block:48px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+
+<style>*{box-sizing:border-box}body{margin:0}</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <span class="brand">Dilema <em>creative</em></span>
+    <span class="tag">Copicyn · Noviembre 2026</span>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <div class="kicker">Reporte mensual · Google Ads · 1 al 30 de noviembre</div>
+    <h1>119 consultas,<br><em>70% más que en octubre</em></h1>
+    <p class="lead">En noviembre 119 personas tocaron el botón de WhatsApp o mandaron el formulario desde un anuncio (eso es una consulta), contra 70 en octubre. El costo de cada una bajó de $3.219 a $2.086 Tarjetas pasó de 20 a 56 consultas y cuadernos y agendas, de 5 a 13.</p>
+    <div class="stats">
+      <div class="stat"><span class="k">Inversión</span><span class="v">$248.202</span><span class="s">octubre: $225.301</span></div>
+      <div class="stat"><span class="k">Consultas</span><span class="v">119</span><span class="s">103 WhatsApp · 16 formulario</span></div>
+      <div class="stat"><span class="k">Costo por consulta</span><span class="v">$2.086</span><span class="s">octubre: $3.219</span></div>
+      <div class="stat"><span class="k">Clics al sitio</span><span class="v">488</span><span class="s">a $509 promedio</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="cream">
+  <div class="wrap">
+    <div class="head"><span class="num">01 / Cómo venimos</span><h2>De 17 consultas por semana a <em>más de 30</em></h2></div>
+    <div class="chart">
+      <svg viewBox="0 0 720 300" role="img" aria-label="Consultas y costo por consulta por semana, del 12 de octubre al 29 de noviembre">
+      <g font-family="JetBrains Mono, monospace" font-size="10" fill="#6B6257">
+      <line x1="60" y1="240" x2="700" y2="240" stroke="#D9CFBC"/>
+      <text x="50" y="244" text-anchor="end">0</text>
+      <line x1="60" y1="212" x2="700" y2="212" stroke="#E7DFCF"/>
+      <text x="50" y="216" text-anchor="end">11</text>
+      <line x1="60" y1="185" x2="700" y2="185" stroke="#E7DFCF"/>
+      <text x="50" y="189" text-anchor="end">22</text>
+      <line x1="60" y1="158" x2="700" y2="158" stroke="#E7DFCF"/>
+      <text x="50" y="162" text-anchor="end">33</text>
+      <line x1="60" y1="130" x2="700" y2="130" stroke="#E7DFCF"/>
+      <text x="50" y="134" text-anchor="end">44</text>
+      </g>
+      <g>
+      <rect x="80" y="198" width="51" height="42" rx="2" fill="#0E2A47"/>
+      <rect x="172" y="198" width="51" height="42" rx="2" fill="#0E2A47"/>
+      <rect x="263" y="182" width="51" height="58" rx="2" fill="#0E2A47"/>
+      <rect x="354" y="200" width="51" height="40" rx="2" fill="#9FB3C8"/>
+      <rect x="446" y="192" width="51" height="48" rx="2" fill="#9FB3C8"/>
+      <rect x="537" y="138" width="51" height="102" rx="2" fill="#0E2A47"/>
+      <rect x="629" y="158" width="51" height="82" rx="2" fill="#0E2A47"/>
+      </g>
+      <g font-family="Fraunces, Georgia, serif" font-size="16" font-weight="600" fill="#0E2A47" text-anchor="middle">
+      <text x="106" y="190">17</text>
+      <text x="197" y="190">17</text>
+      <text x="289" y="174">23</text>
+      <text x="380" y="192">16</text>
+      <text x="471" y="184">19</text>
+      <text x="563" y="130">41</text>
+      <text x="654" y="150">33</text>
+      </g>
+      <polyline fill="none" stroke="#4FA27E" stroke-width="2.5" points="106,50 197,55 289,90 380,98 471,78 563,83 654,100"/>
+      <g fill="#4FA27E">
+      <circle cx="106" cy="50" r="4"/>
+      <circle cx="197" cy="55" r="4"/>
+      <circle cx="289" cy="90" r="4"/>
+      <circle cx="380" cy="98" r="4"/>
+      <circle cx="471" cy="78" r="4"/>
+      <circle cx="563" cy="83" r="4"/>
+      <circle cx="654" cy="100" r="4"/>
+      </g>
+      <g font-family="JetBrains Mono, monospace" font-size="10" fill="#2F7D5E" text-anchor="middle">
+      <text x="106" y="40">$3.563</text>
+      <text x="197" y="45">$3.400</text>
+      <text x="289" y="80">$2.138</text>
+      <text x="380" y="88">$1.854</text>
+      <text x="471" y="68">$2.551</text>
+      <text x="563" y="73">$2.391</text>
+      <text x="654" y="90">$1.768</text>
+      </g>
+      <g font-family="JetBrains Mono, monospace" font-size="10" fill="#6B6257" text-anchor="middle">
+      <text x="106" y="262">12-18/10</text>
+      <text x="197" y="262">19-25/10</text>
+      <text x="289" y="262">26/10-1/11</text>
+      <text x="380" y="262">2-8/11</text>
+      <text x="380" y="276" fill="#9A8F80">4 días</text>
+      <text x="471" y="262">9-15/11</text>
+      <text x="471" y="276" fill="#9A8F80">4 días</text>
+      <text x="563" y="262">16-22/11</text>
+      <text x="654" y="262">23-29/11</text>
+      </g>
+      </svg>
+      <div class="legend" style="margin-top:12px">
+        <span><i class="sw" style="background:#0E2A47"></i>Consultas por semana</span>
+        <span><i class="sw" style="background:#4FA27E"></i>Costo por consulta</span>
+        <span><i class="sw" style="background:#9FB3C8"></i>Semana con 4 días de anuncios</span>
+      </div>
+    </div>
+    <div class="callout">
+      <span class="k">Lectura del mes</span>
+      <p>La semana del 16/11 trajo <b>41 consultas</b>, la mejor desde que arrancamos. La del 23/11 sumó <b>33</b> a <b>$1.768</b> cada una, el costo semanal más bajo hasta ahora. Las semanas del 2 y del 9 tuvieron 4 días de anuncios cada una: del 6 al 11/11 la cuenta llegó a su tope de gasto. El lunes 30 cerró con 9 consultas en un día.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head"><span class="num">02 / Por producto</span><h2>Tarjetas, <em>la que más creció</em></h2></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Producto</th><th class="n">Inversión</th><th class="n">Clics</th><th class="n">Consultas</th><th class="n">Octubre</th><th class="n">Costo por consulta</th><th>Lectura</th></tr></thead>
+        <tbody>
+          <tr><td><b>Etiquetas adhesivas</b></td><td class="n">$153.805</td><td class="n">251</td><td class="n">50</td><td class="n">45</td><td class="n">$3.076</td><td><span class="pill p-mid">La de más inversión</span> Bajó su costo, pero sigue siendo la más cara. Desde el 27/11 es una sola campaña.</td></tr>
+          <tr><td><b>Tarjetas personales</b></td><td class="n">$64.086</td><td class="n">172</td><td class="n">56</td><td class="n">20</td><td class="n">$1.144</td><td><span class="pill p-good">La más eficiente</span> Casi tres veces las consultas de octubre.</td></tr>
+          <tr><td><b>Cuadernos y agendas</b></td><td class="n">$30.311</td><td class="n">65</td><td class="n">13</td><td class="n">5</td><td class="n">$2.332</td><td><span class="pill p-good">Mejoró</span> Temporada de agendas 2027.</td></tr>
+          <tr><td><b>Total</b></td><td class="n"><b>$248.202</b></td><td class="n"><b>488</b></td><td class="n"><b>119</b></td><td class="n"><b>70</b></td><td class="n"><b>$2.086</b></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="color:var(--ash);font-size:13.5px">Consultas = clics en el botón de WhatsApp (103) y formularios enviados (16). El clic de WhatsApp abre la conversación: la consulta efectiva la confirma el equipo de Copicyn. Octubre completo, del 1 al 31.</p>
+    <div class="callout">
+      <span class="k">Lo que cambió</span>
+      <p>Tarjetas pasó de 20 a <b>56 consultas</b> a $1.144 cada una. Cuadernos y agendas subió de 5 a <b>13</b> y bajó su costo de $4.969 a $2.332. Etiquetas es la línea con más inversión y la de costo por consulta más alto: bajó de $3.808 a $3.076, todavía arriba del promedio de la cuenta.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cream">
+  <div class="wrap">
+    <div class="head"><span class="num">03 / Qué busca quien consulta</span><h2>Búsquedas que <em>terminaron en consulta</em></h2></div>
+    <div class="terms">
+      <div class="term"><h3>Tarjetas</h3><ul>
+        <li><span>tarjetas personales</span><span>5</span></li>
+        <li><span>tarjetas de presentación</span><span>4</span></li>
+        <li><span>imprenta tarjetas personales</span><span>2</span></li>
+        <li><span>tarjetas personales en el acto</span><span>2</span></li>
+        <li><span>tarjetas personales cerca de mi</span><span>2</span></li>
+        <li><span>tarjetas personales precios</span><span>2</span></li>
+      </ul></div>
+      <div class="term"><h3>Etiquetas</h3><ul>
+        <li><span>etiquetas adhesivas personalizadas</span><span>2</span></li>
+        <li><span>etiquetas autoadhesivas impresas</span><span>2</span></li>
+        <li><span>etiquetas para botellas</span><span>1</span></li>
+        <li><span>etiquetas para bidones</span><span>1</span></li>
+        <li><span>etiquetas autoadhesivas para frascos</span><span>1</span></li>
+        <li><span>etiquetas personalizadas</span><span>1</span></li>
+      </ul></div>
+      <div class="term"><h3>Stickers</h3><ul>
+        <li><span>impresión de stickers</span><span>2</span></li>
+        <li><span>stickers personalizados</span><span>1</span></li>
+        <li><span>stickers</span><span>1</span></li>
+        <li><span>imprimir stickers</span><span>1</span></li>
+        <li><span>stickers troquelados</span><span>1</span></li>
+        <li><span>stickers personalizados caba</span><span>1</span></li>
+      </ul></div>
+      <div class="term"><h3>Agendas</h3><ul>
+        <li><span>agenda personalizada</span><span>2</span></li>
+        <li><span>agendas personalizadas 2027</span><span>2</span></li>
+        <li><span>agendas personalizadas</span><span>1</span></li>
+      </ul></div>
+    </div>
+    <div class="callout">
+      <span class="k">Lo que nos dice</span>
+      <p>Las tarjetas se buscan con urgencia y cercanía (<b>"en el acto", "cerca de mí"</b>), justo lo que ofrece el local en microcentro. Los stickers aparecen como una búsqueda propia, distinta de etiquetas: por eso a fin de mes les armamos anuncios y una sección en la landing (la página de cada producto a la que lleva el anuncio).</p>
+    </div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap">
+    <div class="head"><span class="num">04 / Qué hicimos en noviembre</span><h2>Más calidad en <em>anuncios y landings</em></h2></div>
+    <div class="done">
+      <div><h3>Etiquetas en una sola campaña</h3><p>Concentramos las dos campañas de etiquetas en una que cubre CABA y Provincia, con grupos por tipo de etiqueta, por industria y por zona: todo el presupuesto de etiquetas en un solo lugar y cada búsqueda con el anuncio que mejor le responde.</p></div>
+      <div><h3>Stickers con anuncios propios</h3><p>Grupo nuevo con cinco búsquedas de stickers (personalizados, con logo, para emprendimientos) y una sección de stickers en la landing de etiquetas.</p></div>
+      <div><h3>Anuncios nuevos</h3><p>Anuncios para etiquetas genéricas y para agendas personalizadas, con la búsqueda de la persona en el título.</p></div>
+      <div><h3>Landings optimizadas</h3><p>Las tres landings con títulos y textos según lo que se busca en Google (etiquetas plásticas, tarjetas de presentación, agendas personalizadas 2027), preguntas frecuentes y enlaces entre ellas.</p></div>
+      <div><h3>Presupuesto reasignado</h3><p>Mismo total de $8.000 por día: etiquetas $4.600, tarjetas sube de $2.000 a $2.400 porque es la de menor costo por consulta ($1.144), y cuadernos $1.000. Lo medimos en la revisión del 11/12.</p></div>
+      <div><h3>Menos clics que no compran</h3><p>Palabras negativas nuevas en etiquetas (búsquedas en las que elegimos no aparecer), para no pagar búsquedas que ya cubre otro grupo o que no terminan en trabajo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head"><span class="num">05 / Próximos pasos</span><h2>Lo que viene en <em>diciembre</em></h2></div>
+    <div class="ask">
+      <span class="k">Lo que necesitamos de vos</span>
+      <ul>
+        <li><b>Ampliar el tope de gasto de la cuenta.</b> El tope actual alcanza hasta principios de enero con el presupuesto de hoy. Conviene ampliarlo en diciembre para que los anuncios no se corten como del 6 al 11 de noviembre.</li>
+        <li><b>OK para Marca y Competidores.</b> Marca hace que, cuando alguien busca "Copicyn" en Google, aparezca primero tu anuncio y no el de otra imprenta; suele costar poco, porque las búsquedas de marca son baratas. Competidores muestra a Copicyn a quien busca otras imprentas de etiquetas y tarjetas. Las dos están listas.</li>
+        <li><b>Qué consultas se convierten en trabajo.</b> Por línea, cuántas consultas terminan en pedido y el ticket promedio. Con eso movemos presupuesto hacia lo que más deja, no solo hacia lo que más consulta.</li>
+      </ul>
+    </div>
+    <ol class="next">
+      <li><div><b>Revisión del 11/12.</b> Medimos los grupos nuevos (stickers, etiquetas genéricas, agendas) y la campaña de etiquetas unificada. Si CABA trae consultas, le damos más presupuesto a etiquetas sin subir el total.</div></li>
+      <li><div><b>Temporada de agendas.</b> Diciembre y enero son los meses de agendas 2027: seguimos de cerca esa campaña para sumarle peso si sostiene el costo por consulta.</div></li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span>Dilema Creative · Reporte para Copicyn</span><span>Datos de Google Ads · 1 al 30/11/2026</span></div>
+</footer>
+
+</body>
+</html>

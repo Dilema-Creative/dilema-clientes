@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>DOS Argentina · Noviembre 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Sistema editorial de Dilema Creative: un solo tema claro, secciones que alternan papel / crema / navy */
+:root{
+  --ink:#0E2A47; --ink-soft:#1B3A5C; --sage:#4FA27E; --sage-deep:#2F7D5E;
+  --cream:#F4EFE6; --paper:#FAF6EE; --paper-2:#EFE8D9;
+  --black:#14161A; --ash:#6B6257; --line:#D9CFBC; --warn:#C97B2B;
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  color-scheme:light;
+}
+body{background:var(--paper);color:var(--black);font-family:var(--body);font-size:15px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--ink)}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--ink);color:var(--cream)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px}
+.brand{font-family:var(--display);font-size:20px;font-weight:500;color:var(--cream)}
+.brand em{color:var(--sage);font-style:italic}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--sage);color:var(--cream);padding:4px 10px;border-radius:3px;white-space:nowrap}
+header{background:var(--paper);background-image:radial-gradient(circle at 92% 0%,rgba(79,162,126,.09),transparent 45%);border-bottom:1px solid var(--line)}
+header .wrap{padding-block:64px 56px;display:grid;gap:28px}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ash);display:flex;align-items:center;gap:12px}
+.kicker::after{content:"";width:80px;height:1px;background:var(--line)}
+h1{font-family:var(--display);font-weight:500;font-size:clamp(44px,7vw,96px);line-height:.92;letter-spacing:-.035em;color:var(--ink);margin:0;text-wrap:balance}
+h1 em{font-style:italic;color:var(--sage)}
+.lead{font-family:var(--display);font-style:italic;font-size:clamp(18px,2.2vw,22px);color:var(--ash);max-width:62ch;margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.stat{background:var(--paper);padding:18px 18px 16px;display:grid;gap:4px;min-width:0}
+.k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ash)}
+.v{font-family:var(--display);font-weight:600;font-size:clamp(24px,3vw,32px);letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+.s{font-size:12.5px;color:var(--ash)}
+section{border-bottom:1px solid var(--line)}
+section .wrap{padding-block:64px;display:grid;gap:28px}
+section.cream{background:var(--cream)}
+section.dark{background:var(--ink);color:var(--cream)}
+.head{display:grid;gap:8px}
+.num{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ash)}
+.dark .num{color:#9FB3C8}
+h2{font-family:var(--display);font-weight:500;font-size:clamp(28px,3.6vw,46px);line-height:1.02;letter-spacing:-.025em;color:var(--ink);margin:0;text-wrap:balance}
+.dark h2{color:var(--cream)}
+h2 em{font-style:italic;color:var(--sage)}
+p{margin:0;max-width:68ch}
+.callout{border-left:4px solid var(--sage);background:var(--paper);padding:18px 22px;display:grid;gap:6px;border-radius:0 6px 6px 0}
+.cream .callout{background:var(--paper)}
+.callout .k{color:var(--sage-deep)}
+.callout p{font-size:15.5px}
+.chart{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:18px;overflow-x:auto}
+.chart svg{display:block;width:100%;min-width:560px;height:auto}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ash)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.sw{width:12px;height:12px;border-radius:2px;display:inline-block}
+.table-wrap{border:1px solid var(--line);border-radius:6px;overflow-x:auto;background:var(--paper)}
+table{width:100%;border-collapse:collapse;min-width:620px;font-variant-numeric:tabular-nums}
+th{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ash);background:var(--paper-2);text-align:left;padding:12px 14px;font-weight:500}
+td{padding:14px;border-top:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right}
+td b{color:var(--ink)}
+.pill{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:20px;white-space:nowrap}
+.p-good{background:#DDEFE5;color:var(--sage-deep)}
+.p-mid{background:#F3E4CF;color:#8A5418}
+.p-new{background:#DCE4EE;color:var(--ink-soft)}
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.term{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:16px;display:grid;gap:10px;align-content:start;min-width:0}
+.term h3{margin:0;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--sage-deep);font-weight:500}
+.term ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.term li{display:flex;justify-content:space-between;gap:12px;font-size:14px}
+.term li span:last-child{font-family:var(--mono);font-size:12px;color:var(--ash);white-space:nowrap}
+.done{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;background:rgba(244,239,230,.18);border:1px solid rgba(244,239,230,.18);border-radius:6px;overflow:hidden}
+.done div{background:var(--ink);padding:20px;display:grid;gap:6px;align-content:start;min-width:0}
+.done h3{margin:0;font-family:var(--display);font-weight:500;font-size:19px;color:var(--cream)}
+.done p{color:#C9D3DE;font-size:14px}
+.next{display:grid;gap:12px;counter-reset:n;padding:0;margin:0;list-style:none}
+.next li{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+.next li::before{counter-increment:n;content:counter(n,decimal-leading-zero);font-family:var(--mono);font-size:12px;color:var(--sage-deep);padding-top:3px}
+.next li.urgent{border-color:var(--warn)}
+.next li.urgent::before{color:var(--warn)}
+.next b{color:var(--ink)}
+.ask{border:1px solid #E6C9A3;border-left:4px solid var(--warn);background:#FBF3E8;padding:18px 22px;border-radius:0 6px 6px 0;display:grid;gap:10px}
+.ask .k{color:#8A5418}
+.ask ul{margin:0;padding-left:18px;display:grid;gap:8px}
+.ask li{max-width:74ch}
+.ask b{color:var(--ink)}
+footer .wrap{padding-block:32px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ash)}
+@media (max-width:720px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  header .wrap{padding-block:44px 40px}
+  section .wrap{padding-block:48px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+
+<style>*{box-sizing:border-box}body{margin:0}</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <span class="brand">Dilema <em>creative</em></span>
+    <span class="tag">DOS Argentina · Noviembre 2026</span>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <div class="kicker">Reporte mensual · Google Ads · 1 al 30 de noviembre</div>
+    <h1>Servicios en ajuste,<br><em>marca con el doble de contactos</em></h1>
+    <p class="lead">Contamos como contacto a quien llegó desde un anuncio e hizo clic en el mail del sitio o mandó el formulario: en noviembre fueron 13, contra 11 en octubre. Las búsquedas de servicios de RRHH sin el nombre de DOS son pocas y se pagan caras: la campaña de servicios invirtió $91.841 (octubre: $44.879) y trajo 3 contactos (octubre: 6). Durante el mes la ajustamos en dos tandas, el 5 y el 16/11, y la campaña de marca duplicó sus contactos con menos inversión. En diciembre la inversión de servicios se concentra en las líneas que traen contactos.</p>
+    <div class="stats">
+      <div class="stat"><span class="k">Inversión</span><span class="v">$97.027</span><span class="s">octubre: $68.250</span></div>
+      <div class="stat"><span class="k">Contactos</span><span class="v">13</span><span class="s">12 mail · 1 formulario · octubre: 11</span></div>
+      <div class="stat"><span class="k">Contactos de servicios</span><span class="v">3</span><span class="s">con $91.841 · octubre: 6 con $44.879</span></div>
+      <div class="stat"><span class="k">Contactos de marca</span><span class="v">10</span><span class="s">con $5.186 · octubre: 5 con $23.371</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="cream">
+  <div class="wrap">
+    <div class="head"><span class="num">01 / Cómo venimos</span><h2>Marca y servicios, <em>mes contra mes</em></h2></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Campaña</th><th class="n">Inversión oct</th><th class="n">Inversión nov</th><th class="n">Clics oct</th><th class="n">Clics nov</th><th class="n">Contactos oct</th><th class="n">Contactos nov</th></tr></thead>
+        <tbody>
+          <tr><td><b>Servicios (búsquedas de RRHH)</b></td><td class="n">$44.879</td><td class="n">$91.841</td><td class="n">42</td><td class="n">104</td><td class="n">6</td><td class="n"><b>3</b></td></tr>
+          <tr><td><b>Marca (búsquedas de DOS Argentina)</b></td><td class="n">$23.371</td><td class="n">$5.186</td><td class="n">91</td><td class="n">126</td><td class="n">5</td><td class="n"><b>10</b></td></tr>
+          <tr><td><b>Total</b></td><td class="n"><b>$68.250</b></td><td class="n"><b>$97.027</b></td><td class="n"><b>133</b></td><td class="n"><b>230</b></td><td class="n"><b>11</b></td><td class="n"><b>13</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="color:var(--ash);font-size:13.5px">En octubre la pauta corrió con su presupuesto completo desde el 19. Los anuncios salen de lunes a viernes, de 8 a 20.</p>
+    <div class="callout">
+      <span class="k">Lectura del mes</span>
+      <p>Las búsquedas de servicios de RRHH sin el nombre de la empresa son pocas, se reparten en muchas formas de buscar lo mismo y se pagan caras. La campaña de servicios invirtió $91.841 y trajo 3 contactos (octubre: $44.879 y 6). La ajustamos en dos tandas: el 5/11 separamos la marca y sacamos otras consultoras, y el 16/11 pasamos búsqueda y selección a concordancia exacta y le pusimos tope por clic. Desde el 16/11, sin contar administración de personal, el resto de los servicios trajo 2 contactos con $21.992. La campaña de marca trajo <b>10 contactos con $5.186</b> (octubre: 5 con $23.371): desde el 5/11 las búsquedas con el nombre de DOS las atiende solo esa campaña, que es la más barata.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head"><span class="num">02 / Por línea de servicio</span><h2>Dónde está <em>la inversión</em></h2></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Línea</th><th class="n">Inversión</th><th class="n">Clics</th><th class="n">Contactos</th><th class="n">Costo por contacto</th><th>Lectura</th></tr></thead>
+        <tbody>
+          <tr><td><b>Marca</b></td><td class="n">$5.186</td><td class="n">126</td><td class="n">10</td><td class="n">$519</td><td><span class="pill p-good">La que más trae</span> Personas que buscan DOS por nombre.</td></tr>
+          <tr><td><b>Administración de personal</b></td><td class="n">$29.075</td><td class="n">39</td><td class="n">1</td><td class="n">$29.075</td><td><span class="pill p-mid">En revisión</span> La de más inversión, 1 contacto.</td></tr>
+          <tr><td><b>Marketing promocional</b></td><td class="n">$26.912</td><td class="n">28</td><td class="n">2</td><td class="n">$13.456</td><td><span class="pill p-good">Trae contactos</span> Promotoras para empresas y eventos.</td></tr>
+          <tr><td><b>Búsqueda y selección</b></td><td class="n">$24.429</td><td class="n">21</td><td class="n">0</td><td class="n">-</td><td><span class="pill p-new">Ajustada el 16/11</span> Palabras exactas desde esa fecha.</td></tr>
+          <tr><td><b>Servicios eventuales</b></td><td class="n">$8.155</td><td class="n">11</td><td class="n">0</td><td class="n">-</td><td><span class="pill p-mid">Sin contactos</span> Poco volumen de búsqueda.</td></tr>
+          <tr><td><b>Outsourcing y tercerización</b></td><td class="n">$3.270</td><td class="n">5</td><td class="n">0</td><td class="n">-</td><td><span class="pill p-mid">Sin contactos</span> Poco volumen de búsqueda.</td></tr>
+          <tr><td><b>Total</b></td><td class="n"><b>$97.027</b></td><td class="n"><b>230</b></td><td class="n"><b>13</b></td><td class="n"><b>$7.464</b></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="color:var(--ash);font-size:13.5px">Contactos = clics en el mail del sitio (12) y formularios enviados (1). Cuáles fueron empresas pidiendo un servicio lo confirma el equipo de DOS.</p>
+  </div>
+</section>
+
+<section class="cream">
+  <div class="wrap">
+    <div class="head"><span class="num">03 / Qué se busca</span><h2>Búsquedas <em>del mes</em></h2></div>
+    <div class="terms">
+      <div class="term"><h3>Terminaron en contacto</h3><ul>
+        <li><span>dos argentina</span><span>6</span></li><li><span>dos servicios eventuales</span><span>3</span></li><li><span>consultoras rrhh rosario</span><span>1</span></li>
+      </ul></div>
+      <div class="term"><h3>Servicios con más clics</h3><ul>
+        <li><span>promotoras para eventos</span><span>6</span></li><li><span>seleccion de personal</span><span>3</span></li><li><span>consultora de recursos humanos buenos aires</span><span>2</span></li><li><span>agencias de promotoras</span><span>2</span></li><li><span>liquidacion de sueldos</span><span>1</span></li>
+      </ul></div>
+    </div>
+    <div class="callout">
+      <span class="k">Lo que nos dice</span>
+      <p>Quien ya conoce a DOS la busca por nombre y escribe. Las búsquedas de servicios aparecen de a una o dos por mes cada una: el volumen está repartido en muchas formas de buscar lo mismo, y por eso cada contacto genérico cuesta más.</p>
+    </div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap">
+    <div class="head"><span class="num">04 / Qué hicimos en noviembre</span><h2>Menos clics <em>que no suman</em></h2></div>
+    <div class="done" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))">
+      <div><h3>Marca separada</h3><p>"dos argentina", "dosargentina", "dos rrhh", "dos consultora" y "dos servicios eventuales" quedaron excluidas de la campaña de servicios, para que esas búsquedas las atienda la de marca, que es más barata.</p></div>
+      <div><h3>Otras consultoras, afuera</h3><p>Excluimos nueve nombres de otras consultoras y agencias que aparecían en las búsquedas, para no pagar clics de quien busca a la competencia.</p></div>
+      <div><h3>Búsqueda y selección más precisa</h3><p>Cambiamos tres palabras amplias por su concordancia exacta (el anuncio sale solo cuando la búsqueda es esa frase o una casi igual): "búsqueda y selección de personal para empresas", "servicio de selección de personal" y "reclutamiento de personal para empresas".</p></div>
+      <div><h3>Tope por clic</h3><p>Desde el 16/11 la campaña de servicios paga como máximo $900 cada vez que alguien toca un anuncio, para que el presupuesto rinda más visitas.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head"><span class="num">05 / Próximos pasos</span><h2>Lo que viene en <em>diciembre</em></h2></div>
+    <div class="ask">
+      <span class="k">Lo que necesitamos de ustedes</span>
+      <ul>
+        <li><b>Qué contactos fueron empresas.</b> De los 13 contactos del mes, cuáles fueron empresas pidiendo un servicio y cuáles otro tipo de consulta. Con eso dejamos de invertir en las búsquedas que no traen clientes.</li>
+      </ul>
+    </div>
+    <ol class="next">
+      <li><div><b>Administración de personal.</b> Desde el 16/11 se llevó $25.196 sin contactos. Si al 8/12 sigue sin contactos, la pausamos y esa inversión pasa a marca y marketing promocional, sin subir el total.</div></li>
+      <li><div><b>Búsqueda y selección.</b> Medimos las palabras exactas que corren desde el 16/11 antes de sumarle presupuesto.</div></li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span>Dilema Creative · Reporte para DOS Argentina</span><span>Datos de Google Ads · 1 al 30/11/2026</span></div>
+</footer>
+
+</body>
+</html>
