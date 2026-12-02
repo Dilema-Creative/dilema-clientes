@@ -243,6 +243,81 @@
   @media (max-width:900px) { .learn-grid { grid-template-columns:1fr; } .msg { grid-template-columns:1fr; } .msg-arrow { transform:rotate(90deg); justify-self:center; } }
   @media (max-width:760px) { .price-grid.two { grid-template-columns:1fr; } }
   @media print { .learn, .msg-col { break-inside:avoid; } }
+
+  /* ===== v2 · más moderna ===== */
+  body { background:#F7F8FA; }
+  nav { top:14px; left:20px; right:20px; height:56px; border-radius:16px; background:rgba(20,20,20,.8); backdrop-filter:blur(16px) saturate(140%); border:1px solid rgba(255,255,255,.08); padding:0 26px; }
+  .nav-links a:hover { color:var(--acc-light); }
+  .hero { padding:170px 60px 110px; }
+  .hero .grid-bg { position:absolute; inset:0; pointer-events:none;
+    background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+    background-size:64px 64px; -webkit-mask-image:radial-gradient(ellipse 80% 70% at 70% 20%,#000 30%,transparent 75%); mask-image:radial-gradient(ellipse 80% 70% at 70% 20%,#000 30%,transparent 75%); }
+  .hero h1 { font-size:clamp(36px,6.2vw,74px); letter-spacing:-.045em; line-height:1.02; max-width:1000px; }
+  .hero-meta { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; border-top:none; padding-top:0; }
+  .hero-meta > div { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); border-radius:16px; padding:18px 20px; }
+  .hm-value { font-size:17px; }
+  .hero-meta > div.hl { background:rgba(68,163,155,.16); border-color:rgba(127,208,198,.45); }
+  .hero-meta > div.hl .hm-label { color:var(--acc-light); }
+  section { padding:112px 60px; border-bottom:none; }
+  section.alt { background:#EEF1F5; }
+  .wrap { max-width:1120px; }
+  .kicker { display:inline-flex; align-items:center; gap:10px; background:var(--white); border:1px solid var(--line); border-radius:999px; padding:6px 14px; font-size:10px; }
+  .kicker::before { content:''; width:6px; height:6px; border-radius:50%; background:var(--acc); }
+  .dark .kicker { background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.14); }
+  .section-title { font-size:clamp(30px,4.8vw,56px); letter-spacing:-.035em; line-height:1.06; }
+  .diag-col, .svc, .learn, .msg-col { border-radius:22px; }
+  .callout { border-radius:20px; border-left:1px solid var(--line); position:relative; padding-left:38px; }
+  .callout::before { content:''; position:absolute; left:18px; top:24px; bottom:24px; width:3px; border-radius:3px; background:var(--acc); }
+  .tbl-wrap { border-radius:20px; }
+  .svc::before { display:none; }
+  .svc.new { border-color:var(--acc-line); }
+  .svc h3 { font-size:21px; }
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:-8px 0 26px; }
+  .stat { background:var(--acc-ink); border-radius:22px; padding:26px 24px; color:#fff; }
+  .stat .v { font-family:'Poppins',sans-serif; font-weight:700; font-size:clamp(34px,4vw,48px); letter-spacing:-.04em; line-height:1; }
+  .stat .v span { color:var(--acc-light); }
+  .stat .k { font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.55); margin-top:10px; }
+  .learn-grid { grid-template-columns:repeat(4,1fr); }
+  .learn.wide { grid-column:span 2; background:var(--acc-ink); border-color:var(--acc-ink); }
+  .learn.wide h4 { color:#fff; font-size:20px; }
+  .learn.wide p { color:rgba(255,255,255,.7); }
+  .learn .n { display:inline-block; background:var(--acc-soft); border-radius:999px; padding:3px 10px; }
+  .learn.wide .n { background:rgba(127,208,198,.14); color:var(--acc-light); }
+  .price-card { border-radius:24px; padding:34px 26px 28px; }
+  .note, .pay { border-radius:18px; }
+  /* cronograma */
+  .gantt { background:var(--white); border:1px solid var(--line); border-radius:22px; padding:28px 28px 20px; margin-bottom:22px; overflow-x:auto; }
+  .g-grid { display:grid; grid-template-columns:190px repeat(4,1fr); min-width:720px; row-gap:10px; }
+  .g-h { font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--ash); padding:0 0 12px 12px; border-left:1px dashed var(--line); }
+  .g-h:first-child { border-left:none; padding-left:0; }
+  .g-l { font-family:'Poppins',sans-serif; font-weight:600; font-size:14.5px; color:var(--navy); display:flex; align-items:center; padding-right:12px; }
+  .g-row { grid-column:2 / 6; display:grid; grid-template-columns:repeat(8,1fr); background-image:linear-gradient(90deg,var(--line) 1px,transparent 1px); background-size:25% 100%; background-repeat:repeat-x; padding:2px 0; }
+  .g-bar { height:40px; border-radius:12px; background:var(--acc-soft); border:1px solid var(--acc-line); color:var(--acc-deep); font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.06em; text-transform:uppercase; display:flex; align-items:center; padding:0 12px; margin:0 3px; white-space:nowrap; overflow:hidden; }
+  .g-bar.solid { background:var(--acc-ink); border-color:var(--acc-ink); color:#fff; }
+  .g-bar.flex { background:repeating-linear-gradient(135deg,var(--acc-soft) 0 8px,#fff 8px 16px); border-style:dashed; }
+  .g-foot { display:flex; gap:22px; flex-wrap:wrap; margin-top:18px; padding-top:16px; border-top:1px solid var(--line); font-size:12.5px; color:var(--ash); }
+  .g-foot i { display:inline-block; width:14px; height:10px; border-radius:3px; margin-right:7px; vertical-align:-1px; }
+  .miles { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; margin-bottom:8px; }
+  .mile { background:var(--white); border:1px solid var(--line); border-radius:18px; padding:18px; }
+  .mile .d { font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--acc-deep); margin-bottom:8px; }
+  .mile .t { font-family:'Poppins',sans-serif; font-weight:600; font-size:14.5px; color:var(--navy); line-height:1.3; }
+  .mile.last { background:var(--acc-ink); border-color:var(--acc-ink); }
+  .mile.last .d { color:var(--acc-light); } .mile.last .t { color:#fff; }
+  .date-box { display:grid; grid-template-columns:auto 1fr; gap:26px; align-items:center; background:var(--acc-ink); color:#fff; border-radius:22px; padding:26px 30px; margin-top:22px; }
+  .date-box .big { font-family:'Poppins',sans-serif; font-weight:700; font-size:clamp(26px,3.4vw,40px); letter-spacing:-.035em; line-height:1; white-space:nowrap; }
+  .date-box .big span { color:var(--acc-light); }
+  .date-box p { font-size:14.5px; color:rgba(255,255,255,.72); }
+  .date-box p strong { color:#fff; }
+  @media (max-width:900px) {
+    nav { left:10px; right:10px; top:10px; }
+    .hero { padding-top:130px; }
+    .hero-meta, .stats { grid-template-columns:repeat(2,1fr); }
+    .learn-grid { grid-template-columns:1fr; } .learn.wide { grid-column:span 1; }
+    .miles { grid-template-columns:1fr 1fr; }
+    .date-box { grid-template-columns:1fr; }
+    section { padding:72px 24px; }
+  }
+  @media print { nav { position:static; } .gantt, .mile, .stat, .date-box { break-inside:avoid; } }
 </style>
 
 <body>
@@ -254,11 +329,12 @@
     <div class="nav-sub">Intro Arquitectura · Sitio + SEO/GEO</div>
   </div>
   <div class="nav-links">
-    <a href="#hoy">Hoy</a><a href="#mercado">Competencia</a><a href="#sitio">Sitio nuevo</a><a href="#seo">SEO/GEO</a><a href="#proceso">Proceso</a><a href="#inversion">Inversión</a>
+    <a href="#hoy">Hoy</a><a href="#mercado">Competencia</a><a href="#sitio">Sitio nuevo</a><a href="#seo">SEO/GEO</a><a href="#proceso">Plazos</a><a href="#inversion">Inversión</a>
   </div>
 </nav>
 
 <header class="hero">
+  <div class="grid-bg"></div>
   <div class="wrap">
     <div class="hero-mark">
       <span class="hero-mark-brand">Dilema <em>Creative</em></span>
@@ -268,7 +344,7 @@
     <div class="brand-tag"><span class="dot"></span>Rediseño web + SEO/GEO mensual · introarquitectura.com.ar</div>
     <h1>Intro ya construyó oficinas para Microsoft, Endava y Campari. <em>Falta que el sitio lo cuente.</em></h1>
     <p class="hero-sub">Proponemos un sitio nuevo, más moderno, que explique en segundos qué hace Intro, para quién y con qué resultados. Y un trabajo mensual de SEO y GEO para que aparezca cuando una empresa busca quién le diseñe y construya la oficina, en Google y en las respuestas de ChatGPT, Gemini y los resúmenes con IA de Google.</p>
-    <div class="hero-meta"><div><div class="hm-label">Proyecto</div><div class="hm-value">Sitio nuevo + SEO/GEO</div></div><div><div class="hm-label">Sitio</div><div class="hm-value">USD 850 · pago único</div></div><div><div class="hm-label">SEO/GEO</div><div class="hm-value">USD 300 / mes</div></div><div><div class="hm-label">Fecha</div><div class="hm-value">02 / 12 / 2026</div></div></div>
+    <div class="hero-meta"><div><div class="hm-label">Proyecto</div><div class="hm-value">Sitio nuevo + SEO/GEO</div></div><div class="hl"><div class="hm-label">Sitio online en</div><div class="hm-value">3 a 4 semanas</div></div><div><div class="hm-label">Sitio</div><div class="hm-value">USD 850 · pago único</div></div><div><div class="hm-label">SEO/GEO</div><div class="hm-value">USD 300 / mes</div></div></div>
   </div>
 </header>
 
@@ -277,6 +353,12 @@
     <div class="kicker">01 · Dónde estamos</div>
     <h2 class="section-title">Las obras son de primer nivel.<br>El sitio <em>no les hace justicia</em>.</h2>
     <p class="lead">Recorrimos introarquitectura.com.ar página por página. Intro tiene lo más difícil de conseguir: clientes grandes, 15 años de trayectoria y un portfolio fotografiado. Lo que falla es cómo se cuenta y cómo lo leen Google y las IA.</p>
+    <div class="stats">
+      <div class="stat"><div class="v"><span>+</span>15</div><div class="k">años de trayectoria</div></div>
+      <div class="stat"><div class="v"><span>+</span>350</div><div class="k">oficinas</div></div>
+      <div class="stat"><div class="v"><span>+</span>8.000</div><div class="k">personas trabajando</div></div>
+      <div class="stat"><div class="v">27</div><div class="k">proyectos en el sitio</div></div>
+    </div>
     <div class="diag">
       <div class="diag-col ok"><h3>Lo que ya está</h3><ul>
         <li><strong>Clientes que pocos competidores pueden mostrar</strong>: Microsoft, Endava, Campari, UdeSA, Andreani, Kimberly Clark, NBCU, Raghsa, Medallia, entre otros.</li>
@@ -319,12 +401,12 @@
     <div style="height:44px"></div>
     <h3 class="sub-h">Qué tomamos de Gamatec <span>la forma de comunicar, no la estética</span></h3>
     <div class="learn-grid">
-      <div class="learn"><div class="n">01</div><h4>Le habla a cada cliente por su nombre</h4><p>Tiene una página para pymes, otra para grandes empresas y otra para arquitectos, cada una con su problema, su proceso y sus preguntas frecuentes. Quien entra se reconoce enseguida.</p></div>
+      <div class="learn wide"><div class="n">01</div><h4>Le habla a cada cliente por su nombre</h4><p>Tiene una página para pymes, otra para grandes empresas y otra para arquitectos, cada una con su problema, su proceso y sus preguntas frecuentes. Quien entra se reconoce enseguida.</p></div>
       <div class="learn"><div class="n">02</div><h4>Promete cosas que se pueden medir</h4><p>«Presupuesto en 24 hs», «presupuesto cerrado», plazos de obra por tipo de proyecto. Es más creíble que hablar de calidad o profesionalismo.</p></div>
       <div class="learn"><div class="n">03</div><h4>Cada servicio sigue la misma estructura</h4><p>Un titular con el beneficio, el contacto arriba, el proceso en 3 a 5 pasos y las preguntas que frenan la venta: cuánto tarda, qué pasa si surge un imprevisto, si se puede contratar solo una parte.</p></div>
       <div class="learn"><div class="n">04</div><h4>Los proyectos se cuentan como casos</h4><p>«El desafío» y «La propuesta», con m², ubicación y el testimonio del cliente. El portfolio deja de ser una galería y pasa a ser una prueba.</p></div>
       <div class="learn"><div class="n">05</div><h4>El contenido responde preguntas reales</h4><p>Guías como «Cómo calcular los metros cuadrados para tu oficina» atraen búsquedas de empresas que están por mudarse y llevan a los servicios.</p></div>
-      <div class="learn"><div class="n">06</div><h4>Ofrece algo concreto para dar el primer paso</h4><p>En lugar de «Contactanos», regala el plano de distribución en una llamada de 30 minutos. Bajar el primer paso multiplica las consultas.</p></div>
+      <div class="learn wide"><div class="n">06</div><h4>Ofrece algo concreto para dar el primer paso</h4><p>En lugar de «Contactanos», regala el plano de distribución en una llamada de 30 minutos. Bajar el primer paso multiplica las consultas.</p></div>
     </div>
 
     <div class="callout">
@@ -391,16 +473,37 @@
 
 <section id="proceso">
   <div class="wrap">
-    <div class="kicker">05 · Cómo trabajamos el sitio</div>
-    <h2 class="section-title">Primero se valida el diseño,<br>después <em>se construye</em>.</h2>
-    <p class="lead">No se programa nada hasta que Intro apruebe el diseño. Así los cambios se hacen cuando todavía son fáciles.</p>
-    <div class="step"><div class="step-label">Paso 1</div><div><h3>Mensaje y estructura</h3><p>Una reunión para definir el mensaje, los tipos de cliente y qué casos se destacan. Con eso armamos el mapa del sitio y las palabras clave de cada sección.</p><div class="tags"><span class="tag">Mensaje</span><span class="tag">Mapa del sitio</span><span class="tag">Palabras clave</span></div></div></div>
-    <div class="step"><div class="step-label">Paso 2</div><div><h3>Diseño</h3><p>Diseñamos el inicio y las páginas tipo (servicio, caso y contacto) para celular y computadora. Intro lo revisa y lo aprueba antes de avanzar.</p><div class="tags"><span class="tag">Identidad de Intro</span><span class="tag">Mobile · Desktop</span><span class="tag">Aprobación</span></div></div></div>
-    <div class="step"><div class="step-label">Paso 3</div><div><h3>Desarrollo y textos</h3><p>Construimos el sitio, escribimos los textos de cada sección y cargamos los proyectos con la información que nos pasen. Intro puede sumar proyectos y novedades sin depender de nosotros.</p><div class="tags"><span class="tag">Textos con SEO</span><span class="tag">Carga de proyectos</span><span class="tag">Autogestionable</span></div></div></div>
-    <div class="step"><div class="step-label">Paso 4</div><div><h3>Lanzamiento sin perder lo que ya hay</h3><p>Publicamos en el dominio actual, redirigimos las direcciones viejas para no perder visitas ni posiciones, y dejamos funcionando el WhatsApp, el formulario y la medición de consultas.</p><div class="tags"><span class="tag">introarquitectura.com.ar</span><span class="tag">Redirecciones</span><span class="tag">Medición</span></div></div></div>
+    <div class="kicker">05 · Plazos y proceso</div>
+    <h2 class="section-title">El sitio nuevo online<br>en <em>3 a 4 semanas</em>.</h2>
+    <p class="lead">Primero se valida el diseño y después se construye: no se programa nada hasta que Intro lo apruebe. Así los cambios se hacen cuando todavía son fáciles y el plazo no se estira.</p>
+    <div class="gantt"><div class="g-grid">
+      <div class="g-h"></div><div class="g-h">Semana 1</div><div class="g-h">Semana 2</div><div class="g-h">Semana 3</div><div class="g-h">Semana 4</div>
+      <div class="g-l">Mensaje y estructura</div><div class="g-row"><div class="g-bar" style="grid-column:1/2">Reunión</div></div>
+      <div class="g-l">Diseño</div><div class="g-row"><div class="g-bar" style="grid-column:2/4">Inicio y páginas tipo</div></div>
+      <div class="g-l">Desarrollo y textos</div><div class="g-row"><div class="g-bar solid" style="grid-column:4/7">Construcción · textos · proyectos</div></div>
+      <div class="g-l">Revisión y lanzamiento</div><div class="g-row"><div class="g-bar flex" style="grid-column:6/9">Ajustes · redirecciones · online</div></div>
+    </div>
+    <div class="g-foot"><span><i style="background:var(--acc-soft);border:1px solid var(--acc-line)"></i>Definición y diseño</span><span><i style="background:var(--acc-ink)"></i>Construcción</span><span><i style="background:repeating-linear-gradient(135deg,var(--acc-soft) 0 3px,#fff 3px 6px);border:1px dashed var(--acc-line)"></i>Lanzamiento entre la semana 3 y la 4, según las revisiones</span></div>
+    </div>
+    <div class="miles">
+      <div class="mile"><div class="d">Día 2</div><div class="t">Reunión de mensaje y estructura</div></div>
+      <div class="mile"><div class="d">Fin de semana 1</div><div class="t">Diseño del inicio para revisar</div></div>
+      <div class="mile"><div class="d">Mitad de semana 2</div><div class="t">Diseño aprobado, arranca el desarrollo</div></div>
+      <div class="mile"><div class="d">Fin de semana 3</div><div class="t">Sitio de prueba para revisar</div></div>
+      <div class="mile last"><div class="d">Semana 3 a 4</div><div class="t">Sitio online en introarquitectura.com.ar</div></div>
+    </div>
+    <div style="height:40px"></div>
+    <div class="step"><div class="step-label">Semana 1</div><div><h3>Mensaje y estructura</h3><p>Una reunión para definir el mensaje, los tipos de cliente y qué casos se destacan. Con eso armamos el mapa del sitio y las palabras clave de cada sección.</p><div class="tags"><span class="tag">Mensaje</span><span class="tag">Mapa del sitio</span><span class="tag">Palabras clave</span></div></div></div>
+    <div class="step"><div class="step-label">Semanas 1 y 2</div><div><h3>Diseño</h3><p>Diseñamos el inicio y las páginas tipo (servicio, caso y contacto) para celular y computadora. Intro lo revisa y lo aprueba antes de avanzar.</p><div class="tags"><span class="tag">Identidad de Intro</span><span class="tag">Mobile · Desktop</span><span class="tag">Aprobación</span></div></div></div>
+    <div class="step"><div class="step-label">Semanas 2 y 3</div><div><h3>Desarrollo y textos</h3><p>Construimos el sitio, escribimos los textos de cada sección y cargamos los proyectos con la información que nos pasen. Intro puede sumar proyectos y novedades sin depender de nosotros.</p><div class="tags"><span class="tag">Textos con SEO</span><span class="tag">Carga de proyectos</span><span class="tag">Autogestionable</span></div></div></div>
+    <div class="step"><div class="step-label">Semanas 3 y 4</div><div><h3>Lanzamiento sin perder lo que ya hay</h3><p>Publicamos en el dominio actual, redirigimos las direcciones viejas para no perder visitas ni posiciones, y dejamos funcionando el WhatsApp, el formulario y la medición de consultas.</p><div class="tags"><span class="tag">introarquitectura.com.ar</span><span class="tag">Redirecciones</span><span class="tag">Medición</span></div></div></div>
     <div class="callout">
-      <h3>Qué necesitamos de Intro.</h3>
-      <p>Las fotos en alta de los proyectos y, por cada caso que quieran destacar, unos pocos datos: qué pidió el cliente, qué resolvieron, m², plazo y, si se puede, una frase del cliente. Con eso escribimos nosotros.</p>
+      <h3>Qué necesitamos de Intro para cumplir el plazo.</h3>
+      <p>En la primera semana, las fotos en alta de los proyectos y, por cada caso que quieran destacar, unos pocos datos: qué pidió el cliente, qué resolvieron, m², plazo y, si se puede, una frase del cliente. Con eso escribimos nosotros. Y las revisiones del diseño y del sitio de prueba devueltas en <strong>hasta 2 días hábiles</strong>.</p>
+    </div>
+    <div class="date-box">
+      <div class="big">28/12 <span>→</span> 4/1</div>
+      <p><strong>Lanzamiento estimado si arrancamos el lunes 7 de diciembre.</strong> El rango contempla los feriados de fin de año. Si la propuesta se aprueba más adelante, el plazo de 3 a 4 semanas corre desde el inicio.</p>
     </div>
   </div>
 </section>
@@ -417,7 +520,7 @@
         <h4>Sitio nuevo</h4>
         <ul><li>Mensaje y mapa del sitio</li><li>Diseño para celular y computadora</li><li>Páginas por servicio, por tipo de cliente y por caso</li><li>Textos con base de SEO</li><li>Sección del Índice INTRO</li><li>WhatsApp, formulario corto y medición</li><li>Redirecciones de las direcciones viejas</li></ul>
         <div class="price-num">USD 850</div>
-        <div class="price-save">50% al aprobar · 50% al lanzar</div>
+        <div class="price-save">50% al aprobar · 50% al lanzar<br>Online en 3 a 4 semanas</div>
       </div>
       <div class="price-card featured"><div class="price-badge">Recomendado junto al sitio</div>
         <div class="price-type">Abono mensual</div>
@@ -436,7 +539,7 @@
 
 <div class="closing">
   <h2>Intro tiene las obras, los clientes y los números.<br>Falta que <em>los encuentre quien los está buscando</em>.</h2>
-  <p>Con la propuesta aprobada, coordinamos la reunión de mensaje y estructura.</p>
+  <p>Con la propuesta aprobada, coordinamos la reunión de mensaje y estructura. En 3 a 4 semanas, el sitio nuevo está online.</p>
 </div>
 
 <footer>
