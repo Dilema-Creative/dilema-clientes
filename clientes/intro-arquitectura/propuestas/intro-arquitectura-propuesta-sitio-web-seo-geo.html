@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Intro Arquitectura · Propuesta sitio web + SEO/GEO</title>
+<meta name="description" content="Propuesta de Dilema Creative para Intro Arquitectura: rediseño del sitio web y trabajo mensual de SEO y GEO, con análisis de la competencia.">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:#0C1738; --navy-2:#070E22; --blue:#314394; --sky:#6BBBE0; --green-deep:#44A39B;
+    --paper:#F7F9FC; --paper-2:#ECF1F7; --white:#FFFFFF; --text:#16192B; --ash:#5F6880;
+    --line:#D8E1EC; --bad:#C0433A;
+    --acc:#44A39B; --acc-deep:#2C7A73; --acc-light:#7FD0C6; --acc-ink:#141414; --acc-soft:#EAF5F3; --acc-line:#CBE6E2; --acc-glow:rgba(68,163,155,.22);
+    --intro-black:#1A1A1A; --intro-grey:#F5F5F5;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'Montserrat',sans-serif; background:var(--paper); color:var(--text); line-height:1.65; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+
+  nav { position:fixed; top:0; left:0; right:0; z-index:100; background:rgba(12,23,56,.97); backdrop-filter:blur(12px);
+    padding:0 48px; height:60px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid rgba(107,187,224,.22); }
+  .nav-left { display:flex; align-items:center; gap:14px; }
+  .nav-brand { font-family:'Poppins',sans-serif; font-weight:700; font-size:15px; color:#fff; letter-spacing:-.01em; white-space:nowrap; }
+  .nav-brand em { font-style:normal; color:var(--sky); font-weight:500; }
+  .nav-divider { width:1px; height:18px; background:rgba(255,255,255,.2); }
+  .nav-sub { font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:500; color:rgba(255,255,255,.55); letter-spacing:.14em; text-transform:uppercase; }
+  .nav-links { display:flex; gap:24px; }
+  .nav-links a { font-family:'JetBrains Mono',monospace; font-size:10px; color:rgba(255,255,255,.5); text-decoration:none; font-weight:500; letter-spacing:.12em; text-transform:uppercase; transition:color .2s; }
+  .nav-links a:hover { color:var(--sky); }
+
+  section { padding:96px 60px; border-bottom:1px solid var(--line); }
+  section.alt { background:var(--paper-2); }
+  section.dark { background:var(--navy); color:#fff; border-bottom:none; }
+  .wrap { max-width:1080px; margin:0 auto; }
+  .kicker { font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:500; letter-spacing:.18em; text-transform:uppercase; color:var(--acc-deep); margin-bottom:18px; }
+  .dark .kicker { color:var(--sky); }
+  .section-title { font-family:'Poppins',sans-serif; font-weight:700; font-size:clamp(28px,4.2vw,44px); line-height:1.15; letter-spacing:-.02em; margin-bottom:22px; color:var(--navy); }
+  .section-title em { font-style:normal; color:var(--acc-deep); }
+  .dark .section-title { color:#fff; }
+  .dark .section-title em { color:var(--sky); }
+  .lead { font-size:clamp(15px,2vw,17px); color:var(--ash); max-width:740px; margin-bottom:44px; }
+  .dark .lead { color:rgba(255,255,255,.72); }
+  strong { font-weight:600; }
+
+  /* HERO */
+  .hero { background:var(--acc-ink); padding:150px 60px 96px; position:relative; overflow:hidden; }
+  .hero::before { content:''; position:absolute; top:-160px; right:-100px; width:660px; height:660px;
+    background:radial-gradient(circle, var(--acc-glow) 0%, transparent 70%); pointer-events:none; }
+  .hero::after { content:''; position:absolute; bottom:0; left:0; right:0; height:2px;
+    background:linear-gradient(90deg, var(--acc), var(--sky), transparent); }
+  .hero-mark { display:flex; align-items:center; gap:12px; margin-bottom:30px; position:relative; flex-wrap:wrap; }
+  .hero-mark-brand { font-family:'Poppins',sans-serif; font-weight:700; font-size:15px; color:#fff; }
+  .hero-mark-brand em { font-style:normal; color:var(--sky); font-weight:500; }
+  .hero-mark-line { width:26px; height:1px; background:rgba(255,255,255,.3); }
+  .hero-mark-for { font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:rgba(255,255,255,.6); }
+  .brand-tag { display:inline-flex; align-items:center; gap:10px; margin-bottom:22px; position:relative;
+    font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--acc-light); }
+  .brand-tag .dot { width:8px; height:8px; border-radius:50%; background:var(--acc); }
+  .hero h1 { font-family:'Poppins',sans-serif; font-weight:700; font-size:clamp(32px,5.6vw,58px); line-height:1.08; letter-spacing:-.03em; color:#fff; margin-bottom:28px; position:relative; max-width:940px; }
+  .hero h1 em { font-style:normal; color:var(--acc-light); }
+  .hero-sub { font-size:clamp(15px,2.2vw,18px); color:rgba(255,255,255,.74); max-width:700px; position:relative; margin-bottom:44px; }
+  .hero-meta { display:flex; gap:44px; flex-wrap:wrap; padding-top:32px; border-top:1px solid rgba(255,255,255,.14); position:relative; }
+  .hm-label { font-family:'JetBrains Mono',monospace; font-size:9.5px; letter-spacing:.16em; text-transform:uppercase; color:rgba(255,255,255,.45); margin-bottom:6px; }
+  .hm-value { font-family:'Poppins',sans-serif; font-weight:600; font-size:15px; color:#fff; }
+
+  /* DIAGNOSTICO */
+  .diag { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+  .diag-col { background:var(--white); border:1px solid var(--line); border-radius:14px; padding:30px; }
+  .diag-col h3 { font-family:'JetBrains Mono',monospace; font-size:10.5px; font-weight:500; letter-spacing:.16em; text-transform:uppercase; padding-bottom:14px; margin-bottom:18px; border-bottom:1px solid var(--line); }
+  .diag-col.ok h3 { color:var(--green-deep); }
+  .diag-col.gap h3 { color:var(--bad); }
+  .diag-col ul { list-style:none; display:flex; flex-direction:column; gap:12px; }
+  .diag-col li { font-size:14.5px; color:var(--ash); padding-left:22px; position:relative; }
+  .diag-col li strong { color:var(--text); }
+  .diag-col.ok li::before { content:'✓'; position:absolute; left:0; color:var(--green-deep); font-weight:700; }
+  .diag-col.gap li::before { content:'→'; position:absolute; left:0; color:var(--bad); font-weight:700; }
+
+  /* TABLAS */
+  .tbl-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; border:1px solid var(--line); border-radius:12px; }
+  table { width:100%; border-collapse:collapse; min-width:640px; background:var(--white); }
+  th { font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--acc-deep);
+    text-align:left; padding:15px 18px; background:var(--paper-2); border-bottom:1px solid var(--line); font-weight:500; }
+  td { padding:16px 18px; font-size:14.5px; border-bottom:1px solid var(--line); vertical-align:top; color:var(--ash); }
+  td:first-child { white-space:nowrap; }
+  td strong { font-family:'Poppins',sans-serif; font-weight:600; color:var(--text); }
+  tbody tr:last-child td { border-bottom:none; }
+  tr.peak td { background:var(--acc-soft); }
+  .pill { display:inline-block; font-family:'JetBrains Mono',monospace; font-size:9.5px; letter-spacing:.1em; text-transform:uppercase;
+    padding:3px 9px; border-radius:20px; background:var(--acc); color:#fff; margin-left:6px; vertical-align:2px; }
+
+  /* SERVICIOS */
+  .svc-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:22px; }
+  .svc { background:var(--white); border:1px solid var(--line); border-radius:14px; padding:30px; position:relative; overflow:hidden; }
+  .svc::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:var(--line); }
+  .svc.new::before { background:var(--acc); }
+  .svc-head { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:10px; }
+  .svc h3 { font-family:'Poppins',sans-serif; font-weight:600; font-size:20px; letter-spacing:-.01em; color:var(--navy); }
+  .svc-state { font-family:'JetBrains Mono',monospace; font-size:9.5px; letter-spacing:.12em; text-transform:uppercase; padding:4px 10px; border-radius:20px; white-space:nowrap; }
+  .svc .svc-state { background:var(--paper-2); color:var(--ash); border:1px solid var(--line); }
+  .svc.new .svc-state { background:var(--acc-soft); color:var(--acc-deep); border:1px solid var(--acc-line); }
+  .svc-role { font-size:14.5px; color:var(--ash); margin-bottom:18px; }
+  .svc-label { font-family:'JetBrains Mono',monospace; font-size:9.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--acc-deep); margin-bottom:10px; }
+  .svc ul { list-style:none; display:flex; flex-direction:column; gap:8px; }
+  .svc li { font-size:14px; color:var(--ash); padding-left:18px; position:relative; }
+  .svc li::before { content:''; position:absolute; left:0; top:9px; width:7px; height:7px; border-radius:2px; background:var(--green-deep); }
+  .svc.new li::before { background:var(--acc); }
+  .svc-fee { margin-top:20px; padding-top:14px; border-top:1px dashed var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.08em; color:var(--ash); }
+  .svc-fee b { color:var(--navy); font-weight:500; }
+
+  /* CALLOUT */
+  .callout { background:var(--white); border:1px solid var(--line); border-left:3px solid var(--green-deep); border-radius:0 12px 12px 0; padding:24px 28px; margin-top:26px; }
+  .callout h3 { font-family:'Poppins',sans-serif; font-weight:600; font-size:16px; margin-bottom:6px; color:var(--navy); }
+  .callout p { font-size:14.5px; color:var(--ash); }
+
+  /* PASOS */
+  .step { display:grid; grid-template-columns:140px 1fr; gap:28px; padding:28px 0; border-bottom:1px solid var(--line); }
+  .step:last-child { border-bottom:none; }
+  .step-label { font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--acc-deep); padding-top:5px; }
+  .step h3 { font-family:'Poppins',sans-serif; font-weight:600; font-size:19px; margin-bottom:8px; letter-spacing:-.01em; color:var(--navy); }
+  .step p { font-size:14.5px; color:var(--ash); }
+  .tags { display:flex; flex-wrap:wrap; gap:7px; margin-top:12px; }
+  .tag { font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.06em; color:var(--acc-deep); background:var(--white); border:1px solid var(--line); padding:4px 10px; border-radius:20px; }
+
+  /* INVERSION */
+  .pr-sub { display:flex; align-items:center; gap:12px; margin:0 0 18px; flex-wrap:wrap; }
+  .pr-sub h3 { font-family:'Poppins',sans-serif; font-weight:600; font-size:20px; color:#fff; letter-spacing:-.01em; }
+  .pr-sub span { font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.45); }
+  .fee-row { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.14); border-radius:12px; overflow:hidden; margin-bottom:52px; }
+  .fee { background:var(--navy); padding:20px 22px; }
+  .fee .k { font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.55); margin-bottom:6px; }
+  .fee .v { font-family:'Poppins',sans-serif; font-weight:700; font-size:24px; color:#fff; letter-spacing:-.02em; }
+  .fee .v span { font-size:12px; font-weight:400; color:rgba(255,255,255,.5); }
+  .price-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-bottom:28px; }
+  .price-card { background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.14); border-radius:16px; padding:30px 22px 24px; position:relative; display:flex; flex-direction:column; }
+  .price-card.featured { border-color:var(--acc-light); background:rgba(255,255,255,.08); }
+  .price-card.current { border-style:dashed; }
+  .price-badge { position:absolute; top:-11px; left:20px; font-family:'JetBrains Mono',monospace; font-size:9px; letter-spacing:.14em; text-transform:uppercase;
+    padding:4px 10px; border-radius:20px; font-weight:500; background:var(--acc-light); color:var(--acc-ink); }
+  .price-card.current .price-badge { background:rgba(255,255,255,.85); color:var(--navy); }
+  .price-type { font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--sky); margin-bottom:10px; }
+  .price-card h4 { font-family:'Poppins',sans-serif; font-weight:600; font-size:18px; color:#fff; margin-bottom:14px; letter-spacing:-.01em; line-height:1.3; }
+  .price-card ul { list-style:none; display:flex; flex-direction:column; gap:7px; margin-bottom:22px; }
+  .price-card li { font-size:13.5px; color:rgba(255,255,255,.72); padding-left:20px; position:relative; }
+  .price-card li::before { content:'✓'; position:absolute; left:0; color:var(--acc-light); font-weight:700; }
+  .price-card li.off { color:rgba(255,255,255,.3); text-decoration:line-through; }
+  .price-card li.off::before { content:'–'; color:rgba(255,255,255,.3); }
+  .price-num { font-family:'Poppins',sans-serif; font-weight:700; font-size:34px; color:#fff; letter-spacing:-.03em; line-height:1; margin-top:auto; }
+  .price-num span { font-size:13px; font-weight:400; color:rgba(255,255,255,.6); letter-spacing:0; }
+  .price-save { font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:.04em; color:rgba(255,255,255,.55); margin-top:10px; line-height:1.6; }
+  .price-save s { color:rgba(255,255,255,.4); }
+  .price-save b { color:var(--acc-light); font-weight:500; }
+  .price-delta { margin-top:12px; padding-top:12px; border-top:1px solid rgba(255,255,255,.12); font-size:12.5px; color:rgba(255,255,255,.7); }
+  .note { background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.13); border-radius:12px; padding:22px 26px; font-size:14.5px; color:rgba(255,255,255,.75); margin-bottom:14px; }
+  .note strong { color:#fff; font-family:'Poppins',sans-serif; font-weight:600; }
+  .note.hi { border-left:3px solid var(--acc-light); }
+
+  .who { display:inline-flex; align-items:center; gap:8px; font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--dos-blue); background:var(--white); border:1px solid var(--line); border-radius:20px; padding:4px 11px; margin-bottom:10px; }
+  .who .dot { width:7px; height:7px; border-radius:50%; background:var(--dos-mauve); }
+  .who.labs .dot { background:var(--acc); }
+  .svc-grid.obj { grid-template-columns:repeat(3,1fr); }
+  .pay { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.14); border-radius:12px; overflow:hidden; margin-bottom:14px; }
+
+  /* CIERRE */
+  .closing { background:var(--acc-ink); padding:110px 60px; text-align:center; position:relative; overflow:hidden; }
+  .closing::before { content:''; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:760px; height:420px;
+    background:radial-gradient(ellipse, var(--acc-glow) 0%, transparent 70%); pointer-events:none; }
+  .closing h2 { font-family:'Poppins',sans-serif; font-weight:700; font-size:clamp(26px,4.5vw,44px); line-height:1.15; color:#fff; letter-spacing:-.025em; max-width:880px; margin:0 auto 18px; position:relative; }
+  .closing h2 em { font-style:normal; color:var(--acc-light); }
+  .closing p { font-size:16px; color:rgba(255,255,255,.62); max-width:600px; margin:0 auto; position:relative; }
+
+  footer { background:var(--navy-2); padding:48px 60px; display:flex; justify-content:space-between; align-items:center; gap:24px; flex-wrap:wrap; }
+  .foot-brand { font-family:'Poppins',sans-serif; font-weight:700; font-size:17px; color:#fff; }
+  .foot-brand em { font-style:normal; color:var(--sky); font-weight:500; }
+  .foot-tag { font-size:13px; color:rgba(255,255,255,.5); margin-top:4px; }
+  .foot-contact { font-family:'JetBrains Mono',monospace; font-size:11px; color:rgba(255,255,255,.5); text-align:right; line-height:1.9; }
+  .foot-contact a { color:rgba(255,255,255,.7); text-decoration:none; }
+  .foot-contact a:hover { color:var(--sky); }
+
+  @media (max-width:1024px) {
+    .price-grid { grid-template-columns:repeat(3,1fr); gap:24px 14px; }
+    .fee-row { grid-template-columns:repeat(2,1fr); }
+  }
+  @media (max-width:900px) {
+    nav { padding:0 22px; }
+    .nav-links { display:none; }
+    section, .hero, .closing { padding-left:24px; padding-right:24px; }
+    section { padding-top:64px; padding-bottom:64px; }
+    .hero { padding-top:112px; padding-bottom:68px; }
+    .closing { padding-top:78px; padding-bottom:78px; }
+    .diag, .svc-grid { grid-template-columns:1fr; }
+    .step { grid-template-columns:1fr; gap:8px; }
+    .hero-meta { gap:24px; }
+    footer { flex-direction:column; align-items:flex-start; padding:40px 24px; }
+    .foot-contact { text-align:left; }
+  }
+  @media (max-width:900px) { .svc-grid.obj { grid-template-columns:1fr; } }
+  @media (max-width:760px) { .price-grid { grid-template-columns:1fr; gap:26px; } }
+  @media (max-width:560px) {
+    nav { padding:0 16px; }
+    .nav-sub, .nav-divider { display:none; }
+    .pay { grid-template-columns:1fr; }
+    .diag-col, .svc { padding:24px 20px; }
+    .svc-head { flex-wrap:wrap; }
+  }
+  @media print {
+    @page { size:A4; margin:12mm 0; }
+    * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    nav { position:static; }
+    .nav-links { display:none; }
+    .svc, .price-card, .step, tr, .diag-col, .note, .callout { break-inside:avoid; }
+  }
+
+  /* INTRO: extras */
+  table.comp { min-width:860px; }
+  table.comp td:first-child { white-space:nowrap; }
+  tr.me td { background:var(--intro-grey); }
+  tr.me td strong { color:var(--intro-black); }
+  .lvl { display:inline-block; font-family:'JetBrains Mono',monospace; font-size:9.5px; letter-spacing:.1em; text-transform:uppercase; padding:3px 9px; border-radius:20px; background:var(--paper-2); color:var(--bad); border:1px solid var(--line); white-space:nowrap; }
+  .lvl.hi { background:var(--acc-soft); color:var(--acc-deep); border-color:var(--acc-line); }
+  .lvl-note { display:block; font-size:12px; color:var(--ash); margin-top:6px; }
+  .sub-h { font-family:'Poppins',sans-serif; font-weight:600; font-size:22px; color:var(--navy); margin-bottom:20px; letter-spacing:-.01em; display:flex; gap:14px; align-items:baseline; flex-wrap:wrap; }
+  .sub-h span { font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:var(--acc-deep); }
+  .learn-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .learn { background:var(--white); border:1px solid var(--line); border-radius:14px; padding:26px 24px; }
+  .learn .n { font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--acc-deep); letter-spacing:.12em; margin-bottom:12px; }
+  .learn h4 { font-family:'Poppins',sans-serif; font-weight:600; font-size:16.5px; color:var(--navy); line-height:1.3; margin-bottom:8px; }
+  .learn p { font-size:14px; color:var(--ash); }
+  .msg { display:grid; grid-template-columns:1fr auto 1fr; gap:18px; align-items:stretch; }
+  .msg-col { border-radius:14px; padding:28px; border:1px solid var(--line); }
+  .msg-col.before { background:var(--intro-grey); }
+  .msg-col.after { background:var(--acc-ink); border-color:var(--acc-ink); }
+  .msg-k { font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--ash); margin-bottom:12px; }
+  .after .msg-k { color:var(--acc-light); }
+  .msg-h { font-family:'Poppins',sans-serif; font-weight:600; font-size:20px; line-height:1.3; color:var(--intro-black); margin-bottom:12px; letter-spacing:-.01em; }
+  .after .msg-h { color:#fff; }
+  .msg-s { font-size:14px; color:var(--ash); }
+  .after .msg-s { color:rgba(255,255,255,.7); }
+  .msg-arrow { align-self:center; font-family:'Poppins',sans-serif; font-size:28px; color:var(--acc); }
+  .fine { font-size:13px; color:var(--ash); margin-top:12px; font-style:italic; }
+  .diag-col li em { font-style:normal; color:var(--text); font-weight:600; }
+  .price-grid.two { grid-template-columns:repeat(2,1fr); max-width:820px; }
+  @media (max-width:900px) { .learn-grid { grid-template-columns:1fr; } .msg { grid-template-columns:1fr; } .msg-arrow { transform:rotate(90deg); justify-self:center; } }
+  @media (max-width:760px) { .price-grid.two { grid-template-columns:1fr; } }
+  @media print { .learn, .msg-col { break-inside:avoid; } }
+</style>
+
+<body>
+
+<nav>
+  <div class="nav-left">
+    <div class="nav-brand">Dilema <em>Creative</em></div>
+    <div class="nav-divider"></div>
+    <div class="nav-sub">Intro Arquitectura · Sitio + SEO/GEO</div>
+  </div>
+  <div class="nav-links">
+    <a href="#hoy">Hoy</a><a href="#mercado">Competencia</a><a href="#sitio">Sitio nuevo</a><a href="#seo">SEO/GEO</a><a href="#proceso">Proceso</a><a href="#inversion">Inversión</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-mark">
+      <span class="hero-mark-brand">Dilema <em>Creative</em></span>
+      <span class="hero-mark-line"></span>
+      <span class="hero-mark-for">para Intro Arquitectura</span>
+    </div>
+    <div class="brand-tag"><span class="dot"></span>Rediseño web + SEO/GEO mensual · introarquitectura.com.ar</div>
+    <h1>Intro ya construyó oficinas para Microsoft, Endava y Campari. <em>Falta que el sitio lo cuente.</em></h1>
+    <p class="hero-sub">Proponemos un sitio nuevo, más moderno, que explique en segundos qué hace Intro, para quién y con qué resultados. Y un trabajo mensual de SEO y GEO para que aparezca cuando una empresa busca quién le diseñe y construya la oficina, en Google y en las respuestas de ChatGPT, Gemini y los resúmenes con IA de Google.</p>
+    <div class="hero-meta"><div><div class="hm-label">Proyecto</div><div class="hm-value">Sitio nuevo + SEO/GEO</div></div><div><div class="hm-label">Sitio</div><div class="hm-value">USD 850 · pago único</div></div><div><div class="hm-label">SEO/GEO</div><div class="hm-value">USD 300 / mes</div></div><div><div class="hm-label">Fecha</div><div class="hm-value">02 / 12 / 2026</div></div></div>
+  </div>
+</header>
+
+<section id="hoy">
+  <div class="wrap">
+    <div class="kicker">01 · Dónde estamos</div>
+    <h2 class="section-title">Las obras son de primer nivel.<br>El sitio <em>no les hace justicia</em>.</h2>
+    <p class="lead">Recorrimos introarquitectura.com.ar página por página. Intro tiene lo más difícil de conseguir: clientes grandes, 15 años de trayectoria y un portfolio fotografiado. Lo que falla es cómo se cuenta y cómo lo leen Google y las IA.</p>
+    <div class="diag">
+      <div class="diag-col ok"><h3>Lo que ya está</h3><ul>
+        <li><strong>Clientes que pocos competidores pueden mostrar</strong>: Microsoft, Endava, Campari, UdeSA, Andreani, Kimberly Clark, NBCU, Raghsa, Medallia, entre otros.</li>
+        <li><strong>Cifras fuertes</strong>: más de 15 años, más de 350 oficinas y más de 8.000 personas trabajando en espacios de Intro.</li>
+        <li><strong>27 proyectos</strong> con buenas fotos, en CABA, Zona Norte y Rosario.</li>
+        <li><strong>Tres formas de trabajar claras</strong>: Proyecto, Construcción y Design &amp; Build.</li>
+        <li><strong>Un diferencial propio</strong>: el Índice INTRO de costo por m².</li>
+        <li>Un equipo de unas 30 personas, con su página.</li>
+      </ul></div>
+      <div class="diag-col gap"><h3>Lo que mejoramos</h3><ul>
+        <li><strong>El mensaje es abstracto.</strong> «Creamos culturas» y «espacios de trabajo» no dicen que Intro diseña y construye <em>oficinas corporativas</em>, ni dónde.</li>
+        <li><strong>Las cifras no las lee nadie más que el visitante.</strong> Son contadores animados: en el código figuran en 0, así que Google y las IA leen «0 oficinas» y «0 años».</li>
+        <li><strong>Los proyectos son solo fotos.</strong> Sin desafío, solución, plazo ni testimonio. Es el mejor argumento de venta y hoy no tiene texto.</li>
+        <li><strong>Sin base de SEO</strong>: ninguna página tiene meta descripción, no hay datos estructurados, las imágenes se llaman «1», «2» o «todos-02» y algunas páginas se titulan «novedades» o «design-build».</li>
+        <li><strong>Errores a la vista</strong>: 8 proyectos llevan a vistas previas del editor, el menú «Servicios» no lleva a ningún lado, «Proyecto» y «Proyectos» conviven, y hay erratas («Meridonial», «Rugus Laminar»).</li>
+        <li><strong>El contacto tiene fricción</strong>: un formulario de 12 campos y el WhatsApp escondido arriba en un ícono.</li>
+        <li><strong>El blog está frenado</strong> desde el 1/9 y el post del Índice INTRO no muestra ningún valor ni lleva a contacto.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="mercado">
+  <div class="wrap">
+    <div class="kicker">02 · Cómo comunica la competencia</div>
+    <h2 class="section-title">Analizamos a los cinco.<br>Gamatec <em>es el que mejor se explica</em>.</h2>
+    <p class="lead">Revisamos el sitio, el mensaje, las pruebas, el contenido y la estructura de SEO de cada competidor que nos pasaron. La conclusión: ninguno tiene una cartera de clientes como la de Intro, pero dos de ellos la comunican mucho mejor.</p>
+    <div class="tbl-wrap"><table class="comp">
+      <thead><tr><th>Empresa</th><th>Cómo se presenta</th><th>Pruebas que muestra</th><th>Contenido</th><th>SEO</th></tr></thead>
+      <tbody>
+        <tr class="peak"><td><strong>Gamatec</strong></td><td>«Soluciones integrales para oficinas: diseño, construcción, equipamiento». Una página por servicio y una por tipo de cliente.</td><td>25 años, 31 casos con m², plazos por tipo de obra, presupuesto en 24 h.</td><td>140 artículos, aprox. 1 por mes, con guías, ferias y entrevistas a clientes.</td><td><span class="lvl hi">Alto</span></td></tr>
+        <tr><td><strong>Contract Workplaces</strong></td><td>«Construimos espacios que potencian tu negocio.» Página propia por país.</td><td>Logos (L'Oréal, Bayer, Ualá, Globant), casos con m² y plazo, Índice Contract de costo por m².</td><td>Blog extenso, con datos propios.</td><td><span class="lvl hi">Alto</span></td></tr>
+        <tr><td><strong>3G Office</strong></td><td>«Gather. Generate. Grow.» Estudio global con página para Argentina.</td><td>Grandes proyectos en España y Centroamérica. Ninguno argentino.</td><td>Blog de eventos, en tres idiomas.</td><td><span class="lvl hi">Alto</span> <span class="lvl-note">pero genérico en AR</span></td></tr>
+        <tr><td><strong>Oficia Workplaces</strong></td><td>«Diseño de oficinas.» Una página por servicio (diseño, reforma, remodelación).</td><td>106 clientes, 112 proyectos, más de 10 años. Sin casos ni m².</td><td>Blog abandonado desde 2016.</td><td><span class="lvl">Bajo</span></td></tr>
+        <tr><td><strong>Intraoffice</strong></td><td>«Soluciones integrales para el proyecto y construcción de espacios de trabajo.»</td><td>Cifras contradictorias y testimonios de plantilla sin reemplazar.</td><td>Sin blog.</td><td><span class="lvl">Bajo</span></td></tr>
+        <tr class="me"><td><strong>Intro hoy</strong></td><td>«Creamos culturas. Diseñamos y construimos espacios de trabajo.»</td><td>Los mejores logos del grupo, pero sin casos con texto y con las cifras invisibles para Google.</td><td>Blog con buenos temas, frenado desde septiembre.</td><td><span class="lvl">Bajo</span></td></tr>
+      </tbody>
+    </table></div>
+
+    <div style="height:44px"></div>
+    <h3 class="sub-h">Qué tomamos de Gamatec <span>la forma de comunicar, no la estética</span></h3>
+    <div class="learn-grid">
+      <div class="learn"><div class="n">01</div><h4>Le habla a cada cliente por su nombre</h4><p>Tiene una página para pymes, otra para grandes empresas y otra para arquitectos, cada una con su problema, su proceso y sus preguntas frecuentes. Quien entra se reconoce enseguida.</p></div>
+      <div class="learn"><div class="n">02</div><h4>Promete cosas que se pueden medir</h4><p>«Presupuesto en 24 hs», «presupuesto cerrado», plazos de obra por tipo de proyecto. Es más creíble que hablar de calidad o profesionalismo.</p></div>
+      <div class="learn"><div class="n">03</div><h4>Cada servicio sigue la misma estructura</h4><p>Un titular con el beneficio, el contacto arriba, el proceso en 3 a 5 pasos y las preguntas que frenan la venta: cuánto tarda, qué pasa si surge un imprevisto, si se puede contratar solo una parte.</p></div>
+      <div class="learn"><div class="n">04</div><h4>Los proyectos se cuentan como casos</h4><p>«El desafío» y «La propuesta», con m², ubicación y el testimonio del cliente. El portfolio deja de ser una galería y pasa a ser una prueba.</p></div>
+      <div class="learn"><div class="n">05</div><h4>El contenido responde preguntas reales</h4><p>Guías como «Cómo calcular los metros cuadrados para tu oficina» atraen búsquedas de empresas que están por mudarse y llevan a los servicios.</p></div>
+      <div class="learn"><div class="n">06</div><h4>Ofrece algo concreto para dar el primer paso</h4><p>En lugar de «Contactanos», regala el plano de distribución en una llamada de 30 minutos. Bajar el primer paso multiplica las consultas.</p></div>
+    </div>
+
+    <div class="callout">
+      <h3>Y dónde Intro puede ganarles.</h3>
+      <p>Gamatec también tiene puntos flojos: un solo testimonio repetido en cinco páginas, ninguna página por zona ni por sector, y errores de tipeo. Contract Workplaces publica su índice de costo por m². <strong>Intro tiene su propio Índice INTRO y una cartera de clientes más grande que la de todos</strong>: con el sitio bien armado, eso pasa a ser la diferencia.</p>
+    </div>
+  </div>
+</section>
+
+<section id="sitio">
+  <div class="wrap">
+    <div class="kicker">03 · El sitio nuevo</div>
+    <h2 class="section-title">Más moderno, y que diga <em>qué hace Intro</em><br>en cinco segundos.</h2>
+    <p class="lead">Un diseño actual, que respete la identidad sobria de Intro y le dé todo el protagonismo a las obras. Y un mensaje concreto: qué hacen, para quién, dónde y con qué pruebas.</p>
+
+    <div class="msg">
+      <div class="msg-col before"><div class="msg-k">Hoy</div><p class="msg-h">«Creamos culturas. Diseñamos y construimos espacios de trabajo.»</p><p class="msg-s">No dice oficinas, ni corporativas, ni dónde. Las cifras están, pero animadas.</p></div>
+      <div class="msg-arrow">→</div>
+      <div class="msg-col after"><div class="msg-k">Dirección propuesta</div><p class="msg-h">«Diseñamos y construimos oficinas corporativas llave en mano, con plazo y costo bajo control.»</p><p class="msg-s">Debajo, de un vistazo: +15 años · +350 oficinas · +8.000 personas · Microsoft, Endava, Campari, UdeSA.</p></div>
+    </div>
+    <p class="fine">La frase final la definimos con Intro en la primera etapa. Es un ejemplo de hacia dónde va el mensaje.</p>
+
+    <div style="height:30px"></div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Sección</th><th>Qué cuenta</th><th>Búsquedas a las que apunta</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Inicio</strong></td><td>Qué hace Intro, para quién y con qué pruebas. Casos destacados, logos y un contacto claro.</td><td>diseño y construcción de oficinas corporativas</td></tr>
+        <tr><td><strong>Design &amp; Build</strong></td><td>La solución llave en mano: proceso, plazos, qué incluye y preguntas frecuentes.</td><td>oficinas llave en mano · design and build oficinas</td></tr>
+        <tr><td><strong>Proyecto</strong></td><td>Workplace strategy, concept design, proyecto ejecutivo, certificaciones LEED y WELL.</td><td>diseño de oficinas · arquitectura corporativa</td></tr>
+        <tr><td><strong>Construcción</strong></td><td>Obra con dirección propia o con documentación de terceros, plazos y garantía.</td><td>construcción de oficinas · remodelación de oficinas</td></tr>
+        <tr><td><strong>Para quién</strong></td><td>Una página por tipo de cliente, a definir con Intro (por ejemplo: corporativos y multinacionales, empresas que se mudan o crecen, desarrolladoras y gerenciadoras).</td><td>mudanza de oficinas · fit out de oficinas</td></tr>
+        <tr><td><strong>Proyectos</strong></td><td>Cada obra como caso: desafío, solución, m², plazo, año y testimonio. Con filtros por sector y por servicio.</td><td>oficinas de [cliente] · oficinas en Rosario, Núñez, Vicente López…</td></tr>
+        <tr><td><strong>Índice INTRO</strong></td><td>El costo por m² como herramienta propia: qué incluye, rangos orientativos y pedido de estimación.</td><td>cuánto cuesta el m² de una oficina · costo de obra de oficinas</td></tr>
+        <tr><td><strong>Nosotros · Novedades · Contacto</strong></td><td>Equipo, artículos y un contacto corto, con WhatsApp visible en todo el sitio.</td><td>—</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout">
+      <h3>Lo que se gana con cada caso bien contado.</h3>
+      <p>Hoy hay 27 proyectos con fotos y sin texto. Escritos como casos, son 27 páginas que Google puede mostrar, que las IA pueden citar y que un gerente de RR. HH. o de Facilities puede reenviar a su jefe para convencerlo.</p>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="seo">
+  <div class="wrap">
+    <div class="kicker">04 · SEO/GEO mensual</div>
+    <h2 class="section-title">Que aparezcan en Google<br>y en las <em>respuestas de la IA</em>.</h2>
+    <p class="lead">Cada vez más empresas preguntan directamente a ChatGPT, Gemini o a Google: «¿quién diseña y construye oficinas corporativas en Buenos Aires?». El SEO trabaja para aparecer en los resultados de búsqueda. El GEO trabaja para que las IA conozcan a Intro, lo entiendan y lo recomienden en sus respuestas.</p>
+    <div class="svc-grid obj">
+      <div class="svc new"><div class="svc-head"><h3>SEO técnico</h3></div><p class="svc-role">Search Console, velocidad, datos estructurados (empresa, servicios, proyectos, preguntas frecuentes), títulos, descripciones, imágenes y enlaces internos. Revisión mensual de errores e indexación.</p></div>
+      <div class="svc new"><div class="svc-head"><h3>Contenido</h3></div><p class="svc-role"><strong>2 piezas por mes</strong>: artículos que responden preguntas reales de quien está por armar una oficina, o casos nuevos escritos como historia. Siempre con un camino al contacto.</p></div>
+      <div class="svc new"><div class="svc-head"><h3>GEO</h3></div><p class="svc-role">Respuestas claras y datos citables en el sitio, perfil de Google Business, presencia en directorios del rubro (ArchDaily, Archello) y control mensual de qué responden las IA cuando se les pregunta por el rubro.</p></div>
+    </div>
+    <div style="height:40px"></div>
+    <div class="step"><div class="step-label">Meses 1 y 2</div><div><h3>Base y medición</h3><p>Configuramos Search Console y la medición de consultas, armamos el mapa de palabras clave y el listado de preguntas que vamos a monitorear en las IA. Medimos dónde aparece Intro el primer día, para poder comparar.</p><div class="tags"><span class="tag">Search Console</span><span class="tag">Palabras clave</span><span class="tag">Línea de base en IA</span></div></div></div>
+    <div class="step"><div class="step-label">Meses 3 a 6</div><div><h3>Contenido y autoridad</h3><p>Casos, guías y artículos sobre costo por m², mudanzas, normativa y tendencias de oficinas. Perfil de Google Business completo y menciones en directorios y medios del rubro.</p><div class="tags"><span class="tag">2 piezas por mes</span><span class="tag">Google Business</span><span class="tag">Directorios</span></div></div></div>
+    <div class="step"><div class="step-label">Todos los meses</div><div><h3>Reporte simple</h3><p>Qué búsquedas suben, cuántas visitas y consultas llegan desde Google, y si Intro aparece o no en las respuestas de las IA. Con lo que hicimos y lo que sigue.</p><div class="tags"><span class="tag">Posiciones</span><span class="tag">Consultas</span><span class="tag">Presencia en IA</span></div></div></div>
+    <div class="callout">
+      <h3>El SEO se ve en meses, no en semanas.</h3>
+      <p>Lo esperable es ver los primeros movimientos aprox. desde el tercer mes y resultados consolidados entre el sexto y el noveno. Por eso conviene arrancar junto con el sitio nuevo: el sitio pone la base y el trabajo mensual la hace crecer.</p>
+    </div>
+  </div>
+</section>
+
+<section id="proceso">
+  <div class="wrap">
+    <div class="kicker">05 · Cómo trabajamos el sitio</div>
+    <h2 class="section-title">Primero se valida el diseño,<br>después <em>se construye</em>.</h2>
+    <p class="lead">No se programa nada hasta que Intro apruebe el diseño. Así los cambios se hacen cuando todavía son fáciles.</p>
+    <div class="step"><div class="step-label">Paso 1</div><div><h3>Mensaje y estructura</h3><p>Una reunión para definir el mensaje, los tipos de cliente y qué casos se destacan. Con eso armamos el mapa del sitio y las palabras clave de cada sección.</p><div class="tags"><span class="tag">Mensaje</span><span class="tag">Mapa del sitio</span><span class="tag">Palabras clave</span></div></div></div>
+    <div class="step"><div class="step-label">Paso 2</div><div><h3>Diseño</h3><p>Diseñamos el inicio y las páginas tipo (servicio, caso y contacto) para celular y computadora. Intro lo revisa y lo aprueba antes de avanzar.</p><div class="tags"><span class="tag">Identidad de Intro</span><span class="tag">Mobile · Desktop</span><span class="tag">Aprobación</span></div></div></div>
+    <div class="step"><div class="step-label">Paso 3</div><div><h3>Desarrollo y textos</h3><p>Construimos el sitio, escribimos los textos de cada sección y cargamos los proyectos con la información que nos pasen. Intro puede sumar proyectos y novedades sin depender de nosotros.</p><div class="tags"><span class="tag">Textos con SEO</span><span class="tag">Carga de proyectos</span><span class="tag">Autogestionable</span></div></div></div>
+    <div class="step"><div class="step-label">Paso 4</div><div><h3>Lanzamiento sin perder lo que ya hay</h3><p>Publicamos en el dominio actual, redirigimos las direcciones viejas para no perder visitas ni posiciones, y dejamos funcionando el WhatsApp, el formulario y la medición de consultas.</p><div class="tags"><span class="tag">introarquitectura.com.ar</span><span class="tag">Redirecciones</span><span class="tag">Medición</span></div></div></div>
+    <div class="callout">
+      <h3>Qué necesitamos de Intro.</h3>
+      <p>Las fotos en alta de los proyectos y, por cada caso que quieran destacar, unos pocos datos: qué pidió el cliente, qué resolvieron, m², plazo y, si se puede, una frase del cliente. Con eso escribimos nosotros.</p>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="inversion">
+  <div class="wrap">
+    <div class="kicker">06 · Inversión</div>
+    <h2 class="section-title">Un sitio nuevo<br>y <em>un trabajo que lo hace crecer</em>.</h2>
+    <p class="lead">Valores en dólares, más IVA si corresponde.</p>
+
+    <div class="price-grid two">
+      <div class="price-card">
+        <div class="price-type">Pago único</div>
+        <h4>Sitio nuevo</h4>
+        <ul><li>Mensaje y mapa del sitio</li><li>Diseño para celular y computadora</li><li>Páginas por servicio, por tipo de cliente y por caso</li><li>Textos con base de SEO</li><li>Sección del Índice INTRO</li><li>WhatsApp, formulario corto y medición</li><li>Redirecciones de las direcciones viejas</li></ul>
+        <div class="price-num">USD 850</div>
+        <div class="price-save">50% al aprobar · 50% al lanzar</div>
+      </div>
+      <div class="price-card featured"><div class="price-badge">Recomendado junto al sitio</div>
+        <div class="price-type">Abono mensual</div>
+        <h4>SEO + GEO</h4>
+        <ul><li>SEO técnico y revisión mensual</li><li>2 piezas de contenido por mes</li><li>Google Business y directorios</li><li>Monitoreo de presencia en IA</li><li>Reporte mensual</li></ul>
+        <div class="price-num">USD 300 <span>/ mes</span></div>
+        <div class="price-save">Arranca el mes del lanzamiento</div>
+      </div>
+    </div>
+
+    <div class="pr-sub"><h3>Forma de pago del sitio</h3><span>50% y 50%</span></div>
+    <div class="pay"><div class="fee"><div class="k">Al aprobar la propuesta · 50%</div><div class="v">USD 425</div></div><div class="fee"><div class="k">Al lanzar el sitio · 50%</div><div class="v">USD 425</div></div></div>
+    <div class="note">No incluye hosting ni dominio (siguen a nombre de Intro), producción de fotos o video, versión en inglés ni inversión en publicidad paga.</div>
+  </div>
+</section>
+
+<div class="closing">
+  <h2>Intro tiene las obras, los clientes y los números.<br>Falta que <em>los encuentre quien los está buscando</em>.</h2>
+  <p>Con la propuesta aprobada, coordinamos la reunión de mensaje y estructura.</p>
+</div>
+
+<footer>
+  <div>
+    <div class="foot-brand">Dilema <em>Creative</em></div>
+    <div class="foot-tag">Propuesta para Intro Arquitectura · 2 de diciembre de 2026</div>
+  </div>
+  <div class="foot-contact">
+    <a href="mailto:equipo@dilemacreative.ar">equipo@dilemacreative.ar</a><br>
+    <a href="https://dilemacreative.ar">dilemacreative.ar</a>
+  </div>
+</footer>
+
+</body>
+</html>
