@@ -318,6 +318,24 @@
     section { padding:72px 24px; }
   }
   @media print { nav { position:static; } .gantt, .mile, .stat, .date-box { break-inside:avoid; } }
+
+  /* trabajos */
+  .works { display:grid; grid-template-columns:repeat(6,1fr); gap:18px; }
+  .work { grid-column:span 2; background:var(--white); border:1px solid var(--line); border-radius:22px; overflow:hidden; display:flex; flex-direction:column; text-decoration:none; color:inherit; transition:border-color .2s; }
+  .work.big { grid-column:span 3; }
+  .work:hover { border-color:var(--acc); }
+  .work .shot { background:#E7EBF0; padding:12px 12px 0; }
+  .work .bar { display:flex; gap:5px; align-items:center; background:#fff; border-radius:10px 10px 0 0; padding:8px 10px; border:1px solid var(--line); border-bottom:none; }
+  .work .bar i { width:7px; height:7px; border-radius:50%; background:var(--line); }
+  .work .bar span { margin-left:8px; font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--ash); letter-spacing:.04em; }
+  .work img { display:block; width:100%; aspect-ratio:16/10; object-fit:cover; object-position:top; border:1px solid var(--line); border-top:none; }
+  .work .info { padding:20px 22px 22px; display:flex; flex-direction:column; gap:6px; flex:1; }
+  .work .rub { font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--acc-deep); }
+  .work h4 { font-family:'Poppins',sans-serif; font-weight:600; font-size:18px; color:var(--navy); letter-spacing:-.01em; }
+  .work p { font-size:14px; color:var(--ash); }
+  .work .go { margin-top:auto; padding-top:10px; font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--acc-deep); }
+  @media (max-width:900px) { .works { grid-template-columns:1fr; } .work, .work.big { grid-column:span 1; } }
+  @media print { .work { break-inside:avoid; } }
 </style>
 
 <body>
@@ -329,7 +347,7 @@
     <div class="nav-sub">Intro Arquitectura · Sitio + SEO/GEO</div>
   </div>
   <div class="nav-links">
-    <a href="#hoy">Hoy</a><a href="#mercado">Competencia</a><a href="#sitio">Sitio nuevo</a><a href="#seo">SEO/GEO</a><a href="#proceso">Plazos</a><a href="#inversion">Inversión</a>
+    <a href="#hoy">Hoy</a><a href="#mercado">Competencia</a><a href="#sitio">Sitio nuevo</a><a href="#seo">SEO/GEO</a><a href="#proceso">Plazos</a><a href="#trabajos">Trabajos</a><a href="#inversion">Inversión</a>
   </div>
 </nav>
 
@@ -375,7 +393,7 @@
         <li><strong>Sin base de SEO</strong>: ninguna página tiene meta descripción, no hay datos estructurados, las imágenes se llaman «1», «2» o «todos-02» y algunas páginas se titulan «novedades» o «design-build».</li>
         <li><strong>Errores a la vista</strong>: 8 proyectos llevan a vistas previas del editor, el menú «Servicios» no lleva a ningún lado, «Proyecto» y «Proyectos» conviven, y hay erratas («Meridonial», «Rugus Laminar»).</li>
         <li><strong>El contacto tiene fricción</strong>: un formulario de 12 campos y el WhatsApp escondido arriba en un ícono.</li>
-        <li><strong>El blog está frenado</strong> desde el 1/9 y el post del Índice INTRO no muestra ningún valor ni lleva a contacto.</li>
+        <li><strong>El blog está frenado</strong> desde septiembre y el post del Índice INTRO no muestra ningún valor ni lleva a contacto.</li>
       </ul></div>
     </div>
   </div>
@@ -501,16 +519,42 @@
       <h3>Qué necesitamos de Intro para cumplir el plazo.</h3>
       <p>En la primera semana, las fotos en alta de los proyectos y, por cada caso que quieran destacar, unos pocos datos: qué pidió el cliente, qué resolvieron, m², plazo y, si se puede, una frase del cliente. Con eso escribimos nosotros. Y las revisiones del diseño y del sitio de prueba devueltas en <strong>hasta 2 días hábiles</strong>.</p>
     </div>
-    <div class="date-box">
-      <div class="big">28/12 <span>→</span> 4/1</div>
-      <p><strong>Lanzamiento estimado si arrancamos el lunes 7 de diciembre.</strong> El rango contempla los feriados de fin de año. Si la propuesta se aprueba más adelante, el plazo de 3 a 4 semanas corre desde el inicio.</p>
+  </div>
+</section>
+
+<section class="alt" id="trabajos">
+  <div class="wrap">
+    <div class="kicker">06 · Sitios que hicimos</div>
+    <h2 class="section-title">Algunos sitios<br>que <em>ya están online</em>.</h2>
+    <p class="lead">Cada uno con su identidad y su objetivo: que se entienda rápido qué hace la empresa y que sea fácil consultar. Pueden entrar a verlos.</p>
+    <div class="works">
+      <a class="work big" href="https://dosargentina.com.ar/" target="_blank" rel="noopener">
+        <div class="shot"><div class="bar"><i></i><i></i><i></i><span>dosargentina.com.ar</span></div><img src="assets/trabajo-dos-argentina.jpg" alt="Sitio web de DOS Argentina" loading="lazy"></div>
+        <div class="info"><div class="rub">Consultora de RR. HH. · B2B</div><h4>DOS Argentina</h4><p>Sitio nuevo para una consultora que le vende a empresas: una sección por servicio, mensaje claro arriba y contacto pensado para las campañas de Google Ads.</p><div class="go">Ver sitio ↗</div></div>
+      </a>
+      <a class="work big" href="https://tresescuadras.com.ar/" target="_blank" rel="noopener">
+        <div class="shot"><div class="bar"><i></i><i></i><i></i><span>tresescuadras.com.ar</span></div><img src="assets/trabajo-tres-escuadras.jpg" alt="Sitio web de Método Tres Escuadras" loading="lazy"></div>
+        <div class="info"><div class="rub">Salud · Institucional</div><h4>Método Tres Escuadras</h4><p>Sitio institucional para un método con más de 30 años: explica el método, ordena la formación para kinesiólogos y tiene un buscador de profesionales.</p><div class="go">Ver sitio ↗</div></div>
+      </a>
+      <a class="work" href="https://copicyn.com.ar/" target="_blank" rel="noopener">
+        <div class="shot"><div class="bar"><i></i><i></i><i></i><span>copicyn.com.ar</span></div><img src="assets/trabajo-copicyn.jpg" alt="Sitio web de Copicyn" loading="lazy"></div>
+        <div class="info"><div class="rub">Gráfica integral · CABA</div><h4>Copicyn</h4><p>Servicios ordenados y pedido de presupuesto directo por WhatsApp, con base de SEO local.</p><div class="go">Ver sitio ↗</div></div>
+      </a>
+      <a class="work" href="https://mimago.com.ar/" target="_blank" rel="noopener">
+        <div class="shot"><div class="bar"><i></i><i></i><i></i><span>mimago.com.ar</span></div><img src="assets/trabajo-mimago.jpg" alt="Sitio web de Mimago" loading="lazy"></div>
+        <div class="info"><div class="rub">Alimentos · Marca</div><h4>Mimago</h4><p>Sitio de marca para una panificadora, con productos, recetas y novedades.</p><div class="go">Ver sitio ↗</div></div>
+      </a>
+      <a class="work" href="https://dilemacreative.ar/" target="_blank" rel="noopener">
+        <div class="shot"><div class="bar"><i></i><i></i><i></i><span>dilemacreative.ar</span></div><img src="assets/trabajo-dilema.jpg" alt="Sitio web de Dilema Creative" loading="lazy"></div>
+        <div class="info"><div class="rub">Nuestra agencia</div><h4>Dilema Creative</h4><p>Nuestro propio sitio: servicios, casos con resultados reales y agenda de diagnóstico.</p><div class="go">Ver sitio ↗</div></div>
+      </a>
     </div>
   </div>
 </section>
 
 <section class="dark" id="inversion">
   <div class="wrap">
-    <div class="kicker">06 · Inversión</div>
+    <div class="kicker">07 · Inversión</div>
     <h2 class="section-title">Un sitio nuevo<br>y <em>un trabajo que lo hace crecer</em>.</h2>
     <p class="lead">Valores en dólares, más IVA si corresponde.</p>
 
@@ -545,7 +589,7 @@
 <footer>
   <div>
     <div class="foot-brand">Dilema <em>Creative</em></div>
-    <div class="foot-tag">Propuesta para Intro Arquitectura · 2 de diciembre de 2026</div>
+    <div class="foot-tag">Propuesta para Intro Arquitectura</div>
   </div>
   <div class="foot-contact">
     <a href="mailto:equipo@dilemacreative.ar">equipo@dilemacreative.ar</a><br>
