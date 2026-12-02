@@ -168,7 +168,7 @@
   .tocheck span { font-size: 14.5px; color: var(--muted); }
 
   /* Método */
-  .method { margin-top: 44px; display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); border-top: 1px solid var(--line-2); }
+  .method { margin-top: 44px; display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); border-top: 1px solid var(--line-2); }
   .method div { padding: 24px 20px 4px 0; min-width: 0; }
   .method div + div { padding-left: 20px; border-left: 1px solid var(--line); }
   .method b { display: block; font-family: var(--mono); font-weight: 500; font-size: 34px; letter-spacing: -0.05em; line-height: 1; color: var(--accent); margin-bottom: 10px; }
@@ -556,7 +556,7 @@
       <div>
         <div class="hero-for">Diagnóstico y auditoría · 01/12/2026</div>
         <h1 class="d split">Lo que hoy les está <span class="lt">costando ventas</span></h1>
-        <p class="hero-sub">Nos pidieron que fuéramos francos. Revisamos la tienda, los anuncios, el catálogo y 867 opiniones de clientes de la categoría, contra cuatro competidores. Esto es lo que mejoraríamos, en orden.</p>
+        <p class="hero-sub">Nos pidieron que fuéramos francos. Revisamos la tienda, los anuncios, el catálogo y 867 opiniones de clientes de la categoría, contra cuatro competidores, y lo cruzamos con sus números de octubre y noviembre. Esto es lo que mejoraríamos, en orden.</p>
       </div>
       <figure class="hero-fig">
         <div class="frame"><img src="img/packs-hero.webp" alt="Packs de milanesas El Origen de nalga, pollo, peceto y cerdo" width="1600" height="678"></div>
@@ -565,7 +565,7 @@
     <div class="facts">
       <div class="fact rv" style="--i:0"><div class="fact-n mono"><span class="count" data-to="33">33</span>%</div><div class="fact-l">Menos por kilo que P Milas en peceto, y hasta 37% en cerdo, sin contar el envío.</div></div>
       <div class="fact rv" style="--i:1"><div class="fact-n mono">$<span class="count" data-to="46800">46.800</span></div><div class="fact-l">Lo mínimo que paga un cliente nuevo para probar, con envío ($42.600 con el 10% de primera compra). En P Milas y Pané, unos $30.000 con envío gratis.</div></div>
-      <div class="fact rv" style="--i:2"><div class="fact-n mono"><span class="count" data-to="0">0</span></div><div class="fact-l">Opiniones de clientes en la tienda. P Milas tiene 171 en sus productos.</div></div>
+      <div class="fact rv" style="--i:2"><div class="fact-n mono"><span class="count" data-to="6">6</span> de 10</div><div class="fact-l">Pedidos de octubre y noviembre que no se cobraron: 103 de 173.</div></div>
       <div class="fact rv" style="--i:3"><div class="fact-n mono"><span class="count" data-to="6">6</span></div><div class="fact-l">Cadenas de supermercados donde están sus productos. No aparecen en ningún anuncio.</div></div>
     </div>
   </div>
@@ -575,13 +575,14 @@
   <div class="wrap">
     <div class="eyebrow rv">Cómo lo hicimos</div>
     <h2 class="d rv">Todo desde afuera, <span class="lt">sin acceso a sus cuentas</span></h2>
-    <p class="lead rv">Miramos lo mismo que ve un cliente y lo comparamos con la competencia: la biblioteca pública de anuncios de Meta, el planificador de Google, el código público de la tienda y las opiniones publicadas. Cuáles anuncios llegan a más gente es una estimación con datos públicos; con sus métricas sumamos la segunda parte.</p>
+    <p class="lead rv">Miramos lo mismo que ve un cliente y lo comparamos con la competencia: la biblioteca pública de anuncios de Meta, el planificador de Google, el código público de la tienda y las opiniones publicadas. Cuáles anuncios llegan a más gente es una estimación con datos públicos. Después lo cruzamos con lo que nos pasaron: pedidos de la tienda, Google Analytics y email de octubre y noviembre, y la inversión aproximada que nos contaron.</p>
     <div class="method">
       <div class="rv"><b class="mono">5</b><span>Marcas comparadas: El Origen, P Milas, Pané, Breaders y Unión Ganadera.</span></div>
       <div class="rv" style="--i:1"><b class="mono">+140</b><span>Anuncios activos revisados en Facebook, Instagram y Google.</span></div>
       <div class="rv" style="--i:2"><b class="mono">867</b><span>Opiniones de clientes de la categoría leídas, en tiendas y Google Maps.</span></div>
       <div class="rv" style="--i:3"><b class="mono">+70</b><span>Búsquedas de Google medidas: cuánta gente busca y cuánto cuesta cada clic.</span></div>
       <div class="rv" style="--i:4"><b class="mono">2</b><span>Recorridas de la tienda, en celular y computadora: 25/11 y 01/12.</span></div>
+      <div class="rv" style="--i:5"><b class="mono">173</b><span>Pedidos suyos de octubre y noviembre, con 69.253 visitas a la tienda.</span></div>
     </div>
   </div>
 </section>
@@ -665,21 +666,97 @@
   </div>
 </section>
 
+<section class="band" id="numeros">
+  <div class="wrap">
+    <div class="eyebrow rv">Sus números · octubre y noviembre</div>
+    <h2 class="d rv">No falta gente. <span class="lt">Falta cobrar.</span></h2>
+    <p class="lead rv">Noviembre fue más del triple que octubre, el mes de lanzamiento: 54 pedidos cobrados contra 16. Antes de salir a buscar más gente, hay que convertir mejor a la que ya llega: lo que se pierde está entre la página del producto y el pago.</p>
+    <div class="facts">
+      <div class="fact rv" style="--i:0"><div class="fact-n mono"><span class="count" data-to="3">3</span>x</div><div class="fact-l">Pedidos de noviembre contra octubre, el mes de lanzamiento: 54 contra 16.</div></div>
+      <div class="fact rv" style="--i:1"><div class="fact-n mono"><span class="count" data-to="0.1" data-dec="1">0,1</span>%</div><div class="fact-l">De las visitas termina en un pedido cobrado: 70 de 69.253. Una de cada mil.</div></div>
+      <div class="fact rv" style="--i:2"><div class="fact-n mono"><span class="count" data-to="59.5" data-dec="1">59,5</span>%</div><div class="fact-l">De los pedidos no se cobró: 103 de 173. En noviembre, el 63%.</div></div>
+      <div class="fact rv" style="--i:3"><div class="fact-n mono"><span class="count" data-to="30">30</span>%</div><div class="fact-l">De las ventas no aparece en Google Analytics, la herramienta que cuenta las visitas: registra 49 de 70.</div></div>
+    </div>
+    <div class="chart wide rv" data-unit="n" role="img" aria-label="Octubre y noviembre: 32.917 vistas de producto, 1.944 agregados al carrito, 1.176 llegadas a la página de pago, 173 pedidos creados y 70 pedidos cobrados">
+      <h3>Dónde se pierde la venta</h3><div class="save">Octubre y noviembre · Google Analytics y pedidos de la tienda</div>
+      <div class="bars">
+        <div class="bar"><span class="bar-name">Vieron un producto</span><div class="bar-track"><div class="bar-fill" data-v="32917"></div></div></div>
+        <div class="bar"><span class="bar-name">Agregaron al carrito<small>6 de cada 100; el real es algo mayor</small></span><div class="bar-track"><div class="bar-fill" data-v="1944"></div></div></div>
+        <div class="bar"><span class="bar-name">Llegaron a la página de pago</span><div class="bar-track"><div class="bar-fill" data-v="1176"></div></div></div>
+        <div class="bar"><span class="bar-name">Hicieron el pedido</span><div class="bar-track"><div class="bar-fill" data-v="173"></div></div></div>
+        <div class="bar is-eo"><span class="bar-name">Lo pagaron<small>4 de cada 10 pedidos</small></span><div class="bar-track"><div class="bar-fill" data-v="70"></div></div></div>
+      </div>
+    </div>
+    <p class="footnote">Los tres primeros pasos salen de Google Analytics, que cuenta veces y no personas, y no registra todo: son aproximados. El botón principal de la página del producto lleva directo a pagar y no avisa cuando se agrega, por eso el carrito real es algo mayor. Los pedidos hechos y pagados salen de la tienda.</p>
+    <div class="fnds">
+      <div class="fnd rv">
+        <div class="fnd-n">N.1</div>
+        <div>
+          <div class="fnd-tags"><span class="hi">Prioridad alta</span><span>Pago</span></div>
+          <h3>6 de cada 10 pedidos no se cobran</h3>
+          <p><span class="lbl">Qué vimos</span>De 173 pedidos, 103 quedaron cancelados: el 43% en octubre y el 63% en noviembre, cuando subió el volumen. Son 594 kg en 170 cajas, contando reintentos: 15 clientes lo intentaron más de una vez, querían comprar. Todavía no sabemos cuánto es pago rechazado, cuánto gente que se fue y cuánto pedidos que vencen solos o de prueba. Lo que sí vimos: hay un solo proveedor de pagos, Nave, que según la tienda ofrece Mercado Pago, tarjetas, MODO y QR, y la transferencia con 10% que promete "Cómo comprar" no está.</p>
+        </div>
+        <div class="fix"><span class="lbl">Qué haríamos</span><p>Antes de cambiar de proveedor, pedirle a Nave cuántos pagos se iniciaron, cuántos se aprobaron y cuántos se rechazaron, con el motivo. Así se sabe dónde está el problema. Mientras tanto, sumar la transferencia, que ya prometen, un mail automático al que no terminó de pagar con el link para retomar, y una compra de prueba desde el celular con cada medio de pago.</p></div>
+      </div>
+      <div class="fnd rv">
+        <div class="fnd-n">N.2</div>
+        <div>
+          <div class="fnd-tags"><span class="hi">Prioridad alta</span><span>Inversión</span></div>
+          <h3>La mayor parte de la inversión va a Google</h3>
+          <p><span class="lbl">Qué vimos</span>Según lo que nos contaron, la mayor parte de la inversión va a Google, y lo de Google en octubre y noviembre suma unas cuatro veces lo que vendió la tienda. No sabemos qué parte es para la tienda y qué parte para la marca, la góndola o gastronomía: lo vemos con ustedes. En Google, la compra de milanesas congeladas se busca unas 550 veces por mes en todo el país (planificador de Google); el resto de esa inversión va a videos, Shopping y anuncios que le llegan a gente que no buscó.</p>
+        </div>
+        <div class="fix"><span class="lbl">Qué haríamos</span><p>Con lo que vemos desde afuera, creemos que Facebook e Instagram deberían llevar la mayor parte, y Google concentrarse en el que ya busca comprar, su marca y la competencia. Lo confirmamos con lo que vendió cada campaña antes de mover un peso. Y no subir la inversión hasta resolver el pago y la medición: hoy cada peso de más se pierde en el último paso.</p></div>
+      </div>
+      <div class="fnd rv">
+        <div class="fnd-n">N.3</div>
+        <div>
+          <div class="fnd-tags"><span class="hi">Prioridad alta</span><span>Tienda</span></div>
+          <h3>La página del producto no termina de convencer</h3>
+          <p><span class="lbl">Qué vimos</span>Según Google Analytics, de cada 100 veces que alguien ve un producto, 6 lo agrega al carrito. El número real es algo mayor, porque el botón principal no lo registra, pero igual es bajo. En el celular el precio queda fuera de la primera pantalla, no dice cuántas milanesas trae ni el precio por kilo, y no hay opiniones de clientes. Y el botón "Agregar al carrito" lleva directo a pagar: el que quería sumar otra cosa termina en la página de pago.</p>
+        </div>
+        <div class="fix"><span class="lbl">Qué haríamos</span><p>Precio, cantidad de milanesas y precio por kilo en la primera pantalla del celular, opiniones de clientes, y un botón que agregue y deje seguir comprando. El detalle, en el área 2.</p></div>
+      </div>
+      <div class="fnd rv">
+        <div class="fnd-n">N.4</div>
+        <div>
+          <div class="fnd-tags"><span>Prioridad media</span><span>Zonas</span></div>
+          <h3>1 de cada 4 consultas de zona queda sin envío</h3>
+          <p><span class="lbl">Qué vimos</span>Entre el 17/11 y el 01/12 hubo 97 consultas de zona y 25 quedaron fuera de la zona de entrega. Las que más se repiten son de zonas como Palermo, Villa Crespo, Belgrano, Caballito y Martínez.</p>
+        </div>
+        <div class="fix"><span class="lbl">Qué haríamos</span><p>Revisar que los anuncios de la tienda online se muestren solo donde llegan las entregas. A los que quedan afuera, pedirles el mail para avisarles cuando lleguen a su zona.</p></div>
+      </div>
+      <div class="fnd rv">
+        <div class="fnd-n">N.5</div>
+        <div>
+          <div class="fnd-tags"><span>Ya funciona</span><span>Productos y email</span></div>
+          <h3>Los combos y los cupones ya venden</h3>
+          <p><span class="lbl">Qué vimos</span>Los combos de 2 kg son el 38% de las unidades vendidas, y el Freezer Lleno, su combo para todo el mes, está entre los tres más vendidos. Hubo 7 pedidos con cupón, del email y del pop-up, y en promedio fueron compras más grandes que el resto. El mail de bienvenida lo abre la mitad de los que lo reciben.</p>
+        </div>
+        <div class="fix"><span class="lbl">Qué haríamos</span><p>Apoyarse en eso: "Armá tu caja de 2 kg" para entrar, el Freezer Lleno como plan mensual y una secuencia de mails para la segunda compra.</p></div>
+      </div>
+    </div>
+    <div class="promise rv" style="margin-top:48px">
+      <p>La meta de 20 pedidos por día de su informe</p>
+      <span>En noviembre fueron 1,8 por día. Con las visitas de hoy, llegar a 20 es que compren cerca de 2 de cada 100 visitas; hoy compra 1 de cada 1.000. Por eso el primer paso no es más pauta: si de cada 10 pedidos se cobraran 8 en vez de 4, con la misma inversión venderían hasta el doble. Después, la página del producto. Y recién ahí, crecer en inversión.</span>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="auditoria">
   <div class="wrap">
     <div class="eyebrow rv">Auditoría</div>
     <h2 class="d rv">Las cinco cosas <span class="lt">que más pesan</span></h2>
-    <p class="lead rv">Ordenadas por lo que creemos que más pesa. Con sus números lo confirmamos o lo reordenamos. Abajo, el detalle de cada área con lo que vimos y lo que haríamos.</p>
+    <p class="lead rv">Juntando lo que vimos desde afuera con sus números. Abajo, el detalle de cada área con lo que vimos y lo que haríamos.</p>
     <ol class="prio">
-      <li class="rv"><span class="n">01</span><div><h3>Probar sale caro, y el envío aparece tarde</h3><p>Un cliente nuevo paga como mínimo $46.800 ($42.600 con el descuento de primera compra). Los $4.800 de envío no figuran en la portada ni en la página del producto: aparecen en el carrito o al pagar.</p></div><span class="area">Oferta y tienda</span></li>
-      <li class="rv"><span class="n">02</span><div><h3>Lo que solo El Origen puede decir no está en los anuncios</h3><p>Las cadenas, el precio por kilo y la planta. Los anuncios dicen "calidad", igual que P Milas y Pané.</p></div><span class="area">Comunicación</span></li>
-      <li class="rv"><span class="n">03</span><div><h3>Los creadores llegan a mucha gente, pero el producto aparece tarde</h3><p>En los dos videos de creadores con más alcance, el pack aparece recién entre los 15 y los 40 segundos, y varios anuncios llevan a la página donde no se puede comprar.</p></div><span class="area">Videos y campañas</span></li>
-      <li class="rv"><span class="n">04</span><div><h3>El catálogo, mal aprovechado</h3><p>Fotos que no dicen kilos ni precio por kilo, y un video de creador con los productos pegados abajo.</p></div><span class="area">Catálogo</span></li>
-      <li class="rv"><span class="n">05</span><div><h3>La medición no deja ver todo</h3><p>Una parte de las visitas no queda registrada, y Facebook y Google deciden a quién mostrar los anuncios con datos incompletos.</p></div><span class="area">Medición</span></li>
+      <li class="rv"><span class="n">01</span><div><h3>6 de cada 10 pedidos no se cobran</h3><p>103 de 173 en octubre y noviembre. Falta saber si es pago rechazado o gente que se va; hay un solo proveedor de pagos y la transferencia que prometen no está.</p></div><span class="area">Pago</span></li>
+      <li class="rv"><span class="n">02</span><div><h3>La mayor parte de la inversión va a Google</h3><p>Según nos contaron, bastante más que en Facebook e Instagram, que es donde hay más gente para crecer. Lo confirmamos con lo que vendió cada campaña.</p></div><span class="area">Inversión</span></li>
+      <li class="rv"><span class="n">03</span><div><h3>Probar sale caro, y la página del producto no convence</h3><p>Un cliente nuevo paga como mínimo $46.800 con envío, y de cada 100 que ven un producto, 6 lo agregan al carrito.</p></div><span class="area">Oferta y tienda</span></li>
+      <li class="rv"><span class="n">04</span><div><h3>Lo que solo El Origen puede decir no está en los anuncios</h3><p>Las cadenas, el precio por kilo y la planta. Los anuncios dicen "calidad", igual que P Milas y Pané. Y en los videos de creadores, el pack aparece tarde.</p></div><span class="area">Comunicación</span></li>
+      <li class="rv"><span class="n">05</span><div><h3>La medición no deja ver todo</h3><p>Google Analytics registra 49 de las 70 ventas, y Facebook y Google deciden a quién mostrar los anuncios con datos incompletos.</p></div><span class="area">Medición</span></li>
     </ol>
     <div class="promise rv" style="margin-top:40px">
       <p>Si solo hacen tres cosas este mes</p>
-      <span>1. El primer envío gratis en lugar del 10% de primera compra, y el costo de envío dicho en la portada y en cada producto. 2. Cada anuncio para la casa, directo al producto que muestra. 3. Pedirles una opinión a quienes ya compraron.</span>
+      <span>1. Resolver el pago: los números de Nave, la transferencia y un mail al que no terminó de pagar. 2. El primer envío gratis en lugar del 10% de primera compra, y el costo de envío dicho en la portada y en cada producto. 3. Cada anuncio para la casa, directo al producto que muestra, sin subir la inversión hasta resolver el pago.</span>
     </div>
   </div>
 </section>
@@ -956,7 +1033,7 @@
   <div class="wrap">
     <div class="area-head rv"><span class="area-num">6</span><span class="eyebrow" style="margin:0">Campañas</span></div>
     <h2 class="d rv">Dónde poner la plata <span class="lt">de cada canal</span></h2>
-    <p class="lead rv">En Google se busca poco: sirve para no perder a quien ya decidió. El volumen para crecer está en Facebook e Instagram.</p>
+    <p class="lead rv">En Google se busca poco: sirve para no perder a quien ya decidió. El volumen para crecer está en Facebook e Instagram. Hoy, según nos contaron, la mayor parte va a Google.</p>
     <div class="chart wide rv" data-unit="busq" role="img" aria-label="Búsquedas por mes en Argentina: competencia 3.800, cocción 2.800, precio y kilo 900, sin TACC 590, compra de congeladas 550, por mayor 100">
       <h3>En Google se busca poco. Estas son las búsquedas que importan</h3><div class="save">Búsquedas por mes en todo el país (El Origen entrega en AMBA) · planificador de Google, 01/12/2026</div>
       <div class="bars">
@@ -1012,9 +1089,9 @@
         <div>
           <div class="fnd-tags"><span class="hi">Prioridad alta</span><span>Medición</span></div>
           <h3>Facebook y Google deciden con datos incompletos</h3>
-          <p><span class="lbl">Qué vimos</span>La tienda les avisa a Facebook y a Google cuándo alguien entra, agrega al carrito o compra, y con eso deciden a quién mostrarle los anuncios. Hoy no les avisa todo: una parte de las visitas que llegan de los anuncios no queda registrada, y en el código público de la tienda hay dos cuentas de publicidad de Google distintas, así que no está claro cuál aprende de las ventas. Es como un vendedor que no anota todas las ventas. Esta semana ya corrigieron una parte.</p>
+          <p><span class="lbl">Qué vimos</span>La tienda les avisa a Facebook y a Google cuándo alguien entra, agrega al carrito o compra, y con eso deciden a quién mostrarle los anuncios. Hoy no les avisa todo: una parte de las visitas que llegan de los anuncios no queda registrada, y en el código público de la tienda hay dos cuentas de publicidad de Google distintas, así que no está claro cuál aprende de las ventas. Es como un vendedor que no anota todas las ventas. Esta semana ya corrigieron una parte. Sus números van en la misma línea: Google Analytics registra 49 de los 70 pedidos de octubre y noviembre.</p>
         </div>
-        <div class="fix"><span class="lbl">Qué haríamos</span><p>Dejarlo en orden antes de subir la inversión. Con sus números les mostramos cuánto se pierde y el detalle de cada falla.</p></div>
+        <div class="fix"><span class="lbl">Qué haríamos</span><p>Dejarlo en orden antes de subir la inversión: que cada venta de la tienda les llegue a Google Analytics, a Facebook y a Google.</p></div>
       </div>
       <div class="fnd rv">
         <div class="fnd-n">7.2</div>
@@ -1032,16 +1109,16 @@
 <!-- SEGUNDA PARTE -->
 <section class="band">
   <div class="wrap">
-    <div class="eyebrow rv">Segunda parte</div>
-    <h2 class="d rv">Lo que vamos a mirar <span class="lt">con sus números</span></h2>
-    <p class="lead rv">Todo lo anterior se ve desde afuera. Con las métricas que nos pasan completamos el diagnóstico con datos de sus cuentas y se lo presentamos en una reunión de 30 minutos.</p>
+    <div class="eyebrow rv">Para la reunión</div>
+    <h2 class="d rv">Lo que falta <span class="lt">para cerrar el diagnóstico</span></h2>
+    <p class="lead rv">Con lo que nos pasaron confirmamos el orden. Para saber cuánto cuesta cada venta y dónde conviene poner cada peso, nos falta esto.</p>
     <div class="tocheck">
-      <div class="rv"><b>Dónde se va la gente</b><span>De la visita al carrito, al pago y a la compra, paso por paso, en celular y en computadora.</span></div>
-      <div class="rv" style="--i:1"><b>Cuánto cuesta cada venta</b><span>Por anuncio: creadores, catálogo, seguimiento y gastronomía, cada uno por separado.</span></div>
-      <div class="rv" style="--i:2"><b>Catálogo pegado o aparte</b><span>Cuánto vendieron los anuncios con los productos abajo contra los que muestran solo el video.</span></div>
-      <div class="rv"><b>Qué se paga en Google</b><span>Las búsquedas reales que trajeron clics y cuáles no son clientes.</span></div>
-      <div class="rv" style="--i:1"><b>Cuánto se pierde en la medición</b><span>Los pedidos de la tienda contra las ventas que informan Facebook y Google.</span></div>
-      <div class="rv" style="--i:2"><b>Envío y zonas</b><span>Cuántos pedidos llegan a 8 kg, desde dónde compran y cuánto cuesta cada entrega.</span></div>
+      <div class="rv"><b>La inversión real</b><span>Lo invertido por mes en Google y en Facebook e Instagram, y qué parte fue para la tienda.</span></div>
+      <div class="rv" style="--i:1"><b>Cuánto vendió cada campaña</b><span>Las ventas que informan Facebook y Google por campaña y por anuncio: videos de creadores, catálogo, gastronomía.</span></div>
+      <div class="rv" style="--i:2"><b>Los pagos de Nave</b><span>Iniciados, aprobados y rechazados, con el motivo de cada rechazo.</span></div>
+      <div class="rv"><b>Qué hay en los cancelados</b><span>Cuántos son pruebas, repetidos o fuera de zona, y si fallan más en el celular o en los pedidos grandes.</span></div>
+      <div class="rv" style="--i:1"><b>Qué se paga en Google</b><span>Las búsquedas que trajeron visitas y cuánto va a videos, Shopping y otros formatos.</span></div>
+      <div class="rv" style="--i:2"><b>Envío y zonas</b><span>Desde dónde compran, cuántos pedidos llegan a 8 kg y cuánto cuesta cada entrega.</span></div>
     </div>
   </div>
 </section>
@@ -1090,14 +1167,14 @@
 
     // Barras de precio por kilo: ancho proporcional al máximo de cada corte
     document.querySelectorAll('.chart').forEach(function (c) {
-      var fills = c.querySelectorAll('.bar-fill'), max = 0, busq = c.dataset.unit === 'busq';
+      var fills = c.querySelectorAll('.bar-fill'), max = 0, unit = c.dataset.unit;
       fills.forEach(function (f) { max = Math.max(max, +f.dataset.v); });
       fills.forEach(function (f, i) {
-        var v = +f.dataset.v, pct = Math.round(v / max * 100);
+        var v = +f.dataset.v, pct = v > 0 ? Math.max(1, Math.round(v / max * 100)) : 0;
         f.style.width = pct + '%';
         f.parentNode.parentNode.style.setProperty('--bi', i);
-        var lab = document.createElement('span');
-        lab.className = 'bar-val'; lab.textContent = busq ? v.toLocaleString('es-AR') + ' / mes' : '$' + v.toLocaleString('es-AR'); lab.style.left = pct + '%';
+        var lab = document.createElement('span'), n = v.toLocaleString('es-AR');
+        lab.className = 'bar-val'; lab.textContent = unit === 'busq' ? n + ' / mes' : unit === 'n' ? n : '$' + n; lab.style.left = pct + '%';
         f.parentNode.appendChild(lab);
       });
     });
