@@ -542,6 +542,18 @@
   .extras-grid.g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
   .hero-sub b { color: var(--text, inherit); font-weight: 600; }
   @media (max-width: 1000px) { .svc-grid.g2, .extras-grid.g3 { grid-template-columns: minmax(0,1fr); } }
+  .was { font-size: 16px; color: var(--navy-muted); margin: 26px 0 0; display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .was s { text-decoration-thickness: 2px; text-decoration-color: #C2412F; }
+  .was .off { font-size: 12.5px; font-weight: 600; color: #fff; background: var(--accent); border-radius: 999px; padding: 5px 12px; }
+  .price-card .amount { margin-top: 12px; }
+  .for3 { font-size: 16px; font-weight: 600; color: var(--navy); margin: 0 0 16px; }
+  .why { margin: 28px auto 0; max-width: 640px; text-align: left; background: #EFEAE1; border-left: 3px solid var(--accent); border-radius: 0 12px 12px 0; padding: 18px 22px; }
+  .why b { display: block; font-size: 14.5px; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
+  .why p { font-size: 15px; line-height: 1.55; color: var(--navy-muted); margin: 0; }
+  .flat { background: var(--navy); color: #F4EEE4; padding: 24px 48px; text-align: center; }
+  .flat b { display: block; font-size: 19px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 4px; }
+  .flat span { font-size: 15.5px; color: #C9CDDB; }
+  @media (max-width: 640px) { .flat { padding: 22px 24px; } .why { padding: 16px 18px; } }
 </style>
 </head>
 <body>
@@ -699,8 +711,14 @@
     <div class="price-card rv">
       <div class="price-main">
         <div class="price-top"><span class="price-name">Contenido + Redes + Meta + Google + Email</span><span class="badge">Todo incluido</span></div>
-        <div class="amount"><span class="cur">USD</span><span class="val">1.670</span><span class="per">por mes</span></div>
-        <p class="per-day">Son unos <b>USD 56 por día</b> por todo el marketing de la marca, para la tienda y para gastronomía.</p>
+        <p class="was">Fee mensual <s>USD 2.000</s> <span class="off">15% bonificado</span></p>
+        <div class="amount"><span class="cur">USD</span><span class="val">1.700</span><span class="per">por mes</span></div>
+        <p class="for3">durante los primeros 3 meses</p>
+        <p class="per-day">Unos <b>USD 57 por día</b> por todo el marketing de la marca, para la tienda y para gastronomía.</p>
+        <div class="why">
+          <b>Por qué la bonificación</b>
+          <p>Ver mejoras concretas lleva entre 2 y 3 meses de optimización. Queremos acompañarlos en ese proceso y, entendiendo la situación actual, les bonificamos el 15% durante los primeros 3 meses. Al tercer mes revisamos juntos los resultados y el fee pasa a USD 2.000.</p>
+        </div>
       </div>
       <ul class="incl">
         <li>Jornada de grabación mensual</li>
@@ -711,10 +729,14 @@
         <li>Email marketing</li>
         <li>Medición, panel, reporte y reunión</li>
       </ul>
+      <div class="flat">
+        <b>No cobramos un porcentaje de la inversión.</b>
+        <span>Si mañana invierten $50 millones por mes en publicidad, nuestro fee es el mismo.</span>
+      </div>
       <div class="conds">
-        <div><b>No cobramos un % de la pauta</b><span>El pago mensual es el mismo si la inversión en publicidad crece.</span></div>
         <div><b>Inversión en publicidad aparte</b><span>La pagan directo a Meta y a Google.</span></div>
-        <div><b>Sin permanencia mínima</b><span>Se abona por mes adelantado. Las cuentas, su historial y el material quedan para El Origen.</span></div>
+        <div><b>Sin permanencia mínima</b><span>Se abona por mes adelantado.</span></div>
+        <div><b>Todo queda para El Origen</b><span>Las cuentas, su historial y el material grabado.</span></div>
       </div>
     </div>
   </div>
