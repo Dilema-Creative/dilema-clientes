@@ -1,0 +1,125 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mimago · calendario de diciembre</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, para guardar y revisar el mes
+   IDEA el propio perfil de @mimagoarg + una hoja de almanaque de diciembre
+   PICTURE el feed en un teléfono, con diciembre arriba de los posteos reales
+   COLOUR celeste Mimago #00A4E3, amarillo #FFDD00, chocolate #553828, blanco
+   TYPE Montserrat 900 títulos + Montserrat 500 texto
+   LAYOUT (versión cliente) laptop: teléfono a la izquierda, almanaque a la derecha; teléfono: apilado */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12100e);--ink:light-dark(#2b1d14,#f3ece6);--soft:light-dark(#7a6a60,#b4a79e);--line:light-dark(#eadfd6,#3a2e26);--sky:#00A4E3;--yel:#FFDD00;--choc:#553828;--cell:light-dark(#fbf8f5,#1c1814);--man:#e8466b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(26px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--sky);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.4rem)}
+.top h1{font-weight:900;font-size:clamp(32px,5vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px}
+.top h1 b{color:var(--yel)}
+.top p{margin:0;max-width:62ch;font-weight:500}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-top:22px;max-width:760px}
+.num{background:rgba(255,255,255,.14);padding:12px 14px;border-radius:12px}
+.num b{display:block;font-size:30px;font-weight:900;line-height:1}
+.num span{font-size:14px;font-weight:600}
+.main{display:grid;gap:36px;align-items:start}
+@media(min-width:980px){.main{grid-template-columns:400px minmax(0,1fr)}.phone{position:sticky;top:16px}}
+h2{font-weight:900;font-size:28px;letter-spacing:-.02em;margin:0 0 6px;line-height:1.1}
+.sub{color:var(--soft);margin:0 0 16px;font-size:15px}
+.phone{background:#fff;color:#111;border:10px solid #1b1b1b;border-radius:38px;overflow:hidden;max-width:400px;margin:0 auto;width:100%}
+.ph-h{display:flex;gap:14px;align-items:center;padding:16px 14px 8px}
+.ph-h img{width:74px;height:74px;border-radius:50%;border:2px solid #eee}
+.st{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-size:12px;flex:1}
+.st b{display:block;font-size:16px}
+.bio{padding:0 14px 12px;font-size:13px;line-height:1.35;white-space:pre-line}
+.bio b{display:block}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.t{position:relative;aspect-ratio:3/4;background:#ddd;overflow:hidden}
+.t img{width:100%;height:100%;object-fit:cover;display:block}
+.t.pend{background:var(--sky);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:8px;font-size:11px;font-weight:800;line-height:1.15;text-align:center}
+.t.pend i{font-style:normal;font-weight:600;opacity:.85;margin-top:4px;font-size:10px}
+.d{position:absolute;left:5px;top:5px;background:var(--yel);color:var(--choc);font-size:10px;font-weight:900;padding:2px 5px;border-radius:4px}
+.t.old{opacity:.55}
+.sep{grid-column:1/-1;background:#f1f1f1;color:#777;font-size:11px;font-weight:700;padding:6px 10px;text-align:center}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--soft);margin-bottom:14px}
+.legend span{display:inline-flex;gap:7px;align-items:center}
+.k{width:12px;height:12px;border-radius:3px;display:inline-block}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.wd{font-size:13px;font-weight:800;color:var(--soft);padding-left:4px}
+.day{background:var(--cell);border:1px solid var(--line);border-radius:10px;padding:6px;min-height:96px;display:flex;flex-direction:column;gap:5px}
+.day.empty{background:transparent;border:0;min-height:0}
+.day .n{font-weight:900;font-size:15px}
+.day.past{opacity:.55}
+.pp{position:relative;border-radius:6px;overflow:hidden;aspect-ratio:3/4}
+.pp img{width:100%;height:100%;object-fit:cover;display:block}
+.pp.pend{background:var(--sky);color:#fff;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px;line-height:1.1}
+.pt{font-size:11px;font-weight:700;line-height:1.2}
+.ss{display:flex;gap:3px;flex-wrap:wrap}
+.s{position:relative;width:calc(33.3% - 2px);aspect-ratio:9/16;border-radius:4px;overflow:hidden}
+.s.m{outline-color:var(--man)}
+.s img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:700px){.cal{grid-template-columns:1fr;gap:8px}.wd,.day.empty{display:none}.day{flex-direction:row;flex-wrap:wrap;align-items:flex-start;min-height:0}.day .n{width:100%}.pp{width:84px}.pt{flex:1}.ss{width:100%}.s{width:56px}}
+.auto{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(16em,1fr))}
+.box{border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px;background:var(--cell)}
+.box h3{margin:0 0 8px;font-size:18px;font-weight:900}
+.box ul{margin:0;padding-left:18px}.box li{margin-bottom:6px}
+.box.warn{border-color:var(--yel);background:color-mix(in srgb,var(--yel) 14%,var(--bg))}
+.small{font-size:13px;color:var(--soft);margin-top:14px}
+img{max-width:100%}
+</style>
+</head><body>
+
+<section class="band top"><div class="wrap">
+  <h1>Mimago en Instagram: <b>diciembre</b></h1>
+  <p>Así va a quedar el feed de @mimagoarg con los posteos de diciembre, y qué sale cada día en el feed y en historias.</p>
+  <div class="nums" id="nums"></div>
+</div></section>
+
+<section class="band"><div class="wrap main">
+  <div>
+    <h2>El feed</h2>
+    <p class="sub">Diciembre arriba (en celeste, lo que estamos produciendo) y debajo los últimos posteos de la cuenta.</p>
+    <div class="phone">
+      <div class="ph-h"><img src="img-calendario-diciembre-2026/avatar.jpg" alt="Mimago"><div class="st"><div><b>332</b>posteos</div><div><b>7.549</b>seguidores</div><div><b>277</b>seguidos</div></div></div>
+      <div class="bio"><b>Mimago</b>⭐️ Con Mimago, tus días se vuelven mágicos
+• Panificados Artesanales
+• Tortillas de trigo
+• Alfajores y galletas dulces
+• Lonjitas y tostadas</div>
+      <div class="grid" id="feed"></div>
+    </div>
+  </div>
+  <div>
+    <h2>Almanaque de diciembre</h2>
+    <p class="sub">Arriba el posteo del día; abajo las historias, en el orden en que salen.</p>
+    <div class="legend"><span><i class="k" style="background:var(--sky)"></i>Posteo en producción</span></div>
+    <div class="cal" id="cal"></div>
+  </div>
+</div></section>
+
+
+<script>
+{
+const P={3:['p03','Calendario de adviento','Placa'],4:['p04','Pan dulce con chips','Placa'],7:['p07','Lo que lleva el alfajor','Carrusel'],9:['p09','La pelea de la Navidad','Placa'],11:[null,'Pionono','Placa'],14:[null,'El primer corte','Reel'],16:[null,'La mesa del 24','Placa'],18:['p18','¿Ya tenés todo para el 24?','Carrusel'],19:[null,'La mesa se arma sola','Reel'],21:['p21','Fin de año con humor','Placa'],26:[null,'UGC','Reel'],30:[null,'La hamburguesa es lo de menos','Reel']};
+const adv=d=>[['adv'+d,0],['puerta',0],['abierta',1]];
+const S={3:adv(3),4:[['chips',1]],7:[['alfajor',1]],8:adv(8),9:[['cara',1]],12:adv(12),16:adv(16),18:[['brindis',1]],21:adv(21),22:[['carta',1]],23:[['mesa',1]],24:[['fiestas',0]],25:[['camara',0]],26:[['sobrevivio',1]],28:[['inoc1',0],['inoc2',0]],31:[['2027',0]]};
+const days=Object.keys(P).map(Number).sort((a,b)=>b-a);
+let all=[],man=0,aut=0;for(const k in S)for(const [n,m] of S[k]){m?man++:aut++}
+document.getElementById('nums').innerHTML=[[days.length,'posteos en el feed'],[aut+man,'historias'],[5,'días de adviento'],[4,'reels']].map(([n,l])=>`<div class="num"><b>${n}</b><span>${l}</span></div>`).join('');
+const tile=(d,p)=>p[0]?`<div class="t"><img src="img-calendario-diciembre-2026/${p[0]}.jpg" alt="${p[1]}" loading="lazy"><span class="d">${d}/12</span></div>`:`<div class="t pend"><span class="d">${d}/12</span>${p[1]}<i>${p[2]} · en producción</i></div>`;
+let f=days.map(d=>tile(d,P[d])).join('')+'<div class="sep">Posteos anteriores</div>';
+for(let i=0;i<12;i++)f+=`<div class="t old"><img src="img-calendario-diciembre-2026/ig${String(i).padStart(2,'0')}.jpg" alt="" loading="lazy"></div>`;
+document.getElementById('feed').innerHTML=f;
+const wd=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
+const first=(new Date(2026,11,1).getDay()+6)%7;
+let c=wd.map(w=>`<div class="wd">${w}</div>`).join('')+'<div class="day empty"></div>'.repeat(first);
+for(let d=1;d<=31;d++){const p=P[d],s=S[d]||[];
+ c+=`<div class="day${d<3?' past':''}"><div class="n">${d}</div>`+(p?(p[0]?`<div class="pp"><img src="img-calendario-diciembre-2026/${p[0]}.jpg" alt="" loading="lazy"></div>`:`<div class="pp pend">${p[2]}</div>`)+`<div class="pt">${p[1]}</div>`:'')+(s.length?`<div class="ss">${s.map(([n,m])=>`<div class="s${m?' m':''}"><img src="img-calendario-diciembre-2026/s${n}.jpg" alt="" loading="lazy"></div>`).join('')}</div>`:'')+'</div>'}
+document.getElementById('cal').innerHTML=c;
+
+}
+</script>
+
+</body></html>
