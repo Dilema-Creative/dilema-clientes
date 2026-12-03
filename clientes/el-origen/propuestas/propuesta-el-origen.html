@@ -554,6 +554,13 @@
   .flat b { display: block; font-size: 19px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 4px; }
   .flat span { font-size: 15.5px; color: #C9CDDB; }
   @media (max-width: 640px) { .flat { padding: 22px 24px; } .why { padding: 16px 18px; } }
+  .cc .cc-grid { margin-top: 22px; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); border-top: 1px solid var(--line); }
+  .cc .cc-grid > div { padding: 26px 28px 8px 0; min-width: 0; }
+  .cc .cc-grid > div + div { padding-left: 28px; border-left: 1px solid var(--line); }
+  .cc-n { display: block; font-size: 13px; color: var(--accent); margin-bottom: 10px; }
+  .cc-grid b { display: block; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 6px; }
+  .cc-grid p { font-size: 16px; line-height: 1.55; color: var(--muted); margin: 0; }
+  @media (max-width: 1000px) { .cc .cc-grid { grid-template-columns: minmax(0,1fr); } .cc .cc-grid > div + div { padding-left: 0; border-left: none; border-top: 1px solid var(--line); } .cc .cc-grid > div { padding: 22px 0 18px; } }
 </style>
 </head>
 <body>
@@ -754,6 +761,17 @@
         <div class="step rv"><div class="step-n">5</div><h3>Primera jornada</h3><p>Grabamos en la planta y en la cocina, con los guiones de "de punta a punta".</p></div>
         <div class="step rv"><div class="step-n">6</div><h3>Ajuste semanal</h3><p>Revisamos qué vende, cortamos lo que no y lo charlamos todos los meses.</p></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="cc">
+  <div class="wrap">
+    <div class="eyebrow rv">Condiciones comerciales</div>
+    <div class="cc-grid">
+      <div class="rv"><span class="cc-n mono">01</span><b>Pago por mes adelantado</b><p>Del 1 al 8 de cada mes.</p></div>
+      <div class="rv" style="--i:1"><span class="cc-n mono">02</span><b>En dólares o en pesos</b><p>En pesos, al tipo de cambio del día del pago.</p></div>
+      <div class="rv" style="--i:2"><span class="cc-n mono">03</span><b>La inversión en publicidad va aparte</b><p>Se paga directo a Meta y a Google desde sus cuentas. No forma parte del fee ni pasa por nosotros.</p></div>
     </div>
   </div>
 </section>
