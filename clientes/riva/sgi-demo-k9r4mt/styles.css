@@ -672,3 +672,88 @@ h1,h2,h3,h4{letter-spacing:-.018em}
 .paso{position:relative;overflow:hidden}
 .paso::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--line)}
 .paso.ps-ok::before{background:var(--ok)}.paso.ps-riesgo::before{background:var(--warn)}.paso.ps-no::before{background:var(--danger)}
+
+/* ================= v6 · Móvil como app ================= */
+html{background:var(--bg)}
+a,button,.clic,[data-ir]{-webkit-tap-highlight-color:transparent}
+.ind-sub{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:4px;font-size:11px}
+.tabla .nw{white-space:nowrap}
+.tb-brand{display:none}
+.pm-corta{display:none}
+.tabbar{display:none}
+.ac-barra{display:none}
+
+@media(max-width:860px){
+  /* barra superior: logo + buscar + demo + usuario */
+  .topbar{padding:calc(8px + env(safe-area-inset-top)) 14px 8px;gap:10px}
+  .topbar .menu-btn{display:none!important}
+  .tb-brand{display:flex;align-items:center;margin-right:auto}
+  .tb-brand img{height:22px;width:auto;display:block}
+  .pm-larga{display:none}.pm-corta{display:inline}
+  main#vista{padding:16px 16px calc(92px + env(safe-area-inset-bottom))}
+
+  /* barra de pestañas fija abajo */
+  .tabbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:32;
+    padding:6px 8px calc(6px + env(safe-area-inset-bottom));
+    background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px);
+    border-top:1px solid var(--line-soft)}
+  .tabbar a,.tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0;min-height:52px;justify-content:center;
+    background:none;border:0;font:inherit;font-size:11px;font-weight:600;color:var(--ink-faint);text-decoration:none;cursor:pointer;position:relative}
+  .tabbar .tb-ic{width:52px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:21px;transition:background .2s,color .2s,transform .15s}
+  .tabbar .on{color:var(--ink)}
+  .tabbar .on .tb-ic{background:var(--brand-soft);color:var(--brand)}
+  .tabbar a:active .tb-ic,.tabbar button:active .tb-ic{transform:scale(.9)}
+  .tabbar .alerta .tb-ic::after{content:"";position:absolute;top:6px;margin-left:26px;width:8px;height:8px;border-radius:50%;background:#e07878;box-shadow:0 0 0 2px var(--bg)}
+  .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+
+  /* menú lateral como hoja */
+  .sidebar{width:min(300px,86vw);padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+  .app.menu .velo{background:rgba(3,10,20,.55);backdrop-filter:blur(3px)}
+
+  /* encabezados: lo que ya está en la barra de abajo no se repite */
+  .pg-head .acc.dup-nav{display:none}
+  .pg-head{margin-bottom:16px}
+  .pg-head .sub{font-size:13px;line-height:1.45}
+  .crumb{font-size:12px}
+}
+
+@media(max-width:620px){
+  .pg-head h1{font-size:24px}
+  .pg-head .acc{width:100%}
+  .pg-head .acc .btn{flex:1;justify-content:center;min-height:44px}
+  .section-t{margin:22px 0 10px}
+
+  /* tarjetas de área compactas: se tocan para ver el detalle */
+  .area-card .ind-fila,.area-card .ac-fts{display:none}
+  .area-card .card-pad{padding:14px 16px}
+  .area-card .ac-cnt{margin:10px 0 8px}
+  .ac-barra{display:flex;gap:3px;height:6px;border-radius:99px;overflow:hidden}
+  .ac-barra span{border-radius:99px}
+  .ac-barra .e-ok{background:var(--ok)}.ac-barra .e-cerca{background:var(--warn)}.ac-barra .e-fuera{background:var(--danger)}
+  .g-areas{gap:10px}
+
+  /* listas y botones con tamaño de dedo */
+  .lista-v .it{min-height:56px}
+  .card-pie .btn{min-height:44px}
+  .card-h{padding:14px 16px}
+
+  /* formularios como hoja que sube desde abajo */
+  .modal{left:0;right:0;top:auto;bottom:0;transform:none;width:100%;max-height:90vh;border-radius:22px 22px 0 0;
+    padding-bottom:env(safe-area-inset-bottom);animation:hojaSube .32s cubic-bezier(.2,.8,.2,1)}
+  .modal::before{content:"";display:block;width:40px;height:5px;border-radius:99px;background:var(--line-strong);margin:8px auto 0}
+  .modal-h{padding:12px 18px 14px}
+  .modal-b{padding:16px 18px}
+  .modal-f{padding:12px 18px;position:sticky;bottom:0}
+  .modal-f .btn{flex:1;justify-content:center;min-height:46px}
+  .drawer{width:100%;border-left:0}
+  input,select,textarea{font-size:16px!important}
+}
+@keyframes hojaSube{from{transform:translateY(100%)}to{transform:none}}
+
+/* en pantallas táctiles: sin "flotar" al pasar, con respuesta al tocar */
+@media(hover:none){
+  .card.clic:hover,.kpi:hover,.carga:hover{transform:none;box-shadow:var(--sh-sm)}
+  .card.clic,.it.clic,.carga{transition:transform .12s ease}
+  .card.clic:active,.it.clic:active,.carga:active{transform:scale(.985)}
+}
+@media(prefers-reduced-motion:reduce){.modal{animation:none}}

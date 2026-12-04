@@ -115,6 +115,13 @@
       if (dentro) mod += h; else base += h;
     });
     const abierto = actMod || navModAbierto === true;
+    const tb = $('#tabbar');
+    if (tb) {
+      const t = ['tablero', 'plan', 'fuentes'].indexOf(act) >= 0 ? act : 'mas';
+      tb.querySelectorAll('[data-tab]').forEach(el => { const on = el.getAttribute('data-tab') === t; el.classList.toggle('on', on); if (on) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current'); });
+      tb.querySelector('[data-tab="plan"]').classList.toggle('alerta', chequeosPlan().some(c => c.est === 'no'));
+      tb.querySelector('[data-tab="fuentes"]').classList.toggle('alerta', S.fuentes.some(f => f.estado !== 'ok'));
+    }
     setH($('#nav'), base + '<details class="nav-mod" id="nav-mod"' + (abierto ? ' open' : '') + '><summary><i class="ph ph-squares-four"></i><span>Módulos operativos</span>' + (alertaMod ? '<span class="nav-dot" title="Hay avisos adentro"></span>' : '') + '<i class="ph ph-caret-down nm-caret"></i></summary><div class="nav-mod-b">' + mod + '</div></details>');
   }
   document.addEventListener('click', function (e) { const sm = e.target.closest && e.target.closest('#nav-mod > summary'); if (sm) navModAbierto = !sm.parentElement.open; }, true);
@@ -217,8 +224,8 @@
   const mesDe = (pl) => String((pl && pl.mes) || 'el mes').split(' ')[0].toLowerCase();
   const fechaCorta = (iso) => iso.split('-').reverse().join('/');
   let planPrev = null, tipPlanCerrado = false;
-  function chequeosPlan() {
-    const p = S.plan, A = (id, ind) => AREA(id).ind.find(x => x.id === ind), mes = mesDe(p);
+  function chequeosPlan(pl) {
+    const p = pl || S.plan, A = (id, ind) => AREA(id).ind.find(x => x.id === ind), mes = mesDe(p);
     const hhNec = Math.round(p.m2 * p.hhm2 / 100) * 100, hhDisp = realDe(A('rrhh', 'hh')), hhm2Real = realDe(A('produccion', 'hhm2'));
     const m2Posible = p.hhm2 > 0 ? Math.floor(hhDisp / p.hhm2 / 50) * 50 : 0, optimista = hhm2Real > p.hhm2 * 1.05;
     const fact = Math.round(p.m2 * p.precioM2), factReal = realDe(A('administracion', 'fact')), oc = realDe(A('compras', 'oc')), cash = realDe(A('administracion', 'cash'));
@@ -229,7 +236,7 @@
     const peor = function () { const e = Array.prototype.slice.call(arguments); return e.indexOf('no') >= 0 ? 'no' : e.indexOf('riesgo') >= 0 ? 'riesgo' : 'ok'; };
     const rrhh = faltan <= 0 ? 'ok' : faltan <= hhNec * 0.03 ? 'riesgo' : 'no';
     const factEst = factReal >= fact ? 'ok' : factReal >= fact * 0.95 ? 'riesgo' : 'no';
-    const licEst = DE[estadoInd(A('licitaciones', 'adj'))];
+    const licEst = DE[estadoInd(A('licitaciones', 'adj'))], cashE = DE[estadoInd(A('administracion', 'cash'))];
     return [
       { area: 'licitaciones', t: 'Licitaciones sostiene la cartera', est: licEst, d: 'Adjudicación de ' + fmtVal(adj, '%') + ' (' + metaTxt(A('licitaciones', 'adj')) + '). ' + (licEst === 'ok' ? 'Entra obra nueva para los próximos meses.' : 'Si no mejora, en 4 a 6 meses baja la carga de obra.') },
       { area: 'produccion', t: 'Producción: ' + fmtN(p.m2) + ' m² en ' + mes, est: peor(desv >= -4 ? 'ok' : 'riesgo', rrhh === 'ok' ? 'ok' : 'riesgo', optimista ? 'riesgo' : 'ok'),
@@ -237,14 +244,15 @@
       { area: 'rrhh', t: 'RRHH: hacen falta ' + fmtN(hhNec) + ' horas hombre', est: rrhh, corto: 'Plan de ' + mes + ': faltan ' + fmtN(Math.max(0, faltan)) + ' horas hombre (unas ' + Math.max(0, personas) + ' personas)',
         d: 'Hay ' + fmtN(hhDisp) + ' horas hombre disponibles' + (faltan > 0 ? '. Faltan ' + fmtN(faltan) + ' (unas ' + personas + ' personas)' + (m2Posible < p.m2 ? ': con la gente de hoy alcanzan para unos ' + fmtN(m2Posible) + ' m².' : '.') : '. Alcanzan para el plan.') },
       { area: 'compras', t: 'Compras: materiales a tiempo', est: DE[estadoInd(A('compras', 'oc'))], d: fmtVal(oc, '%') + ' de las órdenes de compra llegaron a tiempo (' + metaTxt(A('compras', 'oc')) + ')' + (pend ? ' y hay ' + pend + ' pedido' + (pend > 1 ? 's' : '') + ' de obra esperando visto' : '') + '.' },
-      { area: 'administracion', t: 'Administración: facturar $ ' + fmtN(fact) + ' M', est: peor(factEst, DE[estadoInd(A('administracion', 'cash'))]), d: 'Es lo que da certificar ' + fmtN(p.m2) + ' m² a $ ' + fmtN(p.precioM2 * 1000) + ' mil/m². El último mes se facturaron $ ' + fmtN(factReal) + ' M y el cash flow vino en ' + fmtVal(cash, '%') + ' de lo proyectado (' + metaTxt(A('administracion', 'cash')) + ').' },
+      { area: 'administracion', t: 'Administración: facturar $ ' + fmtN(fact) + ' M' + (cashE !== 'ok' ? ' · cash flow en ' + fmtVal(cash, '%') : ''), est: peor(factEst, cashE), d: 'Es lo que da certificar ' + fmtN(p.m2) + ' m² a $ ' + fmtN(p.precioM2 * 1000) + ' mil/m². El último mes se facturaron $ ' + fmtN(factReal) + ' M y el cash flow vino en ' + fmtVal(cash, '%') + ' de lo proyectado (' + metaTxt(A('administracion', 'cash')) + ').' },
     ].map(c => Object.assign(c, { ok: c.est === 'ok' }));
   }
   const EST_PLAN = { ok: ['Cierra', 'b-ok', 'ok'], riesgo: ['En riesgo', 'b-warn', 'warn'], no: ['No cierra', 'b-danger', 'danger'] };
 
   function alertasDireccion() {
     const out = [];
-    chequeosPlan().filter(c => c.est === 'no').forEach(c => out.push({ ic: 'ph-flow-arrow', t: c.corto || c.t, s: 'Plan integrado · ' + AREA(c.area).nombre + ' · no cierra', h: 'plan' }));
+    chequeosPlan(S.planBase || S.plan).filter(c => c.est === 'no').forEach(c => out.push({ ic: 'ph-flow-arrow', t: c.corto || c.t, s: 'Plan integrado · ' + AREA(c.area).nombre + ' · no cierra', h: 'plan' }));
+    if (S.planBase) { const ch = chequeosPlan(), no = ch.some(c => c.est === 'no'), rg = ch.some(c => c.est === 'riesgo'); out.push({ ic: 'ph-flask', t: 'Probando ' + fmtN(S.plan.m2) + ' m² (sin aprobar): ' + (no ? 'no cierra' : rg ? 'cierra con riesgos' : 'cierra'), s: 'Plan integrado · prueba sin aprobar', h: 'plan' }); }
     S.areas.forEach(a => a.ind.forEach(i => { if (estadoInd(i) === 'fuera') out.push({ ic: a.ic, t: nomInd(i) + ': ' + fmtVal(realDe(i), i.u), s: a.nombre + ' · ' + metaTxt(i), h: 'area/' + a.id }); }));
     (S.fuentes || []).filter(f => f.estado !== 'ok').forEach(f => out.push({ ic: 'ph-plugs', t: f.alerta || f.nombre, s: 'Fuente de datos · ' + f.nombre, h: 'fuentes' }));
     return out;
@@ -263,6 +271,7 @@
       return '<div class="card clic area-card ac-' + e + '" data-ir="area/' + a.id + '"><div class="card-pad">' +
         '<div class="ac-head"><span class="ac-ic"><i class="ph ' + a.ic + '"></i></span><div class="ac-tt"><div class="ac-nom">' + esc(a.nombre) + '</div><div class="t-sec">' + esc(a.resp) + '</div></div>' + badge(EST_AREA[e][0], EST_AREA[e][1]) + '</div>' +
         '<div class="ac-cnt"><b>' + c.ok + ' de ' + a.ind.length + '</b> en meta' + (c.cerca ? ' · ' + c.cerca + ' cerca' : '') + (c.fuera ? ' · <span class="t-danger">' + c.fuera + ' fuera</span>' : '') + '</div>' +
+        '<div class="ac-barra" aria-hidden="true">' + ['ok', 'cerca', 'fuera'].filter(k => c[k]).map(k => '<span class="e-' + k + '" style="flex:' + c[k] + '"></span>').join('') + '</div>' +
         filas + '<div class="ac-fts">' + fts + '</div></div></div>';
     }).join('');
     const lista = al.slice(0, 6).map(x => '<div class="it clic" data-ir="' + x.h + '" style="cursor:pointer"><span class="vi"><i class="ph ' + x.ic + '"></i></span><div class="vt"><b>' + esc(x.t) + '</b><span>' + esc(x.s) + '</span></div><i class="ph ph-caret-right" style="color:var(--ink-faint)"></i></div>').join('');
@@ -272,7 +281,7 @@
       '<div class="fm-dest"><i class="ph ph-presentation-chart"></i><div><b>Un solo tablero</b><span>' + S.fuentes.length + ' sistemas · ' + areas.length + ' áreas · ' + todos.length + ' indicadores</span></div></div></div></div>';
     return '' +
       '<div class="pg-head"><div class="tt"><h1>Tablero de dirección</h1><div class="sub">Cómo rindió cada área en ' + esc(pc.mes.toLowerCase()) + ' (último mes cerrado) contra su objetivo. El plan de ' + esc(mesDe(S.plan)) + ' está en Plan integrado.</div></div>' +
-      '<div class="acc"><button class="btn" data-ir="fuentes"><i class="ph ph-plugs-connected"></i>Fuentes de datos</button><button class="btn primary" data-ir="plan"><i class="ph ph-flow-arrow"></i>Plan integrado</button></div></div>' +
+      '<div class="acc dup-nav"><button class="btn" data-ir="fuentes"><i class="ph ph-plugs-connected"></i>Fuentes de datos</button><button class="btn primary" data-ir="plan"><i class="ph ph-flow-arrow"></i>Plan integrado</button></div></div>' +
       '<div class="kpis g-4" style="margin-bottom:22px">' +
       kpi({ ic: 'ph-target', lb: 'Indicadores en meta', val: nOk, u: '/' + todos.length, tono: nFuera ? 'warn' : 'ok', foot: '<span>' + nCerca + ' más cerca de la meta</span>' }) +
       kpi({ ic: 'ph-squares-four', lb: 'Áreas sin desvíos', val: aSin, u: '/' + areas.length, tono: aSin === areas.length ? 'ok' : 'warn', foot: '<span>' + aOk + ' en meta · ' + aCerca + ' cerca</span>' }) +
@@ -290,12 +299,13 @@
   VISTAS.area = function (p) {
     const a = AREA(p[0]); if (!a) return vacio('Área no encontrada');
     const c = conteoArea(a), e = estadoArea(a), meses = S.meses, pc = S.planCerrado || S.plan, mesC = mesDe(pc);
-    const subInd = (i) => { const cod = codInd(i), pl = typeof i.meta === 'string'; return (cod || pl) ? '<div class="t-sec" style="font-size:11px;margin-top:2px">' + (cod ? '<span class="mono">' + esc(cod) + '</span>' : '') + (cod && pl ? ' · ' : '') + (pl ? '<i class="ph ph-flow-arrow"></i> meta del plan de ' + esc(mesC) : '') + '</div>' : ''; };
+    const subInd = (i) => typeof i.meta === 'string' ? '<div class="t-sec" style="font-size:11px;margin-top:2px"><i class="ph ph-flow-arrow"></i> meta del plan de ' + esc(mesC) + '</div>' : '';
+    const metaCorta = (i) => { const m = metaDe(i); return (i.sentido === 'menor' ? (m === 0 ? '' : '≤ ') : '≥ ') + fmtVal(m, i.u); };
     const filas = a.ind.map(i => {
       const s = serieDe(i), ei = estadoInd(i), f = FUENTE(i.fuente);
-      return '<tr><td class="ind-col"><div class="t-prim">' + esc(nomInd(i)) + '</div>' + subInd(i) + '</td><td class="c num t-sec">' + metaTxt(i) + '</td>' +
+      return '<tr><td class="ind-col"><div class="t-prim">' + esc(nomInd(i)) + '</div><div class="ind-sub">' + fuenteChip(i.fuente) + '<span class="t-sec">' + esc(f.freq || '') + (typeof i.meta === 'string' ? ' · meta del plan de ' + esc(mesC) : '') + '</span></div></td><td class="c num t-sec nw">' + metaCorta(i) + '</td>' +
         s.map((v, k) => '<td class="c num' + (k === s.length - 1 ? '' : ' t-sec') + '"' + (k === s.length - 1 ? ' style="font-weight:700"' : '') + '>' + fmtVal(v, i.u) + '</td>').join('') +
-        '<td>' + spark(i, 110, 30) + '</td><td>' + estBadge(ei) + '</td><td>' + fuenteChip(i.fuente) + '<div class="t-sec" style="font-size:11px;margin-top:3px">' + esc(f.freq || '') + '</div></td></tr>';
+        '<td>' + spark(i, 110, 30) + '</td><td>' + estBadge(ei) + '</td></tr>';
     }).join('');
     const tarjetas = a.ind.map(i => { const ei = estadoInd(i), f = FUENTE(i.fuente);
       return '<div class="ind-card"><div class="ic-top"><div><div class="t-prim">' + esc(nomInd(i)) + '</div>' + subInd(i) + '</div>' + estBadge(ei) + '</div>' +
@@ -306,10 +316,10 @@
     const manual = a.ind.some(i => !i.auto);
     return '' +
       '<div class="crumb"><a href="#/tablero">Tablero de dirección</a><i class="ph ph-caret-right"></i><span>' + esc(a.nombre) + '</span></div>' +
-      '<div class="pg-head"><div class="tt"><h1 style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">' + esc(a.nombre) + ' ' + badge(EST_AREA[e][0], EST_AREA[e][1]) + '</h1><div class="sub">Responsable: ' + esc(a.resp) + ' · ' + c.ok + ' de ' + a.ind.length + ' indicadores en meta' + (c.cerca ? ', ' + c.cerca + ' cerca' : '') + ' · seguimiento <span class="mono">' + esc(a.form) + '</span></div></div><div class="acc">' +
+      '<div class="pg-head"><div class="tt"><h1 style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">' + esc(a.nombre) + ' ' + badge(EST_AREA[e][0], EST_AREA[e][1]) + '</h1><div class="sub">Responsable: ' + esc(a.resp) + ' · ' + c.ok + ' de ' + a.ind.length + ' indicadores en meta' + (c.cerca ? ', ' + c.cerca + ' cerca' : '') + '</div></div><div class="acc">' +
       (a.detalle ? '<button class="btn primary" data-ir="' + a.detalle + '"><i class="ph ph-arrow-right"></i>' + det[a.detalle] + '</button>' : '') + '</div></div>' +
       '<div class="card" style="margin-bottom:20px"><div class="card-h"><h3>Indicadores del área</h3><span class="mini">' + esc(pc.mes.toLowerCase()) + ' y los 5 meses anteriores · la punteada es la meta</span></div>' +
-      '<div class="tabla-wrap ind-tabla"><table class="tabla"><thead><tr><th>Indicador</th><th class="c">Meta</th>' + meses.map(m => '<th class="c">' + m + '</th>').join('') + '<th>Tendencia</th><th>Estado</th><th>Fuente</th></tr></thead><tbody>' + filas + '</tbody></table></div>' +
+      '<div class="tabla-wrap ind-tabla"><table class="tabla"><thead><tr><th>Indicador</th><th class="c">Meta</th>' + meses.map(m => '<th class="c">' + m + '</th>').join('') + '<th>Tendencia</th><th>Estado</th></tr></thead><tbody>' + filas + '</tbody></table></div>' +
       '<div class="ind-cards">' + tarjetas + '</div></div>' +
       '<div class="grid g-2" style="align-items:start">' +
       '<div class="card"><div class="card-h"><h3>De dónde salen los datos</h3><span class="mini">sistemas que alimentan esta área</span></div><div class="lista-v">' + fts + '</div>' +
@@ -330,7 +340,7 @@
     const tip = tipPlanCerrado ? '' : '<div class="tip-demo"><i class="ph ph-lightbulb"></i><span>Probá <b>Ajustar plan</b> y bajá a 3.000 m²: RRHH pasa a cerrar y se recalculan las metas de todas las áreas.</span><button type="button" class="tip-x" data-accion="tip-cerrar" aria-label="Cerrar ayuda"><i class="ph ph-x"></i></button></div>';
     return '' +
       '<div class="pg-head"><div class="tt"><h1>Plan integrado · ' + esc(mes) + '</h1><div class="sub">¿Cierra el plan del mes que viene entre todas las áreas? El plan de producción define lo que necesitan RRHH, Compras y Administración, y se cruza con lo que informa cada una.</div></div>' +
-      '<div class="acc">' + (S.planBase ? '<button class="btn" data-accion="plan-volver"><i class="ph ph-arrow-counter-clockwise"></i>Volver al plan aprobado</button>' : '') + '<button class="btn primary" data-accion="plan-ajustar"><i class="ph ph-sliders-horizontal"></i>Ajustar plan</button></div></div>' +
+      '<div class="acc">' + (S.planBase ? '<button class="btn" data-accion="plan-volver"><i class="ph ph-arrow-counter-clockwise"></i>Volver al aprobado</button><button class="btn" data-accion="plan-aprobar"><i class="ph ph-check-circle"></i>Aprobar este plan</button>' : '') + '<button class="btn primary" data-accion="plan-ajustar"><i class="ph ph-sliders-horizontal"></i>Ajustar plan</button></div></div>' +
       '<div class="kpis g-4" style="margin-bottom:22px">' +
       kpi({ ic: 'ph-buildings', lb: 'm² a ejecutar', val: p.m2, tono: cambio('m2', p.m2) ? 'cambio' : '', foot: '<span>' + (cambio('m2', p.m2) ? 'antes ' + fmtN(prev.m2) : esc(p.mes)) + '</span>' }) +
       kpi({ ic: 'ph-users', lb: 'Horas hombre necesarias', val: hh, tono: cambio('hh', hh) ? 'cambio' : '', foot: '<span>' + (cambio('hh', hh) ? 'antes ' + fmtN(prev.hh) : 'a ' + fmtVal(p.hhm2, 'HH/m²')) + '</span>' }) +
@@ -371,7 +381,7 @@
     ], v => {
       const m2 = Math.round(+v.m2), hh = Math.round(+v.hhm2 * 10) / 10, pr = Math.round(+v.precio);
       if (!(m2 > 0 && m2 < 100000) || !(hh > 0 && hh < 100) || !(pr > 0 && pr < 100000)) { toast('Revisá los valores del plan'); return; }
-      planPrev = fotoPlan();
+      planPrev = fotoPlan(); tipPlanCerrado = true;
       if (!S.planBase) S.planBase = JSON.parse(JSON.stringify(p));
       p.m2 = m2; p.hhm2 = hh; p.precioM2 = pr / 1000; p.ajustado = fechaCorta(HOY);
       const B = S.planBase; if (B.m2 === p.m2 && B.hhm2 === p.hhm2 && B.precioM2 === p.precioM2) { S.plan = B; delete S.planBase; }
@@ -380,7 +390,8 @@
   }
   function fotoPlan() { const p = S.plan; return { m2: p.m2, hh: Math.round(p.m2 * p.hhm2 / 100) * 100, fact: Math.round(p.m2 * p.precioM2), no: chequeosPlan().filter(c => c.est === 'no').length }; }
   function toastPlan(pre) { const ch = chequeosPlan(), no = ch.filter(c => c.est === 'no').length, r = ch.filter(c => c.est === 'riesgo').length; toast(pre + ' · ' + (no ? no + ' paso' + (no > 1 ? 's' : '') + ' no cierra' + (no > 1 ? 'n' : '') : 'ningún paso queda sin cerrar') + (r ? ', ' + r + ' en riesgo' : '')); }
-  function volverPlan() { if (!S.planBase) return; planPrev = fotoPlan(); S.plan = S.planBase; delete S.planBase; guardar(); render(); toastPlan('Volviste al plan aprobado'); }
+  function volverPlan() { if (!S.planBase) return; planPrev = null; S.plan = S.planBase; delete S.planBase; guardar(); render(); toastPlan('Volviste al plan aprobado'); }
+  function aprobarPlan() { if (!S.planBase) return; delete S.planBase; S.plan.aprobado = 'Dirección · ' + fechaCorta(HOY); delete S.plan.ajustado; planPrev = null; guardar(); render(); toastPlan('Plan de ' + mesDe(S.plan) + ' aprobado'); }
   function cargarMedicionArea(id) {
     const a = AREA(id); if (!a) return; const man = a.ind.filter(i => !i.auto);
     formModal('Cargar medición · ' + a.nombre, [
@@ -1168,7 +1179,7 @@
     const a = e.target.closest('[data-accion]');
     if (!a) return;
     const acc = a.getAttribute('data-accion'); const cod = a.getAttribute('data-cod');
-    if (acc === 'abrir-menu') abrirMenu();
+    if (acc === 'abrir-menu') { abrirMenu(); if (a.closest('#tabbar')) { const d = $('#nav-mod'); if (d) d.open = true; navModAbierto = true; } }
     else if (acc === 'cerrar-menu') cerrarMenu();
     else if (acc === 'paleta') abrirPaleta();
     else if (acc === 'cerrar-paleta') cerrarPaleta();
@@ -1185,6 +1196,7 @@
     else if (acc === 'sat-nueva') cargarEncuesta();
     else if (acc === 'plan-ajustar') ajustarPlan();
     else if (acc === 'plan-volver') volverPlan();
+    else if (acc === 'plan-aprobar') aprobarPlan();
     else if (acc === 'tip-cerrar') { tipPlanCerrado = true; const t = a.closest('.tip-demo'); if (t) t.remove(); }
     else if (acc === 'ind-medir') cargarMedicionArea(cod);
     else if (acc === 'ind-nuevo') nuevoIndicador(cod);

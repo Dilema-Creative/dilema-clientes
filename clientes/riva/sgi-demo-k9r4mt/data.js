@@ -411,7 +411,7 @@ window.SEED = {
         { id:'insps', nombre:'Inspecciones de seguridad realizadas', u:'%', meta:95, sentido:'mayor', hist:[93,96,97,95,98,98], fuente:'argos' } ] },
     { id:'calidad', nombre:'Calidad', sc:'GC', form:'GC-05', resp:'A. Ferrer', ic:'ph-seal-check', detalle:'panel',
       ind:[
-        { id:'fuaplazo', nombre:'FUA cerradas en plazo', u:'%', meta:85, sentido:'mayor', auto:'fuaPlazo', hist:[80,83,79,84,82,78], fuente:'argos' },
+        { id:'fuaplazo', nombre:'Acciones de mejora cerradas en plazo', u:'%', meta:85, sentido:'mayor', auto:'fuaPlazo', hist:[80,83,79,84,82,78], fuente:'argos' },
         { id:'sat', nombre:'Satisfacción de clientes', u:'%', meta:85, sentido:'mayor', auto:'sat', hist:[86,86,88,88,89,89], fuente:'argos' },
         { id:'inspap', nombre:'Inspecciones de obra aprobadas', u:'%', meta:90, sentido:'mayor', auto:'inspAprob', hist:[91,92,93,93,94,94], fuente:'argos' } ] },
     { id:'mantenimiento', nombre:'Mantenimiento', sc:'MN', form:'MN-01 / MN-02', resp:'R. Vega', ic:'ph-wrench', detalle:'equipos',
