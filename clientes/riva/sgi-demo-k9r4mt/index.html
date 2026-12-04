@@ -1,26 +1,26 @@
 <!doctype html>
-<html lang="es-AR">
+<html lang="es-AR" data-tema="oscuro">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>Riva · Sistema de Gestión Integrada</title>
 <meta name="description" content="Maqueta Argos · Sistema de Gestión Integrada (ISO 9001 · 14001 · 45001). Datos de ejemplo.">
-<link rel="icon" type="image/png" href="assets/favicon.png?v=10">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=10">
-<script src="tema-inicial.js?v=10"></script>
+<link rel="icon" type="image/png" href="assets/favicon.png?v=12">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=12">
+<script src="tema-inicial.js?v=12"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700;800;900&family=Hanken+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/duotone/style.css">
-<link rel="stylesheet" href="styles.css?v=10">
+<link rel="stylesheet" href="styles.css?v=12">
 </head>
 <body>
 <div class="app" id="app">
   <aside class="sidebar" id="sidebar" aria-label="Menú principal">
-    <a class="brand" href="#/panel" aria-label="Riva · Inicio">
+    <a class="brand" href="#/tablero" aria-label="Riva · Inicio">
       <img class="logo logo-claro" src="assets/riva-navy.png" alt="Riva" width="86" height="36">
       <img class="logo logo-oscuro" src="assets/riva-blanco.png" alt="Riva" width="86" height="36">
       <span class="brand-sub">Sistema de Gestión Integrada</span>
@@ -36,19 +36,15 @@
   <div class="main">
     <header class="topbar">
       <button type="button" class="btn icon ghost solo-movil" data-accion="abrir-menu" aria-label="Abrir menú"><i class="ph ph-list"></i></button>
-      <div class="quick" role="group" aria-label="Acciones rápidas">
-        <button type="button" class="btn primary" data-accion="nueva-fua"><i class="ph ph-plus"></i><span>Nueva acción (FUA)</span></button>
-      </div>
       <button type="button" class="buscador-global" data-accion="paleta" aria-label="Buscar en todo el sistema (Ctrl K)">
         <i class="ph ph-magnifying-glass"></i><span>Buscar o ir a…</span><kbd>Ctrl K</kbd>
       </button>
       <nav class="atajos" aria-label="Accesos">
-        <a href="#/documentos">Documentos</a>
-        <a href="#/fua">Acciones</a>
+        <a href="#/tablero">Tablero</a>
+        <a href="#/plan">Plan</a>
         <a href="#/obras">Obras</a>
       </nav>
       <span class="pill-maqueta" title="Maqueta navegable con datos de ejemplo">Maqueta · Datos de ejemplo</span>
-      <button type="button" class="btn icon ghost" data-accion="tema" aria-label="Cambiar tema"><i class="ph ph-moon tema-luna"></i><i class="ph ph-sun tema-sol"></i></button>
       <div class="usuario" title="Gestión de Calidad">GC</div>
     </header>
     <main id="vista" tabindex="-1"></main>
@@ -73,7 +69,7 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="data.js?v=10"></script>
-<script src="app.js?v=10"></script>
+<script src="data.js?v=12"></script>
+<script src="app.js?v=12"></script>
 </body>
 </html>

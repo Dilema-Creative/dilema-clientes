@@ -1,9 +1,5 @@
-/* Evita el parpadeo: fija el tema antes de pintar. */
+/* La maqueta es solo modo oscuro: se fija antes de pintar. */
 (function () {
-  try {
-    var t = localStorage.getItem('riva-sgi-tema');
-    if (t === 'oscuro' || t === 'claro') {
-      document.documentElement.setAttribute('data-tema', t);
-    }
-  } catch (e) {}
+  document.documentElement.setAttribute('data-tema', 'oscuro');
+  try { localStorage.removeItem('riva-sgi-tema'); } catch (e) {}
 })();

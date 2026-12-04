@@ -4,7 +4,7 @@
    Los códigos y nombres de documentos siguen la estructura ISO
    del sistema (procedimientos / formularios / instructivos / anexos).
    ============================================================ */
-window.SEED_VERSION = 3;
+window.SEED_VERSION = 5;
 window.HOY = '2026-12-04';
 
 window.SEED = {
@@ -369,4 +369,76 @@ window.SEED = {
     entradas:['Resultados de auditorías internas y externa','Estado de FUAs y acciones','Satisfacción de clientes','Cumplimiento de objetivos','Desempeño de proveedores','Adecuación de recursos'],
     salidas:['Plan de mejora 2026 aprobado','Refuerzo de personal en estructura','Decisión de digitalizar el SGI (proyecto Argos)'],
   },
+
+  /* ---------- CENTRALIZACIÓN PARA LA DIRECCIÓN (GC-05 Mejora: seguimiento por área) ----------
+     Cada área mide distinto (plata, m², horas hombre, accidentes). Los datos vienen de los
+     sistemas de cada sector (fuentes) y se traducen a un lenguaje común. Todo inventado. */
+  planCerrado: { mes:'Noviembre 2026', m2:3000, hhm2:9.5, precioM2:0.13 },
+  plan: { mes:'Diciembre 2026', m2:3200, hhm2:9.5, precioM2:0.13, aprobado:'Dirección · 28/11/2026' },
+  meses: ['jun','jul','ago','sep','oct','nov'],
+
+  areas: [
+    { id:'produccion', nombre:'Producción (Obras)', sc:'CN', form:'GC-05-F3', resp:'J. Olivares', ic:'ph-buildings', detalle:'obras',
+      ind:[
+        { id:'m2', nombre:'m² ejecutados en el mes', u:'m²', meta:'plan.m2', sentido:'mayor', hist:[2700,2850,3050,3100,2980,3020], fuente:'obra' },
+        { id:'desvio', nombre:'Avance real vs. plan (promedio de obras)', u:'pts', meta:0, sentido:'mayor', auto:'desvioObras', hist:[1,0,-1,-2,-3,-3], fuente:'obra' },
+        { id:'hhm2', nombre:'Horas hombre por m²', u:'HH/m²', meta:'plan.hhm2', sentido:'menor', hist:[9.9,9.7,9.6,9.5,9.7,9.8], fuente:'sueldos' },
+        { id:'costo', nombre:'Costo real vs. presupuesto (CN-01-F8)', u:'%', meta:100, sentido:'menor', hist:[98,99,101,100,101,99], fuente:'contable' } ] },
+    { id:'licitaciones', nombre:'Licitaciones', sc:'LI', form:'GC-05-F2', resp:'V. Castro', ic:'ph-files',
+      ind:[
+        { id:'present', nombre:'Licitaciones presentadas', u:'cant', meta:6, sentido:'mayor', hist:[5,7,6,4,6,6], fuente:'licit' },
+        { id:'adj', nombre:'Tasa de adjudicación', u:'%', meta:25, sentido:'mayor', hist:[20,29,17,25,33,40], fuente:'licit' },
+        { id:'m2cot', nombre:'m² cotizados', u:'m²', meta:15000, sentido:'mayor', hist:[13200,16800,14100,9800,12400,15400], fuente:'licit' } ] },
+    { id:'compras', nombre:'Compras', sc:'CO', form:'GC-05-F6', resp:'L. Pérez', ic:'ph-handshake', detalle:'compras',
+      ind:[
+        { id:'oc', nombre:'Órdenes de compra a tiempo para obra', u:'%', meta:90, sentido:'mayor', hist:[91,88,92,87,85,86], fuente:'compras' },
+        { id:'ahorro', nombre:'Ahorro vs. comparativa (CO-01-F3)', u:'%', meta:4, sentido:'mayor', hist:[3.8,4.4,5.0,4.1,4.7,5.1], fuente:'compras' },
+        { id:'prov', nombre:'Proveedores aprobados', u:'%', meta:80, sentido:'mayor', auto:'provAprob', hist:[70,70,72,72,63,63], fuente:'argos' } ] },
+    { id:'administracion', nombre:'Administración', sc:'AD', form:'GC-05-F1', resp:'D. Herrera', ic:'ph-currency-circle-dollar',
+      ind:[
+        { id:'fact', nombre:'Facturación del mes (certificaciones)', u:'$M', meta:'plan.fact', sentido:'mayor', hist:[352,371,398,404,388,398], fuente:'contable' },
+        { id:'cobr', nombre:'Cobranza dentro de 30 días', u:'%', meta:85, sentido:'mayor', hist:[82,86,84,89,87,88], fuente:'contable' },
+        { id:'cash', nombre:'Cash flow real vs. proyectado (CN-01-F6)', u:'%', meta:95, sentido:'mayor', hist:[97,94,96,93,92,91], fuente:'contable' } ] },
+    { id:'rrhh', nombre:'Recursos Humanos', sc:'PE', form:'GC-05-F4', resp:'S. Díaz', ic:'ph-users', detalle:'personal',
+      ind:[
+        { id:'hh', nombre:'Horas hombre disponibles en obra', u:'HH', meta:'plan.hh', sentido:'mayor', hist:[27100,27800,28900,29600,29100,29400], fuente:'sueldos' },
+        { id:'aus', nombre:'Ausentismo', u:'%', meta:4, sentido:'menor', hist:[3.8,4.1,3.6,4.4,4.6,3.9], fuente:'sueldos' },
+        { id:'cap', nombre:'Plan de capacitación cumplido', u:'%', meta:90, sentido:'mayor', hist:[60,65,72,78,84,87], fuente:'argos' } ] },
+    { id:'sstya', nombre:'Seguridad y Ambiente', sc:'GS', form:'GC-05-F5', resp:'C. Giménez', ic:'ph-shield-check', detalle:'sstya',
+      ind:[
+        { id:'acc', nombre:'Accidentes con días perdidos (en el año)', u:'cant', meta:0, sentido:'menor', auto:'accidentes', hist:[0,0,0,0,0,0], fuente:'art' },
+        { id:'res', nombre:'Residuos segregados correctamente', u:'%', meta:90, sentido:'mayor', hist:[81,83,84,86,88,90], fuente:'argos' },
+        { id:'insps', nombre:'Inspecciones de seguridad realizadas', u:'%', meta:95, sentido:'mayor', hist:[93,96,97,95,98,98], fuente:'argos' } ] },
+    { id:'calidad', nombre:'Calidad', sc:'GC', form:'GC-05', resp:'A. Ferrer', ic:'ph-seal-check', detalle:'panel',
+      ind:[
+        { id:'fuaplazo', nombre:'FUA cerradas en plazo', u:'%', meta:85, sentido:'mayor', auto:'fuaPlazo', hist:[80,83,79,84,82,78], fuente:'argos' },
+        { id:'sat', nombre:'Satisfacción de clientes', u:'%', meta:85, sentido:'mayor', auto:'sat', hist:[86,86,88,88,89,89], fuente:'argos' },
+        { id:'inspap', nombre:'Inspecciones de obra aprobadas', u:'%', meta:90, sentido:'mayor', auto:'inspAprob', hist:[91,92,93,93,94,94], fuente:'argos' } ] },
+    { id:'mantenimiento', nombre:'Mantenimiento', sc:'MN', form:'MN-01 / MN-02', resp:'R. Vega', ic:'ph-wrench', detalle:'equipos',
+      ind:[
+        { id:'disp', nombre:'Equipos operativos', u:'%', meta:95, sentido:'mayor', auto:'dispEq', hist:[96,95,94,92,90,80], fuente:'equipos' },
+        { id:'cal', nombre:'Instrumentos con calibración vigente', u:'%', meta:100, sentido:'mayor', auto:'calVig', hist:[100,100,100,83,83,83], fuente:'argos' } ] },
+  ],
+
+  // Sistemas que hoy usa cada área (EJEMPLOS: se confirman en el relevamiento). "idioma": cómo se llama el dato allá → cómo se ve en el tablero.
+  fuentes: [
+    { id:'contable', corto:'Contable', nombre:'Sistema contable y de facturación', area:'Administración', modo:'Lectura automática todas las noches', freq:'Diaria', ult:'04/12 · 03:00', estado:'ok',
+      idioma:[['Comprobantes de venta emitidos','Facturación del mes'],['Recibos con fecha de cobro','Cobranza dentro de 30 días'],['Gastos imputados por centro de costo (obra)','Costo real vs. presupuesto']] },
+    { id:'sueldos', corto:'Sueldos', nombre:'Sistema de liquidación de sueldos', area:'Recursos Humanos', modo:'Importación del archivo de liquidación', freq:'Quincenal', ult:'01/12 · 18:20', estado:'ok',
+      idioma:[['Horas liquidadas por legajo','Horas hombre disponibles'],['Novedades de ausencia','Ausentismo'],['Legajo asignado a obra','Horas hombre por m²']] },
+    { id:'obra', corto:'Planillas de obra', nombre:'Planillas de obra (plan de trabajo, partes y plan semanal)', area:'Producción', modo:'Lectura de la carpeta compartida de cada obra', freq:'Diaria', ult:'04/12 · 07:30', estado:'ok',
+      idioma:[['% de avance por rubro (CN-01-F2)','Avance real vs. plan'],['Superficie ejecutada en el parte','m² ejecutados']] },
+    { id:'cronograma', corto:'Cronogramas', nombre:'Cronograma de obra (línea base)', area:'Producción', modo:'Importación del cronograma de cada obra', freq:'Semanal', ult:'27/11 · 10:05', estado:'alerta', alerta:'Centro Logístico Pilar Norte no actualizó su cronograma esta semana.',
+      idioma:[['Línea base del cronograma','Curva planificada de cada obra']] },
+    { id:'licit', corto:'Licitaciones', nombre:'Planillas de licitación (LI-01)', area:'Licitaciones', modo:'Lectura de la carpeta de licitaciones', freq:'Semanal', ult:'02/12 · 09:00', estado:'ok',
+      idioma:[['Planilla cierre (LI-01-F6)','Licitaciones presentadas'],['Planilla de locales (LI-01-F3)','m² cotizados'],['Resultado de la apertura','Tasa de adjudicación']] },
+    { id:'compras', corto:'Compras', nombre:'Órdenes de compra y comparativas (CO-01)', area:'Compras', modo:'Lectura automática', freq:'Diaria', ult:'04/12 · 03:00', estado:'ok',
+      idioma:[['Fecha de la OC vs. fecha necesaria del pedido de obra','OC a tiempo para obra'],['Comparativa V1 (CO-01-F3)','Ahorro vs. comparativa']] },
+    { id:'art', corto:'ART e Higiene', nombre:'Informes de la ART y del servicio de Higiene y Seguridad', area:'Seguridad y Ambiente', modo:'Carga mensual del informe', freq:'Mensual', ult:'01/12 · 12:40', estado:'ok',
+      idioma:[['Denuncias de siniestro','Accidentes con días perdidos']] },
+    { id:'equipos', corto:'Equipos', nombre:'Planilla de equipos y mantenimiento (MN-01)', area:'Mantenimiento', modo:'Lectura de la planilla', freq:'Semanal', ult:'30/11 · 16:10', estado:'ok',
+      idioma:[['Estado del equipo (operativo / en reparación)','Equipos operativos']] },
+    { id:'argos', corto:'Registros en Argos', nombre:'Registros cargados en Argos (FUA, inspecciones, capacitaciones)', area:'Opcional, para áreas sin sistema propio', modo:'Se registra en los módulos de Argos', freq:'En vivo', ult:'ahora', estado:'ok',
+      idioma:[['FUA, inspecciones, encuestas, evaluaciones de proveedores','Indicadores de calidad y de compras']] },
+  ],
 };

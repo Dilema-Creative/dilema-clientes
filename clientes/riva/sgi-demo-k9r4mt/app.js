@@ -59,8 +59,7 @@
     'Inspecciones aprobadas en 1ª instancia': () => { const t = S.obras.reduce((a, o) => a + o.inspTotal, 0); return t ? Math.round(S.obras.reduce((a, o) => a + o.inspAprob, 0) / t * 100) : 0; },
     'FUAs cerradas en plazo': () => { const c = S.fuas.filter(f => f.estado === 'Cerrada'); const base = c.length + fuaVencidas().length; return base ? Math.round(c.filter(f => f.cierre <= f.vence).length / base * 100) : 0; },
   };
-  function objReal(o) { return AUTO[o.indicador] ? AUTO[o.indicador]() : o.real; }
-  const cumplimientoGlobal = () => Math.round(S.objetivos.reduce((a, o) => a + Math.min(100, objReal(o) / o.meta * 100), 0) / S.objetivos.length);
+  const cumplimientoGlobal = () => rendimientoGeneral();
   const capacitacionGlobal = () => Math.round(S.personal.reduce((a, p) => a + p.cap, 0) / S.personal.length);
 
   /* ---------- Componentes ---------- */
@@ -72,20 +71,22 @@
   function bar(p, cls) { p = Math.max(0, Math.min(100, p)); return '<div class="bar-row"><div class="bar ' + (cls || '') + '"><span style="width:' + p + '%"></span></div><span class="pct">' + Math.round(p) + '%</span></div>'; }
   function ava(n) { const i = n.replace(/[^A-Za-zÀ-ÿ. ]/g, '').split(/[ .]/).filter(Boolean).slice(0, 2).map(x => x[0]).join('').toUpperCase(); return '<span class="ava">' + esc(i) + '</span>'; }
   function resp(n) { return '<span class="resp">' + ava(n) + '<span>' + esc(n) + '</span></span>'; }
-  function kpi(o) { const v = typeof o.val === 'number' ? '<span class="kv-n" data-count="' + o.val + '">' + o.val + '</span>' : o.val; return '<div class="kpi ' + (o.tono || '') + '"><div class="k-top"><span class="k-ic"><i class="ph ' + o.ic + '"></i></span><span class="k-lb">' + esc(o.lb) + '</span></div><div class="k-val">' + v + (o.u ? '<small>' + o.u + '</small>' : '') + '</div>' + (o.foot ? '<div class="k-foot">' + o.foot + '</div>' : '') + '</div>'; }
+  function kpi(o) { const v = typeof o.val === 'number' ? '<span class="kv-n" data-count="' + o.val + '">' + o.val.toLocaleString('es-AR') + '</span>' : o.val; return '<div class="kpi ' + (o.tono || '') + '"><div class="k-top"><span class="k-ic"><i class="ph ' + o.ic + '"></i></span><span class="k-lb">' + esc(o.lb) + '</span></div><div class="k-val">' + v + (o.u ? '<small>' + o.u + '</small>' : '') + '</div>' + (o.foot ? '<div class="k-foot">' + o.foot + '</div>' : '') + '</div>'; }
   function vacio(txt, ic) { return '<div class="vacio"><i class="ph ' + (ic || 'ph-tray') + '"></i>' + esc(txt) + '</div>'; }
   function kpiInline(lb, val) { return '<div style="text-align:right"><div style="font-size:11px;text-transform:uppercase;letter-spacing:.03em;color:var(--ink-faint);font-weight:600">' + esc(lb) + '</div><div class="num" style="font-family:var(--fd);font-weight:800;font-size:20px">' + esc(val) + '</div></div>'; }
 
   /* ---------- Navegación ---------- */
   const NAV = [
-    { g: 'Para empezar' },
-    { r: 'como', t: 'Cómo te simplifica', i: 'ph-sparkle' },
-    { g: 'Gestión' },
-    { r: 'panel', t: 'Panel SGI', i: 'ph-gauge' },
+    { g: 'Dirección' },
+    { r: 'tablero', t: 'Tablero de dirección', i: 'ph-presentation-chart' },
+    { r: 'plan', t: 'Plan integrado', i: 'ph-flow-arrow', alerta: () => chequeosPlan().some(c => c.est === 'no') },
+    { r: 'fuentes', t: 'Fuentes de datos', i: 'ph-plugs-connected', alerta: () => S.fuentes.some(f => f.estado !== 'ok') },
+    { r: 'como', t: 'Cómo funciona', i: 'ph-sparkle' },
+    { g: 'Calidad e ISO', mod: true },
+    { r: 'panel', t: 'Panel de calidad', i: 'ph-gauge' },
     { r: 'documentos', t: 'Documentos', i: 'ph-folders', c: () => S.documentos.length },
     { r: 'fua', t: 'Acciones (FUA)', i: 'ph-clipboard-text', c: () => fuaAbiertas().length, alerta: () => fuaVencidas().length > 0 },
     { r: 'auditorias', t: 'Auditorías', i: 'ph-seal-check' },
-    { r: 'mejora', t: 'Mejora y objetivos', i: 'ph-trend-up' },
     { g: 'Obra' },
     { r: 'obras', t: 'Obras', i: 'ph-buildings', c: () => obrasActivas().length },
     { r: 'compras', t: 'Compras y proveedores', i: 'ph-handshake' },
@@ -94,46 +95,318 @@
     { r: 'personal', t: 'Personal', i: 'ph-users' },
     { r: 'sstya', t: 'Seguridad y ambiente', i: 'ph-shield-check' },
     { g: 'Gobierno' },
-    { r: 'direccion', t: 'Dirección', i: 'ph-compass-tool' },
+    { r: 'direccion', t: 'Revisión por la dirección', i: 'ph-compass-tool' },
     { r: 'legales', t: 'Legales', i: 'ph-scales' },
   ];
+  let navModAbierto = null;
   function pintarNav() {
-    const act = (location.hash.replace('#/', '') || 'panel').split('/')[0];
-    setH($('#nav'), NAV.map(n => {
-      if (n.g) return '<div class="nav-grupo">' + esc(n.g) + '</div>';
-      let cont = '';
-      if (n.c) { const v = n.c(); if (v) cont = '<span class="cont' + (n.alerta && n.alerta() ? ' alerta' : '') + '">' + v + '</span>'; }
-      return '<a href="#/' + n.r + '" class="' + (act === n.r ? 'on' : '') + '"><i class="ph ' + n.i + '"></i><span>' + esc(n.t) + '</span>' + cont + '</a>';
-    }).join(''));
+    let act = (location.hash.replace('#/', '') || 'tablero').split('/')[0]; if (act === 'area' || act === 'mejora') act = 'tablero'; if (act === 'obra') act = 'obras';
+    let base = '', mod = '', dentro = false, actMod = false, alertaMod = false;
+    NAV.forEach(n => {
+      if (n.mod) dentro = true;
+      let h;
+      if (n.g) h = '<div class="nav-grupo">' + esc(n.g) + '</div>';
+      else {
+        let cont = ''; const al = n.alerta && n.alerta();
+        if (n.c) { const v = n.c(); if (v) cont = '<span class="cont' + (al ? ' alerta' : '') + '">' + v + '</span>'; }
+        if (dentro && act === n.r) actMod = true; if (dentro && al) alertaMod = true;
+        h = '<a href="#/' + n.r + '" class="' + (act === n.r ? 'on' : '') + '"><i class="ph ' + n.i + '"></i><span>' + esc(n.t) + '</span>' + cont + '</a>';
+      }
+      if (dentro) mod += h; else base += h;
+    });
+    const abierto = actMod || navModAbierto === true;
+    setH($('#nav'), base + '<details class="nav-mod" id="nav-mod"' + (abierto ? ' open' : '') + '><summary><i class="ph ph-squares-four"></i><span>Módulos operativos</span>' + (alertaMod ? '<span class="nav-dot" title="Hay avisos adentro"></span>' : '') + '<i class="ph ph-caret-down nm-caret"></i></summary><div class="nav-mod-b">' + mod + '</div></details>');
   }
+  document.addEventListener('click', function (e) { const sm = e.target.closest && e.target.closest('#nav-mod > summary'); if (sm) navModAbierto = !sm.parentElement.open; }, true);
 
   /* ---------- Animación de entrada ---------- */
   const REDUCIDO = window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches;
   function countUp(el) {
-    const target = parseFloat(el.dataset.count); if (isNaN(target)) return;
+    const target = parseFloat(el.dataset.count); if (isNaN(target)) return; const isInt = Number.isInteger(target);
     const suf = el.dataset.suffix || '';
-    if (REDUCIDO || target === 0) { el.textContent = target + suf; return; }
-    const dur = 680, t0 = performance.now(), isInt = Number.isInteger(target);
+    const fmt = (v) => isInt ? Math.round(v).toLocaleString('es-AR') : v.toLocaleString('es-AR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    if (REDUCIDO || target === 0) { el.textContent = fmt(target) + suf; return; }
+    const dur = 680, t0 = performance.now();
     el.textContent = '0' + suf;
-    (function step(t) { const p = Math.min(1, (t - t0) / dur); const e = 1 - Math.pow(1 - p, 3); const v = target * e; el.textContent = (isInt ? Math.round(v) : v.toFixed(1)) + suf; if (p < 1) requestAnimationFrame(step); })(performance.now());
+    (function step(t) { const p = Math.min(1, (t - t0) / dur); const e = 1 - Math.pow(1 - p, 3); const v = target * e; el.textContent = fmt(v) + suf; if (p < 1) requestAnimationFrame(step); })(performance.now());
   }
   function animarVista() {
     const cont = $('#vista');
-    if (!REDUCIDO) { let i = 0; Array.prototype.forEach.call(cont.children, el => { el.classList.add('rv'); el.style.setProperty('--d', Math.min(i * 52, 420) + 'ms'); i++; }); }
+    if (!REDUCIDO) { let i = 0; Array.prototype.forEach.call(cont.children, el => { el.classList.add('rv'); el.style.setProperty('--d', Math.min(i * 35, 140) + 'ms'); i++; }); }
     $$('[data-count]', cont).forEach(countUp);
   }
 
   /* ---------- Router ---------- */
   const VISTAS = {};
   function render() {
-    const h = (location.hash.replace('#/', '') || 'panel');
+    const h = (location.hash.replace('#/', '') || 'tablero');
     const parts = h.split('/');
-    const v = VISTAS[parts[0]] || VISTAS.panel;
+    const v = VISTAS[parts[0]] || VISTAS.tablero;
     const cont = $('#vista');
     cerrarDrawer(); cerrarModal();
     setH(cont, v(parts.slice(1)));
     cont.focus(); cont.scrollTop = 0; window.scrollTo(0, 0);
     pintarNav(); cerrarMenu(); animarVista();
+  }
+
+  /* ============================================================ DIRECCIÓN · CENTRALIZACIÓN ============================================================
+     Seguimiento por área (GC-05-F1..F6): cada área con su propia medida, alimentada por su sistema. */
+  const FUENTE = (id) => (S.fuentes || []).find(f => f.id === id) || { nombre: id, estado: 'ok' };
+  const AREA = (id) => (S.areas || []).find(a => a.id === id);
+  function metaDe(ind) {
+    const p = S.planCerrado || S.plan;
+    if (ind.meta === 'plan.m2') return p.m2;
+    if (ind.meta === 'plan.hh') return Math.round(p.m2 * p.hhm2 / 100) * 100;
+    if (ind.meta === 'plan.fact') return Math.round(p.m2 * p.precioM2);
+    if (ind.meta === 'plan.hhm2') return p.hhm2;
+    return ind.meta;
+  }
+  const AUTO_IND = {
+    desvioObras: () => { const a = obrasActivas(); return a.length ? Math.round(a.reduce((s, o) => s + desvio(o), 0) / a.length) : 0; },
+    provAprob: () => AUTO['Proveedores aprobados sobre el total'](),
+    accidentes: () => S.incidentes.filter(i => i.tipo === 'Accidente' && i.gravedad !== 'Leve' && i.fecha.slice(0, 4) === HOY.slice(0, 4)).length,
+    fuaPlazo: () => AUTO['FUAs cerradas en plazo'](),
+    sat: () => satPromedio(),
+    inspAprob: () => AUTO['Inspecciones aprobadas en 1ª instancia'](),
+    dispEq: () => S.equipos.length ? Math.round(S.equipos.filter(e => e.estado === 'Operativo').length / S.equipos.length * 100) : 0,
+    calVig: () => S.instrumentos.length ? Math.round(S.instrumentos.filter(i => i.estado !== 'Vencido').length / S.instrumentos.length * 100) : 0,
+  };
+  function realDe(ind) { return ind.auto && AUTO_IND[ind.auto] ? AUTO_IND[ind.auto]() : ind.hist[ind.hist.length - 1]; }
+  function serieDe(ind) { const h = ind.hist.slice(); h[h.length - 1] = realDe(ind); return h; }
+  function estadoInd(ind) {
+    const r = realDe(ind), m = metaDe(ind);
+    if (ind.sentido === 'menor') { if (r <= m) return 'ok'; if (m === 0) return 'fuera'; return r <= m * 1.05 ? 'cerca' : 'fuera'; }
+    if (r >= m) return 'ok';
+    if (ind.u === 'pts') return r >= m - 4 ? 'cerca' : 'fuera';
+    return r >= m * 0.95 ? 'cerca' : 'fuera';
+  }
+  const EST_TXT = { ok: ['En meta', 'b-ok'], cerca: ['Cerca', 'b-warn'], fuera: ['Fuera de meta', 'b-danger'] };
+  const estBadge = (e) => badge(EST_TXT[e][0], EST_TXT[e][1]);
+  function scoreArea(a) { if (!a.ind.length) return 0; return Math.round(a.ind.reduce((s, i) => { const e = estadoInd(i); return s + (e === 'ok' ? 1 : e === 'cerca' ? 0.5 : 0); }, 0) / a.ind.length * 100); }
+  const rendimientoGeneral = () => S.areas && S.areas.length ? Math.round(S.areas.reduce((s, a) => s + scoreArea(a), 0) / S.areas.length) : 0;
+  function fmtN(v, dec) { return Number(v).toLocaleString('es-AR', { minimumFractionDigits: dec || 0, maximumFractionDigits: dec || 0 }); }
+  function fmtVal(v, u) {
+    const dec = u === 'HH/m²' ? 1 : (Number.isInteger(+v) ? 0 : 1);
+    if (u === '$M') return '$ ' + fmtN(v) + ' M';
+    if (u === '%') return fmtN(v, dec) + '%';
+    if (u === 'pts') return (v > 0 ? '+' : '') + fmtN(v) + ' pts';
+    if (u === 'cant') return fmtN(v);
+    return fmtN(v, dec) + ' ' + esc(u === 'HH' ? 'h' : u === 'HH/m²' ? 'h/m²' : u);
+  }
+  function metaTxt(ind) { const m = metaDe(ind); return (ind.sentido === 'menor' ? (m === 0 ? 'meta ' : 'máx. ') : 'mín. ') + fmtVal(m, ind.u) + (typeof ind.meta === 'string' ? ' (plan)' : ''); }
+  const nomInd = (i) => i.nombre.replace(/\s*\([A-Z]{2}-\d{2}[^)]*\)/, '');
+  const codInd = (i) => { const m = i.nombre.match(/\(([A-Z]{2}-\d{2}[^)]*)\)/); return m ? m[1] : ''; };
+  function conteoArea(a) { const c = { ok: 0, cerca: 0, fuera: 0 }; a.ind.forEach(i => { c[estadoInd(i)]++; }); return c; }
+  function estadoArea(a) { const c = conteoArea(a); return c.fuera ? 'fuera' : c.cerca ? 'cerca' : 'ok'; }
+  const EST_AREA = { ok: ['En meta', 'b-ok'], cerca: ['Cerca de la meta', 'b-warn'], fuera: ['Con desvíos', 'b-danger'] };
+  function spark(ind, w, h) {
+    w = w || 96; h = h || 28;
+    const s = serieDe(ind), m = metaDe(ind);
+    const all = s.concat([m]); let lo = Math.min.apply(null, all), hi = Math.max.apply(null, all); if (hi === lo) { hi += 1; lo -= 1; }
+    const pad = 3, X = (k) => pad + (w - 2 * pad) * k / (s.length - 1), Y = (v) => pad + (h - 2 * pad) * (1 - (v - lo) / (hi - lo));
+    const e = estadoInd(ind), col = e === 'ok' ? 'var(--ok)' : e === 'cerca' ? 'var(--warn)' : 'var(--danger)';
+    return '<svg viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '" aria-hidden="true" style="display:block;overflow:visible">' +
+      '<line x1="0" x2="' + w + '" y1="' + Y(m).toFixed(1) + '" y2="' + Y(m).toFixed(1) + '" style="stroke:var(--ink-faint)" stroke-width="1" stroke-dasharray="3 3"/>' +
+      '<polyline points="' + s.map((v, k) => X(k).toFixed(1) + ',' + Y(v).toFixed(1)).join(' ') + '" fill="none" style="stroke:' + col + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>' +
+      '<circle cx="' + X(s.length - 1).toFixed(1) + '" cy="' + Y(s[s.length - 1]).toFixed(1) + '" r="3" style="fill:' + col + '"/></svg>';
+  }
+  function fuenteChip(id) { const f = FUENTE(id); return '<span class="tag-sector" title="' + esc(f.nombre) + '" style="font-family:var(--fb);display:inline-flex;gap:4px;align-items:center"><i class="ph ' + (id === 'argos' ? 'ph-lightning' : 'ph-plugs-connected') + '"></i>' + esc(f.corto || f.nombre.split(' (')[0]) + '</span>'; }
+
+  /* Cadena del plan del mes QUE VIENE: el plan de producción define lo que necesita cada área.
+     Se cruza con lo último que informó cada área. Tres estados: ok / riesgo / no. */
+  const mesDe = (pl) => String((pl && pl.mes) || 'el mes').split(' ')[0].toLowerCase();
+  const fechaCorta = (iso) => iso.split('-').reverse().join('/');
+  let planPrev = null, tipPlanCerrado = false;
+  function chequeosPlan() {
+    const p = S.plan, A = (id, ind) => AREA(id).ind.find(x => x.id === ind), mes = mesDe(p);
+    const hhNec = Math.round(p.m2 * p.hhm2 / 100) * 100, hhDisp = realDe(A('rrhh', 'hh')), hhm2Real = realDe(A('produccion', 'hhm2'));
+    const m2Posible = p.hhm2 > 0 ? Math.floor(hhDisp / p.hhm2 / 50) * 50 : 0, optimista = hhm2Real > p.hhm2 * 1.05;
+    const fact = Math.round(p.m2 * p.precioM2), factReal = realDe(A('administracion', 'fact')), oc = realDe(A('compras', 'oc')), cash = realDe(A('administracion', 'cash'));
+    const adj = realDe(A('licitaciones', 'adj')), atras = obrasAtrasadas(), desv = AUTO_IND.desvioObras();
+    const pend = (S.pedidos || []).filter(x => x.estado === 'Pendiente visto de Compras').length;
+    const faltan = hhNec - hhDisp, personas = Math.ceil(faltan / 176);
+    const DE = { ok: 'ok', cerca: 'riesgo', fuera: 'no' };
+    const peor = function () { const e = Array.prototype.slice.call(arguments); return e.indexOf('no') >= 0 ? 'no' : e.indexOf('riesgo') >= 0 ? 'riesgo' : 'ok'; };
+    const rrhh = faltan <= 0 ? 'ok' : faltan <= hhNec * 0.03 ? 'riesgo' : 'no';
+    const factEst = factReal >= fact ? 'ok' : factReal >= fact * 0.95 ? 'riesgo' : 'no';
+    const licEst = DE[estadoInd(A('licitaciones', 'adj'))];
+    return [
+      { area: 'licitaciones', t: 'Licitaciones sostiene la cartera', est: licEst, d: 'Adjudicación de ' + fmtVal(adj, '%') + ' (' + metaTxt(A('licitaciones', 'adj')) + '). ' + (licEst === 'ok' ? 'Entra obra nueva para los próximos meses.' : 'Si no mejora, en 4 a 6 meses baja la carga de obra.') },
+      { area: 'produccion', t: 'Producción: ' + fmtN(p.m2) + ' m² en ' + mes, est: peor(desv >= -4 ? 'ok' : 'riesgo', rrhh === 'ok' ? 'ok' : 'riesgo', optimista ? 'riesgo' : 'ok'),
+        d: (rrhh !== 'ok' ? 'Depende de RRHH (paso 3): con la gente de hoy llega a unos ' + fmtN(m2Posible) + ' m². ' : '') + (optimista ? 'El plan supone ' + fmtVal(p.hhm2, 'HH/m²') + ' y hoy se trabaja a ' + fmtVal(hhm2Real, 'HH/m²') + ': si no mejora la productividad, faltan horas. ' : '') + obrasActivas().length + ' obras en ejecución. ' + (atras.length ? atras.map(o => o.nombre).join(', ') + ' viene atrasada contra su curva.' : 'Todas dentro de su curva.') },
+      { area: 'rrhh', t: 'RRHH: hacen falta ' + fmtN(hhNec) + ' horas hombre', est: rrhh, corto: 'Plan de ' + mes + ': faltan ' + fmtN(Math.max(0, faltan)) + ' horas hombre (unas ' + Math.max(0, personas) + ' personas)',
+        d: 'Hay ' + fmtN(hhDisp) + ' horas hombre disponibles' + (faltan > 0 ? '. Faltan ' + fmtN(faltan) + ' (unas ' + personas + ' personas)' + (m2Posible < p.m2 ? ': con la gente de hoy alcanzan para unos ' + fmtN(m2Posible) + ' m².' : '.') : '. Alcanzan para el plan.') },
+      { area: 'compras', t: 'Compras: materiales a tiempo', est: DE[estadoInd(A('compras', 'oc'))], d: fmtVal(oc, '%') + ' de las órdenes de compra llegaron a tiempo (' + metaTxt(A('compras', 'oc')) + ')' + (pend ? ' y hay ' + pend + ' pedido' + (pend > 1 ? 's' : '') + ' de obra esperando visto' : '') + '.' },
+      { area: 'administracion', t: 'Administración: facturar $ ' + fmtN(fact) + ' M', est: peor(factEst, DE[estadoInd(A('administracion', 'cash'))]), d: 'Es lo que da certificar ' + fmtN(p.m2) + ' m² a $ ' + fmtN(p.precioM2 * 1000) + ' mil/m². El último mes se facturaron $ ' + fmtN(factReal) + ' M y el cash flow vino en ' + fmtVal(cash, '%') + ' de lo proyectado (' + metaTxt(A('administracion', 'cash')) + ').' },
+    ].map(c => Object.assign(c, { ok: c.est === 'ok' }));
+  }
+  const EST_PLAN = { ok: ['Cierra', 'b-ok', 'ok'], riesgo: ['En riesgo', 'b-warn', 'warn'], no: ['No cierra', 'b-danger', 'danger'] };
+
+  function alertasDireccion() {
+    const out = [];
+    chequeosPlan().filter(c => c.est === 'no').forEach(c => out.push({ ic: 'ph-flow-arrow', t: c.corto || c.t, s: 'Plan integrado · ' + AREA(c.area).nombre + ' · no cierra', h: 'plan' }));
+    S.areas.forEach(a => a.ind.forEach(i => { if (estadoInd(i) === 'fuera') out.push({ ic: a.ic, t: nomInd(i) + ': ' + fmtVal(realDe(i), i.u), s: a.nombre + ' · ' + metaTxt(i), h: 'area/' + a.id }); }));
+    (S.fuentes || []).filter(f => f.estado !== 'ok').forEach(f => out.push({ ic: 'ph-plugs', t: f.alerta || f.nombre, s: 'Fuente de datos · ' + f.nombre, h: 'fuentes' }));
+    return out;
+  }
+
+  VISTAS.tablero = function () {
+    const areas = S.areas, todos = [].concat.apply([], areas.map(a => a.ind)), pc = S.planCerrado || S.plan;
+    const est = todos.map(estadoInd), nOk = est.filter(e => e === 'ok').length, nCerca = est.filter(e => e === 'cerca').length, nFuera = todos.length - nOk - nCerca;
+    const eA = areas.map(estadoArea), aOk = eA.filter(e => e === 'ok').length, aCerca = eA.filter(e => e === 'cerca').length, aSin = aOk + aCerca;
+    const fOk = S.fuentes.filter(f => f.estado === 'ok').length;
+    const al = alertasDireccion();
+    const cards = areas.map((a, k) => {
+      const c = conteoArea(a), e = eA[k];
+      const filas = a.ind.map(i => { const ei = estadoInd(i); return '<div class="ind-fila"><div class="ind-tx"><div class="ind-nom">' + esc(nomInd(i)) + '</div><div class="ind-val"><b class="num">' + fmtVal(realDe(i), i.u) + '</b><span>' + metaTxt(i) + '</span></div></div><div class="ind-sp" title="Últimos 6 meses · la punteada es la meta">' + spark(i) + '</div><span class="dot-e e-' + ei + '" title="' + EST_TXT[ei][0] + '"></span></div>'; }).join('');
+      const fts = Array.from(new Set(a.ind.map(i => i.fuente))).map(fuenteChip).join('');
+      return '<div class="card clic area-card ac-' + e + '" data-ir="area/' + a.id + '"><div class="card-pad">' +
+        '<div class="ac-head"><span class="ac-ic"><i class="ph ' + a.ic + '"></i></span><div class="ac-tt"><div class="ac-nom">' + esc(a.nombre) + '</div><div class="t-sec">' + esc(a.resp) + '</div></div>' + badge(EST_AREA[e][0], EST_AREA[e][1]) + '</div>' +
+        '<div class="ac-cnt"><b>' + c.ok + ' de ' + a.ind.length + '</b> en meta' + (c.cerca ? ' · ' + c.cerca + ' cerca' : '') + (c.fuera ? ' · <span class="t-danger">' + c.fuera + ' fuera</span>' : '') + '</div>' +
+        filas + '<div class="ac-fts">' + fts + '</div></div></div>';
+    }).join('');
+    const lista = al.slice(0, 6).map(x => '<div class="it clic" data-ir="' + x.h + '" style="cursor:pointer"><span class="vi"><i class="ph ' + x.ic + '"></i></span><div class="vt"><b>' + esc(x.t) + '</b><span>' + esc(x.s) + '</span></div><i class="ph ph-caret-right" style="color:var(--ink-faint)"></i></div>').join('');
+    const mapa = '<div class="card"><div class="card-h"><h3>De dónde sale este tablero</h3><a class="mini-link" href="#/fuentes">Ver fuentes</a></div><div class="card-pad fmapa">' +
+      '<div class="fm-src">' + S.fuentes.map(f => '<span class="fm-chip' + (f.estado !== 'ok' ? ' warn' : '') + '" title="' + esc(f.nombre) + '"><i class="ph ' + (f.estado !== 'ok' ? 'ph-warning' : f.id === 'argos' ? 'ph-lightning' : 'ph-plugs-connected') + '"></i>' + esc(f.corto || f.nombre) + '</span>').join('') + '</div>' +
+      '<div class="fm-flecha"><i class="ph ph-arrow-down"></i><span>cada dato se traduce a objetivo, real, tendencia y estado</span></div>' +
+      '<div class="fm-dest"><i class="ph ph-presentation-chart"></i><div><b>Un solo tablero</b><span>' + S.fuentes.length + ' sistemas · ' + areas.length + ' áreas · ' + todos.length + ' indicadores</span></div></div></div></div>';
+    return '' +
+      '<div class="pg-head"><div class="tt"><h1>Tablero de dirección</h1><div class="sub">Cómo rindió cada área en ' + esc(pc.mes.toLowerCase()) + ' (último mes cerrado) contra su objetivo. El plan de ' + esc(mesDe(S.plan)) + ' está en Plan integrado.</div></div>' +
+      '<div class="acc"><button class="btn" data-ir="fuentes"><i class="ph ph-plugs-connected"></i>Fuentes de datos</button><button class="btn primary" data-ir="plan"><i class="ph ph-flow-arrow"></i>Plan integrado</button></div></div>' +
+      '<div class="kpis g-4" style="margin-bottom:22px">' +
+      kpi({ ic: 'ph-target', lb: 'Indicadores en meta', val: nOk, u: '/' + todos.length, tono: nFuera ? 'warn' : 'ok', foot: '<span>' + nCerca + ' más cerca de la meta</span>' }) +
+      kpi({ ic: 'ph-squares-four', lb: 'Áreas sin desvíos', val: aSin, u: '/' + areas.length, tono: aSin === areas.length ? 'ok' : 'warn', foot: '<span>' + aOk + ' en meta · ' + aCerca + ' cerca</span>' }) +
+      kpi({ ic: 'ph-warning-circle', lb: 'Fuera de meta', val: nFuera, tono: nFuera ? 'danger' : 'ok', foot: '<span>indicadores · están en la lista</span>' }) +
+      kpi({ ic: 'ph-plugs-connected', lb: 'Fuentes al día', val: fOk, u: '/' + S.fuentes.length, tono: fOk === S.fuentes.length ? 'ok' : 'warn', foot: '<span>última lectura hoy 07:30</span>' }) +
+      '</div>' +
+      '<div class="grid g-2-1" style="margin-bottom:22px;align-items:start">' +
+      '<div class="card"><div class="card-h"><h3>Para mirar esta semana</h3><span class="mini">primero el plan, después cada área</span></div><div class="lista-v">' + (lista || vacio('Todo en meta', 'ph-check-circle')) + (al.length > 6 ? '<div class="it"><span class="t-sec" style="font-size:12px">y ' + (al.length - 6) + ' más: entrá a cada área para verlas</span></div>' : '') + '</div></div>' +
+      mapa + '</div>' +
+      '<div class="section-t">Rendimiento por área</div>' +
+      '<div class="grid g-areas">' + cards + '</div>';
+  };
+  VISTAS.mejora = VISTAS.tablero;
+
+  VISTAS.area = function (p) {
+    const a = AREA(p[0]); if (!a) return vacio('Área no encontrada');
+    const c = conteoArea(a), e = estadoArea(a), meses = S.meses, pc = S.planCerrado || S.plan, mesC = mesDe(pc);
+    const subInd = (i) => { const cod = codInd(i), pl = typeof i.meta === 'string'; return (cod || pl) ? '<div class="t-sec" style="font-size:11px;margin-top:2px">' + (cod ? '<span class="mono">' + esc(cod) + '</span>' : '') + (cod && pl ? ' · ' : '') + (pl ? '<i class="ph ph-flow-arrow"></i> meta del plan de ' + esc(mesC) : '') + '</div>' : ''; };
+    const filas = a.ind.map(i => {
+      const s = serieDe(i), ei = estadoInd(i), f = FUENTE(i.fuente);
+      return '<tr><td class="ind-col"><div class="t-prim">' + esc(nomInd(i)) + '</div>' + subInd(i) + '</td><td class="c num t-sec">' + metaTxt(i) + '</td>' +
+        s.map((v, k) => '<td class="c num' + (k === s.length - 1 ? '' : ' t-sec') + '"' + (k === s.length - 1 ? ' style="font-weight:700"' : '') + '>' + fmtVal(v, i.u) + '</td>').join('') +
+        '<td>' + spark(i, 110, 30) + '</td><td>' + estBadge(ei) + '</td><td>' + fuenteChip(i.fuente) + '<div class="t-sec" style="font-size:11px;margin-top:3px">' + esc(f.freq || '') + '</div></td></tr>';
+    }).join('');
+    const tarjetas = a.ind.map(i => { const ei = estadoInd(i), f = FUENTE(i.fuente);
+      return '<div class="ind-card"><div class="ic-top"><div><div class="t-prim">' + esc(nomInd(i)) + '</div>' + subInd(i) + '</div>' + estBadge(ei) + '</div>' +
+        '<div class="ic-mid"><div><b class="num ic-val">' + fmtVal(realDe(i), i.u) + '</b><div class="t-sec" style="font-size:12px">' + esc(mesC) + ' · ' + metaTxt(i) + '</div></div>' + spark(i, 104, 32) + '</div>' +
+        '<div class="ic-pie">' + fuenteChip(i.fuente) + '<span class="t-sec">' + esc(f.freq || '') + '</span></div></div>'; }).join('');
+    const det = { obras: 'Ver obras', compras: 'Ver compras y proveedores', personal: 'Ver personal', sstya: 'Ver seguridad y ambiente', panel: 'Ver panel de calidad', equipos: 'Ver equipos' };
+    const fts = Array.from(new Set(a.ind.map(i => i.fuente))).map(id => { const f = FUENTE(id); return '<div class="it"><span class="vi"><i class="ph ' + (id === 'argos' ? 'ph-lightning' : 'ph-plugs-connected') + '"></i></span><div class="vt"><b>' + esc(f.nombre) + '</b><span>' + esc(f.modo || '') + ' · última lectura ' + esc(f.ult || '') + '</span></div>' + (f.estado === 'ok' ? badge('Al día', 'b-ok') : badge('Revisar', 'b-warn')) + '</div>'; }).join('');
+    const manual = a.ind.some(i => !i.auto);
+    return '' +
+      '<div class="crumb"><a href="#/tablero">Tablero de dirección</a><i class="ph ph-caret-right"></i><span>' + esc(a.nombre) + '</span></div>' +
+      '<div class="pg-head"><div class="tt"><h1 style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">' + esc(a.nombre) + ' ' + badge(EST_AREA[e][0], EST_AREA[e][1]) + '</h1><div class="sub">Responsable: ' + esc(a.resp) + ' · ' + c.ok + ' de ' + a.ind.length + ' indicadores en meta' + (c.cerca ? ', ' + c.cerca + ' cerca' : '') + ' · seguimiento <span class="mono">' + esc(a.form) + '</span></div></div><div class="acc">' +
+      (a.detalle ? '<button class="btn primary" data-ir="' + a.detalle + '"><i class="ph ph-arrow-right"></i>' + det[a.detalle] + '</button>' : '') + '</div></div>' +
+      '<div class="card" style="margin-bottom:20px"><div class="card-h"><h3>Indicadores del área</h3><span class="mini">' + esc(pc.mes.toLowerCase()) + ' y los 5 meses anteriores · la punteada es la meta</span></div>' +
+      '<div class="tabla-wrap ind-tabla"><table class="tabla"><thead><tr><th>Indicador</th><th class="c">Meta</th>' + meses.map(m => '<th class="c">' + m + '</th>').join('') + '<th>Tendencia</th><th>Estado</th><th>Fuente</th></tr></thead><tbody>' + filas + '</tbody></table></div>' +
+      '<div class="ind-cards">' + tarjetas + '</div></div>' +
+      '<div class="grid g-2" style="align-items:start">' +
+      '<div class="card"><div class="card-h"><h3>De dónde salen los datos</h3><span class="mini">sistemas que alimentan esta área</span></div><div class="lista-v">' + fts + '</div>' +
+      '<div class="card-pie"><span class="t-sec">¿Un dato sin sistema propio?</span>' + (manual ? '<button class="btn sm ghost" data-accion="ind-medir" data-cod="' + a.id + '"><i class="ph ph-pencil-simple-line"></i>Cargar a mano</button>' : '') + '<button class="btn sm ghost" data-accion="ind-nuevo" data-cod="' + a.id + '"><i class="ph ph-plus"></i>Agregar indicador</button>' + (a.id === 'calidad' ? '<button class="btn sm ghost" data-accion="sat-nueva"><i class="ph ph-smiley"></i>Cargar encuesta</button>' : '') + '</div></div>' +
+      '<div class="card card-pad"><div style="font-weight:700;margin-bottom:8px">Cómo se lee</div><p class="nota" style="margin:0 0 8px">Cada área mide lo suyo, pero todas se leen igual: <b>objetivo, valor real, tendencia y estado</b>. Verde está en meta, amarillo está cerca (hasta 5% de la meta, o 4 puntos en el avance de obra) y rojo está fuera.</p><p class="nota" style="margin:0">Los indicadores con <i class="ph ph-lightning"></i> salen de lo que el área registra en Argos. Los demás llegan de su propio sistema en la frecuencia indicada.</p></div>' +
+      '</div>';
+  };
+
+  VISTAS.plan = function () {
+    const p = S.plan, ch = chequeosPlan(), mes = mesDe(p), pc = S.planCerrado || S.plan;
+    const nNo = ch.filter(c => c.est === 'no').length, nRiesgo = ch.filter(c => c.est === 'riesgo').length;
+    const hh = Math.round(p.m2 * p.hhm2 / 100) * 100, fact = Math.round(p.m2 * p.precioM2);
+    const prev = planPrev; planPrev = null;
+    const cambio = (k, v) => prev && prev[k] !== v;
+    const pasos = ch.map((c, k) => { const a = AREA(c.area), E = EST_PLAN[c.est]; return '<div class="card clic paso ps-' + c.est + '" data-ir="area/' + c.area + '"><div class="card-pad" style="display:flex;gap:14px;align-items:flex-start">' +
+      '<div class="paso-n" style="background:var(--' + E[2] + ')">' + (k + 1) + '</div>' +
+      '<div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><b style="font-size:14.5px">' + esc(c.t) + '</b>' + badge(E[0], E[1]) + '</div><div class="nota" style="margin-top:4px">' + esc(c.d) + '</div><div class="t-sec" style="font-size:11.5px;margin-top:6px"><i class="ph ' + a.ic + '"></i> ' + esc(a.nombre) + ' · ' + esc(a.resp) + '</div></div></div></div>'; }).join('<div class="paso-sep"><i class="ph ph-arrow-down"></i></div>');
+    const tip = tipPlanCerrado ? '' : '<div class="tip-demo"><i class="ph ph-lightbulb"></i><span>Probá <b>Ajustar plan</b> y bajá a 3.000 m²: RRHH pasa a cerrar y se recalculan las metas de todas las áreas.</span><button type="button" class="tip-x" data-accion="tip-cerrar" aria-label="Cerrar ayuda"><i class="ph ph-x"></i></button></div>';
+    return '' +
+      '<div class="pg-head"><div class="tt"><h1>Plan integrado · ' + esc(mes) + '</h1><div class="sub">¿Cierra el plan del mes que viene entre todas las áreas? El plan de producción define lo que necesitan RRHH, Compras y Administración, y se cruza con lo que informa cada una.</div></div>' +
+      '<div class="acc">' + (S.planBase ? '<button class="btn" data-accion="plan-volver"><i class="ph ph-arrow-counter-clockwise"></i>Volver al plan aprobado</button>' : '') + '<button class="btn primary" data-accion="plan-ajustar"><i class="ph ph-sliders-horizontal"></i>Ajustar plan</button></div></div>' +
+      '<div class="kpis g-4" style="margin-bottom:22px">' +
+      kpi({ ic: 'ph-buildings', lb: 'm² a ejecutar', val: p.m2, tono: cambio('m2', p.m2) ? 'cambio' : '', foot: '<span>' + (cambio('m2', p.m2) ? 'antes ' + fmtN(prev.m2) : esc(p.mes)) + '</span>' }) +
+      kpi({ ic: 'ph-users', lb: 'Horas hombre necesarias', val: hh, tono: cambio('hh', hh) ? 'cambio' : '', foot: '<span>' + (cambio('hh', hh) ? 'antes ' + fmtN(prev.hh) : 'a ' + fmtVal(p.hhm2, 'HH/m²')) + '</span>' }) +
+      kpi({ ic: 'ph-currency-circle-dollar', lb: 'Facturación esperada', val: '$ ' + fmtN(fact) + ' M', tono: cambio('fact', fact) ? 'cambio' : '', foot: '<span>' + (cambio('fact', fact) ? 'antes $ ' + fmtN(prev.fact) + ' M' : 'a $ ' + fmtN(p.precioM2 * 1000) + ' mil por m²') + '</span>' }) +
+      kpi({ ic: 'ph-flow-arrow', lb: 'Pasos que no cierran', val: nNo, tono: (nNo ? 'danger' : nRiesgo ? 'warn' : 'ok') + (cambio('no', nNo) ? ' cambio' : ''), foot: '<span>' + nRiesgo + ' en riesgo · de ' + ch.length + ' pasos</span>' }) +
+      '</div>' +
+      '<div class="grid g-2-1" style="align-items:start"><div style="display:flex;flex-direction:column;gap:12px">' + pasos + '</div>' +
+      '<div style="display:flex;flex-direction:column;gap:12px">' + tip +
+      '<div class="card card-pad"><div style="font-weight:700;margin-bottom:8px">Cómo funciona</div><p class="nota" style="margin:0 0 10px">La dirección fija el plan del mes (m² a ejecutar). Con eso el sistema calcula la meta de cada área: cuántas horas hombre tiene que tener RRHH, qué tiene que asegurar Compras y cuánto tiene que facturar Administración.</p><p class="nota" style="margin:0 0 10px">Después cruza esas metas con lo último que informó cada área y marca qué cierra, qué está en riesgo y qué no cierra.</p><p class="nota" style="margin:0">El tablero mide ' + esc(pc.mes.toLowerCase()) + ' contra su propio plan, que ya está cerrado: lo que ajustes acá no cambia esos resultados.</p>' +
+      '<div class="t-sec" style="font-size:11.5px;margin-top:12px">' + (S.planBase ? 'Plan ajustado el ' + esc(p.ajustado || '') + ' · sin aprobar' : 'Plan aprobado por ' + esc(p.aprobado)) + '</div></div></div></div>';
+  };
+
+  VISTAS.fuentes = function () {
+    const fs = S.fuentes, ok = fs.filter(f => f.estado === 'ok').length;
+    const cards = fs.map(f => '<div class="card"><div class="card-h"><h3 style="display:flex;gap:8px;align-items:center"><i class="ph ' + (f.id === 'argos' ? 'ph-lightning' : 'ph-plugs-connected') + '" style="color:var(--brand)"></i>' + esc(f.nombre) + '</h3><div class="acc">' + (f.estado === 'ok' ? badge('Al día', 'b-ok') : badge('Revisar', 'b-warn')) + '</div></div><div class="card-pad" style="padding-top:4px">' +
+      '<div class="t-sec" style="font-size:12px;margin-bottom:10px">' + esc(f.area) + ' · ' + esc(f.modo) + ' · ' + esc(f.freq) + ' · última lectura ' + esc(f.ult) + '</div>' +
+      (f.alerta ? '<div class="nota" style="color:var(--warn-ink);margin-bottom:10px"><i class="ph ph-warning"></i> ' + esc(f.alerta) + '</div>' : '') +
+      '<table class="tabla idioma" style="font-size:12.5px"><thead><tr><th>En su sistema se llama</th><th></th><th>En el tablero es</th></tr></thead><tbody>' + f.idioma.map(x => '<tr><td class="t-sec">' + esc(x[0]) + '</td><td style="color:var(--ink-faint)"><i class="ph ph-arrow-right"></i></td><td class="t-prim">' + esc(x[1]) + '</td></tr>').join('') + '</tbody></table></div></div>').join('');
+    return '' +
+      '<div class="pg-head"><div class="tt"><h1>Fuentes de datos</h1><div class="sub">Cada área sigue con su sistema y su forma de nombrar las cosas. Argos los lee, traduce cada dato a un lenguaje común y los junta en el tablero.</div></div>' +
+      '<div class="acc"><button class="btn primary" data-accion="fuentes-leer"><i class="ph ph-arrows-clockwise"></i>Leer ahora</button></div></div>' +
+      '<div class="kpis g-4" style="margin-bottom:22px">' +
+      kpi({ ic: 'ph-plugs-connected', lb: 'Fuentes conectadas', val: fs.length }) +
+      kpi({ ic: 'ph-check-circle', lb: 'Al día', val: ok, tono: 'ok' }) +
+      kpi({ ic: 'ph-warning', lb: 'Para revisar', val: fs.length - ok, tono: fs.length - ok ? 'warn' : 'ok' }) +
+      kpi({ ic: 'ph-squares-four', lb: 'Áreas alimentadas', val: S.areas.length }) +
+      '</div>' +
+      '<p class="nota" style="margin:-6px 0 16px"><i class="ph ph-info"></i> Los sistemas de esta maqueta son de ejemplo. En el relevamiento se define con cada área cuáles se conectan directo y cuáles se leen desde su planilla o su exportación. La lógica del tablero es la misma en los dos casos.</p>' +
+      '<div class="grid g-2" style="align-items:start">' + cards + '</div>';
+  };
+
+  function ajustarPlan() {
+    const p = S.plan;
+    formModal('Ajustar plan de ' + mesDe(p), [
+      { k: 'm2', label: 'm² a ejecutar en el mes', type: 'number', value: String(p.m2), req: true, half: true },
+      { k: 'hhm2', label: 'Horas hombre por m² (objetivo)', type: 'number', value: String(p.hhm2), req: true, half: true },
+      { k: 'precio', label: 'Precio promedio certificado ($ mil por m²)', type: 'number', value: String(Math.round(p.precioM2 * 1000)), req: true, ayuda: 'Con esto se calcula la facturación esperada.' },
+    ], v => {
+      const m2 = Math.round(+v.m2), hh = Math.round(+v.hhm2 * 10) / 10, pr = Math.round(+v.precio);
+      if (!(m2 > 0 && m2 < 100000) || !(hh > 0 && hh < 100) || !(pr > 0 && pr < 100000)) { toast('Revisá los valores del plan'); return; }
+      planPrev = fotoPlan();
+      if (!S.planBase) S.planBase = JSON.parse(JSON.stringify(p));
+      p.m2 = m2; p.hhm2 = hh; p.precioM2 = pr / 1000; p.ajustado = fechaCorta(HOY);
+      const B = S.planBase; if (B.m2 === p.m2 && B.hhm2 === p.hhm2 && B.precioM2 === p.precioM2) { S.plan = B; delete S.planBase; }
+      guardar(); cerrarModal(); render(); toastPlan('Plan actualizado');
+    }, 'Actualizar plan');
+  }
+  function fotoPlan() { const p = S.plan; return { m2: p.m2, hh: Math.round(p.m2 * p.hhm2 / 100) * 100, fact: Math.round(p.m2 * p.precioM2), no: chequeosPlan().filter(c => c.est === 'no').length }; }
+  function toastPlan(pre) { const ch = chequeosPlan(), no = ch.filter(c => c.est === 'no').length, r = ch.filter(c => c.est === 'riesgo').length; toast(pre + ' · ' + (no ? no + ' paso' + (no > 1 ? 's' : '') + ' no cierra' + (no > 1 ? 'n' : '') : 'ningún paso queda sin cerrar') + (r ? ', ' + r + ' en riesgo' : '')); }
+  function volverPlan() { if (!S.planBase) return; planPrev = fotoPlan(); S.plan = S.planBase; delete S.planBase; guardar(); render(); toastPlan('Volviste al plan aprobado'); }
+  function cargarMedicionArea(id) {
+    const a = AREA(id); if (!a) return; const man = a.ind.filter(i => !i.auto);
+    formModal('Cargar medición · ' + a.nombre, [
+      { k: 'ind', label: 'Indicador', type: 'select', opts: man.map(i => [i.id, i.nombre + ' (hoy ' + fmtVal(realDe(i), i.u) + ')']) },
+      { k: 'val', label: 'Valor del mes', type: 'number', req: true, half: true },
+    ], v => {
+      const i = a.ind.find(x => x.id === v.ind), n = +v.val; if (!i) return;
+      if (v.val === '' || isNaN(n) || n > 10000000 || (n < 0 && i.u !== 'pts') || (n <= 0 && i.u === 'HH/m²')) { toast('Poné un valor válido para ' + i.u); return; }
+      i.hist[i.hist.length - 1] = Math.round(n * 10) / 10; guardar(); cerrarModal(); render(); toast('Medición cargada · ' + a.nombre + ': ' + conteoArea(a).ok + ' de ' + a.ind.length + ' en meta');
+    }, 'Guardar medición');
+  }
+  function nuevoIndicador(id) {
+    const a = AREA(id); if (!a) return;
+    formModal('Nuevo indicador · ' + a.nombre, [
+      { k: 'nombre', label: 'Indicador', req: true, ph: 'Ej.: Metros de cañería instalados' },
+      { k: 'u', label: 'Unidad', type: 'select', opts: ['%', 'm²', 'HH', '$M', 'cant', 'días'], half: true },
+      { k: 'sentido', label: 'Mejor si es', type: 'select', opts: [['mayor', 'Más alto'], ['menor', 'Más bajo']], half: true },
+      { k: 'meta', label: 'Meta', type: 'number', req: true, half: true },
+      { k: 'val', label: 'Valor actual', type: 'number', req: true, half: true },
+      { k: 'fuente', label: 'De dónde sale', type: 'select', opts: S.fuentes.map(f => [f.id, f.nombre]) },
+    ], v => {
+      const m = +v.meta, n = +v.val; if (v.meta === '' || v.val === '' || isNaN(m) || isNaN(n) || m < 0 || n < 0) { toast('Meta y valor tienen que ser números positivos'); return; }
+      if (a.ind.some(i => norm(i.nombre) === norm(v.nombre))) { toast('Ese indicador ya existe en el área'); return; }
+      a.ind.push({ id: 'i' + Date.now(), nombre: v.nombre, u: v.u, meta: m, sentido: v.sentido, hist: [n, n, n, n, n, n], fuente: v.fuente });
+      guardar(); cerrarModal(); render(); toast('Indicador agregado a ' + a.nombre);
+    }, 'Agregar indicador');
   }
 
   /* ============================================================ VISTA · PANEL ============================================================ */
@@ -150,11 +423,8 @@
         '<div class="c-meta"><span>' + esc(c.nro) + '</span><span>Vence ' + fFecha(c.vence) + ' · ' + esc(c.org) + '</span></div></div>';
     }).join('');
 
-    const porSector = {};
-    S.objetivos.forEach(o => { (porSector[o.sector] = porSector[o.sector] || []).push(Math.min(100, objReal(o) / o.meta * 100)); });
-    const sectores = Object.keys(porSector).map(k => {
-      const v = Math.round(porSector[k].reduce((a, b) => a + b, 0) / porSector[k].length);
-      return '<div style="padding:10px 0;border-bottom:1px solid var(--line-soft)"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-weight:600;font-size:13px">' + esc(k) + '</span><span class="num" style="font-size:12.5px;color:var(--ink-soft)">' + v + '%</span></div><div class="bar ' + (v >= 90 ? 'ok' : v >= 75 ? '' : 'warn') + '"><span style="width:' + v + '%"></span></div></div>';
+    const sectores = S.areas.map(a => { const v = scoreArea(a);
+      return '<div class="clic" data-ir="area/' + a.id + '" style="padding:10px 0;border-bottom:1px solid var(--line-soft);cursor:pointer"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-weight:600;font-size:13px">' + esc(a.nombre) + '</span><span class="num" style="font-size:12px;color:var(--ink-soft)">' + v + '%</span></div>' + bar(v, v >= 80 ? 'ok' : v >= 50 ? 'warn' : 'danger') + '</div>';
     }).join('');
 
     const vmts = [];
@@ -175,7 +445,7 @@
       '<div class="grid g-3" style="margin-bottom:22px">' + certs + '</div>' +
       '<div class="kpis g-4" style="display:grid;margin-bottom:22px">' +
       kpi({ ic: 'ph-clipboard-text', lb: 'Acciones abiertas (FUA)', val: fuaAbiertas().length, tono: venc ? 'warn' : '', foot: venc ? '<i class="ph ph-warning-circle" style="color:var(--danger-ink)"></i><span style="color:var(--danger-ink)">' + venc + ' vencida' + (venc > 1 ? 's' : '') + '</span>' : '<i class="ph ph-check-circle" style="color:var(--ok-ink)"></i><span>todas en plazo</span>' }) +
-      kpi({ ic: 'ph-target', lb: 'Cumplimiento de objetivos', val: cumpl, u: '%', tono: cumpl >= 90 ? 'ok' : cumpl >= 80 ? '' : 'warn', foot: '<span>' + S.objetivos.length + ' objetivos medidos</span>' }) +
+      kpi({ ic: 'ph-target', lb: 'Rendimiento de las áreas', val: cumpl, u: '%', tono: cumpl >= 80 ? 'ok' : cumpl >= 60 ? 'warn' : 'danger', foot: '<a class="mini-link" href="#/tablero">' + S.areas.reduce((a, x) => a + x.ind.length, 0) + ' indicadores · ' + S.areas.length + ' áreas · ver tablero</a>' }) +
       kpi({ ic: 'ph-buildings', lb: 'Obras en ejecución', val: obrasActivas().length, tono: obrasAtrasadas().length ? 'warn' : '', foot: obrasAtrasadas().length ? '<i class="ph ph-warning-circle" style="color:var(--danger-ink)"></i><span style="color:var(--danger-ink)">' + obrasAtrasadas().length + ' atrasada' + (obrasAtrasadas().length > 1 ? 's' : '') + ' vs. plan</span>' : '<span>todas en plan</span>' }) +
       kpi({ ic: 'ph-ruler', lb: 'Instrumentos a calibrar', val: instrAlerta().length, tono: S.instrumentos.some(i => i.estado === 'Vencido') ? 'danger' : 'warn', foot: '<span>de ' + S.instrumentos.length + ' instrumentos</span>' }) +
       '</div>' +
@@ -548,21 +818,6 @@
   };
 
   /* ============================================================ VISTA · MEJORA Y OBJETIVOS ============================================================ */
-  VISTAS.mejora = function () {
-    const filas = S.objetivos.map(o => { const pct = Math.min(100, objReal(o) / o.meta * 100); const ok = objReal(o) >= o.meta; return '<tr><td><span class="iso-tag ' + o.iso + '">' + (o.iso === 'iso9' ? '9001' : o.iso === 'iso14' ? '14001' : '45001') + '</span></td><td class="t-sec">' + esc(o.sector) + '</td><td class="t-prim">' + esc(o.indicador) + (AUTO[o.indicador] ? '<div class="t-sec"><i class="ph ph-lightning"></i> Se calcula solo con lo que se carga</div>' : (o.nota ? '<div class="t-sec">' + esc(o.nota) + '</div>' : '<div class="t-sec">Medición cargada por el responsable' + (o.medido ? ' · ' + fFecha(o.medido) : '') + '</div>')) + '</td><td class="c num">' + o.meta + o.unidad + '</td><td class="c num" style="font-weight:700">' + objReal(o) + o.unidad + '</td><td style="width:130px">' + bar(pct, ok ? 'ok' : pct >= 90 ? 'warn' : 'danger') + '</td><td>' + (ok ? badge('Cumple', 'b-ok') : badge('Por debajo', 'b-warn')) + '</td></tr>'; }).join('');
-    const satProm = satPromedio();
-    const sat = S.satisfaccion.map(s => '<div class="dl"><div style="flex:1"><div style="font-weight:600;font-size:13px">' + esc(s.cliente) + '</div><div class="t-sec">' + esc(s.obra) + ' · ' + fFecha(s.fecha) + '</div></div><div style="width:90px">' + bar(s.score, s.score >= 85 ? 'ok' : 'warn') + '</div></div>').join('');
-    return '' +
-      '<div class="pg-head"><div class="tt"><h1>Mejora y objetivos</h1><div class="sub">Objetivos e indicadores por sector (GC-05) y satisfacción de clientes (GC-04)</div></div>' +
-      '<div class="acc">' + kpiInline('Cumplimiento global', cumplimientoGlobal() + '%') + '<button class="btn" data-accion="obj-medir"><i class="ph ph-pencil-simple-line"></i>Cargar medición</button><button class="btn" data-accion="obj-nuevo"><i class="ph ph-plus"></i>Nuevo objetivo</button><button class="btn primary" data-accion="sat-nueva"><i class="ph ph-smiley"></i>Cargar encuesta</button></div></div>' +
-      '<p class="nota" style="margin:-6px 0 16px"><i class="ph ph-info"></i> Los indicadores marcados con <i class="ph ph-lightning"></i> se actualizan solos con lo que se carga en las otras secciones (FUA, inspecciones, proveedores, encuestas). Los demás los carga el responsable cada mes.</p>' +
-      '<div class="card" style="margin-bottom:22px"><div class="card-h"><h3>Objetivos del sistema</h3><span class="mini">meta vs. real</span></div><div class="tabla-wrap"><table class="tabla"><thead><tr><th>Norma</th><th>Sector</th><th>Indicador</th><th class="c">Meta</th><th class="c">Real</th><th>Avance</th><th>Estado</th></tr></thead><tbody>' + filas + '</tbody></table></div></div>' +
-      '<div class="grid g-2">' +
-      '<div class="card"><div class="card-h"><h3>Satisfacción de clientes</h3><span class="mini">GC-04-F1 · promedio ' + satProm + '%</span></div><div class="card-pad"><div class="data-lista">' + sat + '</div></div></div>' +
-      '<div class="card card-pad" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px"><div class="ring" style="--p:' + satProm + ';--c:var(--iso9)"><div class="ring-in"><b class="num" data-count="' + satProm + '" data-suffix="%">' + satProm + '%</b><span>Satisf.</span></div></div><p class="nota" style="text-align:center">Promedio de satisfacción de las últimas ' + S.satisfaccion.length + ' obras encuestadas. Objetivo: 85%.</p></div>' +
-      '</div>';
-  };
-
   /* ============================================================ VISTA · LEGALES ============================================================ */
   VISTAS.legales = function () {
     const estB = (e) => e === 'Cumple' ? badge('Cumple', 'b-ok') : e === 'En seguimiento' ? badge('En seguimiento', 'b-warn') : badge(e, 'b-danger');
@@ -580,58 +835,33 @@
   /* ============================================================ VISTA · CÓMO TE SIMPLIFICA ============================================================ */
   VISTAS.como = function () {
     const comp = [
-      ['ph-folders', 'Documentos', 'Carpetas en la nube; nadie sabe quién tiene la última versión.', 'Se cargan acá, versionados, con firma y aviso antes de vencer.'],
-      ['ph-clipboard-text', 'No conformes y reclamos', 'Formulario en papel o un Excel suelto que no se sigue.', 'Flujo guiado: descripción → causa → acción → cierre, con seguimiento.'],
-      ['ph-chart-line-up', 'Avance de obra', 'Partes en papel o por WhatsApp; el atraso se ve cuando ya es tarde.', 'Parte diario desde el celular: el avance por rubro y la curva real vs. plan se actualizan solos.'],
-      ['ph-buildings', 'Inspecciones de obra', 'Planillas que quedan en la obra y después no aparecen.', 'Se cargan desde la obra; si queda una observación, se abre sola la acción.'],
-      ['ph-truck', 'Pedidos de materiales', 'Pedido por teléfono, sin control de a quién se le compra.', 'Pedido desde la obra; el sistema no deja pedirle a un proveedor "No apto".'],
-      ['ph-graduation-cap', 'Capacitaciones', 'Una lista en Excel que se desactualiza sola.', 'Plan anual con registro de asistencia y avisos de vencimiento.'],
-      ['ph-handshake', 'Proveedores', 'Evaluaciones sueltas, difíciles de consultar.', 'Padrón con puntaje; el sistema no deja comprarle a un "No apto".'],
-      ['ph-ruler', 'Calibraciones', 'Se olvidan hasta que las pide el auditor.', 'Cronograma con aviso de vencimiento por instrumento.'],
-      ['ph-bell', 'Vencimientos', 'Avisos manuales que se escapan (su propia debilidad hoy).', 'El sistema avisa solo: documentos, certificados y calibraciones.'],
-      ['ph-seal-check', 'Auditorías', 'Hallazgos anotados en papel, sin seguimiento.', 'Cada hallazgo abre una acción y se sigue hasta cerrarla.'],
+      ['ph-presentation-chart', 'Información para la dirección', 'Cada área en su sistema; los números se juntan a mano y llegan tarde.', 'Un tablero que se arma solo con los datos de todos los sistemas.'],
+      ['ph-flow-arrow', 'Objetivos entre áreas', 'Cada sector fija su objetivo por separado y no siempre coinciden.', 'El plan de producción define la meta de cada área y avisa si no cierra.'],
+      ['ph-translate', 'Cada área mide distinto', 'Plata, m², horas hombre, accidentes: cada una con su planilla y su unidad.', 'Cada área sigue con su sistema. Su dato se traduce a objetivo, real, tendencia y estado.'],
+      ['ph-clock', 'Tiempo para armar el informe', 'Pedir planillas, unificarlas y armar el resumen lleva días.', 'Los datos se leen solos (diario, semanal o mensual) y el tablero está siempre al día.'],
+      ['ph-warning-circle', 'Desvíos', 'Un desvío se ve cuando ya pasó, en la reunión del mes.', 'El tablero pone primero lo que se desvía, con el área y el responsable.'],
     ];
     const aa = comp.map(c => '<div class="aa-row"><div class="aa-area"><i class="ph ' + c[0] + '"></i>' + esc(c[1]) + '</div>' +
       '<div class="aa-hoy"><span class="lb">Hoy</span>' + esc(c[2]) + '</div>' +
       '<div class="aa-ahora"><span class="lb"><i class="ph-fill ph-check-circle"></i>Con Argos</span>' + esc(c[3]) + '</div></div>').join('');
-
-    const cargas = [
-      ['ph-upload-simple', 'Un documento o una nueva revisión', 'cargar-doc', ''],
-      ['ph-clipboard-text', 'Una no conformidad o reclamo (FUA)', 'nueva-fua', ''],
-      ['ph-note-pencil', 'El parte diario de avance', '', 'obra/OB-24-07'],
-      ['ph-buildings', 'Una inspección en obra', '', 'obra/OB-24-07'],
-      ['ph-truck', 'Un pedido de materiales', 'pedido-nuevo', ''],
-      ['ph-graduation-cap', 'Una capacitación', 'cap-nueva', ''],
-      ['ph-handshake', 'La evaluación de un proveedor', 'prov-eval', ''],
-      ['ph-shield-warning', 'Un incidente de seguridad', 'inc-nuevo', ''],
-      ['ph-calendar-plus', 'Una auditoría interna', 'aud-nueva', ''],
-      ['ph-plus', 'Una obra nueva', 'obra-nueva', ''],
+    const mods = [
+      ['ph-seal-check', 'Calidad e ISO', 'Documentos, acciones (FUA) y auditorías.', 'panel'],
+      ['ph-buildings', 'Obras', 'Partes diarios, avance por rubro e inspecciones.', 'obras'],
+      ['ph-handshake', 'Compras y proveedores', 'Pedidos de obra y evaluación de proveedores.', 'compras'],
+      ['ph-shield-check', 'Seguridad y ambiente', 'Incidentes y control ambiental.', 'sstya'],
     ];
-    const cg = cargas.map(c => '<div class="carga"><div class="ci"><i class="ph ' + c[0] + '"></i></div><div class="ct">' + esc(c[1]) + '</div>' +
-      (c[2] ? '<button class="btn sm primary cb" data-accion="' + c[2] + '"><i class="ph ph-plus"></i>Cargar</button>' : '<button class="btn sm cb" data-ir="' + c[3] + '"><i class="ph ph-arrow-right"></i>Ir a la obra</button>') + '</div>').join('');
-
-    const flujo = [
-      ['1', 'En obra', 'El jefe de obra carga la inspección de la losa.'],
-      ['2', 'Queda una observación', 'El punto sale "con observación".'],
-      ['3', 'Se abre sola una acción', 'El sistema genera la FUA, la asigna al jefe de obra y marca el rubro.'],
-      ['4', 'Calidad la sigue', 'Causa, acción y verificación quedan registradas.'],
-      ['5', 'Lista para la auditoría', 'El panel la muestra cerrada antes de IRAM.'],
-    ].map(f => '<div class="fp"><div class="fn">' + f[0] + '</div><b>' + esc(f[1]) + '</b><span>' + esc(f[2]) + '</span></div>').join('');
-
+    const mg = mods.map(m => '<div class="carga clic" data-ir="' + m[3] + '"><div class="ci"><i class="ph ' + m[0] + '"></i></div><div class="ct">' + esc(m[1]) + '<span class="t-sec" style="display:block;font-weight:400;font-size:12.5px;margin-top:3px">' + esc(m[2]) + '</span></div><span class="mini-link">Ver módulo <i class="ph ph-arrow-right"></i></span></div>').join('');
     return '' +
-      '<div class="como-hero"><h1>Todo el día a día de tu gestión, en un solo lugar.</h1>' +
-      '<p>Hoy tu sistema vive en carpetas de nube, planillas y papel. Argos lo reúne: cada cosa se carga una vez, queda trazable y el sistema avisa solo. Menos "¿quién tiene la última versión?", y la auditoría de IRAM se prepara sola.</p>' +
-      '<div class="cta"><button class="btn blanco" data-ir="panel"><i class="ph ph-gauge"></i>Ver el panel</button><button class="btn" data-accion="nueva-fua"><i class="ph ph-plus"></i>Probar: cargar una acción</button></div></div>' +
-
-      '<div class="section-t" style="margin-top:0">Cómo te simplifica · antes y ahora</div>' +
+      '<div class="como-hero"><h1>Toda la empresa en una sola pantalla.</h1>' +
+      '<p>Hoy cada área trabaja con su sistema, su planilla y su forma de medir, y juntar la información lleva tiempo. Argos es la capa que se conecta a esos sistemas: traduce cada dato a un lenguaje común y le muestra a la dirección cómo rinde cada área contra su objetivo, con un plan que tiene que cerrar entre todas.</p>' +
+      '<div class="cta"><button class="btn blanco" data-ir="tablero"><i class="ph ph-presentation-chart"></i>Ver el tablero de dirección</button><button class="btn" data-ir="plan"><i class="ph ph-flow-arrow"></i>Ver el plan integrado</button></div></div>' +
+      '<div class="section-t" style="margin-top:0">Cómo funciona, en tres pasos</div>' +
+      '<div class="flujo" style="margin-bottom:26px"><div class="fp"><div class="fn">1</div><b>Se conecta</b><span>Lee el sistema o la planilla de cada área: contable, sueldos, obra, compras, licitaciones, seguridad.</span></div><div class="fp"><div class="fn">2</div><b>Traduce</b><span>Cada dato pasa a un lenguaje común: objetivo, valor real, tendencia y estado.</span></div><div class="fp"><div class="fn">3</div><b>Muestra</b><span>La dirección ve todas las áreas igual, y el plan avisa si los objetivos no coinciden.</span></div></div>' +
+      '<div class="section-t" style="margin-top:0">Antes y ahora</div>' +
       '<div class="aa">' + aa + '</div>' +
-
-      '<div class="section-t">Dónde se carga cada cosa</div>' +
-      '<p class="nota" style="margin:-4px 0 14px">Todo el trabajo diario entra por el sistema. Probá cualquiera —son datos de ejemplo.</p>' +
-      '<div class="cargas">' + cg + '</div>' +
-
-      '<div class="section-t">Un día con Argos</div>' +
-      '<div class="flujo">' + flujo + '</div>';
+      '<div class="section-t">Opcional · si un área no tiene sistema</div>' +
+      '<p class="nota" style="margin:-4px 0 14px">No hace falta cambiar nada de lo que ya usan. Si alguna área lleva todo en papel o en planillas sueltas, puede registrar en los módulos de Argos y su dato entra al tablero igual que el resto.</p>' +
+      '<div class="cargas">' + mg + '</div>';
   };
 
   /* ============================================================ Drawer / Modal / Toast / Paleta ============================================================ */
@@ -878,32 +1108,8 @@
       S.satisfaccion.unshift({ cliente: o ? o.cliente : '—', obra: v.obra, score: sc, fecha: v.fecha || HOY });
       let msg = 'Encuesta cargada · satisfacción promedio ' + satPromedio() + '%';
       if (sc < 70) { const c = fuaAuto({ tipo: 'RC', titulo: 'Baja satisfacción del cliente en ' + v.obra + ' (' + sc + '%)', sec: 'GC', origen: 'Encuesta · ' + (o ? o.cliente : v.obra), obra: v.obra, resp: 'A. Ferrer', desc: v.com || 'Encuesta con puntaje bajo.' }); msg += ' · se abrió ' + c; }
-      guardar(); cerrarModal(); irYrender('#/mejora'); toast(msg);
+      guardar(); cerrarModal(); irYrender('#/area/calidad'); toast(msg);
     }, 'Cargar encuesta');
-  }
-  function cargarMedicion() {
-    const man = S.objetivos.filter(o => !AUTO[o.indicador]);
-    formModal('Cargar medición de un objetivo', [
-      { k: 'ind', label: 'Indicador', type: 'select', opts: man.map(o => [o.indicador, o.sector + ' · ' + o.indicador + ' (hoy ' + o.real + o.unidad + ')']) },
-      { k: 'real', label: 'Valor medido', type: 'number', req: true, ph: 'Ej.: 92', half: true },
-    ], v => {
-      const o = S.objetivos.find(x => x.indicador === v.ind); const r = +v.real; if (!o) return;
-      if (v.real === '' || isNaN(r) || r < 0 || r > 1000) { toast('Poné un valor válido'); return; }
-      o.real = Math.round(r * 10) / 10; o.medido = HOY; guardar(); cerrarModal(); render(); toast('Medición cargada · cumplimiento global ' + cumplimientoGlobal() + '%');
-    }, 'Guardar medición');
-  }
-  function nuevoObjetivo() {
-    formModal('Nuevo objetivo', [
-      { k: 'ind', label: 'Indicador', req: true, ph: 'Ej.: Obras con parte diario completo' },
-      { k: 'sector', label: 'Sector', type: 'select', opts: ['Calidad', 'Construcciones', 'Compras', 'Seguridad', 'Ambiente', 'Personal'], half: true },
-      { k: 'iso', label: 'Norma', type: 'select', opts: [['iso9', 'ISO 9001'], ['iso14', 'ISO 14001'], ['iso45', 'ISO 45001']], half: true },
-      { k: 'meta', label: 'Meta (%)', type: 'number', req: true, value: '90', half: true },
-      { k: 'real', label: 'Valor actual (%)', type: 'number', value: '0', half: true },
-    ], v => {
-      const m = +v.meta, r = +v.real || 0; if (isNaN(m) || m <= 0) { toast('La meta tiene que ser mayor a 0'); return; }
-      if (S.objetivos.some(o => norm(o.indicador) === norm(v.ind))) { toast('Ya existe ese indicador'); return; }
-      S.objetivos.push({ sector: v.sector, iso: v.iso, indicador: v.ind, meta: m, real: r, unidad: '%', medido: HOY }); guardar(); cerrarModal(); render(); toast('Objetivo creado');
-    }, 'Crear objetivo');
   }
   function programarAuditoria() {
     formModal('Programar auditoría interna', [
@@ -947,7 +1153,7 @@
   /* ---------- Menú móvil / tema ---------- */
   function abrirMenu() { $('#app').classList.add('menu'); }
   function cerrarMenu() { $('#app').classList.remove('menu'); }
-  function tema() { const act = document.documentElement.getAttribute('data-tema'); const nuevo = act === 'oscuro' ? 'claro' : 'oscuro'; document.documentElement.setAttribute('data-tema', nuevo); try { localStorage.setItem('riva-sgi-tema', nuevo); } catch (e) {} }
+  /* La maqueta es solo modo oscuro. */
 
   /* ============================================================ Eventos ============================================================ */
   document.addEventListener('click', function (e) {
@@ -962,8 +1168,7 @@
     const a = e.target.closest('[data-accion]');
     if (!a) return;
     const acc = a.getAttribute('data-accion'); const cod = a.getAttribute('data-cod');
-    if (acc === 'tema') tema();
-    else if (acc === 'abrir-menu') abrirMenu();
+    if (acc === 'abrir-menu') abrirMenu();
     else if (acc === 'cerrar-menu') cerrarMenu();
     else if (acc === 'paleta') abrirPaleta();
     else if (acc === 'cerrar-paleta') cerrarPaleta();
@@ -978,8 +1183,12 @@
     else if (acc === 'insp-nueva') nuevaInspeccion(cod);
     else if (acc === 'parte-nuevo') parteDiario(cod);
     else if (acc === 'sat-nueva') cargarEncuesta();
-    else if (acc === 'obj-medir') cargarMedicion();
-    else if (acc === 'obj-nuevo') nuevoObjetivo();
+    else if (acc === 'plan-ajustar') ajustarPlan();
+    else if (acc === 'plan-volver') volverPlan();
+    else if (acc === 'tip-cerrar') { tipPlanCerrado = true; const t = a.closest('.tip-demo'); if (t) t.remove(); }
+    else if (acc === 'ind-medir') cargarMedicionArea(cod);
+    else if (acc === 'ind-nuevo') nuevoIndicador(cod);
+    else if (acc === 'fuentes-leer') toast('Lectura simulada: ' + S.fuentes.length + ' fuentes leídas, ' + S.fuentes.filter(f => f.estado !== 'ok').length + ' para revisar');
     else if (acc === 'pedido-nuevo') pedidoMateriales(cod);
     else if (acc === 'aud-nueva') programarAuditoria();
     else if (acc === 'demo') toast('Disponible en el sistema final');
