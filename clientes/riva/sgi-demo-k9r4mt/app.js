@@ -42,7 +42,18 @@
   const docsRevision = () => S.documentos.filter(d => d.estado === 'En revisión');
   const instrAlerta = () => S.instrumentos.filter(i => i.estado !== 'Calibrado');
   const obrasActivas = () => S.obras.filter(o => o.estado === 'En ejecución');
-  const cumplimientoGlobal = () => Math.round(S.objetivos.reduce((a, o) => a + Math.min(100, o.real / o.meta * 100), 0) / S.objetivos.length);
+  /* Avance de obra: sale de los rubros (incidencia x avance), se actualiza con cada parte diario */
+  const ss = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
+  function avanceObra(o) { if (!o.rubros || !o.rubros.length) return o.avance || 0; return Math.round(o.rubros.reduce((a, r) => a + r.peso * r.av / 100, 0)); }
+  function planObra(o) { if (o.estado !== 'En ejecución') return 100; const i = new Date(o.inicio + 'T00:00'), f = new Date(o.fin + 'T00:00'), h = new Date(HOY + 'T00:00'); return Math.round(100 * ss((h - i) / (f - i))); }
+  const desvio = (o) => avanceObra(o) - planObra(o);
+  function desvioBadge(o) { if (o.estado !== 'En ejecución') return badge('Terminada', 'b-ok'); const d = desvio(o); return d <= -5 ? badge('Atrasada ' + (-d) + ' pts', 'b-danger') : d < 0 ? badge('Leve atraso ' + (-d) + ' pts', 'b-warn') : badge(d === 0 ? 'En plan' : 'Adelantada ' + d + ' pts', 'b-ok'); }
+  const fuasDeObra = (o) => S.fuas.filter(f => f.obra === o.nombre || (!f.obra && f.origen.indexOf(o.nombre) >= 0));
+  const reclamosObra = (o) => (o.reclamosHist || 0) + fuasDeObra(o).filter(f => f.tipo === 'RC').length;
+  const obrasAtrasadas = () => obrasActivas().filter(o => desvio(o) <= -5);
+  /* Objetivos que el sistema calcula solo con lo que se carga */
+  function objReal(o) { if (o.indicador === 'Proveedores aprobados sobre el total') return S.proveedores.length ? Math.round(S.proveedores.filter(p => p.estado === 'Aprobado').length / S.proveedores.length * 100) : 0; return o.real; }
+  const cumplimientoGlobal = () => Math.round(S.objetivos.reduce((a, o) => a + Math.min(100, objReal(o) / o.meta * 100), 0) / S.objetivos.length);
   const capacitacionGlobal = () => Math.round(S.personal.reduce((a, p) => a + p.cap, 0) / S.personal.length);
 
   /* ---------- Componentes ---------- */
@@ -133,7 +144,7 @@
     }).join('');
 
     const porSector = {};
-    S.objetivos.forEach(o => { (porSector[o.sector] = porSector[o.sector] || []).push(Math.min(100, o.real / o.meta * 100)); });
+    S.objetivos.forEach(o => { (porSector[o.sector] = porSector[o.sector] || []).push(Math.min(100, objReal(o) / o.meta * 100)); });
     const sectores = Object.keys(porSector).map(k => {
       const v = Math.round(porSector[k].reduce((a, b) => a + b, 0) / porSector[k].length);
       return '<div style="padding:10px 0;border-bottom:1px solid var(--line-soft)"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-weight:600;font-size:13px">' + esc(k) + '</span><span class="num" style="font-size:12.5px;color:var(--ink-soft)">' + v + '%</span></div><div class="bar ' + (v >= 90 ? 'ok' : v >= 75 ? '' : 'warn') + '"><span style="width:' + v + '%"></span></div></div>';
@@ -158,7 +169,7 @@
       '<div class="kpis g-4" style="display:grid;margin-bottom:22px">' +
       kpi({ ic: 'ph-clipboard-text', lb: 'Acciones abiertas (FUA)', val: fuaAbiertas().length, tono: venc ? 'warn' : '', foot: venc ? '<i class="ph ph-warning-circle" style="color:var(--danger-ink)"></i><span style="color:var(--danger-ink)">' + venc + ' vencida' + (venc > 1 ? 's' : '') + '</span>' : '<i class="ph ph-check-circle" style="color:var(--ok-ink)"></i><span>todas en plazo</span>' }) +
       kpi({ ic: 'ph-target', lb: 'Cumplimiento de objetivos', val: cumpl, u: '%', tono: cumpl >= 90 ? 'ok' : cumpl >= 80 ? '' : 'warn', foot: '<span>' + S.objetivos.length + ' objetivos medidos</span>' }) +
-      kpi({ ic: 'ph-buildings', lb: 'Obras en ejecución', val: obrasActivas().length, foot: '<span>' + S.obras.length + ' obras en el sistema</span>' }) +
+      kpi({ ic: 'ph-buildings', lb: 'Obras en ejecución', val: obrasActivas().length, tono: obrasAtrasadas().length ? 'warn' : '', foot: obrasAtrasadas().length ? '<i class="ph ph-warning-circle" style="color:var(--danger-ink)"></i><span style="color:var(--danger-ink)">' + obrasAtrasadas().length + ' atrasada' + (obrasAtrasadas().length > 1 ? 's' : '') + ' vs. plan</span>' : '<span>todas en plan</span>' }) +
       kpi({ ic: 'ph-ruler', lb: 'Instrumentos a calibrar', val: instrAlerta().length, tono: S.instrumentos.some(i => i.estado === 'Vencido') ? 'danger' : 'warn', foot: '<span>de ' + S.instrumentos.length + ' instrumentos</span>' }) +
       '</div>' +
       '<div class="grid g-2-1" style="margin-bottom:22px">' +
@@ -299,6 +310,7 @@
       '<div class="f"><label>Estado</label><div class="v">' + (esVencida(f) ? 'Vencida' : esc(f.estado)) + '</div></div>' +
       '<div class="f"><label>Sector</label><div class="v">' + esc(secNom(f.sec)) + '</div></div>' +
       '<div class="f"><label>Origen</label><div class="v">' + esc(f.origen) + '</div></div>' +
+      (f.obra && S.obras.find(o => o.nombre === f.obra) ? '<div class="f"><label>Obra</label><div class="v"><a class="mini-link" href="#/obra/' + esc(S.obras.find(o => o.nombre === f.obra).cod) + '">' + esc(f.obra) + (f.rubro ? ' · ' + esc(f.rubro) : '') + '</a></div></div>' : '') +
       '<div class="f"><label>Responsable</label><div class="v">' + esc(f.resp) + '</div></div>' +
       '<div class="f"><label>Apertura</label><div class="v">' + fFecha(f.apertura) + '</div></div>' +
       '<div class="f"><label>Vencimiento</label><div class="v">' + fFecha(f.vence) + '</div></div>' +
@@ -335,45 +347,99 @@
   /* ============================================================ VISTA · OBRAS ============================================================ */
   VISTAS.obras = function () {
     const estadoB = (e) => ({ 'En ejecución': 'b-info', 'Entregada': 'b-ok', 'En garantía': 'b-violet' }[e]) || 'b-neutral';
-    const cards = S.obras.map(o => '<div class="card clic" data-ir="obra/' + esc(o.cod) + '" style="cursor:pointer">' +
+    const lbl = (t) => '<div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;color:var(--ink-faint);margin-bottom:5px">' + t + '</div>';
+    const cards = S.obras.map(o => { const av = avanceObra(o), rc = reclamosObra(o), ab = fuasDeObra(o).filter(f => f.estado !== 'Cerrada').length; return '<div class="card clic" data-ir="obra/' + esc(o.cod) + '" style="cursor:pointer">' +
       '<div class="card-pad"><div style="display:flex;justify-content:space-between;align-items:start;gap:10px;margin-bottom:10px"><div><div class="t-sec mono">' + esc(o.cod) + '</div><div style="font-weight:700;font-size:15px;font-family:var(--fd)">' + esc(o.nombre) + '</div></div>' + badge(o.estado, estadoB(o.estado)) + '</div>' +
-      '<div class="nota" style="margin-bottom:12px"><i class="ph ph-map-pin"></i> ' + esc(o.ubic) + ' · ' + esc(o.tipo) + '<br><i class="ph ph-user"></i> ' + esc(o.cliente) + '</div>' +
-      '<div style="margin-bottom:10px"><div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;color:var(--ink-faint);margin-bottom:5px">Avance de obra</div>' + bar(o.avance, o.avance === 100 ? 'ok' : '') + '</div>' +
-      '<div style="display:flex;gap:16px;font-size:12px;color:var(--ink-soft)"><span><b class="num" style="color:var(--ink)">' + o.planCal + '%</b> plan de calidad</span><span><b class="num" style="color:var(--ink)">' + o.inspAprob + '/' + o.inspTotal + '</b> inspecciones</span>' + (o.reclamos ? '<span style="color:var(--warn-ink)"><b class="num">' + o.reclamos + '</b> reclamo' + (o.reclamos > 1 ? 's' : '') + '</span>' : '') + '</div></div></div>').join('');
+      '<div class="nota" style="margin-bottom:12px"><i class="ph ph-map-pin"></i> ' + esc(o.ubic) + ' · ' + esc(o.tipo) + '<br><i class="ph ph-user"></i> ' + esc(o.cliente) + ' · Jefe de obra: ' + esc(o.jefe || 'Sin asignar') + '</div>' +
+      '<div style="margin-bottom:6px">' + lbl('Avance real') + bar(av, av === 100 ? 'ok' : desvio(o) <= -5 ? 'warn' : '') + '</div>' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font-size:12px;color:var(--ink-soft)"><span>Planificado a hoy: <b class="num" style="color:var(--ink)">' + planObra(o) + '%</b></span>' + desvioBadge(o) + '</div>' +
+      '<div style="display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink-soft)"><span><b class="num" style="color:var(--ink)">' + o.planCal + '%</b> plan de calidad</span><span><b class="num" style="color:var(--ink)">' + o.inspAprob + '/' + o.inspTotal + '</b> inspecciones</span>' + (ab ? '<span style="color:var(--warn-ink)"><b class="num">' + ab + '</b> FUA abierta' + (ab > 1 ? 's' : '') + '</span>' : '') + (rc ? '<span style="color:var(--warn-ink)"><b class="num">' + rc + '</b> reclamo' + (rc > 1 ? 's' : '') + '</span>' : '') + '</div></div></div>'; }).join('');
+    const semana = S.obras.reduce((a, o) => a + (o.partes || []).filter(p => dias(p.fecha) >= -6 && dias(p.fecha) <= 0).length, 0);
     return '' +
-      '<div class="pg-head"><div class="tt"><h1>Obras</h1><div class="sub">Construcciones (CN-01) · plan de calidad, inspecciones, entrega y posventa por obra</div></div>' +
+      '<div class="pg-head"><div class="tt"><h1>Obras</h1><div class="sub">Construcciones (CN-01) · avance real vs. planificado, partes diarios, plan de calidad, inspecciones y posventa por obra</div></div>' +
       '<div class="acc"><button class="btn primary" data-accion="obra-nueva"><i class="ph ph-plus"></i>Nueva obra</button></div></div>' +
+      '<div class="kpis g-4" style="display:grid;margin-bottom:20px">' +
+      kpi({ ic: 'ph-buildings', lb: 'Obras en ejecución', val: obrasActivas().length }) +
+      kpi({ ic: 'ph-warning-circle', lb: 'Atrasadas vs. plan', val: obrasAtrasadas().length, tono: obrasAtrasadas().length ? 'danger' : 'ok', foot: '<span>más de 5 pts abajo de la curva</span>' }) +
+      kpi({ ic: 'ph-note-pencil', lb: 'Partes diarios esta semana', val: semana }) +
+      kpi({ ic: 'ph-truck', lb: 'Pedidos de materiales', val: (S.pedidos || []).length, foot: '<span>' + (S.pedidos || []).filter(p => p.estado === 'Pendiente visto de Compras').length + ' esperando visto</span>' }) +
+      '</div>' +
       '<div class="grid g-3">' + cards + '</div>';
   };
+
+  function curvaObra(o) {
+    const i = new Date(o.inicio + 'T00:00'), f = new Date(o.fin + 'T00:00'), h = new Date(HOY + 'T00:00'), T = f - i;
+    const W = 640, H = 210, pl = 38, pr = 14, pt = 14, pb = 28;
+    const X = (d) => pl + (W - pl - pr) * Math.max(0, Math.min(1, (d - i) / T));
+    const Y = (v) => pt + (H - pt - pb) * (1 - v / 100);
+    const ph = planObra(o), av = avanceObra(o), ratio = ph ? av / ph : 1, N = 48, plan = [], real = [];
+    for (let k = 0; k <= N; k++) { const d = new Date(i.getTime() + T * k / N); const pv = 100 * ss(k / N); plan.push(X(d).toFixed(1) + ',' + Y(pv).toFixed(1)); if (d <= h) real.push(X(d).toFixed(1) + ',' + Y(Math.min(100, pv * ratio)).toFixed(1)); }
+    if (h < f && h > i) real.push(X(h).toFixed(1) + ',' + Y(av).toFixed(1));
+    let g = '';
+    [0, 25, 50, 75, 100].forEach(v => { g += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" style="stroke:var(--line-soft)" stroke-width="1"/><text x="' + (pl - 6) + '" y="' + (Y(v) + 4) + '" text-anchor="end" style="fill:var(--ink-faint);font-size:10px;font-family:var(--fm)">' + v + '%</text>'; });
+    const hoy = h < f && h > i ? '<line x1="' + X(h) + '" x2="' + X(h) + '" y1="' + pt + '" y2="' + (H - pb) + '" style="stroke:var(--ink-faint)" stroke-dasharray="3 3"/><text x="' + X(h) + '" y="' + (H - 8) + '" text-anchor="middle" style="fill:var(--ink-soft);font-size:10px;font-weight:600">hoy</text><circle cx="' + X(h) + '" cy="' + Y(av) + '" r="4.5" style="fill:var(--brand)"/>' : '';
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block" role="img" aria-label="Curva de avance planificado contra real">' + g +
+      '<text x="' + pl + '" y="' + (H - 8) + '" style="fill:var(--ink-faint);font-size:10px">' + fFecha(o.inicio) + '</text><text x="' + (W - pr) + '" y="' + (H - 8) + '" text-anchor="end" style="fill:var(--ink-faint);font-size:10px">' + fFecha(o.fin) + '</text>' +
+      '<polyline points="' + plan.join(' ') + '" fill="none" style="stroke:var(--ink-faint)" stroke-width="2" stroke-dasharray="6 5"/>' +
+      (real.length > 1 ? '<polyline points="' + real.join(' ') + '" fill="none" style="stroke:var(--brand)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' : '') + hoy + '</svg>';
+  }
+
+  function pedidoB(e) { return e === 'Entregado' ? badge(e, 'b-ok') : e === 'Rechazado' ? badge(e, 'b-danger') : e === 'Pendiente visto de Compras' ? badge(e, 'b-warn') : badge(e, 'b-info'); }
 
   VISTAS.obra = function (p) {
     const o = S.obras.find(x => x.cod === p[0]);
     if (!o) return vacio('Obra no encontrada');
-    const insp = o.insp && o.insp.length ? o.insp : DEFAULT_INSP;
+    const insp = o.insp && o.insp.length ? o.insp : (o.inspTotal ? DEFAULT_INSP : []);
     const inspB = (e) => e === 'Aprobada' ? badge('Aprobada', 'b-ok') : e === 'Con observación' ? badge('Con observación', 'b-warn') : badge('Pendiente', 'b-neutral');
-    const fuasObra = S.fuas.filter(f => f.origen.indexOf(o.nombre) >= 0);
+    const fuasObra = fuasDeObra(o);
+    const av = avanceObra(o), rc = reclamosObra(o), partes = o.partes || [];
+    const parados = partes.filter(x => x.clima && x.clima.indexOf('parad') >= 0).length;
+    const rubros = (o.rubros || []).map(r => {
+      const fa = fuasObra.find(f => f.rubro === r.r && f.estado !== 'Cerrada');
+      return '<tr><td class="t-prim">' + esc(r.r) + '</td><td class="c num t-sec">' + r.peso + '%</td><td style="width:170px">' + bar(r.av, r.av === 100 ? 'ok' : '') + '</td><td>' + (fa ? '<a class="mini-link" href="#/fua/' + esc(fa.cod) + '" style="color:var(--warn-ink)"><i class="ph ph-warning"></i> FUA abierta · ' + esc(fa.cod) + '</a>' : r.av === 100 ? badge('Terminado', 'b-ok') : r.av > 0 ? badge('En curso', 'b-info') : badge('Sin iniciar', 'b-neutral')) + '</td></tr>';
+    }).join('');
+    const parteF = partes.map(x => '<tr><td class="t-sec">' + fFecha(x.fecha) + '</td><td class="t-prim">' + esc(x.rubro) + '</td><td class="num">' + x.de + '% → <b>' + x.a + '%</b></td><td class="c num">' + x.personal + '</td><td>' + (x.clima && x.clima !== 'Bueno' && x.clima !== 'Nublado' ? badge(x.clima, 'b-warn') : '<span class="t-sec">' + esc(x.clima) + '</span>') + '</td><td class="t-sec">' + esc(x.obs) + (x.fua ? ' <a class="mini-link" href="#/fua/' + esc(x.fua) + '">' + esc(x.fua) + '</a>' : '') + '</td><td class="t-sec">' + esc(x.por) + '</td></tr>').join('');
+    const eqs = S.equipos.filter(e => e.obra === o.nombre).map(e => '<tr><td class="mono t-sec">' + esc(e.cod) + '</td><td class="t-prim">' + esc(e.nombre) + '</td><td>' + badge(e.estado, e.estado === 'Operativo' ? 'b-ok' : 'b-warn') + '</td><td class="t-sec">Mant. ' + esc(venceTxt(e.proxMant)) + '</td></tr>')
+      .concat(S.instrumentos.filter(x => x.obra === o.nombre).map(x => '<tr><td class="mono t-sec">' + esc(x.cod) + '</td><td class="t-prim">' + esc(x.nombre) + '</td><td>' + badge(x.estado, x.estado === 'Calibrado' ? 'b-ok' : x.estado === 'Por vencer' ? 'b-warn' : 'b-danger') + '</td><td class="t-sec">Calib. ' + esc(venceTxt(x.proxCal)) + '</td></tr>')).join('');
+    const peds = (S.pedidos || []).filter(x => x.obra === o.nombre).map(x => '<tr><td class="mono t-sec">' + esc(x.cod) + '</td><td class="t-prim">' + esc(x.material) + '<div class="t-sec">' + esc(x.cant) + ' · ' + esc(x.prov) + '</div></td><td>' + pedidoB(x.estado) + '</td></tr>').join('');
+    const incs = S.incidentes.filter(x => x.obra === o.nombre).map(x => '<tr><td class="t-sec">' + fFecha(x.fecha) + '</td><td class="t-prim">' + esc(x.tipo) + '<div class="t-sec">' + esc(x.desc) + '</div></td><td>' + (x.fua ? '<a class="mini-link" href="#/fua/' + esc(x.fua) + '">' + esc(x.fua) + '</a>' : badge(x.estado, x.estado === 'Cerrado' ? 'b-ok' : 'b-warn')) + '</td></tr>').join('');
+    const enEjec = o.estado === 'En ejecución';
     return '' +
       '<div class="crumb"><a href="#/obras">Obras</a><i class="ph ph-caret-right"></i><span class="mono">' + esc(o.cod) + '</span></div>' +
-      '<div class="pg-head"><div class="tt"><h1>' + esc(o.nombre) + '</h1><div class="sub">' + esc(o.cliente) + ' · ' + esc(o.ubic) + ' · ' + esc(o.tipo) + '</div></div><div class="acc">' + badge(o.estado, o.estado === 'Entregada' ? 'b-ok' : o.estado === 'En garantía' ? 'b-violet' : 'b-info') + '</div></div>' +
+      '<div class="pg-head"><div class="tt"><h1>' + esc(o.nombre) + '</h1><div class="sub">' + esc(o.cliente) + ' · ' + esc(o.ubic) + ' · ' + esc(o.tipo) + '</div></div><div class="acc">' +
+      (enEjec ? '<button class="btn" data-accion="pedido-nuevo" data-cod="' + esc(o.cod) + '"><i class="ph ph-truck"></i>Pedido de materiales</button><button class="btn" data-accion="insp-nueva" data-cod="' + esc(o.cod) + '"><i class="ph ph-check-square"></i>Inspección</button><button class="btn primary" data-accion="parte-nuevo" data-cod="' + esc(o.cod) + '"><i class="ph ph-note-pencil"></i>Cargar parte diario</button>' : badge(o.estado, o.estado === 'Entregada' ? 'b-ok' : 'b-violet')) + '</div></div>' +
       '<div class="kpis g-4" style="display:grid;margin-bottom:20px">' +
-      kpi({ ic: 'ph-chart-line-up', lb: 'Avance de obra', val: o.avance, u: '%', tono: o.avance === 100 ? 'ok' : '' }) +
+      kpi({ ic: 'ph-chart-line-up', lb: 'Avance real', val: av, u: '%', tono: av === 100 ? 'ok' : desvio(o) <= -5 ? 'warn' : '', foot: '<span>plan a hoy ' + planObra(o) + '%</span>' }) +
       kpi({ ic: 'ph-clipboard-text', lb: 'Plan de calidad', val: o.planCal, u: '%' }) +
-      kpi({ ic: 'ph-check-square', lb: 'Inspecciones aprobadas', val: o.inspAprob, u: '/' + o.inspTotal }) +
-      kpi({ ic: 'ph-chat-circle-dots', lb: 'Reclamos posventa', val: o.reclamos, tono: o.reclamos ? 'warn' : 'ok' }) +
+      kpi({ ic: 'ph-check-square', lb: 'Inspecciones aprobadas', val: o.inspAprob, u: '/' + o.inspTotal, foot: o.inspObs ? '<span style="color:var(--warn-ink)">' + o.inspObs + ' con observación</span>' : '' }) +
+      kpi({ ic: 'ph-chat-circle-dots', lb: 'Reclamos posventa', val: rc, tono: rc ? 'warn' : 'ok' }) +
       '</div>' +
-      '<div class="grid g-2-1">' +
-      '<div class="card"><div class="card-h"><h3>Puntos de inspección (ITP)</h3><span class="mini">CN-04 · recepción, proceso y final</span><div class="acc"><button class="btn sm primary" data-accion="insp-nueva" data-cod="' + esc(o.cod) + '"><i class="ph ph-plus"></i>Registrar inspección</button></div></div><div class="tabla-wrap"><table class="tabla"><thead><tr><th>Etapa</th><th>Instancia</th><th>Estado</th></tr></thead><tbody>' +
-      insp.map(i => '<tr><td class="t-prim">' + esc(i.et) + '</td><td class="t-sec">' + esc(i.pt) + '</td><td>' + inspB(i.ap) + '</td></tr>').join('') +
-      '</tbody></table></div></div>' +
+      '<div class="grid g-2-1" style="margin-bottom:20px">' +
+      '<div class="card"><div class="card-h"><h3>Curva de avance</h3><span class="mini">planificado vs. real</span><div class="acc">' + desvioBadge(o) + '</div></div><div class="card-pad">' + curvaObra(o) +
+      '<div style="display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--ink-soft);margin-top:8px"><span><span style="display:inline-block;width:18px;height:3px;background:var(--brand);border-radius:2px;vertical-align:middle;margin-right:6px"></span>Real (sale de los partes diarios)</span><span><span style="display:inline-block;width:18px;border-top:2px dashed var(--ink-faint);vertical-align:middle;margin-right:6px"></span>Planificado</span></div></div></div>' +
       '<div class="card"><div class="card-h"><h3>Datos de obra</h3></div><div class="card-pad"><div class="ficha">' +
       '<div class="f"><label>Inicio</label><div class="v">' + fFecha(o.inicio) + '</div></div>' +
       '<div class="f"><label>Fin previsto</label><div class="v">' + fFecha(o.fin) + '</div></div>' +
-      '<div class="f"><label>Jefe de obra</label><div class="v">J. Olivares</div></div>' +
-      '<div class="f"><label>Documentos</label><div class="v mono">CN-01, CN-04</div></div>' +
+      '<div class="f"><label>Jefe de obra</label><div class="v">' + esc(o.jefe || 'Sin asignar') + '</div></div>' +
+      '<div class="f"><label>Último parte</label><div class="v">' + (partes[0] ? fFecha(partes[0].fecha) : '—') + '</div></div>' +
+      '<div class="f"><label>Días parados por clima</label><div class="v">' + parados + '</div></div>' +
+      '<div class="f"><label>Documentos</label><div class="v mono">CN-01, CN-01-F1, CN-04</div></div>' +
       '</div></div></div></div>' +
+      '<div class="card" style="margin-bottom:20px"><div class="card-h"><h3>Avance por rubro</h3><span class="mini">cada rubro pesa según su incidencia · si queda una observación, el rubro se marca hasta cerrar la FUA</span></div><div class="tabla-wrap"><table class="tabla"><thead><tr><th>Rubro</th><th class="c">Incidencia</th><th>Avance</th><th>Estado</th></tr></thead><tbody>' + (rubros || '<tr><td colspan="4">' + vacio('Sin rubros cargados') + '</td></tr>') + '</tbody></table></div></div>' +
+      '<div class="card" style="margin-bottom:20px"><div class="card-h"><h3>Partes diarios</h3><span class="mini">los carga el jefe de obra desde el celular</span>' + (enEjec ? '<div class="acc"><button class="btn sm primary" data-accion="parte-nuevo" data-cod="' + esc(o.cod) + '"><i class="ph ph-plus"></i>Cargar parte</button></div>' : '') + '</div><div class="tabla-wrap"><table class="tabla"><thead><tr><th>Fecha</th><th>Rubro</th><th>Avance</th><th class="c">Personal</th><th>Clima</th><th>Observaciones</th><th>Cargó</th></tr></thead><tbody>' + (parteF || '<tr><td colspan="7">' + vacio('Todavía no hay partes cargados', 'ph-note-pencil') + '</td></tr>') + '</tbody></table></div></div>' +
+      '<div class="grid g-2" style="margin-bottom:20px">' +
+      '<div class="card"><div class="card-h"><h3>Puntos de inspección (ITP)</h3><span class="mini">CN-04</span>' + (enEjec ? '<div class="acc"><button class="btn sm primary" data-accion="insp-nueva" data-cod="' + esc(o.cod) + '"><i class="ph ph-plus"></i>Registrar</button></div>' : '') + '</div><div class="tabla-wrap"><table class="tabla"><thead><tr><th>Etapa</th><th>Instancia</th><th>Estado</th></tr></thead><tbody>' +
+      (insp.length ? insp.map(i => '<tr><td class="t-prim">' + esc(i.et) + (i.rubro ? '<div class="t-sec">' + esc(i.rubro) + '</div>' : '') + '</td><td class="t-sec">' + esc(i.pt) + '</td><td>' + inspB(i.ap) + (i.fua ? ' <a class="mini-link" href="#/fua/' + esc(i.fua) + '">' + esc(i.fua) + '</a>' : '') + '</td></tr>').join('') : '<tr><td colspan="3">' + vacio('Sin inspecciones todavía', 'ph-check-square') + '</td></tr>') +
+      '</tbody></table></div></div>' +
+      '<div class="card"><div class="card-h"><h3>Equipos e instrumentos en esta obra</h3><span class="mini">MN-01 / MN-02</span></div><div class="tabla-wrap"><table class="tabla"><tbody>' + (eqs || '<tr><td>' + vacio('Sin equipos asignados', 'ph-wrench') + '</td></tr>') + '</tbody></table></div></div>' +
+      '</div>' +
+      '<div class="grid g-2" style="margin-bottom:20px">' +
+      '<div class="card"><div class="card-h"><h3>Pedidos de materiales</h3><span class="mini">CO-01</span></div><div class="tabla-wrap"><table class="tabla"><tbody>' + (peds || '<tr><td>' + vacio('Sin pedidos de esta obra', 'ph-truck') + '</td></tr>') + '</tbody></table></div></div>' +
+      '<div class="card"><div class="card-h"><h3>Incidentes de seguridad</h3><span class="mini">GS</span></div><div class="tabla-wrap"><table class="tabla"><tbody>' + (incs || '<tr><td>' + vacio('Sin incidentes en esta obra', 'ph-shield-check') + '</td></tr>') + '</tbody></table></div></div>' +
+      '</div>' +
       '<div class="section-t">Acciones (FUA) de esta obra</div>' +
       '<div class="card"><div class="tabla-wrap"><table class="tabla"><tbody>' +
-      (fuasObra.length ? fuasObra.map(f => '<tr class="clic" data-ir="fua/' + esc(f.cod) + '"><td class="mono t-sec">' + esc(f.cod) + '</td><td>' + tipoTag(f.tipo) + '</td><td class="t-prim">' + esc(f.titulo) + '</td><td>' + estadoFuaBadge(f) + '</td></tr>').join('') : '<tr><td>' + vacio('Sin acciones abiertas para esta obra', 'ph-check-circle') + '</td></tr>') +
+      (fuasObra.length ? fuasObra.map(f => '<tr class="clic" data-ir="fua/' + esc(f.cod) + '"><td class="mono t-sec">' + esc(f.cod) + '</td><td>' + tipoTag(f.tipo) + '</td><td class="t-prim">' + esc(f.titulo) + '</td><td>' + estadoFuaBadge(f) + '</td></tr>').join('') : '<tr><td>' + vacio('Sin acciones para esta obra', 'ph-check-circle') + '</td></tr>') +
       '</tbody></table></div></div>';
   };
 
@@ -385,7 +451,7 @@
     const filas = S.proveedores.map(p => '<tr><td><div class="t-prim">' + esc(p.nombre) + '</div><div class="t-sec mono">CUIT ' + esc(p.cuit) + '</div></td><td class="t-sec">' + esc(p.rubro) + '</td><td style="width:140px">' + bar(p.puntaje, p.puntaje >= 80 ? 'ok' : p.puntaje >= 60 ? 'warn' : 'danger') + '</td><td>' + estadoB(p.estado) + '</td><td>' + polB(p.poliza) + '</td><td class="t-sec">' + fFecha(p.ultEval) + '</td></tr>').join('');
     return '' +
       '<div class="pg-head"><div class="tt"><h1>Compras y proveedores</h1><div class="sub">Circuito de compras (CO-01) y evaluación de proveedores (CO-02-F1)</div></div>' +
-      '<div class="acc"><button class="btn" data-accion="demo"><i class="ph ph-file-plus"></i>Pedido de obra</button><button class="btn primary" data-accion="prov-eval"><i class="ph ph-plus"></i>Evaluar proveedor</button></div></div>' +
+      '<div class="acc"><button class="btn" data-accion="pedido-nuevo"><i class="ph ph-truck"></i>Pedido de materiales</button><button class="btn primary" data-accion="prov-eval"><i class="ph ph-plus"></i>Evaluar proveedor</button></div></div>' +
       '<div class="kpis g-4" style="display:grid;margin-bottom:20px">' +
       kpi({ ic: 'ph-handshake', lb: 'Proveedores', val: S.proveedores.length }) +
       kpi({ ic: 'ph-check-circle', lb: 'Aprobados', val: apr, tono: 'ok', foot: '<span>objetivo 80%</span>' }) +
@@ -393,7 +459,9 @@
       kpi({ ic: 'ph-prohibit', lb: 'No aptos / póliza vencida', val: S.proveedores.filter(p => p.estado === 'No apto' || p.poliza === 'Vencida').length, tono: 'danger' }) +
       '</div>' +
       '<div class="card"><div class="card-h"><h3>Padrón de proveedores</h3><span class="mini">evaluación · puntaje · pólizas (CO-01-A1)</span></div><div class="tabla-wrap"><table class="tabla"><thead><tr><th>Proveedor</th><th>Rubro</th><th>Puntaje</th><th>Evaluación</th><th>Póliza</th><th>Última eval.</th></tr></thead><tbody>' + filas + '</tbody></table></div></div>' +
-      '<p class="nota" style="margin-top:12px"><i class="ph ph-info"></i> Regla del sistema: no se emite Orden de Compra a proveedores "No apto", y los "Condicionado" requieren visto del Responsable de Compras.</p>';
+      '<div class="card" style="margin-top:20px"><div class="card-h"><h3>Pedidos de materiales desde obra</h3><span class="mini">se cargan en la obra y llegan acá</span></div><div class="tabla-wrap"><table class="tabla"><thead><tr><th>Pedido</th><th>Obra</th><th>Material</th><th>Proveedor</th><th>Estado</th></tr></thead><tbody>' +
+      ((S.pedidos || []).map(x => '<tr><td class="mono t-sec">' + esc(x.cod) + '<div>' + fFecha(x.fecha) + '</div></td><td class="t-sec">' + esc(x.obra) + '</td><td class="t-prim">' + esc(x.material) + '<div class="t-sec">' + esc(x.cant) + '</div></td><td class="t-sec">' + esc(x.prov) + '</td><td>' + pedidoB(x.estado) + (x.nota ? '<div class="t-sec" style="margin-top:4px">' + esc(x.nota) + '</div>' : '') + '</td></tr>').join('') || '<tr><td colspan="5">' + vacio('Sin pedidos', 'ph-truck') + '</td></tr>') + '</tbody></table></div></div>' +
+      '<p class="nota" style="margin-top:12px"><i class="ph ph-info"></i> Regla del sistema: a un proveedor "No apto" no se le puede pedir (no aparece en el formulario), y los "Condicionado" quedan esperando el visto del Responsable de Compras. Cada evaluación actualiza sola el objetivo "Proveedores aprobados".</p>';
   };
 
   /* ============================================================ VISTA · EQUIPOS ============================================================ */
@@ -437,7 +505,7 @@
     const nivB = (n) => n === 'Alto' ? badge('Alto', 'b-danger') : n === 'Medio' ? badge('Medio', 'b-warn') : badge('Bajo', 'b-ok');
     const signB = (s) => s === 'Significativo' ? badge('Significativo', 'b-danger') : badge(s, 'b-warn');
     const riesgos = S.riesgos.map(r => '<tr><td class="t-prim">' + esc(r.tarea) + '</td><td class="t-sec">' + esc(r.peligro) + '</td><td>' + nivB(r.nivel) + '</td><td class="t-sec">' + esc(r.control) + '</td><td>' + badge(r.estado, r.estado === 'Controlado' ? 'b-ok' : 'b-warn') + '</td></tr>').join('');
-    const inc = S.incidentes.map(i => '<tr><td class="t-sec">' + fFecha(i.fecha) + '</td><td class="t-prim">' + esc(i.tipo) + '</td><td class="t-sec">' + esc(i.obra) + '</td><td>' + badge(i.gravedad, 'b-warn') + '</td><td>' + badge(i.estado, 'b-ok') + '</td></tr>').join('');
+    const inc = S.incidentes.map(i => '<tr><td class="t-sec">' + fFecha(i.fecha) + '</td><td class="t-prim">' + esc(i.tipo) + '</td><td class="t-sec">' + esc(i.obra) + '</td><td>' + badge(i.gravedad, i.gravedad === 'Leve' ? 'b-neutral' : 'b-warn') + '</td><td>' + (i.fua ? '<a class="mini-link" href="#/fua/' + esc(i.fua) + '">' + esc(i.fua) + '</a>' : badge(i.estado, i.estado === 'Cerrado' ? 'b-ok' : 'b-warn')) + '</td></tr>').join('');
     return '' +
       '<div class="pg-head"><div class="tt"><h1>Seguridad y ambiente</h1><div class="sub">ISO 45001 (SSTyA) e ISO 14001 (ambiente): matriz IPER, aspectos ambientales e incidentes</div></div>' +
       '<div class="acc"><span class="iso-tag iso45"><i class="ph-fill ph-shield-check"></i>45001</span><span class="iso-tag iso14"><i class="ph-fill ph-leaf"></i>14001</span><button class="btn primary" data-accion="inc-nuevo"><i class="ph ph-plus"></i>Registrar incidente</button></div></div>' +
@@ -474,7 +542,7 @@
 
   /* ============================================================ VISTA · MEJORA Y OBJETIVOS ============================================================ */
   VISTAS.mejora = function () {
-    const filas = S.objetivos.map(o => { const pct = Math.min(100, o.real / o.meta * 100); const ok = o.real >= o.meta; return '<tr><td><span class="iso-tag ' + o.iso + '">' + (o.iso === 'iso9' ? '9001' : o.iso === 'iso14' ? '14001' : '45001') + '</span></td><td class="t-sec">' + esc(o.sector) + '</td><td class="t-prim">' + esc(o.indicador) + (o.nota ? '<div class="t-sec">' + esc(o.nota) + '</div>' : '') + '</td><td class="c num">' + o.meta + o.unidad + '</td><td class="c num" style="font-weight:700">' + o.real + o.unidad + '</td><td style="width:130px">' + bar(pct, ok ? 'ok' : pct >= 90 ? 'warn' : 'danger') + '</td><td>' + (ok ? badge('Cumple', 'b-ok') : badge('Por debajo', 'b-warn')) + '</td></tr>'; }).join('');
+    const filas = S.objetivos.map(o => { const pct = Math.min(100, objReal(o) / o.meta * 100); const ok = objReal(o) >= o.meta; return '<tr><td><span class="iso-tag ' + o.iso + '">' + (o.iso === 'iso9' ? '9001' : o.iso === 'iso14' ? '14001' : '45001') + '</span></td><td class="t-sec">' + esc(o.sector) + '</td><td class="t-prim">' + esc(o.indicador) + (o.nota ? '<div class="t-sec">' + esc(o.nota) + '</div>' : '') + '</td><td class="c num">' + o.meta + o.unidad + '</td><td class="c num" style="font-weight:700">' + objReal(o) + o.unidad + '</td><td style="width:130px">' + bar(pct, ok ? 'ok' : pct >= 90 ? 'warn' : 'danger') + '</td><td>' + (ok ? badge('Cumple', 'b-ok') : badge('Por debajo', 'b-warn')) + '</td></tr>'; }).join('');
     const satProm = Math.round(S.satisfaccion.reduce((a, s) => a + s.score, 0) / S.satisfaccion.length);
     const sat = S.satisfaccion.map(s => '<div class="dl"><div style="flex:1"><div style="font-weight:600;font-size:13px">' + esc(s.cliente) + '</div><div class="t-sec">' + esc(s.obra) + ' · ' + fFecha(s.fecha) + '</div></div><div style="width:90px">' + bar(s.score, s.score >= 85 ? 'ok' : 'warn') + '</div></div>').join('');
     return '' +
@@ -506,7 +574,9 @@
     const comp = [
       ['ph-folders', 'Documentos', 'Carpetas en la nube; nadie sabe quién tiene la última versión.', 'Se cargan acá, versionados, con firma y aviso antes de vencer.'],
       ['ph-clipboard-text', 'No conformes y reclamos', 'Formulario en papel o un Excel suelto que no se sigue.', 'Flujo guiado: descripción → causa → acción → cierre, con seguimiento.'],
-      ['ph-buildings', 'Inspecciones de obra', 'Planillas que quedan en la obra y después no aparecen.', 'Se cargan desde la obra, con estado y trazabilidad por punto.'],
+      ['ph-chart-line-up', 'Avance de obra', 'Partes en papel o por WhatsApp; el atraso se ve cuando ya es tarde.', 'Parte diario desde el celular: el avance por rubro y la curva real vs. plan se actualizan solos.'],
+      ['ph-buildings', 'Inspecciones de obra', 'Planillas que quedan en la obra y después no aparecen.', 'Se cargan desde la obra; si queda una observación, se abre sola la acción.'],
+      ['ph-truck', 'Pedidos de materiales', 'Pedido por teléfono, sin control de a quién se le compra.', 'Pedido desde la obra; el sistema no deja pedirle a un proveedor "No apto".'],
       ['ph-graduation-cap', 'Capacitaciones', 'Una lista en Excel que se desactualiza sola.', 'Plan anual con registro de asistencia y avisos de vencimiento.'],
       ['ph-handshake', 'Proveedores', 'Evaluaciones sueltas, difíciles de consultar.', 'Padrón con puntaje; el sistema no deja comprarle a un "No apto".'],
       ['ph-ruler', 'Calibraciones', 'Se olvidan hasta que las pide el auditor.', 'Cronograma con aviso de vencimiento por instrumento.'],
@@ -520,7 +590,9 @@
     const cargas = [
       ['ph-upload-simple', 'Un documento o una nueva revisión', 'cargar-doc', ''],
       ['ph-clipboard-text', 'Una no conformidad o reclamo (FUA)', 'nueva-fua', ''],
-      ['ph-buildings', 'Una inspección en obra', '', 'obras'],
+      ['ph-note-pencil', 'El parte diario de avance', '', 'obra/OB-24-07'],
+      ['ph-buildings', 'Una inspección en obra', '', 'obra/OB-24-07'],
+      ['ph-truck', 'Un pedido de materiales', 'pedido-nuevo', ''],
       ['ph-graduation-cap', 'Una capacitación', 'cap-nueva', ''],
       ['ph-handshake', 'La evaluación de un proveedor', 'prov-eval', ''],
       ['ph-shield-warning', 'Un incidente de seguridad', 'inc-nuevo', ''],
@@ -533,7 +605,7 @@
     const flujo = [
       ['1', 'En obra', 'El jefe de obra carga la inspección de la losa.'],
       ['2', 'Queda una observación', 'El punto sale "con observación".'],
-      ['3', 'Se abre una acción', 'Se genera una FUA y se asigna responsable.'],
+      ['3', 'Se abre sola una acción', 'El sistema genera la FUA, la asigna al jefe de obra y marca el rubro.'],
       ['4', 'Calidad la sigue', 'Causa, acción y verificación quedan registradas.'],
       ['5', 'Lista para la auditoría', 'El panel la muestra cerrada antes de IRAM.'],
     ].map(f => '<div class="fp"><div class="fn">' + f[0] + '</div><b>' + esc(f[1]) + '</b><span>' + esc(f[2]) + '</span></div>').join('');
@@ -583,16 +655,25 @@
       '<div class="campo-row"><div class="campo"><label>Sector</label><select class="input" id="nf-sec">' + secOpts + '</select></div>' +
       '<div class="campo"><label>Responsable</label><input class="input" id="nf-resp" placeholder="Ej.: A. Ferrer"></div></div>' +
       '<div class="campo-row"><div class="campo"><label>Origen</label><input class="input" id="nf-origen" placeholder="Obra / auditoría / cliente / proceso"></div>' +
-      '<div class="campo"><label>Vencimiento</label><input class="input" type="date" id="nf-vence" value="' + proxFecha(21) + '"></div></div>';
+      '<div class="campo"><label>Vencimiento</label><input class="input" type="date" id="nf-vence" value="' + proxFecha(21) + '"></div></div>' +
+      '<div class="campo"><label>Obra (si corresponde)</label><select class="input" id="nf-obra"><option value="">No es de una obra</option>' + S.obras.map(o => '<option value="' + esc(o.nombre) + '">' + esc(o.nombre) + '</option>').join('') + '</select></div>';
     modal('Nueva acción · FUA', body, '<button class="btn" data-accion="cerrar-modal">Cancelar</button><button class="btn primary" data-accion="nueva-fua-ok"><i class="ph ph-check"></i>Crear acción</button>');
+  }
+  function nextFuaCod() {
+    const usados = S.fuas.map(f => parseInt((f.cod.match(/FUA-2026-(\d+)/) || [])[1], 10)).filter(n => !isNaN(n));
+    return 'FUA-2026-' + String((usados.length ? Math.max.apply(null, usados) : 41) + 1).padStart(3, '0');
+  }
+  /* Una carga en obra/seguridad abre sola su FUA: queda en Acciones, en el Panel y en la obra */
+  function fuaAuto(x) {
+    const cod = nextFuaCod();
+    S.fuas.unshift({ cod: cod, tipo: x.tipo, titulo: x.titulo, sec: x.sec, origen: x.origen, obra: x.obra || '', rubro: x.rubro || '', apertura: HOY, vence: proxFecha(x.dias || 15), resp: x.resp || 'Sin asignar', estado: 'Abierta', desc: x.desc || x.titulo, disposicion: '', causa: '', accion: '', verif: '', cierre: '' });
+    return cod;
   }
   function crearFua() {
     const tit = $('#nf-tit').value.trim(), desc = $('#nf-desc').value.trim();
     if (!tit) { $('#nf-tit').focus(); $('#nf-tit').style.borderColor = 'var(--danger)'; toast('Poné un título para la acción'); return; }
-    const usados = S.fuas.map(f => parseInt((f.cod.match(/FUA-2026-(\d+)/) || [])[1], 10)).filter(n => !isNaN(n));
-    const num = String((usados.length ? Math.max.apply(null, usados) : 41) + 1).padStart(3, '0');
-    const cod = 'FUA-2026-' + num;
-    S.fuas.unshift({ cod: cod, tipo: $('#nf-tipo').value, titulo: tit, sec: $('#nf-sec').value, origen: $('#nf-origen').value.trim() || 'Proceso', apertura: HOY, vence: $('#nf-vence').value || proxFecha(21), resp: $('#nf-resp').value.trim() || 'Sin asignar', estado: 'Abierta', desc: desc || tit, disposicion: '', causa: '', accion: '', verif: '', cierre: '' });
+    const cod = nextFuaCod();
+    S.fuas.unshift({ cod: cod, tipo: $('#nf-tipo').value, titulo: tit, sec: $('#nf-sec').value, origen: $('#nf-origen').value.trim() || ($('#nf-obra').value ? 'Obra · ' + $('#nf-obra').value : 'Proceso'), obra: $('#nf-obra').value, apertura: HOY, vence: $('#nf-vence').value || proxFecha(21), resp: $('#nf-resp').value.trim() || 'Sin asignar', estado: 'Abierta', desc: desc || tit, disposicion: '', causa: '', accion: '', verif: '', cierre: '' });
     guardar(); cerrarModal(); toast('Acción ' + cod + ' creada'); location.hash = '#/fua/' + cod; render();
   }
   const ESTADO_POR_PASO = { disposicion: 'En análisis', causa: 'Acción en curso', accion: 'Acción en curso', verif: 'Verificación' };
@@ -682,26 +763,97 @@
       { k: 'obra', label: 'Obra', type: 'select', opts: obraOpts() },
       { k: 'fecha', label: 'Fecha', type: 'date', value: HOY, half: true },
       { k: 'desc', label: 'Descripción', type: 'textarea', req: true, ph: 'Qué pasó' },
-    ], v => { S.incidentes.unshift({ fecha: v.fecha || HOY, obra: v.obra, tipo: v.tipo, gravedad: v.gravedad, estado: 'Abierto', desc: v.desc }); guardar(); cerrarModal(); irYrender('#/sstya'); toast('Incidente registrado'); }, 'Registrar');
+    ], v => {
+      const inc = { fecha: v.fecha || HOY, obra: v.obra, tipo: v.tipo, gravedad: v.gravedad, estado: 'Abierto', desc: v.desc };
+      let msg = 'Incidente registrado';
+      if (v.tipo === 'Accidente' || v.tipo === 'Incidente ambiental' || v.gravedad !== 'Leve') {
+        inc.fua = fuaAuto({ tipo: 'NC', titulo: v.tipo + ' en ' + v.obra + ' — investigar causa', sec: v.tipo === 'Incidente ambiental' ? 'GA' : 'GS', origen: 'Incidente · ' + v.obra, obra: v.obra, resp: 'C. Giménez', desc: v.desc, dias: 10 });
+        inc.estado = 'En investigación'; msg = 'Incidente registrado · se abrió ' + inc.fua + ' para investigarlo';
+      }
+      S.incidentes.unshift(inc); guardar(); cerrarModal(); irYrender('#/sstya'); toast(msg);
+    }, 'Registrar');
   }
   function nuevaObra() {
-    const n = S.obras.length + 1;
     formModal('Nueva obra', [
       { k: 'nombre', label: 'Nombre de la obra', req: true, ph: 'Ej.: Edificio Catalinas' },
       { k: 'cliente', label: 'Cliente / comitente', req: true, ph: 'Ej.: Desarrolladora del Plata' },
       { k: 'ubic', label: 'Ubicación', ph: 'Ej.: CABA', half: true },
-      { k: 'tipo', label: 'Tipo', value: 'Obra civil', half: true },
+      { k: 'tipo', label: 'Tipo', type: 'select', opts: ['Edificio de viviendas', 'Nave industrial', 'Obra industrial', 'Obra pública', 'Vivienda unifamiliar'], half: true },
+      { k: 'jefe', label: 'Jefe de obra', type: 'select', opts: S.personal.filter(p => p.puesto === 'Jefe de Obra').map(p => p.nombre), half: true },
       { k: 'inicio', label: 'Inicio', type: 'date', value: HOY, half: true },
       { k: 'fin', label: 'Fin previsto', type: 'date', value: proxFecha(540), half: true },
-    ], v => { const cod = 'OB-26-' + String(n).padStart(2, '0'); S.obras.push({ cod: cod, nombre: v.nombre, cliente: v.cliente, ubic: v.ubic || '—', tipo: v.tipo || 'Obra civil', avance: 0, inicio: v.inicio || HOY, fin: v.fin || proxFecha(540), estado: 'En ejecución', planCal: 0, inspTotal: 0, inspAprob: 0, inspPend: 0, inspObs: 0, reclamos: 0, insp: [] }); guardar(); cerrarModal(); irYrender('#/obra/' + cod); toast('Obra ' + cod + ' creada'); }, 'Crear obra');
+    ], v => {
+      if (S.obras.some(o => o.nombre === v.nombre)) { toast('Ya hay una obra con ese nombre'); return; }
+      if (v.fin && v.inicio && v.fin <= v.inicio) { toast('El fin previsto tiene que ser posterior al inicio'); return; }
+      const usados = S.obras.map(o => parseInt((o.cod.match(/OB-26-(\d+)/) || [])[1], 10)).filter(n => !isNaN(n));
+      const cod = 'OB-26-' + String((usados.length ? Math.max.apply(null, usados) : 0) + 1).padStart(2, '0');
+      const ind = v.tipo === 'Nave industrial' || v.tipo === 'Obra industrial';
+      const tpl = ind ? [['Obrador y tareas preliminares', 3], ['Movimiento de suelos', 8], ['Fundaciones', 12], ['Estructura metálica', 25], ['Cubierta y cerramientos', 15], ['Pisos industriales', 15], ['Instalaciones', 17], ['Obras exteriores', 5]]
+        : [['Obrador y tareas preliminares', 3], ['Movimiento de suelos y excavación', 5], ['Fundaciones', 8], ['Estructura de H°A°', 25], ['Mampostería', 10], ['Instalaciones', 22], ['Revoques y contrapisos', 9], ['Carpinterías', 6], ['Terminaciones y pintura', 12]];
+      S.obras.push({ cod: cod, nombre: v.nombre, cliente: v.cliente, ubic: v.ubic || '—', tipo: v.tipo, jefe: v.jefe || 'Sin asignar', inicio: v.inicio || HOY, fin: v.fin || proxFecha(540), estado: 'En ejecución', planCal: 0, inspTotal: 0, inspAprob: 0, inspPend: 0, inspObs: 0, reclamosHist: 0, insp: [], partes: [], rubros: tpl.map(t => ({ r: t[0], peso: t[1], av: 0 })) });
+      guardar(); cerrarModal(); irYrender('#/obra/' + cod); toast('Obra ' + cod + ' creada con su plan de rubros');
+    }, 'Crear obra');
+  }
+  function rubroOpts(o) { return (o.rubros || []).map(r => [r.r, r.r + ' (' + r.av + '%)']); }
+  function parteDiario(cod) {
+    const o = S.obras.find(x => x.cod === cod); if (!o || !o.rubros || !o.rubros.length) return;
+    formModal('Parte diario · ' + o.nombre, [
+      { k: 'fecha', label: 'Fecha', type: 'date', value: HOY, half: true },
+      { k: 'rubro', label: 'Rubro trabajado', type: 'select', opts: rubroOpts(o), half: true },
+      { k: 'a', label: 'Avance acumulado del rubro (%)', type: 'number', req: true, ph: 'Ej.: 85', half: true, ayuda: 'Cuánto lleva el rubro en total, no solo lo de hoy.' },
+      { k: 'personal', label: 'Personal en obra', type: 'number', value: '30', half: true },
+      { k: 'clima', label: 'Clima', type: 'select', opts: ['Bueno', 'Nublado', 'Lluvia (obra parada)', 'Viento fuerte (grúa parada)'], half: true },
+      { k: 'desvio', label: '¿Hubo un problema de calidad o seguridad?', type: 'select', opts: [['no', 'No'], ['si', 'Sí, abrir una acción (FUA)']], half: true },
+      { k: 'obs', label: 'Qué se hizo / observaciones', type: 'textarea', ph: 'Ej.: Hormigonado de losa piso 9' },
+    ], v => {
+      const r = o.rubros.find(x => x.r === v.rubro); if (!r) return;
+      const a = Math.round(+v.a);
+      if (v.a === '' || isNaN(a) || a < 0 || a > 100) { toast('El avance tiene que ser un número entre 0 y 100'); return; }
+      if (a < r.av) { toast('El avance acumulado no puede bajar: ' + r.r + ' ya lleva ' + r.av + '%'); return; }
+      const parte = { fecha: v.fecha || HOY, rubro: r.r, de: r.av, a: a, personal: Math.max(0, +v.personal || 0), clima: v.clima, obs: v.obs || '—', por: o.jefe || 'Jefe de obra' };
+      if (v.desvio === 'si') parte.fua = fuaAuto({ tipo: 'Obs', titulo: 'Desvío informado en parte diario — ' + r.r, sec: 'CN', origen: 'Parte diario · ' + o.nombre, obra: o.nombre, rubro: r.r, resp: o.jefe, desc: v.obs || 'Desvío informado desde obra.' });
+      r.av = a; (o.partes = o.partes || []).unshift(parte); o.partes.sort((x, y) => y.fecha.localeCompare(x.fecha));
+      guardar(); cerrarModal(); render();
+      toast('Parte cargado · avance de obra ' + avanceObra(o) + '%' + (parte.fua ? ' · se abrió ' + parte.fua : ''));
+    }, 'Cargar parte');
+  }
+  function pedidoMateriales(cod) {
+    const o = cod ? S.obras.find(x => x.cod === cod) : null;
+    const habil = S.proveedores.filter(p => p.estado !== 'No apto');
+    const bloq = S.proveedores.filter(p => p.estado === 'No apto').map(p => p.nombre);
+    const activas = S.obras.filter(x => x.estado === 'En ejecución');
+    if (!activas.length || !habil.length) { toast('No hay obras en ejecución o proveedores habilitados'); return; }
+    formModal('Pedido de materiales' + (o ? ' · ' + o.nombre : ''), [
+      { k: 'obra', label: 'Obra', type: 'select', opts: activas.map(x => [x.nombre, x.nombre]), value: o ? o.nombre : '' },
+      { k: 'material', label: 'Material', req: true, ph: 'Ej.: Hierro ADN 420 Ø10' },
+      { k: 'cant', label: 'Cantidad', req: true, ph: 'Ej.: 8 t', half: true },
+      { k: 'prov', label: 'Proveedor', type: 'select', opts: habil.map(p => [p.nombre, p.nombre + (p.estado === 'Condicionado' ? ' · Condicionado' : '')]), half: true },
+      { k: 'nota', label: 'Proveedores bloqueados', type: 'textarea', value: bloq.length ? 'No aparecen los proveedores "No apto" (' + bloq.join(', ') + '): el sistema no deja pedirles.' : 'Todos los proveedores están habilitados.', ayuda: 'Se calcula solo desde la evaluación de proveedores.' },
+    ], v => {
+      const p = S.proveedores.find(x => x.nombre === v.prov); if (!p) return;
+      const usados = (S.pedidos || []).map(x => parseInt((x.cod.match(/PO-2026-(\d+)/) || [])[1], 10)).filter(n => !isNaN(n));
+      const pc = 'PO-2026-' + String((usados.length ? Math.max.apply(null, usados) : 118) + 1);
+      const cond = p.estado === 'Condicionado';
+      (S.pedidos = S.pedidos || []).unshift({ cod: pc, fecha: HOY, obra: v.obra, material: v.material, cant: v.cant, prov: p.nombre, estado: cond ? 'Pendiente visto de Compras' : 'Emitido', nota: cond ? 'Proveedor Condicionado: necesita el visto de L. Pérez antes de la OC.' : '' });
+      guardar(); cerrarModal(); render(); toast('Pedido ' + pc + (cond ? ' cargado · espera visto de Compras' : ' emitido'));
+    }, 'Cargar pedido');
+    const n = $('#fm-nota'); if (n) { n.readOnly = true; n.style.minHeight = '54px'; n.style.color = 'var(--ink-soft)'; }
   }
   function nuevaInspeccion(cod) {
     const o = S.obras.find(x => x.cod === cod); if (!o) return;
     formModal('Registrar inspección · ' + o.nombre, [
       { k: 'et', label: 'Etapa / tarea', req: true, ph: 'Ej.: Hormigonado de losa N4' },
+      { k: 'rubro', label: 'Rubro', type: 'select', opts: rubroOpts(o).concat([['', 'General']]), half: true },
       { k: 'pt', label: 'Instancia', type: 'select', opts: ['recepción', 'proceso', 'final'], half: true },
       { k: 'ap', label: 'Resultado', type: 'select', opts: ['Aprobada', 'Con observación', 'Pendiente'], half: true },
-    ], v => { if (!o.insp) o.insp = DEFAULT_INSP.slice(); o.insp.unshift({ et: v.et, pt: v.pt, ap: v.ap }); o.inspTotal++; if (v.ap === 'Aprobada') o.inspAprob++; else if (v.ap === 'Con observación') o.inspObs++; else o.inspPend++; guardar(); cerrarModal(); render(); toast('Inspección registrada'); }, 'Registrar inspección');
+      { k: 'obs', label: 'Observación (si la hay)', type: 'textarea', ph: 'Qué se encontró' },
+    ], v => {
+      if (!o.insp || !o.insp.length) o.insp = o.inspTotal ? DEFAULT_INSP.slice() : [];
+      const it = { et: v.et, pt: v.pt, ap: v.ap, rubro: v.rubro };
+      if (v.ap === 'Con observación') it.fua = fuaAuto({ tipo: 'Obs', titulo: 'Observación en inspección — ' + v.et, sec: 'CN', origen: 'Inspección en obra · ' + o.nombre, obra: o.nombre, rubro: v.rubro, resp: o.jefe, desc: v.obs || v.et });
+      o.insp.unshift(it); o.inspTotal++; if (v.ap === 'Aprobada') o.inspAprob++; else if (v.ap === 'Con observación') o.inspObs++; else o.inspPend++;
+      guardar(); cerrarModal(); render(); toast('Inspección registrada' + (it.fua ? ' · se abrió ' + it.fua : ''));
+    }, 'Registrar inspección');
   }
   function programarAuditoria() {
     formModal('Programar auditoría interna', [
@@ -774,6 +926,8 @@
     else if (acc === 'inc-nuevo') registrarIncidente();
     else if (acc === 'obra-nueva') nuevaObra();
     else if (acc === 'insp-nueva') nuevaInspeccion(cod);
+    else if (acc === 'parte-nuevo') parteDiario(cod);
+    else if (acc === 'pedido-nuevo') pedidoMateriales(cod);
     else if (acc === 'aud-nueva') programarAuditoria();
     else if (acc === 'demo') toast('Disponible en el sistema final');
     else if (acc === 'reiniciar-ok') { reiniciar(); cerrarModal(); render(); toast('Datos de ejemplo restablecidos'); }

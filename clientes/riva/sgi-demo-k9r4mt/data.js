@@ -4,8 +4,8 @@
    Los códigos y nombres de documentos siguen la estructura ISO
    del sistema (procedimientos / formularios / instructivos / anexos).
    ============================================================ */
-window.SEED_VERSION = 2;
-window.HOY = '2026-11-26';
+window.SEED_VERSION = 3;
+window.HOY = '2026-12-04';
 
 window.SEED = {
   empresa: {
@@ -106,12 +106,12 @@ window.SEED = {
 
   // FUA — Formulario Único de Acción. estado: Abierta / En análisis / Acción en curso / Verificación / Cerrada
   fuas: [
-    { cod:'FUA-2026-041', tipo:'NC', titulo:'Hormigón H-30 con resistencia por debajo de especificación en losa N3', sec:'CN', origen:'Obra · Edificio Ríosol', apertura:'2026-11-18', vence:'2026-12-05', resp:'J. Olivares', estado:'Acción en curso',
+    { cod:'FUA-2026-041', tipo:'NC', obra:'Edificio Ríosol', rubro:'Estructura de H°A°', titulo:'Hormigón H-30 con resistencia por debajo de especificación en losa N3', sec:'CN', origen:'Obra · Edificio Ríosol', apertura:'2026-11-18', vence:'2026-12-05', resp:'J. Olivares', estado:'Acción en curso',
       desc:'El ensayo de rotura de probetas a 28 días dio 24,6 MPa contra 30 MPa de especificación en la losa del nivel 3.',
       disposicion:'Se bloqueó el avance sobre la losa y se solicitó estudio de testigos (extracción de carota) al laboratorio externo.',
       causa:'Demora en el transporte del camión mixer (tiempo de descarga 2h10 vs 1h máx), agravado por falta de control de asentamiento en recepción.',
       accion:'Incorporar control de slump obligatorio al pie de obra y límite de tiempo de descarga en el pliego del proveedor de hormigón.', verif:'', cierre:'' },
-    { cod:'FUA-2026-040', tipo:'RC', titulo:'Reclamo del cliente por filtración en junta de dilatación — Posventa', sec:'CN', origen:'Cliente · Inversora del Plata S.A.', apertura:'2026-11-12', vence:'2026-11-27', resp:'M. Sosa', estado:'Verificación',
+    { cod:'FUA-2026-040', tipo:'RC', obra:'Edificio Ríosol', titulo:'Reclamo del cliente por filtración en junta de dilatación — Posventa', sec:'CN', origen:'Cliente · Inversora del Plata S.A.', apertura:'2026-11-12', vence:'2026-11-27', resp:'M. Sosa', estado:'Verificación',
       desc:'El cliente reporta filtración de agua en la junta de dilatación del subsuelo tras lluvias intensas.',
       disposicion:'Cuadrilla de posventa selló la junta con membrana líquida y se reparó el revestimiento afectado.',
       causa:'Sellador de junta aplicado sin respetar el tiempo de curado por apuro en la entrega.',
@@ -131,7 +131,7 @@ window.SEED = {
       disposicion:'Se rechazó el lote y se solicitó reposición al proveedor.',
       causa:'Falta de criterio de aceptación en la orden de compra y proveedor con evaluación condicionada no observada.',
       accion:'Incluir condiciones de recepción en la OC y no emitir OC a proveedores "Condicionado" sin visto del responsable.', verif:'Verificado 2026-11-06: nuevo lote conforme, proveedor reevaluado.', cierre:'2026-11-06' },
-    { cod:'FUA-2026-036', tipo:'AC', titulo:'Desvío en el plan de tareas semanal por falta de personal en estructura', sec:'CN', origen:'Obra · Centro Logístico Pilar Norte', apertura:'2026-10-14', vence:'2026-11-02', resp:'J. Olivares', estado:'Cerrada',
+    { cod:'FUA-2026-036', tipo:'AC', obra:'Centro Logístico Pilar Norte', rubro:'Estructura metálica', titulo:'Desvío en el plan de tareas semanal por falta de personal en estructura', sec:'CN', origen:'Obra · Centro Logístico Pilar Norte', apertura:'2026-10-14', vence:'2026-11-02', resp:'J. Olivares', estado:'Cerrada',
       desc:'El plan de tareas semanal (CN-01-F7) mostró un atraso del 18% en la etapa de estructura.',
       disposicion:'Se reprogramó el histograma de recursos y se sumó una cuadrilla de subcontratista.',
       causa:'Subdimensionamiento del plan de contrataciones frente al pico de hormigonado.',
@@ -151,12 +151,12 @@ window.SEED = {
       disposicion:'No aplica (oportunidad de mejora).',
       causa:'Beneficio: hoy responde el 45% de los clientes; se busca llegar al 70%.',
       accion:'Probar envío digital en las próximas 3 entregas de obra.', verif:'', cierre:'' },
-    { cod:'FUA-2026-032', tipo:'NC', titulo:'Residuos de obra sin segregar en Ampliación Planta Zárate', sec:'GA', origen:'Inspección · Ambiente', apertura:'2026-09-08', vence:'2026-09-28', resp:'C. Giménez', estado:'Cerrada',
+    { cod:'FUA-2026-032', tipo:'NC', obra:'Ampliación Planta Zárate', titulo:'Residuos de obra sin segregar en Ampliación Planta Zárate', sec:'GA', origen:'Inspección · Ambiente', apertura:'2026-09-08', vence:'2026-09-28', resp:'C. Giménez', estado:'Cerrada',
       desc:'Escombros mezclados con residuos reciclables en el punto de acopio de la obra.',
       disposicion:'Se re-segregó el acopio y se señalizaron los contenedores.',
       causa:'Falta de cartelería de segregación y de capacitación al personal nuevo.',
       accion:'Incluir segregación de residuos en la inducción (PE-01-F6) y colocar cartelería estándar.', verif:'Verificado 2026-09-26: acopio conforme.', cierre:'2026-09-26' },
-    { cod:'FUA-2026-031', tipo:'RC', titulo:'Reclamo por terminación de pintura en unidad tipo', sec:'CN', origen:'Cliente · Fideicomiso Las Araucarias', apertura:'2026-08-30', vence:'2026-09-20', resp:'M. Sosa', estado:'Cerrada',
+    { cod:'FUA-2026-031', tipo:'RC', obra:'Fideicomiso Las Araucarias', titulo:'Reclamo por terminación de pintura en unidad tipo', sec:'CN', origen:'Cliente · Fideicomiso Las Araucarias', apertura:'2026-08-30', vence:'2026-09-20', resp:'M. Sosa', estado:'Cerrada',
       desc:'El cliente observó diferencias de tono en la pintura de dos ambientes.',
       disposicion:'Se repintaron los ambientes con el mismo lote de pintura.',
       causa:'Uso de dos lotes distintos de pintura sin registro de control.',
@@ -178,11 +178,72 @@ window.SEED = {
   ],
 
   obras: [
-    { cod:'OB-24-07', nombre:'Edificio Ríosol', cliente:'Inversora del Plata S.A.', ubic:'Vicente López, Bs. As.', tipo:'Edificio de viviendas', avance:72, inicio:'2025-03-10', fin:'2027-02-28', estado:'En ejecución', planCal:88, inspTotal:46, inspAprob:41, inspPend:3, inspObs:2, reclamos:1 },
-    { cod:'OB-24-11', nombre:'Centro Logístico Pilar Norte', cliente:'Grupo Benardo Logística', ubic:'Pilar, Bs. As.', tipo:'Nave industrial', avance:54, inicio:'2025-06-02', fin:'2026-12-20', estado:'En ejecución', planCal:91, inspTotal:38, inspAprob:35, inspPend:2, inspObs:1, reclamos:0 },
-    { cod:'OB-25-03', nombre:'Ampliación Planta Zárate', cliente:'Alimentos del Litoral S.A.', ubic:'Zárate, Bs. As.', tipo:'Obra industrial', avance:38, inicio:'2026-02-17', fin:'2027-05-30', estado:'En ejecución', planCal:84, inspTotal:22, inspAprob:19, inspPend:3, inspObs:0, reclamos:0 },
-    { cod:'OB-23-09', nombre:'Escuela Técnica Nº 12 — San Martín', cliente:'Gobierno Provincial (ejemplo)', ubic:'Gral. San Martín, Bs. As.', tipo:'Obra pública', avance:100, inicio:'2024-04-08', fin:'2025-11-15', estado:'Entregada', planCal:95, inspTotal:58, inspAprob:58, inspPend:0, inspObs:0, reclamos:2 },
-    { cod:'OB-25-06', nombre:'Fideicomiso Las Araucarias', cliente:'Fideicomiso Las Araucarias', ubic:'Pilar, Bs. As.', tipo:'Vivienda unifamiliar premium', avance:100, inicio:'2025-01-20', fin:'2026-08-10', estado:'En garantía', planCal:90, inspTotal:33, inspAprob:33, inspPend:0, inspObs:0, reclamos:1 },
+    { cod:'OB-24-07', nombre:'Edificio Ríosol', cliente:'Inversora del Plata S.A.', ubic:'Vicente López, Bs. As.', tipo:'Edificio de viviendas', jefe:'J. Olivares', inicio:'2025-03-10', fin:'2027-09-30', estado:'En ejecución', planCal:88, inspTotal:46, inspAprob:41, inspPend:3, inspObs:2, reclamosHist:0,
+      rubros: [
+      { r:'Obrador y tareas preliminares', peso:3, av:100 },
+      { r:'Movimiento de suelos y excavación', peso:5, av:100 },
+      { r:'Fundaciones', peso:8, av:100 },
+      { r:'Estructura de H°A°', peso:25, av:100 },
+      { r:'Mampostería', peso:10, av:100 },
+      { r:'Instalación sanitaria', peso:9, av:80 },
+      { r:'Instalación eléctrica', peso:9, av:70 },
+      { r:'Instalación de gas', peso:4, av:50 },
+      { r:'Revoques y contrapisos', peso:9, av:50 },
+      { r:'Carpinterías', peso:6, av:15 },
+      { r:'Terminaciones y pintura', peso:8, av:0 },
+      { r:'Ascensores y amenities', peso:4, av:0 } ],
+      partes: [
+      { fecha:'2026-12-03', rubro:'Instalación sanitaria', de:75, a:80, personal:38, clima:'Bueno', obs:'Montaje de bajadas pluviales pisos 5 a 8.', por:'J. Olivares' },
+      { fecha:'2026-12-02', rubro:'Revoques y contrapisos', de:45, a:50, personal:41, clima:'Bueno', obs:'Contrapisos pisos 3 y 4 terminados.', por:'J. Olivares' },
+      { fecha:'2026-12-01', rubro:'Instalación eléctrica', de:70, a:70, personal:12, clima:'Lluvia (obra parada)', obs:'Sin avance por lluvia. Se reprograma cableado piso 9.', por:'M. Sosa' },
+      { fecha:'2026-11-30', rubro:'Carpinterías', de:10, a:15, personal:36, clima:'Bueno', obs:'Colocación de premarcos piso 2.', por:'J. Olivares' } ] },
+    { cod:'OB-24-11', nombre:'Centro Logístico Pilar Norte', cliente:'Grupo Benardo Logística', ubic:'Pilar, Bs. As.', tipo:'Nave industrial', jefe:'F. Méndez', inicio:'2025-11-03', fin:'2027-09-30', estado:'En ejecución', planCal:91, inspTotal:38, inspAprob:35, inspPend:2, inspObs:1, reclamosHist:0,
+      rubros: [
+      { r:'Obrador y tareas preliminares', peso:3, av:100 },
+      { r:'Movimiento de suelos', peso:8, av:100 },
+      { r:'Fundaciones y bases', peso:12, av:100 },
+      { r:'Estructura metálica', peso:25, av:90 },
+      { r:'Cubierta y cerramientos', peso:15, av:40 },
+      { r:'Pisos industriales', peso:15, av:10 },
+      { r:'Instalación eléctrica', peso:10, av:10 },
+      { r:'Instalación contra incendio', peso:7, av:0 },
+      { r:'Obras exteriores', peso:5, av:0 } ],
+      partes: [
+      { fecha:'2026-12-03', rubro:'Cubierta y cerramientos', de:35, a:40, personal:22, clima:'Bueno', obs:'Chapa de cubierta módulo B. Falta personal de montaje (ver FUA-2026-036).', por:'F. Méndez' },
+      { fecha:'2026-12-01', rubro:'Estructura metálica', de:90, a:90, personal:8, clima:'Viento fuerte (grúa parada)', obs:'Se suspende izaje por viento.', por:'F. Méndez' } ] },
+    { cod:'OB-25-03', nombre:'Ampliación Planta Zárate', cliente:'Alimentos del Litoral S.A.', ubic:'Zárate, Bs. As.', tipo:'Obra industrial', jefe:'G. Ruiz', inicio:'2026-02-17', fin:'2028-01-31', estado:'En ejecución', planCal:84, inspTotal:22, inspAprob:19, inspPend:3, inspObs:0, reclamosHist:0,
+      rubros: [
+      { r:'Obrador y tareas preliminares', peso:3, av:100 },
+      { r:'Demoliciones y movimiento de suelos', peso:10, av:100 },
+      { r:'Fundaciones', peso:12, av:100 },
+      { r:'Estructura de H°A°', peso:20, av:58 },
+      { r:'Estructura metálica', peso:15, av:10 },
+      { r:'Cerramientos y cubierta', peso:12, av:0 },
+      { r:'Instalaciones industriales', peso:18, av:0 },
+      { r:'Terminaciones', peso:10, av:0 } ],
+      partes: [
+      { fecha:'2026-12-02', rubro:'Estructura de H°A°', de:52, a:58, personal:27, clima:'Bueno', obs:'Hormigonado de columnas eje C.', por:'G. Ruiz' } ] },
+    { cod:'OB-23-09', nombre:'Escuela Técnica Nº 12 — San Martín', cliente:'Gobierno Provincial (ejemplo)', ubic:'Gral. San Martín, Bs. As.', tipo:'Obra pública', jefe:'J. Olivares', inicio:'2024-04-08', fin:'2025-11-15', estado:'Entregada', planCal:95, inspTotal:58, inspAprob:58, inspPend:0, inspObs:0, reclamosHist:2,
+      rubros: [
+      { r:'Tareas preliminares', peso:5, av:100 },
+      { r:'Estructura', peso:30, av:100 },
+      { r:'Mampostería', peso:15, av:100 },
+      { r:'Instalaciones', peso:25, av:100 },
+      { r:'Terminaciones', peso:25, av:100 } ], partes: [] },
+    { cod:'OB-25-06', nombre:'Fideicomiso Las Araucarias', cliente:'Fideicomiso Las Araucarias', ubic:'Pilar, Bs. As.', tipo:'Vivienda unifamiliar premium', jefe:'F. Méndez', inicio:'2025-01-20', fin:'2026-08-10', estado:'En garantía', planCal:90, inspTotal:33, inspAprob:33, inspPend:0, inspObs:0, reclamosHist:0,
+      rubros: [
+      { r:'Tareas preliminares', peso:5, av:100 },
+      { r:'Estructura', peso:30, av:100 },
+      { r:'Mampostería', peso:15, av:100 },
+      { r:'Instalaciones', peso:25, av:100 },
+      { r:'Terminaciones', peso:25, av:100 } ], partes: [] },
+  ],
+
+  // Pedidos de materiales desde obra (solo a proveedores Aprobados o Condicionados con visto)
+  pedidos: [
+    { cod:'PO-2026-118', fecha:'2026-12-02', obra:'Edificio Ríosol', material:'Cerámico 45x45 para pisos 5 a 8', cant:'640 m²', prov:'Pinturería Industrial Centro', estado:'Rechazado', nota:'Proveedor No apto: el sistema no permite emitir la OC.' },
+    { cod:'PO-2026-117', fecha:'2026-12-01', obra:'Centro Logístico Pilar Norte', material:'Hormigón H-30 para pisos industriales', cant:'180 m³', prov:'Hormigonera del Norte S.A.', estado:'Con visto de Compras', nota:'Proveedor Condicionado: aprobado por L. Pérez con control de probetas reforzado.' },
+    { cod:'PO-2026-116', fecha:'2026-11-28', obra:'Ampliación Planta Zárate', material:'Acero ADN 420 Ø12', cant:'14 t', prov:'Aceros Pampa S.R.L.', estado:'Entregado', nota:'Recepción conforme (inspección de recepción aprobada).' },
   ],
 
   proveedores: [
@@ -215,6 +276,8 @@ window.SEED = {
 
   personal: [
     { nombre:'J. Olivares', puesto:'Jefe de Obra', sector:'CN', cap:92, induccion:'Sí', comp:'Cumple' },
+    { nombre:'F. Méndez', puesto:'Jefe de Obra', sector:'CN', cap:90, induccion:'Sí', comp:'Cumple' },
+    { nombre:'G. Ruiz', puesto:'Jefe de Obra', sector:'CN', cap:86, induccion:'Sí', comp:'Cumple' },
     { nombre:'M. Sosa', puesto:'Capataz general', sector:'CN', cap:85, induccion:'Sí', comp:'Cumple' },
     { nombre:'A. Ferrer', puesto:'Responsable de Gestión de Calidad', sector:'GC', cap:100, induccion:'Sí', comp:'Cumple' },
     { nombre:'C. Giménez', puesto:'Responsable SSTyA', sector:'GS', cap:96, induccion:'Sí', comp:'Cumple' },
