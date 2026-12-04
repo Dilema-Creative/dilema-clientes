@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!DOCTYPE html>
 <title>Mimago · calendario de diciembre</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -75,9 +75,7 @@ h2{font-weight:900;font-size:28px;letter-spacing:-.02em;margin:0 0 6px;line-heig
 .cp .tag{color:var(--sky);font-weight:600}
 .cp .soon{color:var(--soft);font-style:italic}
 .small{font-size:13px;color:var(--soft);margin-top:14px}
-img{max-width:100%}
 </style>
-</head><body>
 
 <section class="band top"><div class="wrap">
   <h1>Mimago en Instagram: <b>diciembre</b></h1>
@@ -133,6 +131,7 @@ for(let d=1;d<=31;d++){const p=P[d],s=S[d]||[];
  c+=`<div class="day${d<3?' past':''}"><div class="n">${d}</div>`+(p?(p[0]?`<div class="pp"><img src="img-calendario-diciembre-2026/${p[0]}.jpg" alt="" loading="lazy"></div>`:`<div class="pp pend">${p[2]}</div>`)+`<div class="pt">${p[1]}</div>`:'')+(s.length?`<div class="ss">${s.map(([n,m])=>`<div class="s${m?' m':''}"><img src="img-calendario-diciembre-2026/s${n}.jpg" alt="" loading="lazy"></div>`).join('')}</div>`:'')+'</div>'}
 document.getElementById('cal').innerHTML=c;
 const T={4:'Calendario de adviento Mimago 🎄 Faltan 20 rodajas para Navidad. Las vamos abriendo en nuestras historias.',
+7:'Tapas, dulce de leche y baño de chocolate. Harina, masa y horno. Así se hace la magia en nuestra planta 🍫',
 5:'Con chips. Muchos chips. Para los que van directo al chocolate 🍫',
 9:'Frutas o chips: ¿quién se lleva el cinturón? Votá en los comentarios 🥊',
 18:'¿Ya tenés todo para el 24? Deslizá y armá tu mesa de punta a punta ✨'};
@@ -141,5 +140,3 @@ document.getElementById('caps').innerHTML=Object.keys(P).map(Number).sort((a,b)=
 
 }
 </script>
-
-</body></html>
