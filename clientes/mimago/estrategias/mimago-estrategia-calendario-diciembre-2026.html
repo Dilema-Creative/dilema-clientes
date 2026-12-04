@@ -66,6 +66,14 @@ h2{font-weight:900;font-size:28px;letter-spacing:-.02em;margin:0 0 6px;line-heig
 .box h3{margin:0 0 8px;font-size:18px;font-weight:900}
 .box ul{margin:0;padding-left:18px}.box li{margin-bottom:6px}
 .box.warn{border-color:var(--yel);background:color-mix(in srgb,var(--yel) 14%,var(--bg))}
+.caps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr));gap:12px}
+.cp{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--cell)}
+.cp img,.cp-pend{width:72px;aspect-ratio:3/4;object-fit:cover;border-radius:6px;display:block}
+.cp-pend{background:var(--sky);color:#fff;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.cp b{font-size:14px;font-weight:800}
+.cp p{margin:4px 0 0;font-size:15px;line-height:1.45}
+.cp .tag{color:var(--sky);font-weight:600}
+.cp .soon{color:var(--soft);font-style:italic}
 .small{font-size:13px;color:var(--soft);margin-top:14px}
 img{max-width:100%}
 </style>
@@ -100,11 +108,17 @@ img{max-width:100%}
 </div></section>
 
 
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Los textos de cada posteo</h2>
+  <p class="sub">Lo que acompaña a cada publicación en el feed.</p>
+  <div class="caps" id="caps"></div>
+</div></section>
+
 <script>
 {
-const P={3:['p03','Calendario de adviento','Placa'],4:['p04','Pan dulce con chips','Placa'],7:['p07','Lo que lleva el alfajor','Carrusel'],9:['p09','La pelea de la Navidad','Placa'],11:[null,'Pionono','Placa'],14:[null,'El primer corte','Reel'],16:[null,'La mesa del 24','Placa'],18:['p18','¿Ya tenés todo para el 24?','Carrusel'],19:[null,'La mesa se arma sola','Reel'],21:['p21','Fin de año con humor','Placa'],26:[null,'UGC','Reel'],30:[null,'La hamburguesa es lo de menos','Reel']};
+const P={4:['p03','Calendario de adviento','Placa'],5:['p04','Pan dulce con chips','Placa'],7:['p07','Lo que lleva el alfajor','Carrusel'],9:['p09','La pelea de la Navidad','Placa'],11:[null,'Pionono','Placa'],14:[null,'El primer corte','Reel'],16:[null,'La mesa del 24','Placa'],18:['p18','¿Ya tenés todo para el 24?','Carrusel'],19:[null,'La mesa se arma sola','Reel'],21:['p21','Fin de año con humor','Placa'],26:[null,'UGC','Reel'],30:[null,'La hamburguesa es lo de menos','Reel']};
 const adv=d=>[['adv'+d,0],['puerta',0],['abierta',1]];
-const S={3:adv(3),4:[['chips',1]],7:[['alfajor',1]],8:adv(8),9:[['cara',1]],12:adv(12),16:adv(16),18:[['brindis',1]],21:adv(21),22:[['carta',1]],23:[['mesa',1]],24:[['fiestas',0]],25:[['camara',0]],26:[['sobrevivio',1]],28:[['inoc1',0],['inoc2',0]],31:[['2027',0]]};
+const S={3:adv(3),5:[['chips',1]],7:[['alfajor',1]],8:adv(8),9:[['cara',1]],12:adv(12),16:adv(16),18:[['brindis',1]],21:adv(21),22:[['carta',1]],23:[['mesa',1]],24:[['fiestas',0]],25:[['camara',0]],26:[['sobrevivio',1]],28:[['inoc1',0],['inoc2',0]],31:[['2027',0]]};
 const days=Object.keys(P).map(Number).sort((a,b)=>b-a);
 let all=[],man=0,aut=0;for(const k in S)for(const [n,m] of S[k]){m?man++:aut++}
 document.getElementById('nums').innerHTML=[[days.length,'posteos en el feed'],[aut+man,'historias'],[5,'días de adviento'],[4,'reels']].map(([n,l])=>`<div class="num"><b>${n}</b><span>${l}</span></div>`).join('');
@@ -118,6 +132,12 @@ let c=wd.map(w=>`<div class="wd">${w}</div>`).join('')+'<div class="day empty"><
 for(let d=1;d<=31;d++){const p=P[d],s=S[d]||[];
  c+=`<div class="day${d<3?' past':''}"><div class="n">${d}</div>`+(p?(p[0]?`<div class="pp"><img src="img-calendario-diciembre-2026/${p[0]}.jpg" alt="" loading="lazy"></div>`:`<div class="pp pend">${p[2]}</div>`)+`<div class="pt">${p[1]}</div>`:'')+(s.length?`<div class="ss">${s.map(([n,m])=>`<div class="s${m?' m':''}"><img src="img-calendario-diciembre-2026/s${n}.jpg" alt="" loading="lazy"></div>`).join('')}</div>`:'')+'</div>'}
 document.getElementById('cal').innerHTML=c;
+const T={4:'Calendario de adviento Mimago 🎄 Faltan 20 rodajas para Navidad. Las vamos abriendo en nuestras historias.',
+5:'Con chips. Muchos chips. Para los que van directo al chocolate 🍫',
+9:'Frutas o chips: ¿quién se lleva el cinturón? Votá en los comentarios 🥊',
+18:'¿Ya tenés todo para el 24? Deslizá y armá tu mesa de punta a punta ✨'};
+const dn=['dom','lun','mar','mié','jue','vie','sáb'];
+document.getElementById('caps').innerHTML=Object.keys(P).map(Number).sort((a,b)=>a-b).map(d=>{const p=P[d];const im=p[0]?`<img src="img-calendario-diciembre-2026/${p[0]}.jpg" alt="">`:`<div class="cp-pend">${p[2]}</div>`;const t=T[d]?`<p>${T[d]}<br><span class="tag">#SiempreMimago</span></p>`:`<p class="soon">Texto en preparación</p>`;return `<div class="cp">${im}<div><b>${dn[new Date(2026,11,d).getDay()]} ${d}/12 · ${p[1]}</b>${t}</div></div>`}).join('');
 
 }
 </script>
