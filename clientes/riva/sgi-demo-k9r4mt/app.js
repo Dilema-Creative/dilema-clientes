@@ -52,7 +52,14 @@
   const reclamosObra = (o) => (o.reclamosHist || 0) + fuasDeObra(o).filter(f => f.tipo === 'RC').length;
   const obrasAtrasadas = () => obrasActivas().filter(o => desvio(o) <= -5);
   /* Objetivos que el sistema calcula solo con lo que se carga */
-  function objReal(o) { if (o.indicador === 'Proveedores aprobados sobre el total') return S.proveedores.length ? Math.round(S.proveedores.filter(p => p.estado === 'Aprobado').length / S.proveedores.length * 100) : 0; return o.real; }
+  const satPromedio = () => S.satisfaccion.length ? Math.round(S.satisfaccion.reduce((a, s) => a + s.score, 0) / S.satisfaccion.length) : 0;
+  const AUTO = {
+    'Proveedores aprobados sobre el total': () => S.proveedores.length ? Math.round(S.proveedores.filter(p => p.estado === 'Aprobado').length / S.proveedores.length * 100) : 0,
+    'Satisfacción de clientes (promedio)': () => satPromedio(),
+    'Inspecciones aprobadas en 1ª instancia': () => { const t = S.obras.reduce((a, o) => a + o.inspTotal, 0); return t ? Math.round(S.obras.reduce((a, o) => a + o.inspAprob, 0) / t * 100) : 0; },
+    'FUAs cerradas en plazo': () => { const c = S.fuas.filter(f => f.estado === 'Cerrada'); const base = c.length + fuaVencidas().length; return base ? Math.round(c.filter(f => f.cierre <= f.vence).length / base * 100) : 0; },
+  };
+  function objReal(o) { return AUTO[o.indicador] ? AUTO[o.indicador]() : o.real; }
   const cumplimientoGlobal = () => Math.round(S.objetivos.reduce((a, o) => a + Math.min(100, objReal(o) / o.meta * 100), 0) / S.objetivos.length);
   const capacitacionGlobal = () => Math.round(S.personal.reduce((a, p) => a + p.cap, 0) / S.personal.length);
 
@@ -542,12 +549,13 @@
 
   /* ============================================================ VISTA · MEJORA Y OBJETIVOS ============================================================ */
   VISTAS.mejora = function () {
-    const filas = S.objetivos.map(o => { const pct = Math.min(100, objReal(o) / o.meta * 100); const ok = objReal(o) >= o.meta; return '<tr><td><span class="iso-tag ' + o.iso + '">' + (o.iso === 'iso9' ? '9001' : o.iso === 'iso14' ? '14001' : '45001') + '</span></td><td class="t-sec">' + esc(o.sector) + '</td><td class="t-prim">' + esc(o.indicador) + (o.nota ? '<div class="t-sec">' + esc(o.nota) + '</div>' : '') + '</td><td class="c num">' + o.meta + o.unidad + '</td><td class="c num" style="font-weight:700">' + objReal(o) + o.unidad + '</td><td style="width:130px">' + bar(pct, ok ? 'ok' : pct >= 90 ? 'warn' : 'danger') + '</td><td>' + (ok ? badge('Cumple', 'b-ok') : badge('Por debajo', 'b-warn')) + '</td></tr>'; }).join('');
-    const satProm = Math.round(S.satisfaccion.reduce((a, s) => a + s.score, 0) / S.satisfaccion.length);
+    const filas = S.objetivos.map(o => { const pct = Math.min(100, objReal(o) / o.meta * 100); const ok = objReal(o) >= o.meta; return '<tr><td><span class="iso-tag ' + o.iso + '">' + (o.iso === 'iso9' ? '9001' : o.iso === 'iso14' ? '14001' : '45001') + '</span></td><td class="t-sec">' + esc(o.sector) + '</td><td class="t-prim">' + esc(o.indicador) + (AUTO[o.indicador] ? '<div class="t-sec"><i class="ph ph-lightning"></i> Se calcula solo con lo que se carga</div>' : (o.nota ? '<div class="t-sec">' + esc(o.nota) + '</div>' : '<div class="t-sec">Medición cargada por el responsable' + (o.medido ? ' · ' + fFecha(o.medido) : '') + '</div>')) + '</td><td class="c num">' + o.meta + o.unidad + '</td><td class="c num" style="font-weight:700">' + objReal(o) + o.unidad + '</td><td style="width:130px">' + bar(pct, ok ? 'ok' : pct >= 90 ? 'warn' : 'danger') + '</td><td>' + (ok ? badge('Cumple', 'b-ok') : badge('Por debajo', 'b-warn')) + '</td></tr>'; }).join('');
+    const satProm = satPromedio();
     const sat = S.satisfaccion.map(s => '<div class="dl"><div style="flex:1"><div style="font-weight:600;font-size:13px">' + esc(s.cliente) + '</div><div class="t-sec">' + esc(s.obra) + ' · ' + fFecha(s.fecha) + '</div></div><div style="width:90px">' + bar(s.score, s.score >= 85 ? 'ok' : 'warn') + '</div></div>').join('');
     return '' +
       '<div class="pg-head"><div class="tt"><h1>Mejora y objetivos</h1><div class="sub">Objetivos e indicadores por sector (GC-05) y satisfacción de clientes (GC-04)</div></div>' +
-      '<div class="acc">' + kpiInline('Cumplimiento global', cumplimientoGlobal() + '%') + '</div></div>' +
+      '<div class="acc">' + kpiInline('Cumplimiento global', cumplimientoGlobal() + '%') + '<button class="btn" data-accion="obj-medir"><i class="ph ph-pencil-simple-line"></i>Cargar medición</button><button class="btn" data-accion="obj-nuevo"><i class="ph ph-plus"></i>Nuevo objetivo</button><button class="btn primary" data-accion="sat-nueva"><i class="ph ph-smiley"></i>Cargar encuesta</button></div></div>' +
+      '<p class="nota" style="margin:-6px 0 16px"><i class="ph ph-info"></i> Los indicadores marcados con <i class="ph ph-lightning"></i> se actualizan solos con lo que se carga en las otras secciones (FUA, inspecciones, proveedores, encuestas). Los demás los carga el responsable cada mes.</p>' +
       '<div class="card" style="margin-bottom:22px"><div class="card-h"><h3>Objetivos del sistema</h3><span class="mini">meta vs. real</span></div><div class="tabla-wrap"><table class="tabla"><thead><tr><th>Norma</th><th>Sector</th><th>Indicador</th><th class="c">Meta</th><th class="c">Real</th><th>Avance</th><th>Estado</th></tr></thead><tbody>' + filas + '</tbody></table></div></div>' +
       '<div class="grid g-2">' +
       '<div class="card"><div class="card-h"><h3>Satisfacción de clientes</h3><span class="mini">GC-04-F1 · promedio ' + satProm + '%</span></div><div class="card-pad"><div class="data-lista">' + sat + '</div></div></div>' +
@@ -858,6 +866,45 @@
       guardar(); cerrarModal(); render(); toast('Inspección registrada' + (it.fua ? ' · se abrió ' + it.fua : ''));
     }, 'Registrar inspección');
   }
+  function cargarEncuesta() {
+    formModal('Encuesta de satisfacción (GC-04-F1)', [
+      { k: 'obra', label: 'Obra', type: 'select', opts: S.obras.map(o => [o.nombre, o.nombre]) },
+      { k: 'score', label: 'Puntaje (0-100)', type: 'number', req: true, ph: 'Ej.: 90', half: true },
+      { k: 'fecha', label: 'Fecha', type: 'date', value: HOY, half: true },
+      { k: 'com', label: 'Comentario del cliente', type: 'textarea', ph: 'Opcional' },
+    ], v => {
+      const sc = Math.round(+v.score); if (v.score === '' || isNaN(sc) || sc < 0 || sc > 100) { toast('El puntaje tiene que ser entre 0 y 100'); return; }
+      const o = S.obras.find(x => x.nombre === v.obra);
+      S.satisfaccion.unshift({ cliente: o ? o.cliente : '—', obra: v.obra, score: sc, fecha: v.fecha || HOY });
+      let msg = 'Encuesta cargada · satisfacción promedio ' + satPromedio() + '%';
+      if (sc < 70) { const c = fuaAuto({ tipo: 'RC', titulo: 'Baja satisfacción del cliente en ' + v.obra + ' (' + sc + '%)', sec: 'GC', origen: 'Encuesta · ' + (o ? o.cliente : v.obra), obra: v.obra, resp: 'A. Ferrer', desc: v.com || 'Encuesta con puntaje bajo.' }); msg += ' · se abrió ' + c; }
+      guardar(); cerrarModal(); irYrender('#/mejora'); toast(msg);
+    }, 'Cargar encuesta');
+  }
+  function cargarMedicion() {
+    const man = S.objetivos.filter(o => !AUTO[o.indicador]);
+    formModal('Cargar medición de un objetivo', [
+      { k: 'ind', label: 'Indicador', type: 'select', opts: man.map(o => [o.indicador, o.sector + ' · ' + o.indicador + ' (hoy ' + o.real + o.unidad + ')']) },
+      { k: 'real', label: 'Valor medido', type: 'number', req: true, ph: 'Ej.: 92', half: true },
+    ], v => {
+      const o = S.objetivos.find(x => x.indicador === v.ind); const r = +v.real; if (!o) return;
+      if (v.real === '' || isNaN(r) || r < 0 || r > 1000) { toast('Poné un valor válido'); return; }
+      o.real = Math.round(r * 10) / 10; o.medido = HOY; guardar(); cerrarModal(); render(); toast('Medición cargada · cumplimiento global ' + cumplimientoGlobal() + '%');
+    }, 'Guardar medición');
+  }
+  function nuevoObjetivo() {
+    formModal('Nuevo objetivo', [
+      { k: 'ind', label: 'Indicador', req: true, ph: 'Ej.: Obras con parte diario completo' },
+      { k: 'sector', label: 'Sector', type: 'select', opts: ['Calidad', 'Construcciones', 'Compras', 'Seguridad', 'Ambiente', 'Personal'], half: true },
+      { k: 'iso', label: 'Norma', type: 'select', opts: [['iso9', 'ISO 9001'], ['iso14', 'ISO 14001'], ['iso45', 'ISO 45001']], half: true },
+      { k: 'meta', label: 'Meta (%)', type: 'number', req: true, value: '90', half: true },
+      { k: 'real', label: 'Valor actual (%)', type: 'number', value: '0', half: true },
+    ], v => {
+      const m = +v.meta, r = +v.real || 0; if (isNaN(m) || m <= 0) { toast('La meta tiene que ser mayor a 0'); return; }
+      if (S.objetivos.some(o => norm(o.indicador) === norm(v.ind))) { toast('Ya existe ese indicador'); return; }
+      S.objetivos.push({ sector: v.sector, iso: v.iso, indicador: v.ind, meta: m, real: r, unidad: '%', medido: HOY }); guardar(); cerrarModal(); render(); toast('Objetivo creado');
+    }, 'Crear objetivo');
+  }
   function programarAuditoria() {
     formModal('Programar auditoría interna', [
       { k: 'sector', label: 'Alcance / sector', req: true, ph: 'Ej.: Compras y Depósito' },
@@ -930,6 +977,9 @@
     else if (acc === 'obra-nueva') nuevaObra();
     else if (acc === 'insp-nueva') nuevaInspeccion(cod);
     else if (acc === 'parte-nuevo') parteDiario(cod);
+    else if (acc === 'sat-nueva') cargarEncuesta();
+    else if (acc === 'obj-medir') cargarMedicion();
+    else if (acc === 'obj-nuevo') nuevoObjetivo();
     else if (acc === 'pedido-nuevo') pedidoMateriales(cod);
     else if (acc === 'aud-nueva') programarAuditoria();
     else if (acc === 'demo') toast('Disponible en el sistema final');
