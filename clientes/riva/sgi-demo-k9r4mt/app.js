@@ -511,7 +511,7 @@
       '<div class="acc"><span class="iso-tag iso45"><i class="ph-fill ph-shield-check"></i>45001</span><span class="iso-tag iso14"><i class="ph-fill ph-leaf"></i>14001</span><button class="btn primary" data-accion="inc-nuevo"><i class="ph ph-plus"></i>Registrar incidente</button></div></div>' +
       '<div class="kpis g-4" style="display:grid;margin-bottom:20px">' +
       kpi({ ic: 'ph-shield-warning', lb: 'Riesgos altos', val: S.riesgos.filter(r => r.nivel === 'Alto').length, tono: 'warn', foot: '<span>todos con control</span>' }) +
-      kpi({ ic: 'ph-first-aid', lb: 'Accidentes con días perdidos', val: 0, tono: 'ok', foot: '<span>en el año</span>' }) +
+      kpi({ ic: 'ph-first-aid', lb: 'Accidentes con días perdidos', val: S.incidentes.filter(i => i.tipo === 'Accidente' && i.gravedad !== 'Leve' && i.fecha.slice(0, 4) === HOY.slice(0, 4)).length, tono: S.incidentes.some(i => i.tipo === 'Accidente' && i.gravedad !== 'Leve' && i.fecha.slice(0, 4) === HOY.slice(0, 4)) ? 'warn' : 'ok', foot: '<span>en el año</span>' }) +
       kpi({ ic: 'ph-leaf', lb: 'Aspectos significativos', val: S.aspectosAmb.filter(a => a.signif === 'Significativo').length, tono: 'warn' }) +
       kpi({ ic: 'ph-recycle', lb: 'Residuos segregados', val: 86, u: '%', foot: '<span>objetivo 90%</span>' }) +
       '</div>' +
@@ -754,7 +754,7 @@
       { k: 'puntaje', label: 'Puntaje (0-100)', type: 'number', value: '80', half: true },
       { k: 'estado', label: 'Resultado', type: 'select', opts: ['Aprobado', 'Condicionado', 'No apto'], half: true },
       { k: 'poliza', label: 'Póliza', type: 'select', opts: ['Vigente', 'Por vencer', 'Vencida'], half: true },
-    ], v => { S.proveedores.unshift({ nombre: v.nombre, rubro: v.rubro || '—', cuit: v.cuit || '—', estado: v.estado, puntaje: +v.puntaje || 0, ultEval: HOY, poliza: v.poliza }); guardar(); cerrarModal(); irYrender('#/compras'); toast('Proveedor evaluado'); }, 'Guardar evaluación');
+    ], v => { const pt = Math.max(0, Math.min(100, Math.round(+v.puntaje) || 0)); const ex = S.proveedores.find(p => norm(p.nombre) === norm(v.nombre)); if (ex) { ex.estado = v.estado; ex.puntaje = pt; ex.ultEval = HOY; ex.poliza = v.poliza; if (v.rubro) ex.rubro = v.rubro; if (v.cuit) ex.cuit = v.cuit; } else S.proveedores.unshift({ nombre: v.nombre, rubro: v.rubro || '—', cuit: v.cuit || '—', estado: v.estado, puntaje: pt, ultEval: HOY, poliza: v.poliza }); guardar(); cerrarModal(); irYrender('#/compras'); toast(ex ? 'Proveedor reevaluado' : 'Proveedor evaluado'); }, 'Guardar evaluación');
   }
   function registrarIncidente() {
     formModal('Registrar incidente', [
@@ -764,6 +764,7 @@
       { k: 'fecha', label: 'Fecha', type: 'date', value: HOY, half: true },
       { k: 'desc', label: 'Descripción', type: 'textarea', req: true, ph: 'Qué pasó' },
     ], v => {
+      if (v.fecha && v.fecha > HOY) { toast('El incidente no puede tener fecha futura'); return; }
       const inc = { fecha: v.fecha || HOY, obra: v.obra, tipo: v.tipo, gravedad: v.gravedad, estado: 'Abierto', desc: v.desc };
       let msg = 'Incidente registrado';
       if (v.tipo === 'Accidente' || v.tipo === 'Incidente ambiental' || v.gravedad !== 'Leve') {
@@ -784,7 +785,8 @@
       { k: 'fin', label: 'Fin previsto', type: 'date', value: proxFecha(540), half: true },
     ], v => {
       if (S.obras.some(o => o.nombre === v.nombre)) { toast('Ya hay una obra con ese nombre'); return; }
-      if (v.fin && v.inicio && v.fin <= v.inicio) { toast('El fin previsto tiene que ser posterior al inicio'); return; }
+      v.inicio = v.inicio || HOY; v.fin = v.fin || proxFecha(540);
+      if (v.fin <= v.inicio) { toast('El fin previsto tiene que ser posterior al inicio'); return; }
       const usados = S.obras.map(o => parseInt((o.cod.match(/OB-26-(\d+)/) || [])[1], 10)).filter(n => !isNaN(n));
       const cod = 'OB-26-' + String((usados.length ? Math.max.apply(null, usados) : 0) + 1).padStart(2, '0');
       const ind = v.tipo === 'Nave industrial' || v.tipo === 'Obra industrial';
@@ -796,10 +798,10 @@
   }
   function rubroOpts(o) { return (o.rubros || []).map(r => [r.r, r.r + ' (' + r.av + '%)']); }
   function parteDiario(cod) {
-    const o = S.obras.find(x => x.cod === cod); if (!o || !o.rubros || !o.rubros.length) return;
+    const o = S.obras.find(x => x.cod === cod); if (!o) return; if (!o.rubros || !o.rubros.length) { toast('Esta obra no tiene rubros cargados'); return; }
     formModal('Parte diario · ' + o.nombre, [
       { k: 'fecha', label: 'Fecha', type: 'date', value: HOY, half: true },
-      { k: 'rubro', label: 'Rubro trabajado', type: 'select', opts: rubroOpts(o), half: true },
+      { k: 'rubro', label: 'Rubro trabajado', type: 'select', opts: rubroOpts(o), value: (o.rubros.find(x => x.av < 100) || o.rubros[0]).r, half: true },
       { k: 'a', label: 'Avance acumulado del rubro (%)', type: 'number', req: true, ph: 'Ej.: 85', half: true, ayuda: 'Cuánto lleva el rubro en total, no solo lo de hoy.' },
       { k: 'personal', label: 'Personal en obra', type: 'number', value: '30', half: true },
       { k: 'clima', label: 'Clima', type: 'select', opts: ['Bueno', 'Nublado', 'Lluvia (obra parada)', 'Viento fuerte (grúa parada)'], half: true },
@@ -807,6 +809,7 @@
       { k: 'obs', label: 'Qué se hizo / observaciones', type: 'textarea', ph: 'Ej.: Hormigonado de losa piso 9' },
     ], v => {
       const r = o.rubros.find(x => x.r === v.rubro); if (!r) return;
+      if (v.fecha && v.fecha > HOY) { toast('El parte no puede tener fecha futura'); return; }
       const a = Math.round(+v.a);
       if (v.a === '' || isNaN(a) || a < 0 || a > 100) { toast('El avance tiene que ser un número entre 0 y 100'); return; }
       if (a < r.av) { toast('El avance acumulado no puede bajar: ' + r.r + ' ya lleva ' + r.av + '%'); return; }
@@ -843,7 +846,7 @@
     const o = S.obras.find(x => x.cod === cod); if (!o) return;
     formModal('Registrar inspección · ' + o.nombre, [
       { k: 'et', label: 'Etapa / tarea', req: true, ph: 'Ej.: Hormigonado de losa N4' },
-      { k: 'rubro', label: 'Rubro', type: 'select', opts: rubroOpts(o).concat([['', 'General']]), half: true },
+      { k: 'rubro', label: 'Rubro', type: 'select', opts: [['', 'General']].concat(rubroOpts(o)), value: '', half: true },
       { k: 'pt', label: 'Instancia', type: 'select', opts: ['recepción', 'proceso', 'final'], half: true },
       { k: 'ap', label: 'Resultado', type: 'select', opts: ['Aprobada', 'Con observación', 'Pendiente'], half: true },
       { k: 'obs', label: 'Observación (si la hay)', type: 'textarea', ph: 'Qué se encontró' },
