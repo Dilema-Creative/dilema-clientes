@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>López Taibo · Sesión del 17/12: qué funcionó y qué producir</title>
+<meta name="description" content="Qué anuncios funcionaron en Meta y Google, si sirve el doble locutor y qué conviene grabar y fotografiar en la sesión del 17/12. López Taibo, por Dilema creative.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0E2A47;--sage:#4FA27E;--leather:#7A4A2B;--wine:#8B3A2F;
+  --paper:#FAF6EE;--cream:#F4EFE6;--paper-2:#EFE8D9;
+  --black:#14161A;--ash:#6B6257;--line:#D9CFBC;
+  --display:'Fraunces',Georgia,serif;--body:'Inter',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--black);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+.in{max-width:960px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+nav{position:sticky;top:0;z-index:20;background:var(--ink);color:var(--cream)}
+nav .in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px}
+.brand{font-family:var(--display);font-size:18px;font-weight:500}
+.brand em{color:var(--sage);font-style:italic}
+.tag{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--sage);border-radius:4px;padding:4px 8px;white-space:nowrap}
+header{padding-block:56px 40px;border-bottom:1px solid var(--line)}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ash)}
+h1{font-family:var(--display);font-weight:500;font-size:clamp(38px,6vw,68px);line-height:1;letter-spacing:-.03em;color:var(--ink);margin-top:16px}
+h1 em{color:var(--leather);font-style:italic}
+.lede{font-size:18px;color:var(--ash);margin-top:18px;max-width:680px}
+.toc{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px}
+.toc a{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:4px;padding:6px 10px}
+.toc a:hover{border-color:var(--leather);color:var(--leather)}
+section{padding-block:52px;border-bottom:1px solid var(--line);scroll-margin-top:52px}
+section.cream{background:var(--cream)}
+.num{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ash)}
+h2{font-family:var(--display);font-weight:500;font-size:clamp(28px,3.6vw,40px);line-height:1.08;letter-spacing:-.02em;color:var(--ink);margin-top:8px}
+h2 em{color:var(--leather);font-style:italic}
+h3{font-family:var(--display);font-weight:500;font-size:22px;color:var(--ink);margin-top:36px}
+.sub{color:var(--ash);margin-top:10px;max-width:680px}
+p+p{margin-top:10px}
+.sum{margin-top:28px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.sum>div{background:#fff;padding:16px 18px}
+.sum .k{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--leather)}
+.sum .v{font-family:var(--display);font-size:32px;line-height:1.1;color:var(--ink);margin-top:4px}
+.sum .d{font-size:13.5px;color:var(--ash);margin-top:2px}
+ol.list,ul.list{margin-top:18px;padding-left:0;list-style:none}
+.list li{position:relative;padding:14px 0 14px 48px;border-top:1px solid var(--line)}
+.list li:last-child{border-bottom:1px solid var(--line)}
+.list li .n{position:absolute;left:0;top:15px;font-family:var(--mono);font-size:12px;color:var(--leather)}
+ul.list li::before{content:"";position:absolute;left:6px;top:25px;width:14px;height:1px;background:var(--leather)}
+.list b{color:var(--ink);font-weight:600}
+.list .why{display:block;font-size:14.5px;color:var(--ash);margin-top:4px}
+.note{margin-top:24px;border-left:4px solid var(--leather);background:#fff;padding:14px 18px;border-radius:0 6px 6px 0;font-size:15px}
+.note.sage{border-left-color:var(--sage)}
+.grid{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:14px}
+.grid.wide{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.card .ph{aspect-ratio:4/5;background:var(--paper-2);overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.card .ph.sq{aspect-ratio:1/1}
+.card .ph.land{aspect-ratio:16/10}
+.card .ph.fit img{object-fit:contain;background:#fff}
+.card .tx{padding:12px 14px 14px;font-size:14px;line-height:1.45}
+.card .tx b{display:block;color:var(--ink);font-size:15px;line-height:1.3}
+.card .m{font-family:var(--mono);font-size:11px;color:var(--ash);margin-top:6px;letter-spacing:.02em}
+.card .tx p{margin-top:6px;color:var(--black)}
+.pill{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;border-radius:3px;padding:2px 6px;margin-bottom:6px;background:var(--ink);color:var(--cream)}
+.pill.g{background:var(--sage);color:#fff}
+.pill.w{background:var(--wine);color:#fff}
+.pill.l{background:var(--leather);color:#fff}
+.tw{margin-top:22px;overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ash);font-weight:500;background:var(--cream)}
+tr:last-child td{border-bottom:0}
+td.r,th.r{text-align:right;white-space:nowrap}
+td b{color:var(--ink)}
+tr.good td{background:#EEF6F1}
+tr.bad td{background:#F8EEEC}
+.two{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box{background:#fff;border:1px solid var(--line);border-radius:6px;padding:18px 20px}
+.box .k{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--leather)}
+.box h4{font-family:var(--display);font-weight:500;font-size:20px;color:var(--ink);margin-top:4px;line-height:1.2}
+.box p,.box li{font-size:15px}
+.box ul{margin-top:8px;padding-left:18px}
+.box li+li{margin-top:4px}
+.strip{margin-top:18px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.strip img{width:100%}
+.strip .cap{padding:10px 14px;font-size:14px;color:var(--ash)}
+.kit{margin-top:22px;display:grid;gap:12px}
+.kit .row{display:grid;grid-template-columns:54px 1fr;gap:14px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+.kit .row .n{font-family:var(--display);font-size:28px;color:var(--leather);line-height:1}
+.kit .row b{color:var(--ink)}
+.kit .row .u{font-family:var(--mono);font-size:11px;color:var(--ash);margin-top:6px;letter-spacing:.02em}
+.ideas{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.idea{background:#fff;border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+.idea .k{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--leather)}
+.idea h4{font-family:var(--display);font-weight:500;font-size:19px;color:var(--ink);margin-top:2px;line-height:1.25}
+.idea p{font-size:14.5px;margin-top:6px}
+.idea .u{font-size:13.5px;color:var(--ash);margin-top:8px}
+footer{padding-block:32px;font-size:13px;color:var(--ash)}
+footer p+p{margin-top:8px}
+@media (max-width:760px){.sum{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.ideas{grid-template-columns:1fr}}
+@media (max-width:420px){.tag{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.glos{margin-top:18px;font-size:14px;color:var(--ash);background:#fff;border:1px solid var(--line);border-radius:6px;padding:12px 16px}
+.glos b{color:var(--ink)}
+.blk{margin-top:22px;display:grid;gap:12px}
+.blk .b{background:#fff;border:1px solid var(--line);border-left:4px solid var(--ink);border-radius:0 6px 6px 0;padding:14px 18px}
+.blk .b.b2{border-left-color:var(--leather)}
+.blk .b.b3{border-left-color:var(--sage)}
+.blk .b.b4{border-left-color:var(--line)}
+.blk .b .k{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--leather)}
+.blk .b h4{font-family:var(--display);font-weight:500;font-size:20px;color:var(--ink);margin-top:2px}
+.blk .b p,.blk .b li{font-size:15px}
+.blk .b ul{margin-top:6px;padding-left:18px}
+.compact{margin-top:14px;font-size:14.5px;color:var(--ash)}
+@media (max-width:560px){.tw table{min-width:560px}th,td{padding:9px 10px;font-size:13.5px}.sum .v{font-size:24px}}
+</style>
+</head>
+<body>
+
+<nav><div class="in"><div class="brand">Dilema <em>creative</em></div><div class="tag">López Taibo · Sesión 17/12</div></div></nav>
+
+<header><div class="in">
+  <div class="kicker">Contenido · Sesión de fotos y video del 17/12</div>
+  <h1>Qué funcionó, y qué <em>producir el 17.</em></h1>
+  <p class="lede">Lo que nos pidieron: qué anuncios funcionaron en los últimos dos meses y esta semana, si sirven los videos con doble locutor y qué conviene grabar en la sesión. Juntamos Meta, con las ventas reales de la tienda, y Google. Arriba están las respuestas y el plan del día; abajo, el detalle.</p>
+  <div class="sum">
+    <div><div class="k">Lo que vende</div><div class="v">Zapato en mano</div><div class="d">alguien mostrando un modelo concreto</div></div>
+    <div><div class="k">Mocasines</div><div class="v">17 de 27</div><div class="d">ventas de la tienda en diciembre</div></div>
+    <div><div class="k">Mejor imagen</div><div class="v">El producto solo</div><div class="d">la foto de la tienda, sin texto encima</div></div>
+    <div><div class="k">Doble locutor</div><div class="v">Sin veredicto</div><div class="d">llevan pocos días y todavía no vendieron</div></div>
+  </div>
+  <div class="toc" role="navigation" aria-label="Secciones">
+    <a href="#corto">Respuestas</a><a href="#dia">Plan del día</a><a href="#meta">Meta</a><a href="#doble">Doble locutor</a><a href="#google">Google</a><a href="#pines">Sus referencias</a><a href="#formato">10 s o elaborado</a><a href="#tomas">Tomas y artículos</a><a href="#ideas">Ideas para el set</a><a href="#entrega">Para el productor</a>
+  </div>
+</div></header>
+
+<section id="corto"><div class="in">
+  <div class="num">00 · Respuestas</div>
+  <h2>Lo que preguntaron, <em>en corto</em></h2>
+  <ol class="list">
+    <li><span class="n">01</span><b>¿Funciona el doble locutor? Todavía no se sabe.</b> Enganchan igual o un poco más que los de una sola persona, pero ninguno vendió todavía: llevan entre 5 y 9 días al aire. El próximo dato llega el 18/12, después de la sesión.<span class="why"><b>Para el 17 recomendamos 2 videos con doble locutor, no más:</b> uno con el Weston y otro con el Lázaro, centrados en el zapato (sección 03).</span></li>
+    <li><span class="n">02</span><b>¿Un video de 10 segundos por color o uno elaborado por artículo? Recomendamos grabar pensando en los dos.</b> Si cada color se graba como una toma limpia (una toma corta que empieza y termina quieta, sin efectos), de la misma sesión sale el video elaborado de 25 a 35 segundos y, aparte, uno corto por color. El cambio de color en el mismo encuadre suma una toma más por artículo, nada más.<span class="why"><b>Si el día no alcanza, priorizar las tomas limpias por color:</b> con ellas se puede armar igual un video largo; con el largo editado no se puede armar uno corto por color.</span></li>
+    <li><span class="n">03</span><b>¿Qué funcionó? El zapato mostrado por una persona, en la mano o en el pie.</b> Los mocasines llevan la temporada: Lázaro, Weston y Ades.</li>
+    <li><span class="n">04</span><b>¿Y en fotos? El producto solo y limpio.</b> El anuncio de catálogo, que muestra solo las fotos de la tienda, es lo que más rinde de la cuenta. Las imágenes con texto de oferta o de beneficios son lo que menos rindió.</li>
+    <li><span class="n">05</span><b>Las referencias que mandaron van bien.</b> "Versatilidad" es el formato del cambio de color, en un set casi igual al del 17. Los otros dos, zapato puesto y detalle, coinciden con lo que vende.</li>
+  </ol>
+</div></section>
+
+<section id="dia" class="cream"><div class="in">
+  <div class="num">01 · Plan del día</div>
+  <h2>Qué va primero <em>si el tiempo no alcanza</em></h2>
+  <p class="sub">Todo no entra en un día. Este es el orden que recomendamos: se graba de arriba hacia abajo y, si se acaba el día, se corta desde el final. Las horas son una estimación nuestra, aproximada: la ajusta su productor.</p>
+  <div class="blk">
+    <div class="b"><div class="k">Bloque 1 · Imprescindible · unas 4 horas</div><h4>Lázaro, Weston y Ades (11 colores)</h4><ul><li>Un video hablado con el zapato en la mano, de 15 a 20 segundos, por cada uno (toma 0 de la sección 07). Si Alberto puede ir, que haga el del Weston: es su video el que más vende en Google.</li><li>Las tomas 1 a 3 de cada color: puesto, detalle y el cambio de color.</li><li>La foto puesto (toma 5) de cada color.</li><li>Los 2 videos con doble locutor: Weston y Lázaro.</li></ul></div>
+    <div class="b b2"><div class="k">Bloque 2 · Muy importante · unas 3 horas</div><h4>Galilei, Stilo, Salmo, Driver, Rach y Lessin (unos 20 colores)</h4><ul><li>Tomas 1, 2 y 5 de cada color: puesto, detalle y foto puesto.</li><li>Mujer: Chatita Silvye y Sueco Donna, con las mismas tomas.</li></ul></div>
+    <div class="b b3"><div class="k">Bloque 3 · Ideas de venta · 1 a 2 horas</div><h4>Las ideas de la sección 08</h4><ul><li>"Un par, tres looks", "¿Oxford o Derby?" y la caja de regalo. "Del estante al pie" y "Mirá cómo dobla" no suman tiempo: reemplazan el detalle (toma 2) del Ades y del Lázaro en el bloque 1.</li></ul></div>
+    <div class="b b4"><div class="k">Bloque 4 · Si sobra tiempo</div><h4>Prendas, accesorios y contenido sin pagar</h4><ul><li>Prendas y marroquinería con el mismo kit (sección 07).</li><li>Las ideas para publicaciones sin pagar y Pinterest.</li><li>Fotos en el ambiente y el detrás de escena.</li><li>Foto del producto solo (toma 4), solo si quieren renovar alguna: todos los colores de la lista ya tienen entre 3 y 10 fotos en la tienda, que son las que usa el catálogo.</li></ul></div>
+  </div>
+  <div class="note"><b>Quién aparece.</b> Los videos hablados: Hugo, Mauro y, si puede, Alberto. Para las tomas de pies alcanza con alguien del equipo que calce el talle de las muestras, porque se encuadra de la rodilla para abajo. Para la Silvye, la Donna y las prendas de mujer hace falta una mujer: si no la consiguen, esas tomas pasan al bloque 4.</div>
+  <div class="note sage"><b>Nuestra propuesta de artículos y colores está en la sección 07.</b> Con un sí o con los cambios que quieran hacerle antes del viernes 11, queda cerrada.</div>
+</div></section>
+
+<section id="meta"><div class="in">
+  <div class="num">02 · Meta · del 10/10 al 09/12</div>
+  <h2>Lo que <em>vendió</em> en Meta</h2>
+  <p class="sub">Contamos solo las compras pagadas en la tienda que llegaron desde un anuncio, no lo que informa Meta, que a veces cuenta de más. Son pocas ventas por pieza: tómenlo como pista, no como regla.</p>
+
+  <h3>Los videos que más ventas trajeron</h3>
+  <div class="grid">
+    <div class="card"><div class="ph"><img src="img-sesion/m-oxford-lessin.jpg" alt="Oxford Lessin en la mano de un señor de saco azul" loading="lazy"></div><div class="tx"><span class="pill">6 ventas</span><b>Oxford Lessin</b><div class="m">señor de saco azul, sentado</div><p>Vendió seis modelos distintos: botineta, Oxford, derby, dos mocasines y una chatita.</p></div></div>
+    <div class="card"><div class="ph"><img src="img-sesion/m-campana.jpg" alt="Señor de camisa en el local" loading="lazy"></div><div class="tx"><span class="pill">4 ventas</span><b>Video de campaña</b><div class="m">camisa a rayas, colección Pedra i Pell</div><p>Muestra la colección, no un zapato en la mano: es la excepción.</p></div></div>
+    <div class="card"><div class="ph"><img src="img-sesion/m-mocasin-local.jpg" alt="Alberto con el Mocasín Weston en el local" loading="lazy"></div><div class="tx"><span class="pill">3 ventas</span><b>Mocasín Weston con Alberto</b><div class="m">en el local: el cuero, la construcción y el diseño</div><p>Las 3 ventas fueron mocasines. En Google es el video que más vende.</p></div></div>
+    <div class="card"><div class="ph"><img src="img-sesion/m-chico-joven.jpg" alt="Chico joven sentado con mocasines" loading="lazy"></div><div class="tx"><span class="pill">2 ventas</span><b>"Antes compraba unos mocasines"</b><div class="m">chico joven en el sillón</div><p>Vendió un chaleco y una bota.</p></div></div>
+    <div class="card"><div class="ph"><img src="img-sesion/m-ades-hugo.jpg" alt="Hugo mostrando el Mocasín Ades" loading="lazy"></div><div class="tx"><span class="pill g">Diciembre · 2 ventas</span><b>Mocasín Ades con Hugo</b><div class="m">las dos fueron el Ades</div></div></div>
+    <div class="card"><div class="ph"><img src="img-sesion/m-verano-hugo.jpg" alt="Hugo con mocasines de verano" loading="lazy"></div><div class="tx"><span class="pill g">Diciembre · 1 venta</span><b>Mocasines de verano con Hugo</b><div class="m">vendió un Lázaro esta semana</div></div></div>
+  </div>
+  <p class="compact">También vendieron, con 1 o 2 ventas: el Lázaro (el chico que se los pone sentado), el Rach con Mauro, el Oxford Lessin reeditado en diciembre (2 suecos de mujer, de una misma clienta), "Weston, Gael y Oxford", "Oxford o Derby" y el unboxing del zapato.</p>
+
+  <h3>Esta semana · 07 al 09/12</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Anuncio</th><th>Qué se vendió</th></tr></thead>
+    <tbody>
+      <tr><td><b>Mocasín Ades con Hugo</b></td><td>Mocasín Ades color suela</td></tr>
+      <tr><td><b>Mocasines de verano con Hugo</b></td><td>Mocasín Lázaro suela</td></tr>
+      <tr><td><b>Catálogo</b> (3 ventas)</td><td>Zapato Galilei negro · Mocasín Lázaro chocolate · Mocasín Driver Mario azul</td></tr>
+    </tbody>
+  </table></div>
+  <p class="compact">Fueron 5 ventas por Meta. En toda la tienda, del 07 al 09/12 el Lázaro y el Galilei se vendieron 2 veces cada uno. El Ades lleva 6 pares en diciembre (2 desde su video con Hugo y 2 el domingo 06 desde el link de Instagram).</p>
+
+  <h3>Por tipo de pieza</h3>
+  <p class="sub" style="font-size:15px"><b>Retorno</b> es lo que se vendió en la tienda por cada peso invertido en esas piezas: 6,8x quiere decir que por cada peso se vendieron 6,8.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Tipo de pieza</th><th class="r">Parte de la inversión</th><th class="r">Ventas</th><th class="r">Retorno</th></tr></thead>
+    <tbody>
+      <tr class="good"><td><b>Catálogo</b> · el anuncio que muestra las fotos de la tienda (diciembre)</td><td class="r">5%</td><td class="r">7</td><td class="r"><b>6,8x</b></td></tr>
+      <tr class="good"><td><b>Videos de diciembre</b> · Hugo, Mauro y clientes, con una reedición del Oxford Lessin</td><td class="r">8%</td><td class="r">7</td><td class="r"><b>4,7x</b></td></tr>
+      <tr><td><b>Unboxing</b> · caja y papel, sin persona</td><td class="r">3%</td><td class="r">1</td><td class="r">3,2x</td></tr>
+      <tr><td><b>Videos con una persona</b> · septiembre a noviembre</td><td class="r">58%</td><td class="r">17</td><td class="r">1,9x</td></tr>
+      <tr class="bad"><td><b>Foto con look completo</b></td><td class="r">4%</td><td class="r">1</td><td class="r">1,2x</td></tr>
+      <tr class="bad"><td><b>Imágenes con texto de oferta o beneficios</b></td><td class="r">14%</td><td class="r">3</td><td class="r">1,1x</td></tr>
+    </tbody>
+  </table></div>
+  <p class="compact">Diciembre es temporada alta, así que el catálogo y los videos de diciembre corren con viento a favor: tómenlo como tendencia. El catálogo rinde más por peso, pero depende de tener buenas fotos de producto y no cuenta nada de la marca; los videos con una persona son los que más ventas trajeron en total. Por eso la sesión va a video: las fotos de producto del catálogo ya están en la tienda, y lo que hay que renovar son los videos, que se cansan a las pocas semanas. El 8% restante fueron campañas de tráfico y de seguidores, que no buscan venta directa, y videos de oferta sin ventas.</p>
+
+  <h3>Lo que aprendimos</h3>
+  <ul class="list">
+    <li><b>Una persona con un modelo concreto vende.</b> Casi todos los videos que vendieron muestran un zapato en la mano o en el pie. La excepción es el video de campaña, que muestra la colección.</li>
+    <li><b>El video es la puerta de entrada.</b> Muchas veces la gente entra por un modelo y compra otro: el del Oxford Lessin vendió seis modelos distintos.</li>
+    <li><b>La gente mira entre 3 y 6 segundos en promedio.</b> El zapato tiene que aparecer en el primer segundo, no después del logo ni de una introducción.</li>
+    <li><b>Las imágenes con descuento rinden menos que la foto del producto sola.</b> El 10% y las cuotas van en el texto del anuncio, no encima de la foto.</li>
+    <li><b>Los mocasines llevan la temporada.</b> 17 de las 27 ventas de la tienda en diciembre fueron mocasines (10 de las 14 que llegaron por Meta). En los últimos dos meses el Lázaro se vendió en sus cuatro colores.</li>
+  </ul>
+
+  <h3>Lo que no repetiríamos para venta</h3>
+  <div class="grid">
+    <div class="card"><div class="ph"><img src="img-sesion/p-lessin-benef.jpg" alt="Imagen del Oxford Lessin con beneficios" loading="lazy"></div><div class="tx"><span class="pill w">Texto encima</span><b>Lessin con beneficios</b><div class="m">1 venta, y de otro modelo</div></div></div>
+    <div class="card"><div class="ph"><img src="img-sesion/p-mocasin-oferta.jpg" alt="Imagen de mocasín con oferta" loading="lazy"></div><div class="tx"><span class="pill w">Oferta encima</span><b>Mocasín con 10% y cuotas</b><div class="m">0 ventas</div></div></div>
+    <div class="card"><div class="ph"><img src="img-sesion/p-driver-outfit.jpg" alt="Foto con look completo y Mocasín Driver" loading="lazy"></div><div class="tx"><span class="pill w">Look completo</span><b>Mocasín Driver con outfit</b><div class="m">1 venta, y de otro modelo</div><p>El zapato queda chico dentro de la foto.</p></div></div>
+  </div>
+</div></section>
+
+<section id="doble" class="cream"><div class="in">
+  <div class="num">03 · La prioridad que marcaron</div>
+  <h2>¿Funciona el <em>doble locutor?</em></h2>
+  <p class="sub">Hay cuatro videos con Hugo y Mauro juntos en Meta, desde el 01/12, y diez en Google, desde el 04/12. En las tarjetas, "de entrada" es el porcentaje de gente que mira los primeros 3 segundos: más de 30% es bueno.</p>
+  <div class="grid">
+    <div class="card"><div class="ph"><img src="img-sesion/d-porque.jpg" alt="Hugo y Mauro en el mostrador" loading="lazy"></div><div class="tx"><span class="pill g">El que más engancha de la cuenta</span><b>"¿Por qué elegir López Taibo?"</b><div class="m">para sumar seguidores · 48% de entrada · 9 s en promedio</div><p>Corre en otra campaña y con otro público que los de venta: no se compara uno a uno.</p></div></div>
+    <div class="card"><div class="ph"><img src="img-sesion/d-loprimero.jpg" alt="Hugo y Mauro mirando un zapato" loading="lazy"></div><div class="tx"><span class="pill">Seguidores</span><b>"Lo primero que miramos"</b><div class="m">36% de entrada · 6 s en promedio</div></div></div>
+    <div class="card"><div class="ph"><img src="img-sesion/d-stilo.jpg" alt="Hugo y Mauro con la zapatilla Stilo" loading="lazy"></div><div class="tx"><span class="pill l">Venta · 0 ventas</span><b>"Yo nunca fui de zapatillas"</b><div class="m">Zapatilla Stilo · 35% de entrada · 6 s</div></div></div>
+    <div class="card"><div class="ph"><img src="img-sesion/d-loquenoves.jpg" alt="Hugo y Mauro con el Oxford Lessin" loading="lazy"></div><div class="tx"><span class="pill l">Venta · 0 ventas</span><b>"Lo que no ves de un zapato"</b><div class="m">Oxford Lessin · 32% de entrada · 6 s</div></div></div>
+  </div>
+  <div class="two">
+    <div class="box"><div class="k">Meta</div><h4>Enganchan un poco más, todavía no venden</h4><ul><li>Los dos de venta enganchan algo más que los de una sola persona de la misma campaña: 34% contra 27% en promedio.</li><li>Es poca muestra (se mostraron unas 4.700 veces) y en 9 días no trajeron ventas. No alcanza para decir si venden más o menos.</li></ul></div>
+    <div class="box"><div class="k">Google</div><h4>Más clic en una semana, se miran menos enteros</h4><ul><li>Del 4 al 8/12 tuvieron más clic que los de Alberto (1,21% contra 0,73%), pero menos gente los miró enteros (2% contra 3%). Los de dos locutores se mostraron unas 2.200 veces: muestra una tendencia, no decide.</li><li>Los que hablan de un producto (Stilo, Weston) rinden mejor que los de marca ("1897", "Volver a elegir").</li><li>Todavía 0 ventas. Se vuelven a medir el 18/12.</li></ul></div>
+  </div>
+  <div class="note"><b>Qué recomendamos para el 17:</b> 2 videos con doble locutor, Weston y Lázaro. Uno pregunta y el otro muestra un solo modelo, con el zapato en la mano o en el pie desde el primer segundo. Eso es lo que tienen en común los videos que venden. Además llevan el nombre del modelo en pantalla, como todos los videos nuevos (sección 09).</div>
+</div></section>
+
+<section id="google"><div class="in">
+  <div class="num">04 · Google · últimos 60 días al 08/12</div>
+  <h2>Lo que <em>funcionó</em> en Google</h2>
+  <p class="sub">Acá las ventas son las que Google le atribuye a quien vio el anuncio. Es otra forma de medir que la de Meta, así que no se suman entre sí. "Primer cuarto" es el porcentaje de gente que mira al menos un cuarto del video.</p>
+  <div class="grid">
+    <div class="card"><div class="ph"><img src="img-sesion/g-ytv-RF8UGxuFjeo.jpg" alt="Video del Mocasín Weston con Alberto" loading="lazy"></div><div class="tx"><span class="pill">6 ventas</span><b>Mocasín Weston con Alberto</b><div class="m">sumando sus dos versiones</div></div></div>
+    <div class="card"><div class="ph"><img src="img-sesion/g-ytv-6bfsbcHqCJ0.jpg" alt="Video Oxford o Derby con Alberto" loading="lazy"></div><div class="tx"><span class="pill">3 ventas</span><b>"Oxford o Derby" con Alberto</b><div class="m">sumando sus dos versiones</div><p>Alberto trajo casi 10 de las 13 ventas por video.</p></div></div>
+    <div class="card"><div class="ph"><img src="img-sesion/g-ytv-DqlvCCsGnfA.jpg" alt="Clip corto del zapato Lucca" loading="lazy"></div><div class="tx"><span class="pill g">Se miran más</span><b>Clips cortos de producto</b><div class="m">Lucca y Borcego Ecco</div><p>Más de 8 de cada 10 pasan el primer cuarto y unos 4 de cada 10 los ven enteros. Con pocas impresiones todavía.</p></div></div>
+    <div class="card"><div class="ph land"><img src="img-sesion/g-ytv-S77NEhVyYyA.jpg" alt="Video de colección SS25" loading="lazy"></div><div class="tx"><span class="pill l">Se miran, venden poco</span><b>Colecciones SS25 y AW25</b><div class="m">38% a 43% pasa el primer cuarto · 1 venta entre las dos</div></div></div>
+  </div>
+  <h3>Imágenes en Google</h3>
+  <div class="grid">
+    <div class="card"><div class="ph sq fit"><img src="img-sesion/g-img_378209895577.jpg" alt="Oxford negro sobre fondo blanco" loading="lazy"></div><div class="tx"><span class="pill g">Más ventas</span><b>Producto solo, fondo blanco</b><div class="m">Oxford negro, de tres cuartos</div><p>Es la prioridad.</p></div></div>
+    <div class="card"><div class="ph sq fit"><img src="img-sesion/g-img_351540371707.jpg" alt="Mocasín negro con la suela a la vista" loading="lazy"></div><div class="tx"><span class="pill g">Más clic</span><b>Suela a la vista</b><div class="m">11,3% de clic, la más alta</div><p>Una foto más por modelo, no en lugar de la anterior.</p></div></div>
+    <div class="card"><div class="ph sq"><img src="img-sesion/g-img_334677517417.jpg" alt="Campera de cuero puesta" loading="lazy"></div><div class="tx"><span class="pill">Con persona</span><b>Campera de cuero puesta</b><div class="m">la única foto con persona, buen clic (8,8%)</div></div></div>
+    <div class="card"><div class="ph sq fit"><img src="img-sesion/g-img_378334640298.jpg" alt="Cuatro Oxford en fila" loading="lazy"></div><div class="tx"><span class="pill w">Más baja</span><b>Varios productos juntos</b><div class="m">4,7% de clic: menos que uno solo</div></div></div>
+  </div>
+  <div class="note sage"><b>Lo que se repite en las dos plataformas:</b> el Mocasín Weston explicado por Alberto vende en Meta y en Google, y en fotos gana el producto solo, limpio y bien iluminado.</div>
+</div></section>
+
+<section id="pines" class="cream"><div class="in">
+  <div class="num">05 · Las referencias que mandaron</div>
+  <h2>Sí, <em>las vimos</em></h2>
+  <div class="grid wide">
+    <div class="card"><div class="ph land"><img src="img-sesion/pin-versatilidad.jpg" alt="La misma prenda en negro y en beige sobre alfombra persa" loading="lazy" style="object-position:center 30%"></div><div class="tx"><b>"Versatilidad" · 11 s</b><div class="m">misma prenda en dos colores, mismo encuadre</div><p>Es el cambio de color que buscan, en un set casi igual al del 17 (alfombra persa, piso de madera, mesa con lámpara). Con 11 segundos es la versión corta; el largo de 25 a 35 es lo mismo con más colores y detalles. Le sumaríamos un plano de cerca y el nombre del modelo en pantalla.</p></div></div>
+    <div class="card"><div class="ph"><img src="img-sesion/pin-herencia.jpg" alt="Oxford bordó puesto sobre fondo blanco" loading="lazy"></div><div class="tx"><b>"Herencia" · 12 s</b><div class="m">Oxford bordó puesto, fondo blanco</div><p>Zapato puesto y detalle, lo que más vende. Le sumaríamos 2 segundos del zapato en la mano mostrando la costura y la suela.</p></div></div>
+    <div class="card"><div class="ph"><img src="img-sesion/pin-belgrano.jpg" alt="Zapato Belgrano negro de cerca" loading="lazy"></div><div class="tx"><b>"Belgrano" · 19 s</b><div class="m">zapato negro puesto, fondo blanco</div><p>Muy buen detalle de cerca. Para anuncios, el nombre del modelo en los primeros segundos; el precio y las cuotas van en el texto del anuncio.</p></div></div>
+  </div>
+</div></section>
+
+<section id="formato"><div class="in">
+  <div class="num">06 · La pregunta del formato</div>
+  <h2>Grabar una vez, <em>editar dos veces</em></h2>
+  <p class="sub">El video elaborado por artículo, de 25 a 35 segundos como propone su productor, tiene sentido. Lo que importa es cómo se graba: si cada color queda como una toma limpia, de la misma sesión salen las dos versiones.</p>
+  <div class="two">
+    <div class="box"><div class="k">Versión larga · 25 a 35 s</div><h4>Un video por artículo, con los colores</h4><ul><li>Para Reels, TikTok, Pinterest y Google.</li><li>El producto en el primer segundo, no el logo.</li><li>Algo nuevo cada 3 a 5 segundos: otro color, un detalle, el zapato puesto. Así se sostiene aunque la gente mire poco.</li><li>Lleva a la página del color que más vende de ese modelo.</li></ul></div>
+    <div class="box"><div class="k">Versión corta · 6 a 10 s</div><h4>Un video por color</h4><ul><li>Para los anuncios de venta en Meta, donde la gente mira entre 3 y 6 segundos.</li><li>Sale de las mismas tomas: no suma grabación.</li><li>Cada color es un producto aparte en la tienda, así que cada video lleva a su página.</li></ul></div>
+  </div>
+  <div class="note"><b>Por qué no elegir uno solo:</b> en Google, los clips cortos de producto se miran más que los videos largos hablados (con poca muestra todavía), y en Meta la gente mira pocos segundos. Pero el largo con transiciones todavía no lo probamos en anuncios pagos. Con las dos versiones del mismo artículo armamos una prueba en Meta y sabemos cuál conviene usar todo el año, sin volver a grabar.</div>
+  <div class="strip"><img src="img-sesion/c-lazaro-colores.jpg" alt="Mocasín Lázaro en suela, chocolate, azul y negro" loading="lazy"><div class="cap">El Lázaro, en sus cuatro colores: suela, chocolate, azul y negro. Es el modelo que más pares vendió en los últimos dos meses, en los cuatro colores. El candidato ideal para el video con cambio de color.</div></div>
+</div></section>
+
+<section id="tomas" class="cream"><div class="in">
+  <div class="num">07 · Tomas y artículos</div>
+  <h2>El kit de <em>cada artículo</em></h2>
+  <p class="sub">Lo mismo para cada zapato. La toma 0 va solo para los tres del bloque 1; las 1 y 2, para todos.</p>
+  <div class="kit">
+    <div class="row"><div class="n">0</div><div><b>El zapato en la mano, hablado, de 15 a 20 segundos.</b> Hugo, Mauro o Alberto, sentado en el sillón, con el zapato en la mano desde el primer cuadro. Arranca con el nombre y una razón ("Este es el Weston doble suela, el que más vendemos"), lo gira, muestra la suela y la costura, y termina con el zapato puesto.<div class="u">→ anuncios de venta: es el formato de casi todo lo que vendió en Meta y en Google</div></div></div>
+    <div class="row"><div class="n">1</div><div><b>Una toma por color, de 6 a 10 segundos.</b> El zapato puesto, caminando sobre la alfombra o sentado en el sillón. Que empiece y termine quieta, sin la transición pegada.<div class="u">→ versión corta para anuncios e historias</div></div></div>
+    <div class="row"><div class="n">2</div><div><b>El detalle, de 3 a 5 segundos.</b> La costura, la suela, el interior, la mano pasando por el cuero. Con la suela a la vista: fue la imagen con más clic en Google.<div class="u">→ el arranque de los anuncios y Pinterest</div></div></div>
+    <div class="row"><div class="n">3</div><div><b>El cambio de color en el mismo encuadre,</b> como en "Versatilidad": se corta en el paso o en el giro y aparece el otro color.<div class="u">→ versión larga de 25 a 35 s</div></div></div>
+    <div class="row"><div class="n">4</div><div><b>Foto del producto solo,</b> de tres cuartos, fondo liso, luz pareja. Solo de los colores que no tengan una buena foto en la tienda. Necesita un rincón con fondo liso armado aparte del living.<div class="u">→ catálogo de Meta y Google</div></div></div>
+    <div class="row"><div class="n">5</div><div><b>Foto puesto, de la rodilla para abajo.</b> Sentado en el sillón con las piernas cruzadas: una con jean y otra con pantalón de vestir.<div class="u">→ anuncios de imagen</div></div></div>
+  </div>
+  <p class="compact"><b>Prendas y marroquinería:</b> el mismo kit, adaptado. Para la campera o el chaleco, puesta y el cambio de color como en "Versatilidad"; de detalle, el cuero, el forro y los cierres. Para cinturones, billeteras y morrales, en uso (en la mano, colgado, abierto) y de detalle el canto y la costura.</p>
+
+  <h3>Qué artículos proponemos</h3>
+  <p class="sub">Por bloque y, dentro de cada uno, por pares vendidos en la tienda del 10/10 al 09/12. Los colores son los que hoy están publicados.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Bloque</th><th>Artículo</th><th>Colores</th><th>Por qué</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><b>Mocasín Lázaro</b></td><td>Suela, chocolate, azul, negro</td><td>13 pares: el que más vendió, en los cuatro colores.</td></tr>
+      <tr><td>1</td><td><b>Mocasín Ades deportivo</b></td><td>Suela, azul, negro, verde</td><td>7 pares. Su video con Hugo es de los nuevos que más vendió, y en diciembre ya lleva 6 pares.</td></tr>
+      <tr><td>1</td><td><b>Mocasín Weston doble suela</b></td><td>Suela, negro, maldo</td><td>7 pares. Con Alberto, el video que más vende en Google y uno de los que más vendió en Meta.</td></tr>
+      <tr><td>2</td><td><b>Zapato Galilei Derby</b></td><td>Negro, maldo, suela</td><td>9 pares: el segundo más vendido.</td></tr>
+      <tr><td>2</td><td><b>Zapatilla Stilo</b></td><td>Suela, negra, chocolate, blanca</td><td>9 pares: empata con el Galilei.</td></tr>
+      <tr><td>2</td><td><b>Mocasín Salmo antideslizante</b></td><td>Chocolate, negro</td><td>6 pares. Vende también en Google.</td></tr>
+      <tr><td>2</td><td><b>Mocasín Rach</b></td><td>Chocolate, negro, suela</td><td>4 pares. Vendió con su video de diciembre.</td></tr>
+      <tr><td>2</td><td><b>Oxford Lessin</b></td><td>Chocolate, negro</td><td>4 pares. Su video es el que más ventas trajo en Meta, aunque de otros modelos.</td></tr>
+      <tr><td>2</td><td><b>Mocasín Driver Mario</b></td><td>Azul (gamuzado), marrón, whisky</td><td>3 pares (azul y marrón). Esta semana se vendió el azul por el catálogo.</td></tr>
+      <tr><td>2</td><td><b>Mujer: Chatita Silvye y Sueco Donna</b></td><td>Silvye: negro, bordó · Donna: negro, suela, bordó</td><td>En diciembre se vendieron suecos por Meta, y la Silvye vendió 2 pares en la tienda en estos dos meses.</td></tr>
+      <tr><td>4</td><td><b>Prendas y marroquinería</b></td><td>Las que elijan</td><td>En Google, la campera de cuero puesta fue la única foto con persona, con buen clic.</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section id="ideas"><div class="in">
+  <div class="num">08 · Ideas para el set</div>
+  <h2>Living cálido, alfombra persa, <em>deco industrial</em></h2>
+  <p class="sub">Primero las que recomendamos para anuncios de venta, cada una con su modelo y lo que se ve en los primeros 3 segundos. Abajo, las que sirven para publicaciones sin pagar y Pinterest.</p>
+  <h3>Recomendadas para venta</h3>
+  <div class="ideas">
+    <div class="idea"><div class="k">Venta · Weston</div><h4>"Un par, tres looks"</h4><p>El Weston con jean, con chino y con pantalón de vestir. Se corta en el paso, sobre la alfombra, y cambia el pantalón; el zapato queda igual. De la rodilla para abajo, para que el zapato no quede chico.</p><div class="u">Primeros 3 s: el Weston en primer plano sobre la alfombra.</div></div>
+    <div class="idea"><div class="k">Venta · Ades</div><h4>"Del estante al pie"</h4><p>La mano saca el Ades del estante industrial, lo da vuelta mostrando la suela y la costura, y corta a caminar sobre la alfombra.</p><div class="u">Primeros 3 s: la mano tomando el Ades. Reemplaza el detalle (toma 2) del Ades.</div></div>
+    <div class="idea"><div class="k">Venta · Lázaro · comodidad</div><h4>"Mirá cómo dobla"</h4><p>La mano dobla el Lázaro y la suela acompaña; después, caminar y subir un escalón. Responde la duda de siempre de los clientes: si es cómodo para todo el día.</p><div class="u">Primeros 3 s: el doblado. Reemplaza el detalle (toma 2) del Lázaro. Solo con mocasines flexibles, no con el Weston doble suela.</div></div>
+    <div class="idea"><div class="k">Venta · Lessin y Galilei · educativo</div><h4>"¿Oxford o Derby?"</h4><p>Alberto o Hugo con un Oxford Lessin en una mano y un Galilei en la otra: "¿Oxford o Derby? La diferencia está acá", señalando los cordones.</p><div class="u">Con Alberto, este formato vendió 3 en Google.</div></div>
+    <div class="idea"><div class="k">Venta · regalo todo el año</div><h4>La caja sobre la alfombra</h4><p>La caja de López Taibo abierta, el papel de seda y el Weston asomando, sin otros productos en el cuadro. La Gift Card, en una toma aparte: sola, en la mano, entrando en un sobre.</p><div class="u">El material llega después de Navidad: sirve para Reyes, San Valentín y el Día del Padre.</div></div>
+    <div class="idea"><div class="k">Extra · durabilidad · solo si es real</div><h4>"El primer par"</h4><p>Un par de López Taibo usado de verdad durante años, al lado del mismo modelo nuevo: "Este par tiene X años. Este, una semana." Lo puede contar Alberto o Hugo.</p><div class="u">Solo con un par y una antigüedad reales, de alguien del equipo o de un cliente que lo preste.</div></div>
+  </div>
+  <h3>Para publicaciones sin pagar y Pinterest</h3>
+  <ul class="list">
+    <li><b>"Elegí el tuyo".</b> Los cuatro Lázaro alineados en el estante; una mano los recorre y elige uno. En el texto, preguntar cuál elegirían.</li>
+    <li><b>"Domingo en el sillón".</b> Piernas cruzadas, café y libro en la mesa, el mocasín en primer plano.</li>
+    <li><b>"Cómo suena el cuero".</b> Sin voz ni música: pasos en el parquet, el cuero que se dobla, la caja que se abre.</li>
+    <li><b>"El ritual".</b> Lustrar un Galilei sobre la mesa industrial con el sonido del cepillo. Si quieren anunciar la Crema Natural, una toma aparte de 5 segundos solo de la crema.</li>
+    <li><b>El look completo y la vista desde arriba.</b> Un plano general en el living y otro sobre la alfombra con zapato, cinturón, billetera y reloj. En anuncios no: varios productos juntos tienen menos clic.</li>
+    <li><b>Detrás de escena.</b> El armado del set, la elección de colores, las manos trabajando: para el equipo de redes, sin sacarle tiempo al de e-commerce.</li>
+  </ul>
+</div></section>
+
+<section id="entrega" class="cream"><div class="in">
+  <div class="num">09 · Para el productor</div>
+  <h2>Formatos y <em>entrega</em></h2>
+  <ul class="list">
+    <li><b>Video vertical, en la mayor resolución que tengan, con aire arriba y abajo.</b> Nosotros solo recortamos al formato de las publicaciones del inicio de Instagram y Facebook (4:5), centrado y sin tocar la edición. La versión para Pinterest (2:3) la exportan ustedes.</li>
+    <li><b>Fotos verticales, con el producto centrado y margen alrededor,</b> para poder usarlas en cuadrado y en 4:5.</li>
+    <li><b>Dos segundos quietos al principio y al final de cada toma,</b> para poder cortar.</li>
+    <li><b>Textos dentro de la zona segura.</b> En el vertical, nada escrito en el 15% de arriba, en el 35% de abajo ni en el 6% de cada costado, que es donde Instagram tapa con el nombre de la cuenta, el texto del anuncio y el botón. El zapato puede ocupar todo el cuadro: la regla es solo para los textos. Nunca encima de una cara. En pantalla, solo el nombre del modelo y, si hace falta, el color: el precio, las cuotas y el descuento van en el texto del anuncio, así el video no vence cuando cambia un precio.</li>
+    <li><b>Cada video en dos versiones:</b> una con la música que elijan, de una biblioteca con licencia para publicidad (un tema comercial puede hacer que Meta silencie o frene el anuncio), y otra sin música.</li>
+    <li><b>Nombre de archivo: modelo, color, toma y formato.</b> Por ejemplo LAZARO_SUELA_PUESTO_916, con el nombre de color igual al de la tienda. Una carpeta por artículo en el Drive.</li>
+  </ul>
+  <h3>Lo que no pondríamos en la sesión</h3>
+  <ul class="list">
+    <li><b>Imágenes con descuento o con mucho texto.</b> Fueron lo que menos rindió.</li>
+    <li><b>Varios productos en la misma foto para anuncios.</b> Para publicaciones sin pagar y Pinterest, sí.</li>
+    <li><b>Videos que arrancan con el logo o con un paisaje.</b> Lo primero que se ve tiene que ser el producto.</li>
+  </ul>
+  <h3>Próximos pasos</h3>
+  <ol class="list">
+    <li><span class="n">01</span><b>Viernes 11/12:</b> nos dicen sí o qué cambian de la lista de artículos y del orden del día, y queda cerrado.</li>
+    <li><span class="n">02</span><b>18/12:</b> volvemos a medir el doble locutor en Google y en Meta, con dos semanas de datos.</li>
+    <li><span class="n">03</span><b>Con el material de la sesión:</b> armamos en Meta la prueba de versión larga contra corta del mismo artículo.</li>
+  </ol>
+</div></section>
+
+<footer><div class="in">
+  <p><b>Fuentes.</b> Meta: compras pagadas en la tienda que llegaron con el identificador del anuncio, del 10/10 al 09/12/2026. Google: Google Ads y Google Analytics, últimos 60 días al 08/12/2026 (doble locutor: del 04 al 08/12). Tienda: pares vendidos y colores publicados al 09/12/2026. Las referencias de la sección 05 son las que nos mandaron de su Pinterest.</p>
+  <p>Dilema creative · López Taibo · Diciembre 2026.</p>
+</div></footer>
+
+</body>
+</html>
