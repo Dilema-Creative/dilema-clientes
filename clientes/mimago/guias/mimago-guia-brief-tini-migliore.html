@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mimago × Tini · Brief</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;700&family=Inter:wght@400;500;600&family=Fraunces:ital,wght@0,500;0,600;1,500&family=Caveat:wght@600;700&display=swap">
+<style>
+/* Tres marcas: Mimago (celeste + amarillo + Raleway), Tini (rosa pastel + crema + letra a mano), Dilema (Fraunces + navy + salvia, en números y firma). Tema claro a propósito. */
+:root{
+  --paper:#fff8f1; --cream:#fdf0e6; --white:#ffffff; --ink:#1f2433; --mute:#6f6a70; --line:#efe2d6;
+  --sky:#00a3e3; --sky-deep:#0079ab; --sky-soft:#e3f4fb; --yellow:#ffd200;
+  --blush:#f9dde3; --rose:#d8607c; --rose-deep:#b8455f;
+  --navy:#1f2a44; --sage:#8fa894;
+  --display:'Raleway',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif;
+  --serif:'Fraunces',Georgia,serif; --hand:'Caveat',cursive;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--sky-deep)}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+b,strong{font-weight:600}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--sky) 0%,#1fb3ea 55%,var(--blush) 140%);color:var(--white);padding:56px 0 72px}
+.hero::after{content:"";position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;background:var(--yellow);opacity:.9}
+.hero::before{content:"";position:absolute;left:-70px;bottom:-110px;width:260px;height:260px;border-radius:50%;background:#f7c9d3;opacity:1}
+.hero .wrap{position:relative;z-index:1}
+.brands{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brands img{height:64px;width:auto;display:block}
+.brands .x{font-family:var(--display);font-weight:300;font-size:34px;opacity:.9}
+.brands .tini{font-family:var(--hand);font-size:48px;line-height:1;color:var(--white)}
+.hero h1{font-family:var(--display);font-weight:300;font-size:clamp(34px,6.5vw,62px);line-height:1.05;letter-spacing:-.02em;margin:34px 0 14px;max-width:760px}
+.hero h1 b{font-weight:700}
+.hero .lead{max-width:620px;font-size:17px;color:#f3fbff}
+.note{display:inline-block;margin-top:26px;background:var(--white);color:var(--rose-deep);font-family:var(--hand);font-size:26px;line-height:1.2;padding:12px 20px;border-radius:14px;transform:rotate(-1.5deg);box-shadow:0 8px 24px rgba(0,60,90,.18)}
+
+/* SECCIONES */
+section{padding:56px 0 8px}
+.num{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--sage);font-size:20px}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(26px,4vw,34px);letter-spacing:-.01em;margin:4px 0 18px;color:var(--ink)}
+h2 span{color:var(--sky)}
+h3{font-family:var(--display);font-weight:700;font-size:20px;margin-bottom:6px}
+p+p{margin-top:10px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:24px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+ul.clean{list-style:none}
+ul.clean li{position:relative;padding-left:22px;margin:8px 0}
+ul.clean li::before{content:"";position:absolute;left:2px;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 2px var(--sky)}
+
+/* frases */
+.phrases{display:flex;flex-wrap:wrap;gap:12px}
+.chip{background:var(--white);border:2px solid var(--sky);color:var(--sky-deep);border-radius:999px;padding:10px 18px;font-family:var(--display);font-weight:700;font-size:17px}
+.chip.main{background:var(--sky);color:var(--white)}
+.chip.pink{border-color:var(--rose);color:var(--rose-deep);background:var(--blush)}
+
+/* tabla */
+.deliv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.deliv .card{border-top:6px solid var(--sky)}
+.deliv .card:nth-child(2){border-top-color:var(--rose)}
+.deliv .card:nth-child(3){border-top-color:var(--yellow)}
+.deliv .big{font-family:var(--display);font-weight:700;font-size:24px}
+.deliv .where{color:var(--mute);font-size:14px}
+.deliv .when{margin-top:10px;font-size:14px}
+.tbc{background:var(--cream);color:#8a5a2b;border-radius:6px;padding:1px 6px;font-size:13px;font-weight:500;white-space:nowrap}
+
+/* productos */
+.prods{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.prod{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center;font-size:12.5px;color:var(--mute)}
+.prod img{width:100%;height:auto;display:block;mix-blend-mode:multiply}
+
+/* opciones */
+.opt{position:relative;padding-top:30px}
+.opt .tag{position:absolute;top:-14px;left:20px;background:var(--rose);color:var(--white);font-family:var(--hand);font-size:24px;line-height:1;padding:6px 14px;border-radius:10px;transform:rotate(-2deg)}
+.opt.star{border:2px solid var(--sky);background:linear-gradient(180deg,var(--sky-soft),var(--white) 60%)}
+.opt.star .tag{background:var(--sky)}
+.ref{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start;margin-top:16px}
+.ref .why{font-size:15px}
+.ref .hand{font-family:var(--hand);font-size:26px;color:var(--rose-deep);line-height:1.15;margin-top:14px}
+.embed{min-width:0}
+.instagram-media{background:var(--white)!important;border:1px solid var(--line)!important;border-radius:14px!important;margin:0!important;max-width:340px!important;min-width:0!important;width:100%!important}
+.fallback{display:block;padding:22px;text-align:center;text-decoration:none;color:var(--ink)}
+.fallback .play{width:58px;height:58px;border-radius:50%;background:var(--sky);margin:6px auto 12px;position:relative}
+.fallback .play::after{content:"";position:absolute;left:23px;top:18px;border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent}
+
+/* historias */
+.stories{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.story{aspect-ratio:9/14;border-radius:16px;background:linear-gradient(170deg,var(--blush),var(--white));border:1px solid var(--line);padding:14px;display:flex;flex-direction:column;justify-content:flex-end}
+.story:nth-child(even){background:linear-gradient(170deg,var(--sky-soft),var(--white))}
+.story i{font-style:normal;font-size:34px;margin-bottom:auto}
+.story b{font-family:var(--display);font-size:15px;display:block}
+.story span{font-size:13px;color:var(--mute);line-height:1.4}
+
+/* importante */
+.dos li{margin:10px 0}
+
+/* firma */
+footer{margin-top:64px;background:var(--navy);color:#dfe5ee;padding:40px 0}
+footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer .thanks{font-family:var(--hand);font-size:34px;color:var(--white);line-height:1.1}
+footer .sign{display:flex;align-items:center;gap:14px;font-family:var(--serif);font-size:15px;color:#c9d2df}
+footer .sign img{height:34px;width:auto;border-radius:6px;background:#fff;padding:4px}
+
+@media (max-width:820px){
+  .grid2,.grid3,.deliv{grid-template-columns:1fr}
+  .prods{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .stories{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ref{grid-template-columns:1fr}
+  .instagram-media{max-width:100%!important}
+  .brands img{height:52px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brands">
+      <img src="../propuestas/assets/logo-w.png" alt="Mimago">
+      <span class="x">×</span>
+      <span class="tini">Tini Migliore</span>
+    </div>
+    <h1>La mesa de estas fiestas<br><b>es Mimago</b></h1>
+    <p class="lead">Una guía para conocer la marca y algunas ideas para la colaboración de Navidad y Año Nuevo.</p>
+    <div class="note">Todo son ideas y opciones, no un guion. ¡Hacelo a tu manera! 💛</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <div class="num">01</div>
+    <h2>Qué es <span>Mimago</span></h2>
+    <div class="grid2">
+      <div class="card">
+        <p>Mimago es una <b>panificadora argentina con planta propia</b>. Hace pan lactal, pan de papa, pan para hamburguesas y panchos, galletas y snacks, y una línea dulce: <b>pan dulce, budines, pionono y alfajores</b>.</p>
+      </div>
+      <div class="card">
+        <p>Es una marca de todos los días, de la mesa familiar: está en el desayuno, en la merienda y ahora también <b>en la mesa de las fiestas</b>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="num">02</div>
+    <h2>Qué <span>comunicamos</span></h2>
+    <div class="card">
+      <ul class="clean">
+        <li><b>Tono:</b> cálido, familiar y cercano. Mesa compartida, compartir con los tuyos, que lo rico sea fácil.</li>
+        <li><b>La idea de estas fiestas:</b> la mesa de Navidad y Año Nuevo, armada con Mimago de punta a punta.</li>
+        <li><b>Lo que queremos que se lleve la gente:</b> que el pan dulce y los dulces de Mimago son riquísimos así como vienen, y también para animarse a hacer algo distinto.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="num">03</div>
+    <h2>Frases, menciones y <span>hashtags</span></h2>
+    <p style="margin-bottom:16px;color:var(--mute)">Para usar como te salga natural, no hace falta usarlas todas.</p>
+    <div class="phrases">
+      <span class="chip main">La mesa de estas fiestas es Mimago</span>
+      <span class="chip">La magia del sabor</span>
+      <span class="chip">Con Mimago, tus días se vuelven mágicos</span>
+      <span class="chip pink">@mimagoarg</span>
+      <span class="chip pink">#SiempreMimago</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="num">04</div>
+    <h2>Qué incluye la <span>colaboración</span></h2>
+    <div class="deliv">
+      <div class="card">
+        <div class="big">1 reel</div>
+        <div class="where">Instagram, en colaboración con @mimagoarg</div>
+        <div class="when">Fecha: <span class="tbc">a confirmar</span><br>Ideal antes del 20/12 si es para la mesa del 24.</div>
+      </div>
+      <div class="card">
+        <div class="big">Réplica</div>
+        <div class="where">El mismo reel en TikTok</div>
+        <div class="when">El mismo día que el reel.</div>
+      </div>
+      <div class="card">
+        <div class="big">2 historias</div>
+        <div class="where">Instagram, mencionando a @mimagoarg</div>
+        <div class="when">Antes del reel o el mismo día.</div>
+      </div>
+    </div>
+
+    <h3 style="margin:30px 0 12px">Los productos <span class="tbc">a confirmar cuáles van en la caja</span></h3>
+    <div class="prods">
+      <div class="prod"><img src="img-brief-tini/pandulce-chips.webp" alt="Pan dulce con chips Mimago">Pan dulce con chips</div>
+      <div class="prod"><img src="img-brief-tini/pandulce-frutas.webp" alt="Pan dulce con frutas Mimago">Pan dulce con frutas</div>
+      <div class="prod"><img src="img-brief-tini/pandulce-maradona.webp" alt="Pan dulce Homenaje a Maradona">Pan dulce Homenaje a Maradona</div>
+      <div class="prod"><img src="img-brief-tini/alfajor-negro.webp" alt="Alfajor negro Mimago">Alfajor negro</div>
+      <div class="prod"><img src="img-brief-tini/alfajor-dleche.webp" alt="Alfajor de dulce de leche Mimago">Alfajor de dulce de leche</div>
+      <div class="prod"><img src="img-brief-tini/alfajor-blanco.webp" alt="Alfajor blanco Mimago">Alfajor blanco</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="num">05</div>
+    <h2>Ideas para el <span>reel</span></h2>
+
+    <div class="card opt star" style="margin-top:14px">
+      <span class="tag">Opción A</span>
+      <h3>El postre del 24 es con Mimago</h3>
+      <div class="ref">
+        <div class="why">
+          <p>Un <b>tiramisú hecho con pan dulce Mimago</b> en lugar de vainillas: capas de rodajas de pan dulce mojadas en café, crema de mascarpone y cacao.</p>
+          <p>Fácil, sin horno y para llevar armado a la mesa de Navidad. El pan dulce con chips le suma el chocolate.</p>
+          <p class="hand">Nos inspiró este reel 👉<br>¡nos encantó la idea!</p>
+        </div>
+        <div class="embed">
+          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/Df-Ud-jsPSa/" data-instgrm-version="14">
+            <a class="fallback" href="https://www.instagram.com/reel/Df-Ud-jsPSa/" target="_blank" rel="noopener">
+              <div class="play"></div>
+              <b>Tiramisú de pan dulce</b><br>
+              <span style="font-size:14px;color:var(--mute)">Ver el reel de referencia en Instagram</span>
+            </a>
+          </blockquote>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid3" style="margin-top:28px">
+      <div class="card opt">
+        <span class="tag">Opción B</span>
+        <h3>Formas de comer el mejor pan dulce</h3>
+        <p>Reversionar el pan dulce Mimago en 3 ideas rápidas, por ejemplo:</p>
+        <ul class="clean" style="font-size:15px">
+          <li>Tostado con manteca y dulce de leche.</li>
+          <li>Tipo french toast, con frutos rojos.</li>
+          <li>Sándwich helado: dos rodajas con helado en el medio, ideal para el calor.</li>
+        </ul>
+      </div>
+      <div class="card opt">
+        <span class="tag">Opción C</span>
+        <h3>Postre en vaso con alfajores</h3>
+        <p>Capas de alfajor Mimago en trozos, dulce de leche, crema y frutillas, en vasitos individuales para llevar a la mesa.</p>
+      </div>
+      <div class="card opt">
+        <span class="tag">Opción D</span>
+        <h3>Lo que a vos se te ocurra</h3>
+        <p>Si tenés una receta o una idea que te encante con estos productos, <b>¡mejor todavía!</b></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="num">06</div>
+    <h2>Ideas para las <span>2 historias</span></h2>
+    <p style="margin-bottom:16px;color:var(--mute)">Elegí las dos que más te gusten, o ninguna de estas.</p>
+    <div class="stories">
+      <div class="story"><i>📦</i><b>La previa</b><span>Abrir la caja de Mimago y preguntar «¿qué les hago con esto?», con encuesta o caja de preguntas.</span></div>
+      <div class="story"><i>👩🏽‍🍳</i><b>Detrás de escena</b><span>Un pedacito de la preparación en tu taller.</span></div>
+      <div class="story"><i>🥄</i><b>El resultado</b><span>La prueba, el corte o la primera cucharada, con @mimagoarg y el link al reel.</span></div>
+      <div class="story"><i>💬</i><b>Pregunta</b><span>«¿Cómo comen ustedes el pan dulce?», con caja de preguntas.</span></div>
+      <div class="story"><i>🎄</i><b>La mesa armada</b><span>El postre terminado en una mesa navideña.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="num">07</div>
+    <h2>Algunas cosas <span>importantes</span></h2>
+    <div class="card">
+      <ul class="clean dos">
+        <li>Que se vean <b>el paquete y el logo de Mimago</b>, aunque sea en un momento del video.</li>
+        <li>Publicar el reel <b>en colaboración con @mimagoarg</b> y usar la etiqueta de <b>colaboración pagada</b> de Instagram.</li>
+        <li>No mostrar ni nombrar otras marcas de pan dulce, budines o alfajores.</li>
+        <li>No decir que los productos son «saludables» ni hacer promesas de salud o nutrición.</li>
+        <li>Si llegás, nos encantaría ver el video antes de que salga, solo para coordinar la fecha con nuestras redes.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="thanks">¡Gracias por sumarte! 🎄</div>
+    <div class="sign"><img src="../propuestas/logos-equipo/dilema-creative.webp" alt="Dilema Creative">Equipo Mimago · Dilema Creative</div>
+  </div>
+</footer>
+
+<script async src="https://www.instagram.com/embed.js"></script>
+</body>
+</html>
