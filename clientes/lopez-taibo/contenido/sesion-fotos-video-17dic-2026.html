@@ -26,18 +26,18 @@ ul,ol{margin-top:10px;padding-left:20px}
 li+li{margin-top:6px}
 b{color:var(--ink);font-weight:600}
 .muted{color:var(--ash);font-size:14px}
-.grid{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.card{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.grid{margin-top:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;text-align:center}
 .card img{width:100%;aspect-ratio:4/5;object-fit:cover}
 .card img.fit{object-fit:contain;aspect-ratio:1/1}
-.card div{padding:9px 11px;font-size:13.5px;line-height:1.4}
-.card b{display:block}
+.card div{padding:10px 12px 12px;font-size:14px;line-height:1.4;flex:1}
+.card b{display:block;margin-bottom:2px}
 table{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px;background:#fff;border:1px solid var(--line)}
 th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:12px;color:var(--ash);font-weight:600;background:#F3EEE4}
 .box{margin-top:14px;background:#fff;border-left:3px solid var(--accent);padding:12px 16px;border-radius:0 6px 6px 0}
 footer{padding:24px 0 40px;font-size:13px;color:var(--ash)}
-@media (max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:25px}th,td{padding:8px 9px;font-size:14px}}
+@media (max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}h1{font-size:25px}.grid.pins{grid-template-columns:1fr}.grid.pins img{aspect-ratio:4/3}th,td{padding:8px 9px;font-size:14px}}
 </style>
 </head>
 <body>
@@ -86,7 +86,7 @@ footer{padding:24px 0 40px;font-size:13px;color:var(--ash)}
 <section><div class="in">
   <h2>4. Sus referencias de Pinterest</h2>
   <p>Sí, las vimos, y van en línea con lo que vende (zapato puesto y detalle).</p>
-  <div class="grid">
+  <div class="grid pins">
     <div class="card"><img src="img-sesion/pin-versatilidad.jpg" alt="La misma prenda en dos colores" loading="lazy" style="object-position:center 30%"><div><b>"Versatilidad"</b>Es el cambio de color que buscan. Le sumaríamos un plano de cerca.</div></div>
     <div class="card"><img src="img-sesion/pin-herencia.jpg" alt="Oxford bordó puesto" loading="lazy"><div><b>"Herencia"</b>Puesto y detalle. Le sumaríamos el zapato en la mano mostrando la suela.</div></div>
     <div class="card"><img src="img-sesion/pin-belgrano.jpg" alt="Zapato Belgrano de cerca" loading="lazy"><div><b>"Belgrano"</b>Muy buen detalle. Para anuncios, el nombre del modelo en los primeros segundos.</div></div>
@@ -144,19 +144,9 @@ footer{padding:24px 0 40px;font-size:13px;color:var(--ash)}
     <li><b>Vista desde arriba:</b> zapato, cinturón, billetera y reloj sobre la alfombra.</li>
     <li><b>Detrás de escena</b> del armado del set, para el equipo de redes.</li>
   </ul>
-</div></section>
-
-<section><div class="in">
-  <h2>7. Para el productor</h2>
-  <ul>
-    <li>Video vertical, en la mayor resolución, con aire arriba y abajo.</li>
-    <li>Dos segundos quietos al principio y al final de cada toma.</li>
-    <li>En pantalla, solo el nombre del modelo, lejos de los bordes de arriba y de abajo. Sin precios en el video: cambian y el video quedaría viejo.</li>
-    <li>Cada video con música con licencia y otra versión sin música.</li>
-    <li>Archivos con modelo, color y toma (por ejemplo LAZARO_SUELA_PUESTO), una carpeta por artículo.</li>
-  </ul>
   <div class="box"><b>Próximo paso:</b> que nos digan qué artículos e ideas eligen y lo cerramos antes del viernes 11.</div>
 </div></section>
+
 
 <footer><div class="in">Fuentes: ventas pagadas de la tienda por anuncio de Meta (10/10 al 09/12), Google Ads (últimos 60 días al 08/12) y colores publicados en la tienda al 09/12.</div></footer>
 
