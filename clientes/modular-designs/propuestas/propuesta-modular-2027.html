@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Modular Designs · Plan 2027 · Dilema creative</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700;125,800&family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="propuesta-2027/unidad-exterior.webp">
+<style>
+  :root{
+    --navy:#0e1c2e; --navy-2:#16263b; --ink:#0e1c2e; --muted:#465263;
+    --amber:#ebaa2f; --amber-soft:#e9c27a; --amber-ink:#8a6a2e;
+    --sand:#f3eee5; --paper:#fbfaf7; --line:#d9d2c4; --line-navy:#2a3b52;
+    --radius:6px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:Lexend,system-ui,sans-serif;font-weight:400;color:var(--ink);background:var(--paper);font-size:17px;line-height:1.6}
+  img{display:block;max-width:100%;height:auto}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+  h1,h2,h3,.num,.price{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;letter-spacing:-.01em;line-height:1.08}
+  h1{font-size:clamp(34px,4.6vw,58px)}
+  h2{font-size:clamp(26px,3.2vw,40px);max-width:22ch}
+  h3{font-size:19px;font-weight:700;line-height:1.25}
+  p{max-width:62ch}
+  strong{font-weight:500}
+  a{color:inherit}
+
+  /* barra */
+  .bar{display:flex;align-items:center;justify-content:space-between;height:68px;border-bottom:1px solid var(--line)}
+  .bar img{height:30px;width:auto}
+  .bar span{font-size:14px;color:var(--muted)}
+
+  /* hero */
+  .hero{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;padding:64px 0 72px}
+  .hero p.sub{font-size:20px;color:var(--muted);margin-top:22px;max-width:40ch}
+  .hero .for{margin-top:32px;font-size:15px;color:var(--muted)}
+  .hero .for b{color:var(--ink);font-weight:500}
+  .hero figure img{border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;width:100%}
+
+  /* punto de partida */
+  .start{background:var(--sand);padding:72px 0}
+  .start h2{margin-bottom:40px}
+  .facts{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:36px;border-top:2px solid var(--navy);padding-top:28px}
+  .facts .num{font-size:clamp(30px,3.4vw,44px);color:var(--navy)}
+  .facts .num small{font-size:.5em;font-weight:700}
+  .facts p{font-size:15px;color:var(--muted);margin-top:8px}
+  .start .note{margin-top:36px;font-size:16px}
+
+  /* dos motores */
+  .engines{background:var(--navy);color:#eef1f5;padding:88px 0}
+  .engines h2{color:#fff;max-width:24ch}
+  .engines .cols{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:48px;border-top:1px solid var(--line-navy)}
+  .engines .col{padding:32px 40px 8px 0}
+  .engines .col + .col{padding-left:40px;border-left:1px solid var(--line-navy)}
+  .engines h3{color:var(--amber-soft);margin-bottom:12px;font-size:22px}
+  .engines p{color:#c9d1dc}
+  .engines .join{margin-top:40px;font-size:19px;color:#fff;max-width:56ch}
+
+  /* qué hacemos */
+  .scope{padding:88px 0}
+  .scope h2{margin-bottom:44px}
+  .rows{display:grid;gap:0}
+  .row{display:grid;grid-template-columns:300px 1fr;gap:40px;padding:30px 0;border-top:1px solid var(--line)}
+  .row:last-child{border-bottom:1px solid var(--line)}
+  .row ul{list-style:none;display:grid;gap:8px}
+  .row li{padding-left:18px;position:relative}
+  .row li::before{content:"";position:absolute;left:0;top:.72em;width:8px;height:2px;background:var(--amber)}
+
+  /* sitio */
+  .site{background:var(--sand);padding:88px 0}
+  .site .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+  .site .photos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .site .photos img{border-radius:var(--radius);width:100%;object-fit:cover}
+  .site .photos .wide{grid-column:1/-1;aspect-ratio:16/10}
+  .site .photos .tall{aspect-ratio:3/4}
+  .site h2{margin-bottom:18px}
+  .site .lead{color:var(--muted);margin-bottom:34px}
+  .group + .group{margin-top:30px}
+  .group h3{margin-bottom:12px}
+  .group ul{list-style:none;display:grid;gap:10px}
+  .group li{padding-left:18px;position:relative}
+  .group li::before{content:"";position:absolute;left:0;top:.72em;width:8px;height:2px;background:var(--amber)}
+  .lot{margin-top:40px;background:var(--navy);color:#eef1f5;border-radius:var(--radius);padding:28px 30px;display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center}
+  .lot .num{font-size:52px;color:var(--amber)}
+  .lot p{color:#c9d1dc;font-size:16px}
+  .lot p strong{color:#fff}
+
+  /* google */
+  .google{padding:88px 0}
+  .google .lead{margin:18px 0 36px;color:var(--muted)}
+  table{width:100%;max-width:820px;border-collapse:collapse;font-size:16px}
+  th{font-weight:500;text-align:left;font-size:14px;color:var(--muted);padding:0 16px 12px 0;border-bottom:2px solid var(--navy)}
+  td{padding:14px 16px 14px 0;border-bottom:1px solid var(--line)}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+  .src{font-size:13px;color:var(--muted);margin-top:14px;max-width:80ch}
+
+  /* plan 90 días */
+  .plan{background:var(--sand);padding:88px 0}
+  .plan h2{margin-bottom:44px}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;border-top:2px solid var(--navy)}
+  .step{padding-top:22px}
+  .step .when{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:700;font-size:18px;color:var(--amber-ink);margin-bottom:10px}
+  .step p{font-size:15.5px}
+
+  /* inversión */
+  .invest{padding:88px 0}
+  .invest .grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;margin-top:40px}
+  .pricebox{background:var(--navy);color:#eef1f5;border-radius:var(--radius);padding:40px}
+  .pricebox .was{font-size:16px;color:#9fb0c5}
+  .pricebox .was s{text-decoration-thickness:1.5px}
+  .pricebox .price{font-size:clamp(44px,5vw,64px);color:#fff;margin-top:6px}
+  .pricebox .price small{font-size:.36em;font-weight:700;color:#c9d1dc;margin-left:6px}
+  .pricebox .day{color:var(--amber-soft);margin-top:6px}
+  .pricebox .bonus{margin-top:26px;padding-top:22px;border-top:1px solid var(--line-navy);font-size:15.5px;color:#c9d1dc}
+  .pricebox .bonus strong{color:#fff}
+  .lines{list-style:none;margin-top:4px}
+  .lines li{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .lines li span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--muted)}
+  .lines li.total{border-bottom:2px solid var(--navy);font-weight:500}
+  .lines li.total span:last-child{color:var(--ink)}
+  .extra{margin-top:30px;display:grid;gap:20px}
+  .extra h3{margin-bottom:6px}
+  .extra p{font-size:15.5px;color:var(--muted)}
+  .fixed{margin-top:44px;border-left:0;background:var(--sand);border-radius:var(--radius);padding:24px 28px;font-size:17px;max-width:none}
+
+  /* condiciones */
+  .terms{padding:0 0 88px}
+  .terms h3{margin-bottom:14px}
+  .terms ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 48px;font-size:15.5px;color:var(--muted)}
+  .terms li{padding-left:18px;position:relative}
+  .terms li::before{content:"";position:absolute;left:0;top:.72em;width:8px;height:2px;background:var(--amber)}
+
+  footer{background:var(--navy);color:#c9d1dc;padding:56px 0}
+  footer .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+  footer h2{color:#fff;font-size:clamp(24px,2.6vw,32px)}
+  footer p{margin-top:10px}
+  footer .sig{text-align:right;font-size:15px}
+  footer .sig a{color:var(--amber-soft);text-decoration:none}
+
+  @media (max-width:900px){
+    body{font-size:16px}
+    .wrap{padding:0 20px}
+    .hero{grid-template-columns:1fr;gap:32px;padding:40px 0 48px}
+    .hero figure{order:-1}
+    .facts{grid-template-columns:1fr 1fr;gap:28px}
+    .engines .cols{grid-template-columns:1fr}
+    .engines .col{padding:28px 0 0}
+    .engines .col + .col{padding-left:0;border-left:0;border-top:1px solid var(--line-navy);margin-top:28px}
+    .row{grid-template-columns:1fr;gap:14px}
+    .site .grid,.invest .grid{grid-template-columns:1fr;gap:40px}
+    .steps{grid-template-columns:1fr;gap:0}
+    .step{padding:22px 0;border-bottom:1px solid var(--line)}
+    .lot{grid-template-columns:1fr;gap:10px}
+    .terms ul{grid-template-columns:1fr}
+    .start,.engines,.scope,.site,.google,.plan,.invest{padding:60px 0}
+    .pricebox{padding:30px 24px}
+    table{font-size:14.5px}
+    footer .sig{text-align:left}
+  }
+  @media (max-width:520px){ .facts{grid-template-columns:1fr} }
+  @media (prefers-reduced-motion:no-preference){
+    .hero > div{animation:rise .7s cubic-bezier(.16,1,.3,1) both}
+    .hero figure{animation:rise .7s .08s cubic-bezier(.16,1,.3,1) both}
+    @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  }
+  @media print{
+    .start,.site,.plan{background:#f3eee5 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .engines,.pricebox,.lot,footer{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    section{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap bar">
+  <img src="propuesta-2027/logo_navy.png" alt="Modular Designs" width="212" height="68">
+  <span>Plan 2027 · Dilema creative</span>
+</header>
+
+<main>
+<section class="wrap hero">
+  <div>
+    <h1>Más consultas para todos los equipos de Modular en 2027.</h1>
+    <p class="sub">Facebook, Instagram y Google trabajando juntos, un sitio pensado para convertir y edición de contenido para cada equipo.</p>
+    <p class="for">Preparado para <b>Modular Designs</b> · Diciembre 2026</p>
+  </div>
+  <figure>
+    <img src="propuesta-2027/unidad-exterior.webp" alt="Unidad de Modular Designs terminada en un patio de Miami, con puertas de vidrio" width="1600" height="900" fetchpriority="high">
+  </figure>
+</section>
+
+<section class="start">
+  <div class="wrap">
+    <h2>Modular ya tiene mucho a favor.</h2>
+    <div class="facts">
+      <div>
+        <div class="num">#1 <small>en Google</small></div>
+        <p>Primer resultado para "casitas de patio miami", sin pagar un clic.</p>
+      </div>
+      <div>
+        <div class="num">4,8 <small>★</small></div>
+        <p>43 reseñas en Google de clientes reales.</p>
+      </div>
+      <div>
+        <div class="num">744</div>
+        <p>Consultas que llegaron por Facebook e Instagram desde mayo: 582 formularios y 162 chats de WhatsApp.</p>
+      </div>
+      <div>
+        <div class="num">90-110 <small>USD</small></div>
+        <p>Costo en anuncios por cada cita agendada del equipo de Cate, últimos tres meses.</p>
+      </div>
+    </div>
+    <p class="note">Y en estos meses con el equipo de Cate aprendimos qué hace que alguien agende: los permisos explicados simple, la familia, la renta, y la gente del equipo mostrando unidades reales. <strong>Ese aprendizaje es el punto de partida para toda la empresa.</strong></p>
+  </div>
+</section>
+
+<section class="engines">
+  <div class="wrap">
+    <h2>Dos motores, para que nunca se corte la entrada de consultas.</h2>
+    <div class="cols">
+      <div class="col">
+        <h3>Facebook e Instagram</h3>
+        <p>Llega a quien todavía no sabe que puede construir en su patio. Despierta la idea con video y la convierte en consulta por formulario o WhatsApp. Es donde ya sabemos qué funciona. Las dos redes se manejan desde la misma plataforma, Meta.</p>
+      </div>
+      <div class="col">
+        <h3>Google</h3>
+        <p>Captura a quien ya está buscando "casitas de patio" o "efficiency en Miami". Es otro público, con la decisión más avanzada. Y si un día Facebook e Instagram frenan por una cuenta o una política, Google sigue trayendo consultas.</p>
+      </div>
+    </div>
+    <p class="join">Los dos llevan al mismo sitio y se miden igual, por equipo y por cita, no por clics.</p>
+  </div>
+</section>
+
+<section class="scope">
+  <div class="wrap">
+    <h2>Qué hacemos.</h2>
+    <div class="rows">
+      <div class="row">
+        <h3>Facebook e Instagram, todos los equipos</h3>
+        <ul>
+          <li>Campañas por línea y por equipo, para que los equipos no compitan entre sí por el mismo público.</li>
+          <li>Cada consulta llega a la vendedora que corresponde, por formulario o WhatsApp.</li>
+          <li>Anuncios nuevos todos los meses y lectura semanal de cada cuenta.</li>
+        </ul>
+      </div>
+      <div class="row">
+        <h3>Google Ads</h3>
+        <ul>
+          <li>Búsqueda en español y en inglés, separada por línea: casitas y efficiencies, additions, pérgolas.</li>
+          <li>Filtros para no pagar por quien busca alquilar una efficiency o comprar un galpón.</li>
+          <li>Volver a mostrarle anuncios a quien ya visitó el sitio y no escribió. Para techos, el formato de Google donde se paga por contacto recibido y no por clic.</li>
+        </ul>
+      </div>
+      <div class="row">
+        <h3>Sitio nuevo, de cero</h3>
+        <ul>
+          <li>Diseño, desarrollo, textos y publicación, partiendo de todo lo que hoy funciona: textos, fotos, reseñas y las páginas que ya aparecen en Google.</li><li>Después, mantenimiento, páginas nuevas cuando haga falta y mejoras mes a mes.</li>
+        </ul>
+      </div>
+      <div class="row">
+        <h3>Contenido y edición</h3>
+        <ul>
+          <li>Cada mes, guiones y formatos sugeridos para cada equipo. Ustedes graban, siempre con su gente.</li>
+          <li>Nosotros editamos hasta 16 piezas por mes, en vertical y cuadrado, con subtítulos, más placas y carruseles con fotos de obras reales.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="site">
+  <div class="wrap grid">
+    <div class="photos">
+      <img class="wide" src="propuesta-2027/unidad-interior.webp" alt="Interior de una unidad de Modular Designs con living y escritorio" width="1400" height="788" loading="lazy">
+      <img class="tall" src="propuesta-2027/unidad-vidrio.webp" alt="Estudio con frente de vidrio construido por Modular Designs" width="675" height="900" loading="lazy">
+      <img class="tall" src="propuesta-2027/unidad-cocina.webp" alt="Cocina terminada dentro de una unidad de Modular Designs" width="675" height="900" loading="lazy">
+    </div>
+    <div>
+      <h2>Un sitio hecho para que los encuentren y les escriban.</h2>
+      <p class="lead">Para sumar el calificador, WhatsApp por equipo y las dos versiones de idioma completas en un mismo lugar, armamos una base nueva pensada para eso. Lo que hoy funciona se lleva entero.</p>
+      <div class="group">
+        <h3>Para que los encuentren</h3>
+        <ul>
+          <li>Preparado para que Google y también ChatGPT, Gemini y Perplexity, que cada vez más gente usa para buscar, puedan leer y recomendar a Modular.</li>
+          <li>Una versión completa en español y otra en inglés.</li>
+          <li>Páginas por línea de servicio y por ciudad.</li>
+          <li>Carga en menos de 2,5 segundos en el celular.</li>
+          <li>El cambio cuida las páginas que hoy aparecen en Google: mismas direcciones y mismos contenidos que ya posicionan.</li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>Para que consulten</h3>
+        <ul>
+          <li><strong>Calificador de lote:</strong> el cliente escribe su dirección y ve en el momento el tamaño de su terreno y si llega al mínimo del condado.</li>
+          <li>WhatsApp directo al equipo que corresponde, con la dirección ya escrita en el mensaje.</li>
+          <li>Cada consulta queda registrada con el anuncio que la trajo, para saber qué genera citas.</li>
+          <li>Cada consulta llega al equipo que corresponde, en la herramienta que ya usa.</li>
+        </ul>
+      </div>
+      <div class="lot">
+        <div class="num">58%</div>
+        <p>de las casas unifamiliares de Miami-Dade tiene un lote de 7.500 pies² o más, el mínimo que pide el condado para este tipo de unidad. <strong>En Miami Gardens, el 86,6%.</strong> Sale de la base pública de propiedades del condado, y nos dice en qué zonas conviene poner más anuncios. Es una primera referencia: la confirmación la hace siempre el equipo en la evaluación.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="google">
+  <div class="wrap">
+    <h2>En Google en español, la competencia es baja.</h2>
+    <p class="lead">Las búsquedas existen y el clic es barato. En "casitas de patio miami", Modular sale primero sin pagar, y cuando lo revisamos el 13 de diciembre los anuncios de arriba eran de galpones prefabricados. Pagar ese lugar suma una segunda posición en la misma página y llega a quien busca en inglés o pérgolas.</p>
+    <table>
+      <thead><tr><th>Lo que buscan</th><th class="n">Búsquedas por mes</th><th class="n">Costo por clic estimado</th></tr></thead>
+      <tbody>
+        <tr><td>casitas de patio</td><td class="n">320</td><td class="n">USD 0,26 a 1,34</td></tr>
+                <tr><td>casitas para patio</td><td class="n">180</td><td class="n">USD 0,20 a 1,25</td></tr>
+        <tr><td>adu miami</td><td class="n">20</td><td class="n">USD 1,26 a 5,59</td></tr>
+        <tr><td>pergolas miami</td><td class="n">590</td><td class="n">USD 3,06 a 14,56</td></tr>
+      </tbody>
+    </table>
+    <p class="src">Planificador de palabras clave de Google, área Miami y Fort Lauderdale, diciembre 2026. El costo es el rango para aparecer arriba de todo. Con USD 1.000 por mes se cubren las búsquedas de casitas en español y una parte de pérgolas e inglés. Búsquedas como "efficiency en miami" las hace sobre todo gente que quiere alquilar: esas se excluyen.</p>
+  </div>
+</section>
+
+<section class="plan">
+  <div class="wrap">
+    <h2>Los primeros 90 días.</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="when">Semana 1</div>
+        <p>Accesos a las cuentas, revisamos qué corre en cada plataforma y dejamos una sola medición para todos los equipos.</p>
+      </div>
+      <div class="step">
+        <div class="when">Semana 2</div>
+        <p>Facebook e Instagram para todos los equipos con lo que ya probamos. Google en español arranca con una página rápida que ya trae el calificador y WhatsApp.</p>
+      </div>
+      <div class="step">
+        <div class="when">Semanas 3 a 8</div>
+        <p>Sitio completo, revisado por ustedes antes de publicar. Guiones del mes para cada equipo y primeras piezas editadas.</p>
+      </div>
+      <div class="step">
+        <div class="when">Meses 2 y 3</div>
+        <p>Ajustes con las citas de cada equipo, Google en inglés y anuncios para quien ya visitó el sitio. Pruebas de formatos nuevos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="invest">
+  <div class="wrap">
+    <h2>La inversión.</h2>
+    <div class="grid">
+      <div class="pricebox">
+        <div class="was">Por separado <s>USD 3.200</s> por mes</div>
+        <div class="price">USD 2.700<small>por mes</small></div>
+        <div class="day">USD 89 por día de trabajo nuestro.</div>
+        <div class="bonus">Los primeros tres meses, <strong>USD 2.400</strong>. Ver mejoras concretas lleva dos o tres meses de optimización, y queremos acompañar ese período. Desde el cuarto mes, USD 2.700.</div>
+      </div>
+      <div>
+        <ul class="lines">
+          <li><span>Facebook e Instagram, todos los equipos</span><span>USD 1.200</span></li>
+          <li><span>Google Ads</span><span>USD 900</span></li>
+          <li><span>Contenido y edición</span><span>USD 800</span></li>
+          <li><span>Sitio y página con calificador: hosting, mantenimiento y mejoras</span><span>USD 300</span></li>
+          <li><span>Por tomar el plan completo</span><span>- USD 500</span></li>
+          <li class="total"><span>Plan 2027, todo junto</span><span>USD 2.700</span></li>
+        </ul>
+        <div class="extra">
+          <div>
+            <h3>Sitio nuevo: USD 4.800, una sola vez</h3>
+            <p>Fuera del plan vale USD 6.000. Se paga la mitad al arrancar y la otra mitad cuando el sitio está listo y aprobado por ustedes. La aprobación es dentro de los 10 días hábiles de la entrega; si no hay cambios pedidos en ese plazo, se da por aprobado.</p>
+          </div>
+          <div>
+            <h3>Presupuesto de anuncios, aparte</h3>
+            <p>Recomendado para arrancar: USD 3.000 en Facebook e Instagram y USD 1.000 en Google por mes, pagados directo a cada plataforma con la tarjeta de la empresa. Ese dinero no pasa por nosotros. A los costos de hoy, cada USD 1.000 en Facebook e Instagram viene dando entre 9 y 11 citas.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="fixed"><p><strong>Todo junto, por mes:</strong> USD 2.700 del plan más USD 4.000 de anuncios, USD 6.700 (USD 6.400 los primeros tres meses). Más el sitio, USD 4.800 una sola vez. <strong>Primer año completo: unos USD 84.300</strong>, de los cuales USD 48.000 son anuncios.</p><p style="margin-top:12px"><strong>Nuestro fee es fijo.</strong> Si mañana invierten USD 20.000 por mes en anuncios, el plan sigue costando lo mismo.</p></div>
+  </div>
+</section>
+
+<section class="terms">
+  <div class="wrap">
+    <h3>Cómo trabajamos</h3>
+    <ul>
+      <li>Reporte mensual por equipo, con costo por cita, y por venta cuando el equipo carga el resultado de cada cita.</li>
+      <li>Una reunión por mes y un grupo de WhatsApp para el día a día.</li>
+      <li>Pago por mes adelantado, del 1 al 5, en dólares.</li>
+      <li>Una tarjeta principal y una de respaldo en cada cuenta, para que la pauta no se corte.</li>
+      <li>Ustedes siguen siendo dueños de las cuentas, el sitio y el dominio.</li>
+      <li>Plan de 12 meses desde enero de 2027, con un mínimo de 6. Cubre los equipos de Miami-Dade y Broward; otras sucursales se cotizan aparte.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h2>Lo charlamos en la reunión.</h2>
+      <p>Ajustamos lo que haga falta para que encaje con cada equipo.</p>
+    </div>
+    <div class="sig">
+      Dilema creative<br>
+      <a href="https://dilemacreative.ar">dilemacreative.ar</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
