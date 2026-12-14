@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Google Ads para Transporte Giloni · Dilema Creative</title>
+<meta name="description" content="Propuesta de Google Ads para Transporte Giloni: mercado, campañas, sitio e inversión.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/camion-giloni.webp">
+<style>
+  /* Dilema para Transporte Giloni · v1 */
+  :root {
+    color-scheme: dark;
+    --bg: #071A2C;
+    --bg-2: #0A2136;
+    --surface: #0F2A44;
+    --line: rgba(240,244,248,0.11);
+    --line-2: rgba(240,244,248,0.22);
+    --text: #F0F4F8;
+    --muted: rgba(240,244,248,0.78);
+    --soft: rgba(240,244,248,0.6);
+    --accent: #4DA8FF;
+    --accent-soft: rgba(77,168,255,0.12);
+    --r: 16px;
+    --ease: cubic-bezier(.16,1,.3,1);
+    --font: 'Geist', system-ui, sans-serif;
+    --mono: 'Geist Mono', ui-monospace, monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { background: var(--bg); color: var(--text); font-family: var(--font); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  img { display: block; max-width: 100%; height: auto; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 32px; }
+  .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+
+  .d { font-weight: 600; letter-spacing: -0.04em; line-height: 1.06; }
+  .d .lt { font-weight: 300; color: var(--accent); }
+  h2.d { font-size: clamp(30px, 3.8vw, 48px); margin-bottom: 18px; max-width: 22ch; }
+  .lead { font-size: 18px; color: var(--muted); max-width: 60ch; }
+  .eyebrow { font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 18px; }
+
+  .lockup { font-family: 'Fraunces', serif; font-weight: 700; letter-spacing: -0.02em; color: var(--text); white-space: nowrap; }
+  .lockup em { font-style: italic; font-weight: 500; color: #7FD1AA; }
+  .lockup sup { color: #6FC1E2; font-size: 0.6em; margin-left: 1px; }
+
+  nav { position: sticky; top: 0; z-index: 20; background: rgba(7,26,44,0.84); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+  nav .wrap { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  nav .lockup { font-size: 21px; }
+  .nav-right { font-family: var(--mono); font-size: 12.5px; color: var(--soft); }
+  .nav-right b { color: var(--text); font-weight: 500; }
+
+  /* Hero */
+  .hero { position: relative; padding: 64px 0 0; overflow: hidden; background: radial-gradient(900px 560px at 90% 10%, rgba(77,168,255,0.16), transparent 62%), linear-gradient(180deg, #0A2136 0%, var(--bg) 100%); }
+  .hero-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 56px; align-items: center; }
+  .hero-for { font-family: var(--mono); font-size: 13px; color: var(--accent); margin-bottom: 22px; }
+  .hero h1 { font-size: clamp(38px, 4.6vw, 60px); line-height: 1.04; margin-bottom: 22px; }
+  .hero-sub { font-size: 19px; color: var(--muted); max-width: 34ch; }
+  .hero-fig { border-radius: var(--r); overflow: hidden; box-shadow: 0 40px 100px rgba(2,10,20,0.6); }
+  .hero-fig img { width: 100%; aspect-ratio: 900/631; object-fit: cover; }
+
+  .facts { margin-top: 64px; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); }
+  .fact { padding: 28px 24px 40px 0; min-width: 0; }
+  .fact + .fact { padding-left: 24px; border-left: 1px solid var(--line); }
+  .fact-n { font-family: var(--mono); font-weight: 500; font-size: 40px; line-height: 1; letter-spacing: -0.05em; color: var(--accent); white-space: nowrap; }
+  .fact-l { margin-top: 12px; font-size: 14.5px; color: var(--muted); line-height: 1.45; max-width: 28ch; }
+
+  section { padding: 104px 0; position: relative; }
+  .band { background: var(--bg-2); }
+
+  /* Mercado */
+  .market { margin-top: 48px; display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; align-items: start; }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 28px; min-width: 0; }
+  .panel h3 { font-weight: 600; letter-spacing: -0.025em; font-size: 21px; line-height: 1.2; margin-bottom: 10px; }
+  .panel p { font-size: 15.5px; color: var(--muted); }
+  .names { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .names span { font-size: 13.5px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--text); }
+  .market-side { display: grid; gap: 16px; }
+  .panel.hl { background: linear-gradient(160deg, rgba(77,168,255,0.16), rgba(77,168,255,0.04)); border-color: rgba(77,168,255,0.35); }
+  .big { font-family: var(--mono); font-size: 52px; line-height: 1; letter-spacing: -0.05em; color: var(--accent); margin-bottom: 12px; }
+  .note { margin-top: 26px; font-size: 14px; color: var(--soft); max-width: 80ch; }
+
+  /* Qué armamos */
+  .plan { margin-top: 48px; display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 16px; }
+  .tile { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 28px; min-width: 0; transition: transform .5s var(--ease), border-color .5s var(--ease); }
+  .tile:hover { transform: translateY(-3px); border-color: var(--line-2); }
+  .tile h3 { font-weight: 600; letter-spacing: -0.025em; font-size: 22px; line-height: 1.18; margin-bottom: 10px; }
+  .tile p { font-size: 15.5px; color: var(--muted); }
+  .tile .k { font-family: var(--mono); font-size: 13px; color: var(--accent); margin-bottom: 14px; }
+  .t1 { grid-column: span 3; background: linear-gradient(165deg, rgba(77,168,255,0.18), rgba(15,42,68,1) 60%); }
+  .t2 { grid-column: span 3; }
+  .t3 { grid-column: span 2; }
+  .t4 { grid-column: span 2; }
+  .t5 { grid-column: span 2; }
+  .queries { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .queries span { font-family: var(--mono); font-size: 12.5px; padding: 5px 10px; border-radius: 8px; background: rgba(240,244,248,0.06); color: var(--muted); }
+
+  /* Una vez */
+  .once-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 64px; align-items: start; margin-top: 48px; }
+  .steps { list-style: none; position: relative; }
+  .steps li { position: relative; padding: 0 0 34px 52px; }
+  .steps li:last-child { padding-bottom: 0; }
+  .steps li::before { content: ""; position: absolute; left: 15px; top: 34px; bottom: 0; width: 1px; background: var(--line-2); }
+  .steps li:last-child::before { display: none; }
+  .steps .n { position: absolute; left: 0; top: 0; width: 31px; height: 31px; border-radius: 50%; border: 1px solid var(--accent); color: var(--accent); font-family: var(--mono); font-size: 14px; display: grid; place-items: center; }
+  .steps h3 { font-weight: 600; font-size: 20px; letter-spacing: -0.02em; margin-bottom: 6px; line-height: 1.3; }
+  .steps p { font-size: 15.5px; color: var(--muted); }
+  .nope h3 { font-weight: 600; font-size: 20px; letter-spacing: -0.02em; margin-bottom: 16px; }
+  .nope ul { list-style: none; display: grid; gap: 10px; }
+  .nope li { font-size: 16px; color: var(--muted); padding-left: 28px; position: relative; }
+  .nope li::before { content: ""; position: absolute; left: 4px; top: 11px; width: 12px; height: 1.5px; background: var(--soft); }
+  .nope .ask { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 15.5px; color: var(--muted); }
+  .nope .ask b { color: var(--text); font-weight: 500; }
+
+  /* Sitio */
+  .site-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 56px; align-items: start; margin-top: 48px; }
+  .site-fig { border-radius: var(--r); overflow: hidden; border: 1px solid var(--line); }
+  .site-fig img { width: 100%; aspect-ratio: 1/1; object-fit: cover; object-position: 50% 40%; }
+  .ok { margin-top: 22px; }
+  .ok p { font-size: 15px; color: var(--muted); margin-bottom: 12px; }
+  .ok .names span { border-color: rgba(127,209,170,0.4); color: #BFE9D3; }
+  .recs { list-style: none; counter-reset: r; }
+  .recs li { counter-increment: r; display: grid; grid-template-columns: 44px minmax(0,1fr); gap: 8px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+  .recs li:first-child { padding-top: 0; }
+  .recs li:last-child { border-bottom: 0; }
+  .recs li::before { content: counter(r, decimal-leading-zero); font-family: var(--mono); font-size: 15px; color: var(--accent); padding-top: 2px; }
+  .recs h3 { font-weight: 600; font-size: 18.5px; letter-spacing: -0.02em; line-height: 1.3; margin-bottom: 4px; }
+  .recs p { font-size: 15px; color: var(--muted); }
+  .tag { display: inline-block; margin-left: 8px; font-family: var(--mono); font-size: 11.5px; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); vertical-align: 2px; white-space: nowrap; }
+
+  /* Inversión */
+  .invest { margin-top: 48px; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .inv { padding: 34px 28px 36px 0; min-width: 0; }
+  .inv + .inv { padding-left: 28px; border-left: 1px solid var(--line); }
+  .inv-n { font-family: var(--mono); font-size: 44px; line-height: 1; letter-spacing: -0.05em; color: var(--text); white-space: nowrap; }
+  .inv-n small { font-size: 18px; color: var(--soft); letter-spacing: -0.02em; }
+  .inv-l { margin-top: 12px; font-size: 15px; color: var(--muted); max-width: 30ch; }
+  .inv-foot { margin-top: 28px; font-size: 15.5px; color: var(--muted); max-width: 72ch; }
+
+  /* Necesitamos */
+  .need { margin-top: 40px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0 56px; }
+  .need div { padding: 20px 0; border-top: 1px solid var(--line); }
+  .need h3 { font-size: 17px; font-weight: 600; letter-spacing: -0.015em; margin-bottom: 4px; }
+  .need p { font-size: 15px; color: var(--muted); }
+
+  footer { padding: 64px 0 72px; border-top: 1px solid var(--line); }
+  footer .wrap { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; }
+  footer .lockup { font-size: 30px; }
+  footer p { font-size: 14px; color: var(--soft); margin-top: 8px; }
+  footer .contact { font-family: var(--mono); font-size: 13px; color: var(--soft); text-align: right; }
+
+  /* Motion */
+  @media (prefers-reduced-motion: no-preference) {
+    .rv { opacity: 0; transform: translateY(18px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+    .rv.in { opacity: 1; transform: none; }
+    .hero .rv { transition-delay: calc(var(--i, 0) * 90ms); }
+  }
+  @media (prefers-reduced-motion: reduce) { .tile, .tile:hover { transition: none; transform: none; } }
+
+  @media (max-width: 980px) {
+    .hero-grid, .once-grid, .site-grid, .market { grid-template-columns: 1fr; gap: 36px; }
+    .facts { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .fact:nth-child(3) { padding-left: 0; border-left: 0; }
+    .fact:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .plan { grid-template-columns: 1fr 1fr; }
+    .t1, .t2 { grid-column: span 2; }
+    .t3, .t4 { grid-column: span 1; }
+    .t5 { grid-column: span 2; }
+    .site-fig { max-width: 360px; }
+  }
+  @media (max-width: 640px) {
+    .wrap { padding: 0 20px; }
+    section { padding: 72px 0; }
+    .hero { padding-top: 40px; }
+    .hero-sub { font-size: 17px; }
+    .facts { grid-template-columns: 1fr; }
+    .fact, .fact + .fact { padding: 22px 0; border-left: 0; }
+    .fact + .fact { border-top: 1px solid var(--line); }
+    .fact-n { font-size: 36px; }
+    .plan { grid-template-columns: 1fr; }
+    .t1, .t2, .t3, .t4, .t5 { grid-column: span 1; }
+    .invest { grid-template-columns: 1fr; }
+    .inv, .inv + .inv { padding: 26px 0; border-left: 0; }
+    .inv + .inv { border-top: 1px solid var(--line); }
+    .need { grid-template-columns: 1fr; }
+    .nav-right { display: none; }
+    footer .contact { text-align: left; }
+    .big { font-size: 44px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <span class="lockup">Dilema <em>creative</em><sup>*</sup></span>
+    <span class="nav-right">Propuesta para <b>Transporte Giloni</b></span>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="hero-for rv" style="--i:0">Google Ads · Diciembre 2026</p>
+        <h1 class="d rv" style="--i:1">Que los encuentren cuando <span class="lt">buscan transporte</span></h1>
+        <p class="hero-sub rv" style="--i:2">Lo configuramos una sola vez. Después, ustedes responden consultas y la pauta se paga directo a Google.</p>
+      </div>
+      <div class="hero-fig rv" style="--i:3">
+        <img src="img/camion-giloni.webp" alt="Camión refrigerado de Transporte Giloni" width="900" height="631" fetchpriority="high">
+      </div>
+    </div>
+
+    <div class="facts">
+      <div class="fact rv">
+        <div class="fact-n">≈ 640</div>
+        <div class="fact-l">búsquedas por mes de transporte refrigerado, congelado y de alimentos en Argentina</div>
+      </div>
+      <div class="fact rv">
+        <div class="fact-n">≈ 2.700</div>
+        <div class="fact-l">búsquedas por mes de transporte de cargas y fletes para empresas</div>
+      </div>
+      <div class="fact rv">
+        <div class="fact-n">3</div>
+        <div class="fact-l">anunciantes en seis búsquedas del rubro. En las de frío, ninguno arriba de los resultados</div>
+      </div>
+      <div class="fact rv">
+        <div class="fact-n">$700-3.900</div>
+        <div class="fact-l">costo estimado hoy de cada visita desde Google, según la búsqueda</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2 class="d rv">Cómo está <span class="lt">el mercado en Google</span></h2>
+    <p class="lead rv">Buscamos lo mismo que escribe un comerciante o una distribuidora que necesita mover mercadería: "transporte refrigerado buenos aires", "flete refrigerado", "transporte de congelados", "empresas de transporte de carga".</p>
+
+    <div class="market">
+      <div class="panel rv">
+        <h3>Los que aparecen primero, sin pagar</h3>
+        <p>Empresas con años de presencia en Google y sitios con mucho contenido. En el frío se repiten siempre los mismos nombres:</p>
+        <div class="names">
+          <span>Transporte Lucero</span><span>Frío Flet</span><span>Andesmar Cargas</span><span>Transporte Luna</span><span>Transportes Guiraldes</span><span>Transmeta</span>
+        </div>
+        <p style="margin-top:18px">Llegar ahí sin pagar lleva años de contenido. Con anuncios, Giloni puede aparecer arriba de ellos sin esperar todo ese tiempo.</p>
+      </div>
+      <div class="market-side">
+        <div class="panel hl rv">
+          <div class="big">0</div>
+          <h3>Anuncios en las búsquedas de frío</h3>
+          <p>En "transporte refrigerado", "flete refrigerado" y "transporte de congelados" no había nadie pautando arriba de los resultados. El lugar está libre.</p>
+        </div>
+        <div class="panel rv">
+          <h3>En el mapa aparecen otros</h3>
+          <p>Cuando alguien busca "transporte refrigerado buenos aires", Google muestra un mapa con Lucero, Marcenaro y Fletes Cabrera. Giloni todavía no tiene ficha en Google Maps.</p>
+        </div>
+      </div>
+    </div>
+    <p class="note rv">Relevamiento del 14/12/2026: volúmenes y costos por visita del planificador de Google Ads, y resultados de búsqueda en Argentina. Los anuncios rotan durante el día, así que es una foto de ese momento, no una regla.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2 class="d rv">Qué <span class="lt">armamos</span></h2>
+    <p class="lead rv">Anuncios en el buscador de Google: salen solo cuando alguien escribe que necesita transporte. Son de texto, así que no hay que producir fotos ni videos.</p>
+
+    <div class="plan">
+      <div class="tile t1 rv">
+        <p class="k">Prioridad</p>
+        <h3>Transporte refrigerado y congelado</h3>
+        <p>Donde hay menos competencia pagando y donde Giloni tiene su diferencial: camión con equipo de frío propio. Lo busca menos gente, así que gasta poco: la mayor parte del presupuesto va a ir a cargas generales.</p>
+        <div class="queries"><span>transporte refrigerado</span><span>flete refrigerado</span><span>transporte de congelados</span><span>transporte de alimentos</span></div>
+      </div>
+      <div class="tile t2 rv">
+        <p class="k">Segunda campaña</p>
+        <h3>Cargas generales y distribución</h3>
+        <p>Para empresas y comercios que necesitan viajes puntuales o un servicio recurrente.</p>
+        <div class="queries"><span>transporte de cargas</span><span>empresas de transporte de carga</span><span>flete camión</span></div>
+      </div>
+      <div class="tile t3 rv">
+        <h3>Solo búsquedas de empresas</h3>
+        <p>Dejamos afuera las búsquedas que no son clientes: mudanzas de particulares, empleo de choferes, compra de camiones y cursos.</p>
+      </div>
+      <div class="tile t4 rv">
+        <h3>Cada consulta, medida</h3>
+        <p>Contamos cada WhatsApp, llamada, mail y formulario que llega por un anuncio. Así sabemos qué búsqueda trae pedidos de cotización y cuál no.</p>
+      </div>
+      <div class="tile t5 rv">
+        <h3>Ficha en Google Maps</h3>
+        <p>La armamos con fotos, horarios y servicios. Google pide confirmar que la empresa existe: a veces con un código y a veces con un video corto del camión.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="d rv">Para ustedes, <span class="lt">es una sola vez</span></h2>
+    <p class="lead rv">Una tienda que vende a consumidores necesita fotos, promociones y anuncios nuevos todo el tiempo. Acá no: la persona ya está buscando transporte, el anuncio es texto y no se gasta.</p>
+
+    <div class="once-grid">
+      <ol class="steps">
+        <li class="rv"><span class="n">1</span><h3>Nosotros lo configuramos</h3><p>Cuenta de Google Ads a nombre de la empresa, campañas, anuncios, medición en el sitio y ficha de Google Maps.</p></li>
+        <li class="rv"><span class="n">2</span><h3>Ustedes responden consultas</h3><p>Llegan por el mismo WhatsApp y mail de siempre. Se cotiza como hoy.</p></li>
+        <li class="rv"><span class="n">3</span><h3>La pauta se paga directo a Google</h3><p>Con tarjeta se cobra sola y los anuncios nunca se cortan (lo que recomendamos). Con pago manual se carga saldo, y si se termina los anuncios se frenan solos, sin deuda.</p></li>
+      </ol>
+      <div class="nope rv">
+        <h3>Lo que no hace falta</h3>
+        <ul>
+          <li>Sacar fotos ni grabar videos</li>
+          <li>Armar promociones ni descuentos</li>
+          <li>Subir productos ni precios</li>
+          <li>Publicar en redes</li>
+          <li>Reuniones semanales</li>
+        </ul>
+        <p class="ask"><b>Lo único que les pedimos:</b> que nos avisen si cambia algo grande. Un camión nuevo, una zona que dejan de cubrir o una época sin lugar para viajes nuevos, para pausar y no gastar de más.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2 class="d rv">El sitio <span class="lt">ya está bien armado</span></h2>
+    <p class="lead rv">Carga rápido, se ve bien en el celular, el WhatsApp está a un toque y cuando alguien busca "transporte giloni" aparece primero. La primera mejora la hacemos nosotros en la configuración. Las otras son recomendaciones para que los anuncios rindan más: las puede hacer quien armó el sitio o nosotros, como prefieran.</p>
+
+    <div class="site-grid">
+      <div>
+        <div class="site-fig rv"><img src="img/caja-giloni.webp" alt="Logo de Transporte Giloni en la caja del camión" width="420" height="486" decoding="async"></div>
+        <div class="ok rv">
+          <p>Lo que ya funciona:</p>
+          <div class="names"><span>Rápido</span><span>Claro</span><span>WhatsApp directo</span><span>Formulario simple</span><span>Celular</span></div>
+        </div>
+      </div>
+      <ol class="recs">
+        <li class="rv"><div><h3>Contar las consultas que llegan por los anuncios <span class="tag">lo hacemos nosotros</span></h3><p>Es lo primero que instalamos. Sin esto no se sabe qué anuncio trae pedidos de cotización.</p></div></li>
+        <li class="rv"><div><h3>Una página para frío y otra para cargas generales</h3><p>El que busca "flete refrigerado" llega a una página que habla solo de eso. Más consultas por el mismo saldo.</p></div></li>
+        <li class="rv"><div><h3>Los datos que mira el que contrata</h3><p>Capacidad de los camiones, rango de temperatura, zonas y destinos habituales. Y si los tienen: habilitación de SENASA, seguro de carga y rastreo satelital. La competencia de frío los muestra en la primera pantalla.</p></div></li>
+        <li class="rv"><div><h3>Botón para llamar</h3><p>Hoy solo hay WhatsApp y mail. Muchos compradores de empresa prefieren llamar desde el celular.</p></div></li>
+        <li class="rv"><div><h3>Mail con el dominio de la empresa</h3><p>Un correo @transportegiloni.com.ar en lugar de Gmail da más confianza a quien compra para una empresa.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="d rv">Cuánto <span class="lt">invertir en Google</span></h2>
+    <p class="lead rv">Esto es solo la pauta, que se paga directo a Google y no pasa por nosotros. Nuestro trabajo de configuración se habla aparte. Con los costos por visita de hoy, este es el punto de partida que recomendamos:</p>
+
+    <div class="invest">
+      <div class="inv rv">
+        <div class="inv-n">$12.000<small> / día</small></div>
+        <div class="inv-l">Tope diario para arrancar, entre las dos campañas</div>
+      </div>
+      <div class="inv rv">
+        <div class="inv-n">≈ $360.000<small> / mes</small></div>
+        <div class="inv-l">Lo que se invierte por mes con ese tope</div>
+      </div>
+      <div class="inv rv">
+        <div class="inv-n">8-30</div>
+        <div class="inv-l">Consultas por mes, si 1 de cada 10 a 20 de las 150 a 300 visitas pide cotización</div>
+      </div>
+    </div>
+    <p class="inv-foot rv">Es una referencia para el arranque, no una promesa. Una consulta es un mensaje o llamada pidiendo precio, no un viaje cerrado. A los 30 días miramos cuántas consultas reales entraron y decidimos juntos si subir, sostener o bajar. Si una época están completos de viajes, nos avisan, lo pausamos y no se gasta nada.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2 class="d rv">Qué necesitamos <span class="lt">de ustedes</span></h2>
+    <div class="need">
+      <div class="rv"><h3>Medio de pago en Google Ads</h3><p>Tarjeta (recomendado) o pago manual cargando saldo.</p></div>
+      <div class="rv"><h3>Verificación de la empresa en Google</h3><p>Google pide los datos de la empresa en las primeras semanas. Si no se completa, la cuenta se frena. Les avisamos qué cargar.</p></div>
+      <div class="rv"><h3>Datos de la flota</h3><p>Qué camiones tienen, cuánto cargan y a qué temperatura trabajan.</p></div>
+      <div class="rv"><h3>Zonas y destinos</h3><p>Desde dónde salen, a qué partes del país quieren tomar viajes y cuántos viajes más por semana pueden sumar.</p></div>
+      <div class="rv"><h3>Horario de atención</h3><p>Quién responde el WhatsApp y en qué horario. Los anuncios salen solo cuando hay alguien para contestar.</p></div>
+      <div class="rv"><h3>Acceso al sitio</h3><p>Para instalar la medición. Si lo maneja otra persona, nos coordinamos con ella.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <span class="lockup">Dilema <em>creative</em><sup>*</sup></span>
+      <p>Agencia de marketing digital. Buenos Aires.</p>
+    </div>
+    <div class="contact">dilemacreative.ar<br>Propuesta preparada para Transporte Giloni</div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var els = document.querySelectorAll('.rv');
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      els.forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    els.forEach(function (el) { io.observe(el); });
+  })();
+</script>
+</body>
+</html>
