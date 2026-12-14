@@ -134,6 +134,32 @@
   .who-pays h3{text-align:center;margin-bottom:18px}
   .tag{font-size:14px;color:var(--muted)}
 
+
+  /* contenido por servicio */
+  .content{background:var(--navy);color:#eef1f5;padding:88px 0}
+  .content h2{color:#fff;margin:0 auto;text-align:center;max-width:26ch}
+  .content .lead{margin:18px auto 48px;color:#c9d1dc;text-align:center;max-width:64ch}
+  .content .lead strong{color:#fff}
+  .learn{max-width:980px;margin:0 auto 48px;display:grid;grid-template-columns:repeat(2,1fr);gap:14px 40px;list-style:none;border-top:1px solid var(--line-navy);padding-top:28px}
+  .learn li{padding-left:18px;position:relative;color:#c9d1dc}
+  .learn li strong{color:#fff}
+  .learn li::before{content:"";position:absolute;left:0;top:.72em;width:8px;height:2px;background:var(--amber)}
+  .svc{max-width:980px;margin:0 auto;display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
+  .svc .card{background:var(--navy-2);border:1px solid var(--line-navy);border-radius:var(--radius);padding:26px 28px}
+  .svc .card.main{grid-row:span 3;background:var(--paper);color:var(--ink,#1b2a3d);border-color:var(--paper)}
+  .svc .num{font-family:Archivo,sans-serif;font-weight:800;font-size:40px;line-height:1;color:var(--amber-soft)}
+  .svc .card.main .num{color:var(--amber-ink);font-size:56px}
+  .svc .per{font-size:14px;color:#9fb0c4;margin:6px 0 14px}
+  .svc .card.main .per{color:var(--muted)}
+  .svc h3{color:#fff;font-size:20px;margin:14px 0 10px}
+  .svc .card.main h3{color:var(--navy);font-size:24px}
+  .svc ul{list-style:none;display:grid;gap:9px}
+  .svc li{padding-left:16px;position:relative;font-size:15.5px;color:#c9d1dc}
+  .svc .card.main li{color:inherit;font-size:16.5px}
+  .svc li::before{content:"";position:absolute;left:0;top:.72em;width:7px;height:2px;background:var(--amber)}
+  .fixed{max-width:980px;margin:28px auto 0;color:#c9d1dc;text-align:center;font-size:16px}
+  .fixed strong{color:#fff}
+
   /* reparto */
   .split{padding:88px 0;background:var(--sand)}
   .split h2{margin:0 auto;text-align:center;max-width:30ch}
@@ -220,7 +246,9 @@
     .prices > div + div{padding-left:0;border-left:0;border-top:1px solid var(--line-navy)}
     .take,.one{padding:26px 22px}
     .pcol{padding:26px 22px}
-    .coast,.pages,.invest,.split{padding:60px 0}
+    .coast,.pages,.invest,.split,.content{padding:60px 0}
+    .learn,.svc{grid-template-columns:1fr}
+    .svc .card.main{grid-row:auto}
     .bar-c i{display:none}
     .start,.engines,.scope,.site,.google{padding:60px 0}
     table{font-size:14.5px}
@@ -403,10 +431,67 @@
         <h3>Contenido y edición</h3>
         <ul>
           <li>Cada mes, guiones y formatos sugeridos para cada equipo, incluida la tanda de preguntas frecuentes. Ustedes graban, siempre con su gente.</li>
-          <li>Nosotros editamos hasta 16 piezas por mes, en vertical y cuadrado, con subtítulos, más imágenes y carruseles con fotos de obras reales.</li>
+          <li>Nosotros editamos hasta 16 piezas por mes, repartidas por servicio y entre las dos páginas, en vertical y cuadrado, con subtítulos, más imágenes y carruseles con fotos de obras reales.</li>
         </ul>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="content">
+  <div class="wrap">
+    <h2>Contenido por servicio, para las dos páginas.</h2>
+    <p class="lead">Revisamos las últimas 108 publicaciones del Instagram de Coast. Tienen 16 mil seguidores y suben unos tres videos por semana, pero <strong>casi todo es sobre efficiencies</strong>: en su perfil ofrecen techos y ventanas y no los muestran nunca. Ahí está el lugar para Modular.</p>
+    <ul class="learn">
+      <li><strong>Constancia.</strong> Tres videos por semana, con una portada que se reconoce de lejos.</li>
+      <li><strong>Una pregunta por video:</strong> precio, tiempos, si entra en el patio, cómo elegir constructor.</li>
+      <li><strong>La obra por dentro.</strong> La base de concreto, la plomería, la estructura del segundo día. Genera confianza y es fácil de grabar.</li>
+      <li><strong>Clientes con nombre y ciudad,</strong> el día de la entrega.</li>
+      <li>Los videos con más vistas son los que pagan como anuncio. Por eso cada pieza que funcione la usamos también en los anuncios.</li>
+      <li>Las historias destacadas funcionan como un mini sitio: servicios, clientes, preguntas, showroom.</li>
+    </ul>
+    <div class="svc">
+      <div class="card main">
+        <div class="num">10</div>
+        <p class="per">piezas por mes: las 8 de Miami Income Units y 2 en Modular Designs</p>
+        <h3>Casitas y efficiencies</h3>
+        <ul>
+          <li>Una obra real contada semana a semana: día 1, día 3, día 7, entrega.</li>
+          <li>La entrega con el cliente, con su nombre y su ciudad.</li>
+          <li>El mismo patio vacío y construido, con los números de un caso real.</li>
+          <li>Preguntas frecuentes: permisos en Miami-Dade, medidas, tiempos, financiamiento.</li>
+          <li>Tres preguntas para hacer antes de firmar con un constructor.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="num">4</div>
+        <p class="per">piezas por mes, en Modular Designs</p>
+        <h3>Pérgolas, cocinas exteriores y patios</h3>
+        <ul>
+          <li>Antes y después del patio, en diez segundos.</li>
+          <li>La instalación en video acelerado.</li>
+          <li>Ideas por tipo de casa y precio "desde".</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="num">2</div>
+        <p class="per">piezas por mes, en Modular Designs</p>
+        <h3>Ampliaciones</h3>
+        <ul>
+          <li>Sumar un cuarto sin mudarse.</li>
+          <li>Cómo se une la ampliación con la casa.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="num">1-2</div>
+        <p class="per">piezas por mes desde marzo, antes de los anuncios de abril</p>
+        <h3>Ventanas y puertas de impacto</h3>
+        <ul>
+          <li>Qué cambia en la casa antes de la temporada de huracanes.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="fixed">En las dos cuentas: historias destacadas por servicio, biografía con los servicios reales y el WhatsApp de cada equipo, y <strong>cada texto en español con su versión en inglés abajo</strong>. En cámara, siempre gente de su equipo.</p>
   </div>
 </section>
 
