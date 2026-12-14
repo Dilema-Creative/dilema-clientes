@@ -134,6 +134,20 @@
   .who-pays h3{text-align:center;margin-bottom:18px}
   .tag{font-size:14px;color:var(--muted)}
 
+  /* reparto */
+  .split{padding:88px 0;background:var(--sand)}
+  .split h2{margin:0 auto;text-align:center;max-width:24ch}
+  .split .lead{margin:18px auto 40px;color:var(--muted);text-align:center;max-width:64ch}
+  .split table{max-width:980px}
+  .split td{vertical-align:top}
+  .split td.n{white-space:nowrap}
+  .split td .aud{display:block;font-size:14px;color:var(--muted);margin-top:2px}
+  .split tr.core td{background:#fbf6ea}
+  .split tr.sum td{font-weight:500;border-bottom:2px solid var(--navy)}
+  .bar-c{display:flex;align-items:center;gap:10px;justify-content:flex-end}
+  .bar-c i{display:block;height:6px;border-radius:3px;background:var(--amber)}
+  .split .src{text-align:center}
+
   /* inversión */
   .invest{background:var(--navy);color:#eef1f5;padding:88px 0}
   .invest h2{color:#fff;margin:0 auto 44px;text-align:center;max-width:24ch}
@@ -206,7 +220,8 @@
     .prices > div + div{padding-left:0;border-left:0;border-top:1px solid var(--line-navy)}
     .take,.one{padding:26px 22px}
     .pcol{padding:26px 22px}
-    .coast,.pages,.invest{padding:60px 0}
+    .coast,.pages,.invest,.split{padding:60px 0}
+    .bar-c i{display:none}
     .start,.engines,.scope,.site,.google{padding:60px 0}
     table{font-size:14.5px}
   }
@@ -463,6 +478,29 @@
   </div>
 </section>
 
+<section class="split">
+  <div class="wrap">
+    <h2>Cómo repartiríamos la inversión en anuncios.</h2>
+    <p class="lead">Una propuesta para enero sobre USD 8.000 por mes, después de todo este análisis. El centro es lo que ya funcionó con el equipo de Cate: <strong>formulario y WhatsApp, el 70%</strong>. El resto abre públicos que hoy no estamos tocando.</p>
+    <table>
+      <thead><tr><th>Campaña</th><th class="n">Por mes</th><th class="n">Del total</th></tr></thead>
+      <tbody>
+        <tr class="core"><td>Formulario, Miami Income Units<span class="aud">Quien ya piensa en construir. Lo que hoy funciona.</span></td><td class="n">USD 1.600</td><td class="n"><span class="bar-c"><i style="width:90px"></i>20%</span></td></tr>
+        <tr class="core"><td>WhatsApp, Miami Income Units<span class="aud">Quien prefiere escribir antes que llenar un formulario.</span></td><td class="n">USD 1.600</td><td class="n"><span class="bar-c"><i style="width:90px"></i>20%</span></td></tr>
+        <tr class="core"><td>Formulario, Modular Designs<span class="aud">El mismo público, desde la marca de la empresa.</span></td><td class="n">USD 1.200</td><td class="n"><span class="bar-c"><i style="width:68px"></i>15%</span></td></tr>
+        <tr class="core"><td>WhatsApp, Modular Designs<span class="aud">Quien prefiere el chat, desde la marca de la empresa.</span></td><td class="n">USD 1.200</td><td class="n"><span class="bar-c"><i style="width:68px"></i>15%</span></td></tr>
+        <tr><td>Pérgolas y ampliaciones, con precio "desde"<span class="aud">Quien todavía no está para una unidad completa.</span></td><td class="n">USD 600</td><td class="n"><span class="bar-c"><i style="width:34px"></i>7,5%</span></td></tr>
+        <tr><td>Anuncios en inglés<span class="aud">Dueños que no consumen contenido en español.</span></td><td class="n">USD 400</td><td class="n"><span class="bar-c"><i style="width:22px"></i>5%</span></td></tr>
+        <tr><td>Recordatorio<span class="aud">Quien vio un video o abrió el formulario y no terminó.</span></td><td class="n">USD 400</td><td class="n"><span class="bar-c"><i style="width:22px"></i>5%</span></td></tr>
+        <tr><td>Google, búsquedas en español<span class="aud">Quien está buscando casitas o efficiencies ahora.</span></td><td class="n">USD 600</td><td class="n"><span class="bar-c"><i style="width:34px"></i>7,5%</span></td></tr>
+        <tr><td>Google, inglés y pérgolas<span class="aud">Quien busca ADU, backyard unit o pérgolas.</span></td><td class="n">USD 400</td><td class="n"><span class="bar-c"><i style="width:22px"></i>5%</span></td></tr>
+        <tr class="sum"><td>Total</td><td class="n">USD 8.000</td><td class="n">100%</td></tr>
+      </tbody>
+    </table>
+    <p class="src">Los montos se alcanzan de forma gradual durante enero, para que el costo por consulta no se dispare, y se reacomodan cada mes según el costo por cita de cada campaña. Del 9 de noviembre al 9 de diciembre, formulario y WhatsApp del equipo de Cate trajeron 144 consultas con USD 2.036.</p>
+  </div>
+</section>
+
 <section class="invest">
   <div class="wrap">
     <h2>La inversión.</h2>
@@ -490,7 +528,7 @@
         </ul>
       </div>
     </div>
-    <div class="ads"><p>La inversión en anuncios es aparte: <strong>se paga directo a Meta y a Google con las tarjetas de Modular</strong>, y nunca pasa por nosotros.</p></div>
+    <div class="ads"><p>La inversión en anuncios, los USD 8.000 propuestos, es aparte: <strong>se paga directo a Meta y a Google con las tarjetas de Modular</strong>, y nunca pasa por nosotros.</p></div>
   </div>
 </section>
 
