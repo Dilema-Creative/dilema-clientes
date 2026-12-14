@@ -98,16 +98,8 @@
   td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
   .src{font-size:13px;color:var(--muted);margin-top:14px;max-width:80ch}
 
-  /* plan 90 días */
-  .plan{background:var(--sand);padding:88px 0}
-  .plan h2{margin-bottom:44px}
-  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;border-top:2px solid var(--navy)}
-  .step{padding-top:22px}
-  .step .when{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:700;font-size:18px;color:var(--amber-ink);margin-bottom:10px}
-  .step p{font-size:15.5px}
-
   /* inversión */
-  .invest{padding:88px 0}
+  .invest{padding:88px 0;border-top:1px solid var(--line)}
   .invest .grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;margin-top:40px}
   .pricebox{background:var(--navy);color:#eef1f5;border-radius:var(--radius);padding:40px}
   .pricebox .was{font-size:16px;color:#9fb0c5}
@@ -152,11 +144,9 @@
     .engines .col + .col{padding-left:0;border-left:0;border-top:1px solid var(--line-navy);margin-top:28px}
     .row{grid-template-columns:1fr;gap:14px}
     .site .grid,.invest .grid{grid-template-columns:1fr;gap:40px}
-    .steps{grid-template-columns:1fr;gap:0}
-    .step{padding:22px 0;border-bottom:1px solid var(--line)}
     .lot{grid-template-columns:1fr;gap:10px}
     .terms ul{grid-template-columns:1fr}
-    .start,.engines,.scope,.site,.google,.plan,.invest{padding:60px 0}
+    .start,.engines,.scope,.site,.google,.invest{padding:60px 0}
     .pricebox{padding:30px 24px}
     table{font-size:14.5px}
     footer .sig{text-align:left}
@@ -168,7 +158,7 @@
     @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
   }
   @media print{
-    .start,.site,.plan{background:#f3eee5 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .start,.site{background:#f3eee5 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
     .engines,.pricebox,.lot,footer{-webkit-print-color-adjust:exact;print-color-adjust:exact}
     section{break-inside:avoid}
   }
@@ -326,29 +316,6 @@
   </div>
 </section>
 
-<section class="plan">
-  <div class="wrap">
-    <h2>Los primeros 90 días.</h2>
-    <div class="steps">
-      <div class="step">
-        <div class="when">Semana 1</div>
-        <p>Accesos a las cuentas, revisamos qué corre en cada plataforma y dejamos una sola medición para todos los equipos.</p>
-      </div>
-      <div class="step">
-        <div class="when">Semana 2</div>
-        <p>Facebook e Instagram para todos los equipos con lo que ya probamos. Google en español arranca con una página rápida que ya trae el calificador y WhatsApp.</p>
-      </div>
-      <div class="step">
-        <div class="when">Semanas 3 a 8</div>
-        <p>Sitio completo, revisado por ustedes antes de publicar. Guiones del mes para cada equipo y primeras piezas editadas.</p>
-      </div>
-      <div class="step">
-        <div class="when">Meses 2 y 3</div>
-        <p>Ajustes con las citas de cada equipo, Google en inglés y anuncios para quien ya visitó el sitio. Pruebas de formatos nuevos.</p>
-      </div>
-    </div>
-  </div>
-</section>
 
 <section class="invest">
   <div class="wrap">
