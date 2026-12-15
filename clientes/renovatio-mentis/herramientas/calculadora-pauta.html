@@ -77,7 +77,7 @@
   <img src="logo-rm.jpg" alt="Renovatio Mentis">
   <div>
     <h1>Calculadora de presupuesto para Meta</h1>
-    <p class="lead">Completá los recuadros. Todo lo demás se calcula solo.</p>
+    <p class="lead">Completá los recuadros. Todo lo demás se calcula solo. Los números que vienen cargados son de ejemplo: cambialos por los de ustedes.</p>
   </div>
 </header>
 
@@ -85,7 +85,7 @@
   <h2><i>1</i>¿Cuánto querés facturar?</h2>
   <div class="box">
     <div class="row">
-      <div><label for="fact">Facturación objetivo del mes ($)</label><small>Lo que querés vender por la tienda este mes.</small></div>
+      <div><label for="fact">Facturación objetivo del mes ($)</label><small>Lo que querés vender por la tienda este mes, contando lo que ya venden hoy por Instagram.</small></div>
       <input id="fact" type="text" inputmode="numeric" autocomplete="off">
     </div>
     <div class="row">
@@ -127,11 +127,11 @@
       <div class="out" id="o-cpa">-</div>
     </div>
     <div class="row res big">
-      <div><span class="lbl">ROAS objetivo</span><small>El número a superar en Meta. ROAS 6 = por cada $1 en anuncios, vendiste $6.</small></div>
+      <div><span class="lbl">ROAS objetivo</span><small>A dónde hay que llegar. ROAS 6 = por cada $1 en anuncios, vendiste $6. El primer mes es para aprender y rara vez se llega: lo importante es superar el mínimo de abajo.</small></div>
       <div class="out" id="o-roas">-</div>
     </div>
     <div class="row res">
-      <div><span class="lbl">ROAS mínimo (no perder plata)</span><small>Si Meta muestra menos que esto, cada venta pierde plata.</small></div>
+      <div><span class="lbl">ROAS mínimo (no perder plata)</span><small>Si Meta muestra menos que esto, cada venta pierde plata. Es el número para juzgar el primer mes.</small></div>
       <div class="out" id="o-roas-min">-</div>
     </div>
   </div>
@@ -172,17 +172,17 @@
       <div class="out m" id="m1">-</div><div class="out d" id="d1">-</div>
     </div>
     <div class="phase">
-      <div><b>Evaluación</b><small>Gente que ya los vio: visitó la tienda, interactuó en Instagram o vio videos. Reseñas, comparativas, prueba social.</small></div>
+      <div><b>Evaluación</b><small>Gente que ya los conoce: sigue la cuenta, interactuó en Instagram, vio sus videos o visitó la tienda. Ya existe desde el día uno por los seguidores.</small></div>
       <input id="f2" type="text" inputmode="decimal" autocomplete="off" aria-label="Porcentaje Evaluación">
       <div class="out m" id="m2">-</div><div class="out d" id="d2">-</div>
     </div>
     <div class="phase">
-      <div><b>Conversión</b><small>Agregaron al carrito o empezaron a pagar y no terminaron. Los productos que miraron, combos, envío.</small></div>
+      <div><b>Conversión</b><small>Agregaron al carrito o empezaron a pagar y no terminaron. Se abre cuando ese público pase las 1.000 personas.</small></div>
       <input id="f3" type="text" inputmode="decimal" autocomplete="off" aria-label="Porcentaje Conversión">
       <div class="out m" id="m3">-</div><div class="out d" id="d3">-</div>
     </div>
     <div class="phase">
-      <div><b>Recompra</b><small>Ya compraron. Lanzamientos, reposiciones, productos que combinan con lo que compraron.</small></div>
+      <div><b>Recompra</b><small>Ya compraron. Lanzamientos y productos que combinan con lo que compraron. Se abre cuando haya una lista grande de compradores.</small></div>
       <input id="f4" type="text" inputmode="decimal" autocomplete="off" aria-label="Porcentaje Recompra">
       <div class="out m" id="m4">-</div><div class="out d" id="d4">-</div>
     </div>
@@ -191,7 +191,7 @@
     </div>
   </div>
   <p class="warn" id="f-warn"></p>
-  <p class="note">Los porcentajes son un punto de partida. Con una cuenta nueva y pocos clientes, pesa más Presentación. Con muchos compradores, se puede subir Recompra.</p>
+  <p class="note">Una cuenta nueva arranca con Presentación y Evaluación (80/20). Conversión y Recompra quedan en 0 hasta que esos públicos crezcan: si se les pone plata antes, no la pueden gastar.</p>
 </section>
 
 <footer>
@@ -202,8 +202,8 @@
 
 <script>
 (function(){
-  var KEY = 'rm-presupuesto-v1';
-  var DEFAULTS = {fact:3000000, ticket:50000, inv:15, margen:40, f1:60, f2:20, f3:10, f4:10, hprecio:'', hcosto:'', hcom:10, henv:0};
+  var KEY = 'rm-presupuesto-v2';
+  var DEFAULTS = {fact:3000000, ticket:50000, inv:15, margen:40, f1:80, f2:20, f3:0, f4:0, hprecio:'', hcosto:'', hcom:10, henv:0};
   var IDS = {fact:'fact', ticket:'ticket', inv:'inv', margen:'margen', f1:'f1', f2:'f2', f3:'f3', f4:'f4', hprecio:'h-precio', hcosto:'h-costo', hcom:'h-com', henv:'h-env'};
 
   // Lee números como se escriben en Argentina: 3.000.000 / 12.500,50 / 8,5 / $ 1.200 / 15%
