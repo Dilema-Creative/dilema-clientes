@@ -34,6 +34,12 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
 .cards a:hover{background:var(--panel2)}
 .cards b{font-size:18px}.cards span{grid-column:1;color:var(--muted);font-size:15px}
 .cards i{grid-row:1 / span 2;grid-column:2;align-self:center;font-style:normal;color:var(--accent);font-size:20px}
+.shots{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0 8px}
+figure{margin:0;flex:0 1 260px;max-width:260px}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--line2)}
+figure a{display:block}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:6px;line-height:1.4}
+h3{border-top:1px solid var(--line);padding-top:18px}
 @media (max-width:480px){header.top img{width:56px}h1{font-size:24px}body{font-size:16px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -44,101 +50,48 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
   <img src="herramientas/logo-rm.jpg" alt="Renovatio Mentis">
   <div><a class="back" href="index.html">&larr; Volver al inicio</a><h1>Auditoría de la tienda</h1></div>
 </header>
-<p>Tienda: renovatiomentiscqb.com (Tiendanube). IG @renovatiomentis: 12,6k seguidores, verificada.
-Es lo que se ve desde afuera, como cliente, en compu y celular. Para afinar prioridades falta ver ventas, costos y visitas desde el administrador de Tiendanube.</p>
-<h2>Dónde están hoy</h2>
+<h2>Lo que está muy bien</h2>
 <ul>
-<li>Anuncios en Meta (Facebook/Instagram): hoy no hay ninguno funcionando.</li>
-<li>Anuncios en Google: ninguno.</li>
-<li>Mercado Libre: no venden ahí.</li>
-<li>Las ventas salen de la tienda y del WhatsApp, empujadas por el Instagram.</li>
-</ul>
-<h2>Lo que está muy bien (no tocar)</h2>
-<ul>
-<li><strong>Los textos de cada producto.</strong> Cuentan por qué eligieron ese producto, contra cuáles lo compararon (Ferro Concepts, Emerson, Krydex, Rhino Rescue) y cómo usarlo ("no guardes el torniquete dentro del IFAK"). Casi ninguna tienda táctica argentina hace esto, y es lo que genera confianza.</li>
-<li>Buenas fotos de producto (3 a 8 por producto), colores y talles bien cargados.</li>
-<li>Calculador de envío en cada producto, botón de WhatsApp y políticas completas.</li>
+<li><strong>Los textos de cada producto:</strong> cuentan por qué eligieron ese producto, contra cuáles lo compararon y cómo usarlo. Casi ninguna tienda táctica argentina lo hace.</li>
+<li>Buenas fotos, colores y talles bien cargados.</li>
+<li>Calculador de envío, botón de WhatsApp y políticas completas.</li>
 </ul>
 <h2>Qué arreglar, en orden</h2>
-<table>
-<thead>
-<tr>
-<th>#</th>
-<th>Qué</th>
-<th>Quién</th>
-<th>Tiempo</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>Conectar la tienda con Meta</td>
-<td>Ustedes, con la guía</td>
-<td>1-2 h</td>
-</tr>
-<tr>
-<td>2</td>
-<td>Cuotas</td>
-<td>Ustedes</td>
-<td>15 min</td>
-</tr>
-<tr>
-<td>3</td>
-<td>Botón de compra en celular</td>
-<td>Ustedes</td>
-<td>20 min</td>
-</tr>
-<tr>
-<td>4</td>
-<td>Primera pantalla del inicio</td>
-<td>Ustedes</td>
-<td>30 min</td>
-</tr>
-<tr>
-<td>5</td>
-<td>Análisis de equipamiento</td>
-<td>Ustedes</td>
-<td>20 min</td>
-</tr>
-<tr>
-<td>6</td>
-<td>Medidas y talles</td>
-<td>Ustedes</td>
-<td>1 h</td>
-</tr>
-<tr>
-<td>7</td>
-<td>Contar quiénes son + reseñas</td>
-<td>Ustedes</td>
-<td>30 min</td>
-</tr>
-<tr>
-<td>8</td>
-<td>Combos</td>
-<td>Ustedes</td>
-<td>cuando quieran</td>
-</tr>
-</tbody>
-</table>
-<p><strong>1. La tienda no tiene instaladas las herramientas que cuentan quién entra y qué compra</strong> (el píxel de Meta y Google Analytics). Sin eso, cuando hagan anuncios no van a saber cuál trajo ventas, y Meta no puede aprender a quién mostrárselos. Se resuelve con el paso 4 de la guía de Meta: Tiendanube lo instala solo. Es lo primero, antes de gastar un peso en anuncios.</p>
-<p><strong>2. Las cuotas que se muestran son con interés, y espantan.</strong> En el IFAK aparece destacado "24 cuotas de $3.974,81": 24 × $3.974,81 = $95.395, más del doble de $45.000. En 3 cuotas el total es $56.002 (24% más). Hoy no hay cuotas sin interés ni descuento por transferencia. El interés lo pone el medio de pago, pero lo que se destaca en la tienda lo eligen ustedes. Opciones, elijan una:
-- Mostrar un descuento por transferencia (por ejemplo 10%): en productos de $45.000 a $135.000 mueve mucho. Se configura en Tiendanube, en Medios de pago.
-- Ofrecer 3 cuotas sin interés: el costo lo absorben ustedes (se puede compensar subiendo un poco el precio).
-- O al menos que no aparezca "24 cuotas" como primer dato debajo del precio (Tiendanube &gt; Diseño &gt; Personalizar &gt; Detalle de producto).</p>
-<p><strong>3. En el celular, para comprar hay que bajar la pantalla.</strong> Al abrir un producto se ve la foto, el precio, las cuotas y el color; el botón "Agregar al carrito" aparece recién bajando. Sacando la línea de cuotas del punto 2 ya sube bastante.</p>
-<p><strong>4. En el celular, el inicio no muestra ningún producto de entrada.</strong> Se ve el logo, "Sostener la tradición" y un video. Quien llega desde un anuncio no sabe qué se vende hasta bajar mucho. Sumar arriba una frase que diga qué es la tienda y los más vendidos antes del video.</p>
-<p><strong>5. Los "análisis de equipamiento" están cargados como productos.</strong> "El mundo ideal" y "Las apariencias engañan" aparecen en la lista de productos sin precio y con "Consultar precio". La idea es excelente y es contenido que nadie más tiene. El problema es técnico: cuando conecten Meta, se copian como productos a $0 y Meta los rechaza. Ocultarlos como producto y pasarlos a una página propia ("Análisis") en el menú.</p>
-<p><strong>6. Sumar medidas, material y guía de talles.</strong> Los textos son lo mejor de la tienda; sumarles debajo los datos (ancho y largo, material, peso, qué cargadores entran en el porta 9mm, qué torniquetes entran en el porta torniquete, a qué cintura corresponde M y L del cinturón) ayuda a que se anime a comprar quien no puede probarlo.</p>
-<p><strong>7. Contar quiénes están detrás y mostrar reseñas.</strong> La tienda no dice quiénes eligen el equipo ni muestra el Instagram verificado de 12,6k. Una línea en el inicio con lo que sea cierto sobre su experiencia (por ejemplo, años de práctica de CQB o formación en fuerzas especiales, si es lo que quieren contar) y las reseñas de compradores (Tiendanube tiene reseñas propias gratis, se piden solas después de cada compra). En un rubro lleno de imitaciones, eso pesa.</p>
-<p><strong>8. Combos.</strong> Con 8 productos a la venta (la bolsa de descarte está sin stock) la tienda está bien para el tamaño del emprendimiento. Para los anuncios conviene sumar combos, que suben lo que gasta cada cliente: el Combo Trauma ya existe; un "kit de cinturón" (cinturón + porta cargador + porta torniquete) es el siguiente natural.</p>
-<p>Detalles menores: agregar una descripción del sitio para Google (en el administrador de Tiendanube, en la configuración de SEO de la tienda), y aclarar en "Seguir mi pedido" que se necesita el número de seguimiento de Correo Argentino.</p>
-<h2>Qué permite Meta en este rubro (revisado el 15/12/2026 en la política oficial)</h2>
-<ul>
-<li><strong>Lo que venden hoy se puede anunciar</strong>: cinturones, chalecos, fundas, cartucheras, porta cargadores, ropa militar. Condición: anuncios solo para mayores de 18.</li>
-<li><strong>No se puede anunciar</strong>: armas, partes de armas, cargadores, municiones, miras y linternas que van montadas en el arma. En los anuncios de porta cargadores, mostrarlos vacíos.</li>
-<li>Un arma puede aparecer en contexto de entrenamiento sin violencia, pero los anuncios con un arma apuntando o disparando suelen rechazarse. Para anuncios, que el protagonista sea el equipo.</li>
-<li>IFAK y Combo Trauma: presentarlos como kit de primeros auxilios, sin prometer que "salva vidas" o "cura".</li>
-</ul>
+<h3>1. Conectar la tienda con Meta</h3>
+<p>Hoy no tiene píxel ni Google Analytics, así que no se puede medir qué anuncio trae ventas. Se hace con el paso 4 de la guía. Va antes de poner plata en anuncios.</p>
+<h3>2. Cuotas y botón de compra</h3>
+<p>Debajo del precio aparece "24 cuotas de $3.974,81", que suma $95.395 por un producto de $45.000. Y en el celular, el botón "Agregar al carrito" queda abajo, fuera de la pantalla.</p>
+<p>Opciones: descuento por transferencia (desde Medios de pago), 3 cuotas sin interés, o al menos que no se destaque "24 cuotas" (Diseño &gt; Personalizar &gt; Detalle de producto). Sacando esa línea, el botón sube.</p>
+<div class="shots">
+<figure><img src="img/rm-ficha-celular.jpg" alt="Ficha del IFAK en celular"><figcaption>Hoy: 24 cuotas destacadas, sin botón a la vista.</figcaption></figure>
+<figure><img src="img/ref-houston-ficha.jpg" alt="Ficha de Houston Fundas"><figcaption>Referencia, Houston Fundas (también Tiendanube): precio con transferencia, 3 cuotas sin interés y el botón a la vista.</figcaption></figure>
+</div>
+
+<h3>3. Inicio en celular</h3>
+<p>De entrada no se ve ningún producto, solo el logo y un video con un arma. Sumar arriba qué vende la tienda y los más vendidos. Los anuncios, que lleven a la ficha del producto y no al inicio.</p>
+<div class="shots">
+<figure><img src="img/rm-inicio-celular.jpg" alt="Inicio de la tienda en celular"><figcaption>Hoy: primera pantalla del inicio.</figcaption></figure>
+</div>
+
+<h3>4. "Análisis de equipamiento"</h3>
+<p>"El mundo ideal" y "Las apariencias engañan" están cargados como productos sin precio. Al conectar Meta se copian a $0 y los rechaza. Ocultarlos como producto y pasarlos a una página "Análisis" en el menú.</p>
+<div class="shots">
+<figure><img src="img/rm-analisis.jpg" alt="Listado de productos"><figcaption>Hoy: "El mundo ideal" aparece como un producto más.</figcaption></figure>
+</div>
+
+<h3>5. Medidas, material y talles</h3>
+<p>En cada producto: qué cargadores entran en el porta 9mm, qué torniquetes en el porta torniquete, a qué cintura corresponde cada talle del cinturón.</p>
+<h3>6. Por qué comprarles</h3>
+<p>Sumar en el inicio una franja corta con lo que los diferencia: quiénes eligen el equipo, envío, cambios, asesoramiento por WhatsApp. Y activar las reseñas de Tiendanube.</p>
+<div class="shots">
+<figure><img src="img/ref-boer-inicio.jpg" alt="Inicio de BOER"><figcaption>Referencia, BOER: envío gratis desde un monto, garantía, industria argentina y dudas por WhatsApp, apenas entrás.</figcaption></figure>
+</div>
+
+<h3>7. Combos</h3>
+<p>Ya existe el Combo Trauma. El siguiente natural es un kit de cinturón (cinturón + porta cargador + porta torniquete), cargado como un solo producto.</p>
+<div class="shots">
+<figure><img src="img/ref-gbrs-bundle.jpg" alt="Combo de cinturón de GBRS"><figcaption>Referencia, GBRS: el cinturón completo como un solo producto, con foto de todo lo que incluye y precio tachado.</figcaption></figure>
+</div>
 <footer>Dilema Creative</footer>
 </div>
 </body>
