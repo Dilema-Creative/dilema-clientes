@@ -72,19 +72,18 @@
 
   /* sitio */
   .site{background:var(--sand);padding:88px 0}
-  .site .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
-  .site .photos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .site .photos img{border-radius:var(--radius);width:100%;object-fit:cover}
-  .site .photos .wide{grid-column:1/-1;aspect-ratio:16/10}
-  .site .photos .tall{aspect-ratio:3/4}
-  .site h2{margin-bottom:18px}
-  .site .lead{color:var(--muted);margin-bottom:34px}
+  .site h2{margin:0 auto;text-align:center;max-width:24ch}
+  .site .lead{margin:18px auto 40px;color:var(--muted);text-align:center;max-width:70ch}
+  .site .photos{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px;max-width:980px;margin:0 auto 48px}
+  .site .photos img{border-radius:var(--radius);width:100%;height:300px;object-fit:cover}
+  .site .cols2{display:grid;grid-template-columns:1fr 1fr;gap:48px;max-width:980px;margin:0 auto;align-items:start}
+  .site .cols2 .group + .group{margin-top:0}
   .group + .group{margin-top:30px}
   .group h3{margin-bottom:12px}
   .group ul{list-style:none;display:grid;gap:10px}
   .group li{padding-left:18px;position:relative}
   .group li::before{content:"";position:absolute;left:0;top:.72em;width:8px;height:2px;background:var(--amber)}
-  .lot{margin-top:40px;background:var(--navy);color:#eef1f5;border-radius:var(--radius);padding:28px 30px;display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center}
+  .lot{margin-top:30px;background:var(--navy);color:#eef1f5;border-radius:var(--radius);padding:28px 30px;display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center}
   .lot .num{font-size:52px;color:var(--amber)}
   .lot p{color:#c9d1dc;font-size:16px}
   .lot p strong{color:#fff}
@@ -101,11 +100,11 @@
   /* coast */
   .coast{padding:88px 0}
   .coast .lead{margin:18px auto 44px;color:var(--muted);text-align:center;max-width:64ch}
-  .vs{display:grid;grid-template-columns:1.2fr 1fr;gap:0;max-width:980px;margin:0 auto;border-top:2px solid var(--navy)}
-  .vs > div{padding:28px 40px 6px 0}
-  .vs > div + div{padding-left:40px;padding-right:0;border-left:1px solid var(--line)}
+  .vs{display:grid;grid-template-columns:1fr;gap:0;max-width:980px;margin:0 auto;border-top:2px solid var(--navy)}
+  .vs > div{padding:28px 0 6px}
+  .vs > div + div{margin-top:22px;border-top:1px solid var(--line)}
   .vs h3{margin-bottom:14px}
-  .vs ul{list-style:none;display:grid;gap:12px}
+  .vs ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px 40px}
   .vs li{padding-left:18px;position:relative}
   .vs li::before{content:"";position:absolute;left:0;top:.72em;width:8px;height:2px;background:var(--amber)}
   .vs .gap li::before{background:var(--muted)}
@@ -203,6 +202,7 @@
   .terms h3{margin-bottom:14px}
   .terms ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 48px;font-size:15.5px;color:var(--muted)}
   .terms li{padding-left:18px;position:relative}
+  .terms strong{color:var(--ink);font-weight:600}
   .terms li::before{content:"";position:absolute;left:0;top:.72em;width:8px;height:2px;background:var(--amber)}
 
   footer{background:var(--navy);color:#c9d1dc;padding:56px 0}
@@ -244,12 +244,15 @@
     .engines .col{padding:28px 0 0}
     .engines .col + .col{padding-left:0;border-left:0;border-top:1px solid var(--line-navy);margin-top:28px}
     .row{grid-template-columns:1fr;gap:14px}
-    .site .grid{grid-template-columns:1fr;gap:40px}
+    .site .cols2{grid-template-columns:1fr;gap:30px}
+    .site .photos{grid-template-columns:1fr 1fr}
+    .site .photos img:first-child{grid-column:1/-1}
+    .site .photos img{height:220px}
     .lot{grid-template-columns:1fr;gap:10px}
     .terms ul{grid-template-columns:1fr}
     .vs,.pcols,.prices{grid-template-columns:1fr}
     .vs > div,.prices > div{padding:26px 0 4px}
-    .vs > div + div{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+    .vs ul{grid-template-columns:1fr}
     .prices > div + div{padding-left:0;border-left:0;border-top:1px solid var(--line-navy)}
     .take,.one{padding:26px 22px}
     .pcol{padding:26px 22px}
@@ -452,11 +455,11 @@
     <h2>Contenido por servicio, para las dos páginas.</h2>
     <p class="lead">Revisamos las últimas 108 publicaciones del Instagram de Coast. Tienen 16 mil seguidores y suben unos tres videos por semana, pero <strong>casi todo es sobre efficiencies</strong>: en su perfil ofrecen techos y ventanas y no los muestran nunca. Ahí está el lugar para Modular.</p>
     <ul class="learn">
+      <li><strong>La obra por dentro.</strong> La base de concreto, la plomería, la estructura del segundo día. Genera confianza y es fácil de grabar.</li>
+      <li><strong>Lo que funciona, se pauta.</strong> Los videos con más vistas son los que pagan como anuncio: cada pieza que funcione la usamos también ahí.</li>
       <li><strong>Constancia.</strong> Videos todas las semanas, con una portada que se reconoce de lejos.</li>
       <li><strong>Una pregunta por video:</strong> precio, tiempos, si entra en el patio, cómo elegir constructor.</li>
-      <li><strong>La obra por dentro.</strong> La base de concreto, la plomería, la estructura del segundo día. Genera confianza y es fácil de grabar.</li>
       <li><strong>Clientes con nombre y ciudad,</strong> el día de la entrega.</li>
-      <li><strong>Lo que funciona, se pauta.</strong> Los videos con más vistas son los que pagan como anuncio, por eso cada pieza que funcione la usamos también en los anuncios.</li>
       <li><strong>Destacadas como mini sitio:</strong> servicios, clientes, preguntas, showroom.</li>
     </ul>
     <div class="svc">
@@ -493,15 +496,15 @@
 </section>
 
 <section class="site">
-  <div class="wrap grid">
+  <div class="wrap">
+    <h2>Un sitio hecho para que los encuentren y les escriban.</h2>
+    <p class="lead">Un sitio completo, hecho con <strong>SEO</strong> (para aparecer en Google sin pagar) y <strong>GEO</strong> (para que ChatGPT, Gemini y Perplexity recomienden a Modular cuando alguien les pregunta), con una página propia para cada servicio. Sumamos un calificador de lote, WhatsApp por equipo y las dos versiones de idioma completas. Lo que hoy funciona se lleva entero.</p>
     <div class="photos">
       <img class="wide" src="propuesta-2027/unidad-interior.webp" alt="Interior de una unidad de Modular Designs con living y escritorio" width="1400" height="788" loading="lazy">
       <img class="tall" src="propuesta-2027/unidad-vidrio.webp" alt="Estudio con frente de vidrio construido por Modular Designs" width="675" height="900" loading="lazy">
       <img class="tall" src="propuesta-2027/unidad-cocina.webp" alt="Cocina terminada dentro de una unidad de Modular Designs" width="675" height="900" loading="lazy">
     </div>
-    <div>
-      <h2>Un sitio hecho para que los encuentren y les escriban.</h2>
-      <p class="lead">Un sitio completo, hecho con <strong>SEO</strong> (para aparecer en Google sin pagar) y <strong>GEO</strong> (para que ChatGPT, Gemini y Perplexity recomienden a Modular cuando alguien les pregunta), con una página propia para cada servicio. Sumamos un calificador de lote, WhatsApp por equipo y las dos versiones de idioma completas. Lo que hoy funciona se lleva entero.</p>
+    <div class="cols2">
       <div class="group">
         <h3>Para que los encuentren</h3>
         <ul>
@@ -513,17 +516,19 @@
           <li>El cambio cuida las páginas que hoy aparecen en Google: mismas direcciones y mismos contenidos que ya aparecen.</li>
         </ul>
       </div>
-      <div class="group">
+      <div>
+        <div class="group">
         <h3>Para que consulten</h3>
         <ul>
           <li><strong>Calificador de lote:</strong> el cliente escribe su dirección y ve en el momento el tamaño de su terreno, con datos públicos de Miami-Dade. Es una referencia: la confirmación la hace el equipo.</li>
           <li>WhatsApp directo al equipo que corresponde, con la dirección ya escrita en el mensaje.</li>
           <li>Cada consulta queda registrada con el anuncio que la trajo, para saber qué genera citas.</li>
-                  </ul>
+        </ul>
       </div>
-      <div class="lot">
+        <div class="lot">
         <div class="num">58%</div>
         <p>de las casas unifamiliares de Miami-Dade tiene un lote de 7.500 pies² o más, donde entra cómodo una casita en el fondo. <strong>En Miami Gardens, el 86,6%.</strong> Sale de la base pública de propiedades del condado, y nos dice en qué zonas conviene poner más anuncios.</p>
+      </div>
       </div>
     </div>
   </div>
@@ -644,7 +649,7 @@
     <ul>
       <li>Reporte mensual por equipo, con costo por cita, y por venta cuando el equipo carga el resultado de cada cita.</li>
       <li>Una reunión por mes y un grupo de WhatsApp para el día a día.</li>
-      <li>Arranque en enero de 2027. El plan se paga por mes adelantado, del 1 al 5, en dólares.</li>
+      <li>Arranque en enero de 2027. <strong>Trabajamos mes a mes, sin permanencia.</strong> El plan se paga por mes adelantado, del 1 al 5, en dólares.</li>
       <li>El sitio está listo en dos semanas desde que tenemos los accesos. Se paga 50% al empezar y 50% al publicarlo, y la publicación depende de tener el acceso al dominio.</li>
       <li>Cubre los equipos de Miami-Dade y Broward. Otras zonas y líneas, como techos, se cotizan aparte.</li>
       <li>Ustedes siguen siendo dueños de las cuentas, el sitio y el dominio.</li>
