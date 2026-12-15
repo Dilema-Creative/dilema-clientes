@@ -144,14 +144,14 @@
   .learn li{padding-left:18px;position:relative;color:#c9d1dc}
   .learn li strong{color:#fff}
   .learn li::before{content:"";position:absolute;left:0;top:.72em;width:8px;height:2px;background:var(--amber)}
-  .svc{max-width:980px;margin:0 auto;display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
+  .svc{max-width:980px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
   .svc .card{background:var(--navy-2);border:1px solid var(--line-navy);border-radius:var(--radius);padding:26px 28px}
-  .svc .card.main{grid-row:span 3;background:var(--paper);color:var(--ink,#1b2a3d);border-color:var(--paper)}
+  .svc .card.main{grid-column:1/-1;background:var(--paper);color:var(--ink,#1b2a3d);border-color:var(--paper)}
   .svc .num{font-family:Archivo,sans-serif;font-weight:800;font-size:40px;line-height:1;color:var(--amber-soft)}
   .svc .card.main .num{color:var(--amber-ink);font-size:56px}
   .svc .per{font-size:14px;color:#9fb0c4;margin:6px 0 14px}
   .svc .card.main .per{color:var(--muted)}
-  .svc h3{color:#fff;font-size:20px;margin:14px 0 10px}
+  .svc h3{color:#fff;font-size:20px;margin:0 0 10px}
   .svc .card.main h3{color:var(--navy);font-size:24px}
   .svc ul{list-style:none;display:grid;gap:9px}
   .svc li{padding-left:16px;position:relative;font-size:15.5px;color:#c9d1dc}
@@ -257,7 +257,7 @@
     .learn,.svc,.tiers{grid-template-columns:1fr}
     .lead,.note,.fixed,.join,.ads p,.split .note{text-align:left}
     .tier.core{grid-column:auto}
-    .svc .card.main{grid-row:auto}
+    .svc .card.main{grid-column:auto}
     .start,.engines,.scope,.site,.google{padding:60px 0}
     table{font-size:14.5px}
   }
@@ -408,7 +408,7 @@
       <div class="row">
         <h3>Facebook e Instagram, todos los equipos</h3>
         <ul>
-          <li>Modular Designs y Miami Income Units, con anuncios para cada servicio: casitas y efficiencies, pérgolas con cocinas exteriores y patios, ampliaciones. Ventanas de impacto desde abril.</li>
+          <li>Modular Designs y Miami Income Units, con una campaña por servicio: casitas y efficiencies, pérgolas con cocinas exteriores y patios, ampliaciones. Ventanas de impacto desde abril.</li>
           <li>Anuncios nuevos todos los meses y revisión semanal de cada cuenta.</li>
           <li>Contenido publicado también en el Instagram y el Facebook de Miami Income Units.</li>
         </ul>
@@ -416,7 +416,8 @@
       <div class="row">
         <h3>Google Ads</h3>
         <ul>
-          <li>Anuncios en las búsquedas de casitas, efficiencies y pérgolas, en español y en inglés.</li>
+          <li>Una campaña por servicio en las búsquedas, casitas y efficiencies y pérgolas, en español y en inglés.</li>
+          <li><strong>Una campaña de marca:</strong> cuando alguien busca "Modular Designs" o "Miami Income Units", aparecen ustedes primero y no un competidor. Ahí llega mucha gente que vio los anuncios en Facebook o Instagram y no escribió en el momento: la buscan después, con la decisión más avanzada.</li>
           <li>Filtros para no pagar por búsquedas que no son clientes.</li>
           <li>Volver a mostrarle anuncios a quien ya visitó el sitio y no escribió.</li>
         </ul>
@@ -438,7 +439,7 @@
         <h3>Plan de contenido</h3>
         <ul>
           <li>Cada mes, guiones y formatos sugeridos para cada equipo, incluida la tanda de preguntas frecuentes. Ustedes graban, siempre con su gente.</li>
-          <li>Su equipo de edición sigue armando las piezas. Le pasamos el pedido del mes: hasta 16 piezas, cuántas por servicio, en vertical y cuadrado, con subtítulos.</li>
+          <li>Su equipo de edición sigue armando las piezas. Le pasamos el pedido de cada mes por servicio, en vertical y cuadrado, con subtítulos.</li>
           <li>Chequeamos que cada pieza tenga lo que pide el anuncio, la cargamos como anuncio y la publicamos en Miami Income Units. Los textos en inglés los escribimos nosotros.</li>
         </ul>
       </div>
@@ -460,8 +461,6 @@
     </ul>
     <div class="svc">
       <div class="card main">
-        <div class="num">10</div>
-        <p class="per">piezas por mes, la mayoría en Miami Income Units</p>
         <h3>Casitas y efficiencies</h3>
         <ul>
           <li>Una obra real contada semana a semana: día 1, día 3, día 7, entrega.</li>
@@ -470,8 +469,6 @@
         </ul>
       </div>
       <div class="card">
-        <div class="num">4</div>
-        <p class="per">piezas por mes, en Modular Designs</p>
         <h3>Pérgolas, cocinas exteriores y patios</h3>
         <ul>
           <li>Antes y después del patio, en diez segundos.</li>
@@ -479,19 +476,15 @@
         </ul>
       </div>
       <div class="card">
-        <div class="num">2</div>
-        <p class="per">piezas por mes, en Modular Designs</p>
         <h3>Ampliaciones</h3>
         <ul>
           <li>Sumar un cuarto sin mudarse.</li>
         </ul>
       </div>
       <div class="card">
-        <div class="num">1-2</div>
-        <p class="per">piezas por mes desde marzo, dentro de las 16</p>
         <h3>Ventanas y puertas de impacto</h3>
         <ul>
-          <li>Qué cambia en la casa antes de la temporada de huracanes.</li>
+          <li>Desde marzo: qué cambia en la casa antes de la temporada de huracanes.</li>
         </ul>
       </div>
     </div>
@@ -585,7 +578,7 @@
       <div class="tier">
         <p class="lvl">Quien ya está buscando</p>
         <h3>Google</h3>
-        <p>Casitas y pérgolas, en español y en inglés.</p>
+        <p>Una campaña por servicio, casitas y pérgolas, en español y en inglés, y una de marca para que quien los busca por nombre los encuentre a ustedes y no a la competencia.</p>
       </div>
       <div class="tier">
         <p class="lvl">Desde abril</p>
