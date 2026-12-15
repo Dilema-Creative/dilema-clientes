@@ -35,7 +35,7 @@
   .bar span{font-size:14px;color:var(--muted)}
 
   /* hero */
-  .hero{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;padding:64px 0 72px}
+  .hero{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;padding-block:64px 72px}
   .hero p.sub{font-size:20px;color:var(--muted);margin-top:22px;max-width:40ch}
   .hero .for{margin-top:32px;font-size:15px;color:var(--muted)}
   .hero .for b{color:var(--ink);font-weight:500}
@@ -162,17 +162,24 @@
 
   /* reparto */
   .split{padding:88px 0;background:var(--sand)}
+  .google td.n{white-space:nowrap}
+  .need{max-width:980px;margin:0 auto 48px}
+  .need h3{text-align:center;margin-bottom:22px}
+  .need ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 48px;font-size:15.5px}
+  .need li{padding-left:18px;position:relative}
+  .need li::before{content:"";position:absolute;left:0;top:.72em;width:8px;height:2px;background:var(--amber)}
+  @media (max-width:900px){.need ul{grid-template-columns:1fr}}
   .split h2{margin:0 auto;text-align:center;max-width:30ch}
   .split .lead{margin:18px auto 40px;color:var(--muted);text-align:center;max-width:64ch}
-  .tiers{max-width:980px;margin:0 auto;display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
+  .tiers{max-width:980px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
   .tier{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px}
-  .tier.core{grid-row:span 3;background:var(--navy);border-color:var(--navy);color:#c9d1dc}
-  .tier .lvl{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--amber-ink);margin-bottom:8px}
+  .tier.core{grid-column:1/-1;background:var(--navy);border-color:var(--navy);color:#c9d1dc}
+  .tier .lvl{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--amber-ink);margin-bottom:8px}
   .tier.core .lvl{color:var(--amber-soft)}
   .tier h3{font-size:20px;margin-bottom:8px}
   .tier.core h3{color:#fff;font-size:28px}
   .tier p{font-size:16px}
-  .split .src{text-align:center;margin-top:28px}
+  .split .note{max-width:66ch;margin:28px auto 0;text-align:center;font-size:16px;color:var(--ink)}
 
   /* inversión */
   .invest{background:var(--navy);color:#eef1f5;padding:88px 0}
@@ -181,8 +188,8 @@
   .prices > div{padding:34px 40px 10px 0}
   .prices > div + div{padding-left:40px;padding-right:0;border-left:1px solid var(--line-navy)}
   .prices .label{font-size:15px;color:var(--amber-soft);font-weight:500}
-  .prices .price{font-size:clamp(38px,4.4vw,56px);color:#fff;margin:8px 0 4px}
-  .prices .price small{font-size:.38em;font-weight:700;color:#c9d1dc}
+  .prices .price{font-size:clamp(38px,4.4vw,56px);color:#fff;margin:8px 0 4px;line-height:1}
+  .prices .price small{display:block;margin-top:8px;font-size:15px;font-weight:700;color:#c9d1dc}
   .prices .per{font-size:15px;color:#c9d1dc;margin-bottom:18px}
   .prices ul{list-style:none;display:grid;gap:9px;color:#c9d1dc;font-size:15.5px}
   .prices li{padding-left:18px;position:relative}
@@ -230,7 +237,7 @@
   @media (max-width:900px){
     body{font-size:16px}
     .wrap{padding:0 20px}
-    .hero{grid-template-columns:1fr;gap:32px;padding:40px 0 48px}
+    .hero{grid-template-columns:1fr;gap:32px;padding-block:40px 48px}
     .hero figure{order:-1}
     .facts{grid-template-columns:1fr 1fr;gap:28px}
     .engines .cols{grid-template-columns:1fr}
@@ -248,8 +255,9 @@
     .pcol{padding:26px 22px}
     .coast,.pages,.invest,.split,.content{padding:60px 0}
     .learn,.svc,.tiers{grid-template-columns:1fr}
-    .svc .card.main,.tier.core{grid-row:auto}
-    .bar-c i{display:none}
+    .lead,.note,.fixed,.join,.ads p,.split .note{text-align:left}
+    .tier.core{grid-column:auto}
+    .svc .card.main{grid-row:auto}
     .start,.engines,.scope,.site,.google{padding:60px 0}
     table{font-size:14.5px}
   }
@@ -290,8 +298,8 @@
     <h2>Modular ya tiene mucho a favor.</h2>
     <div class="facts">
       <div>
-        <div class="num">2 <small>páginas</small></div>
-        <p>Modular Designs y Miami Income Units: dos marcas con público propio para llegar a más gente.</p>
+        <div class="num">2 <small>marcas</small></div>
+        <p>Modular Designs y Miami Income Units, cada una con su página de Facebook e Instagram y su público propio.</p>
       </div>
       <div>
         <div class="num">4,8 <small>★</small></div>
@@ -303,7 +311,7 @@
       </div>
       <div>
         <div class="num">90-110 <small>USD</small></div>
-        <p>Costo en anuncios por cada cita agendada del equipo de Cate, últimos tres meses.</p>
+        <p>Inversión en anuncios por cada cita agendada del equipo de Cate, últimos tres meses.</p>
       </div>
     </div>
     <p class="note">Y en estos meses con el equipo de Cate aprendimos qué hace que alguien agende: los permisos explicados simple, la familia, la renta, y la gente del equipo mostrando unidades reales. <strong>Ese aprendizaje es el punto de partida para toda la empresa.</strong></p>
@@ -313,7 +321,7 @@
 <section class="coast">
   <div class="wrap">
     <h2 style="margin:0 auto;text-align:center;max-width:26ch">Lo que hace Coast Construction, y dónde queda corto.</h2>
-    <p class="lead">Revisamos sus anuncios activos en Facebook e Instagram, su sitio y su presencia en Google el 14 de diciembre. Hoy corren 8 anuncios: 7 videos y 1 imagen, con uno nuevo cada una o dos semanas.</p>
+    <p class="lead">Coast es su competidor más directo en Miami. Revisamos sus anuncios activos en Facebook e Instagram, su sitio y su presencia en Google el 14 de diciembre. Hoy corren 8 anuncios: 7 videos y 1 imagen, con uno nuevo cada una o dos semanas.</p>
     <div class="vs">
       <div>
         <h3>Lo que hacen bien</h3>
@@ -321,7 +329,7 @@
           <li><strong>Ponen el precio en el anuncio.</strong> "Cuotas desde $93 por mes", pérgolas "desde $7.000", "no pedimos adelanto". El anuncio que más tiempo lleva activo es justo el del precio.</li>
           <li><strong>Cada video responde una pregunta real:</strong> si entran dos dormitorios en 30x12, qué hacer si el patio es chico, cómo elegir entre tantas empresas.</li>
           <li><strong>Prueba con números:</strong> más de 350 proyectos, más de 100 reseñas de 5 estrellas, "obra terminada en 5 días".</li>
-          <li>Recorren unidades terminadas diciendo medidas y terminaciones, siempre con el ángulo de la renta.</li>
+          <li>Recorren unidades terminadas diciendo medidas y terminaciones, siempre hablando de la renta que dejan.</li>
           <li>Texto en español y en inglés en el mismo anuncio, y todo a un WhatsApp con número de Estados Unidos.</li>
           <li>Un producto de entrada más barato, las pérgolas, para quien todavía no está para una unidad completa.</li>
         </ul>
@@ -330,7 +338,6 @@
         <h3>Dónde quedan cortos</h3>
         <ul>
           <li><strong>No anuncian en Google.</strong> Nunca tuvieron un anuncio ahí, así que quien busca en Google no los ve arriba.</li>
-          <li>Su sitio está solo en inglés, con textos de plantilla, sin formulario, sin precios y sin reseñas.</li>
           <li>Anuncian desde una sola página. Si Facebook se la frena, se quedan sin consultas.</li>
         </ul>
       </div>
@@ -342,7 +349,7 @@
         <li>Una tanda de videos de preguntas frecuentes: cada vendedora junta las que más le hacen y graba una por video, con la unidad de fondo.</li>
         <li>Prueba con números propios: proyectos entregados, reseñas y el showroom.</li>
         <li>Anuncios en español y en inglés, también para pérgolas y ampliaciones (additions).</li>
-        <li>Y lo que Coast no tiene: Google, un sitio que convierte y dos páginas en vez de una.</li>
+        <li>Y lo que Coast no tiene: Google, un calificador de lote, WhatsApp por equipo y dos marcas en vez de una.</li>
       </ol>
     </div>
   </div>
@@ -358,7 +365,7 @@
       </div>
       <div class="col">
         <h3>Google</h3>
-        <p>Le llega a quien ya está buscando "casitas de patio" o "efficiency en Miami". Es otro público, con la decisión más avanzada. Y si un día Facebook e Instagram frenan por una cuenta o una política, Google sigue trayendo consultas.</p>
+        <p>Le llega a quien ya está buscando "casitas de patio" o "pérgolas en Miami". Es otro público, con la decisión más avanzada. Y si un día Facebook e Instagram frenan por una cuenta o una política, Google sigue trayendo consultas.</p>
       </div>
     </div>
     <p class="join">Los dos llevan al mismo sitio y se miden igual, por equipo y por cita, no por clics.</p>
@@ -367,7 +374,7 @@
 
 <section class="pages">
   <div class="wrap">
-    <h2 style="margin:0 auto;text-align:center;max-width:24ch">Dos páginas, dos canales.</h2>
+    <h2 style="margin:0 auto;text-align:center;max-width:24ch">Dos marcas, cada una con su público.</h2>
     <p class="lead">Modular Designs y Miami Income Units llegan a públicos distintos. Las dos con anuncios y con contenido propio, para que ninguna dependa de la otra.</p>
     <div class="pcols">
       <div class="pcol">
@@ -380,10 +387,10 @@
       </div>
       <div class="pcol">
         <h3>Miami Income Units</h3>
-        <p class="who">El ángulo de la renta</p>
+        <p class="who">Para quien busca una renta</p>
         <ul>
           <li>Anuncios para quien quiere un ingreso extra con su patio.</li>
-          <li>Empezamos a publicar en su Instagram y Facebook, con las mismas piezas que se usan en los anuncios, para que la página se vea activa cuando alguien llega desde un anuncio.</li>
+          <li>Empezamos a publicar en su Instagram y Facebook, con las mismas piezas que se usan en los anuncios, así quien llega desde un anuncio encuentra contenido reciente.</li>
         </ul>
       </div>
     </div>
@@ -424,15 +431,15 @@
       <div class="row">
         <h3>Sitio nuevo</h3>
         <ul>
-          <li>Diseño, desarrollo, textos y publicación, partiendo de todo lo que hoy funciona: textos, fotos, reseñas y las páginas que ya aparecen en Google.</li><li>Después, el hosting y las correcciones van dentro del plan mensual. Las páginas nuevas se cotizan aparte.</li>
+          <li>Diseño, desarrollo, textos y publicación, partiendo de todo lo que hoy funciona: textos, fotos, reseñas y las páginas que ya aparecen en Google.</li><li>Mientras el plan esté activo, el alojamiento del sitio (hosting) y los cambios de textos, fotos y precios van incluidos. Las secciones o páginas nuevas se cotizan aparte.</li>
         </ul>
       </div>
       <div class="row">
         <h3>Plan de contenido</h3>
         <ul>
           <li>Cada mes, guiones y formatos sugeridos para cada equipo, incluida la tanda de preguntas frecuentes. Ustedes graban, siempre con su gente.</li>
-          <li>Su equipo de edición sigue armando las piezas. Nosotros le pasamos el pedido del mes: hasta 16 piezas repartidas por servicio y entre las dos páginas, con los formatos que necesita cada anuncio, vertical y cuadrado, con subtítulos.</li>
-          <li>Revisamos cada pieza antes de que salga y la subimos como anuncio y como publicación.</li>
+          <li>Su equipo de edición sigue armando las piezas. Le pasamos el pedido del mes: hasta 16 piezas, cuántas por servicio, en vertical y cuadrado, con subtítulos.</li>
+          <li>Chequeamos que cada pieza tenga lo que pide el anuncio, la cargamos como anuncio y la publicamos en Miami Income Units. Los textos en inglés los escribimos nosotros.</li>
         </ul>
       </div>
     </div>
@@ -444,24 +451,22 @@
     <h2>Contenido por servicio, para las dos páginas.</h2>
     <p class="lead">Revisamos las últimas 108 publicaciones del Instagram de Coast. Tienen 16 mil seguidores y suben unos tres videos por semana, pero <strong>casi todo es sobre efficiencies</strong>: en su perfil ofrecen techos y ventanas y no los muestran nunca. Ahí está el lugar para Modular.</p>
     <ul class="learn">
-      <li><strong>Constancia.</strong> Tres videos por semana, con una portada que se reconoce de lejos.</li>
+      <li><strong>Constancia.</strong> Videos todas las semanas, con una portada que se reconoce de lejos.</li>
       <li><strong>Una pregunta por video:</strong> precio, tiempos, si entra en el patio, cómo elegir constructor.</li>
       <li><strong>La obra por dentro.</strong> La base de concreto, la plomería, la estructura del segundo día. Genera confianza y es fácil de grabar.</li>
       <li><strong>Clientes con nombre y ciudad,</strong> el día de la entrega.</li>
-      <li>Los videos con más vistas son los que pagan como anuncio. Por eso cada pieza que funcione la usamos también en los anuncios.</li>
-      <li>Las historias destacadas funcionan como un mini sitio: servicios, clientes, preguntas, showroom.</li>
+      <li><strong>Lo que funciona, se pauta.</strong> Los videos con más vistas son los que pagan como anuncio, por eso cada pieza que funcione la usamos también en los anuncios.</li>
+      <li><strong>Destacadas como mini sitio:</strong> servicios, clientes, preguntas, showroom.</li>
     </ul>
     <div class="svc">
       <div class="card main">
         <div class="num">10</div>
-        <p class="per">piezas por mes: las 8 de Miami Income Units y 2 en Modular Designs</p>
+        <p class="per">piezas por mes, la mayoría en Miami Income Units</p>
         <h3>Casitas y efficiencies</h3>
         <ul>
           <li>Una obra real contada semana a semana: día 1, día 3, día 7, entrega.</li>
           <li>La entrega con el cliente, con su nombre y su ciudad.</li>
-          <li>El mismo patio vacío y construido, con los números de un caso real.</li>
-          <li>Preguntas frecuentes: permisos en Miami-Dade, medidas, tiempos, financiamiento.</li>
-          <li>Tres preguntas para hacer antes de firmar con un constructor.</li>
+          <li>Preguntas frecuentes: permisos, medidas, tiempos, financiamiento.</li>
         </ul>
       </div>
       <div class="card">
@@ -470,8 +475,7 @@
         <h3>Pérgolas, cocinas exteriores y patios</h3>
         <ul>
           <li>Antes y después del patio, en diez segundos.</li>
-          <li>La instalación en video acelerado.</li>
-          <li>Ideas por tipo de casa y precio "desde".</li>
+          <li>Ideas por tipo de casa, con precio "desde".</li>
         </ul>
       </div>
       <div class="card">
@@ -480,19 +484,18 @@
         <h3>Ampliaciones</h3>
         <ul>
           <li>Sumar un cuarto sin mudarse.</li>
-          <li>Cómo se une la ampliación con la casa.</li>
         </ul>
       </div>
       <div class="card">
         <div class="num">1-2</div>
-        <p class="per">piezas por mes desde marzo, antes de los anuncios de abril</p>
+        <p class="per">piezas por mes desde marzo, dentro de las 16</p>
         <h3>Ventanas y puertas de impacto</h3>
         <ul>
           <li>Qué cambia en la casa antes de la temporada de huracanes.</li>
         </ul>
       </div>
     </div>
-    <p class="fixed">En las dos cuentas: historias destacadas por servicio, biografía con los servicios reales y el WhatsApp de cada equipo, y <strong>cada texto en español con su versión en inglés abajo</strong>. En cámara, siempre gente de su equipo, y la edición, a cargo de su equipo de edición con el pedido que le pasamos cada mes.</p>
+    <p class="fixed">Para las dos cuentas les dejamos armadas las historias destacadas por servicio y la biografía con los servicios reales y el WhatsApp de cada equipo, con <strong>cada texto en español y su versión en inglés abajo</strong>. En cámara, siempre gente de su equipo, y la edición, a cargo de su equipo de edición con el pedido que le pasamos cada mes.</p>
   </div>
 </section>
 
@@ -505,15 +508,15 @@
     </div>
     <div>
       <h2>Un sitio hecho para que los encuentren y les escriban.</h2>
-      <p class="lead">Para sumar el calificador, WhatsApp por equipo y las dos versiones de idioma completas en un mismo lugar, armamos una base nueva pensada para eso. Lo que hoy funciona se lleva entero.</p>
+      <p class="lead">Sumamos un calificador de lote, WhatsApp por equipo y las dos versiones de idioma completas, sobre una base pensada para eso. Lo que hoy funciona se lleva entero.</p>
       <div class="group">
         <h3>Para que los encuentren</h3>
         <ul>
           <li>Preparado para que Google y también ChatGPT, Gemini y Perplexity, que cada vez más gente usa para buscar, puedan leer y recomendar a Modular.</li>
           <li>Una versión completa en español y otra en inglés.</li>
           <li>Una página por cada servicio que ofrecen, en los dos idiomas, y páginas por ciudad.</li>
-          <li>Carga en menos de 2,5 segundos en el celular.</li>
-          <li>El cambio cuida las páginas que hoy aparecen en Google: mismas direcciones y mismos contenidos que ya posicionan.</li>
+          <li>Pensado para cargar rápido en el celular.</li>
+          <li>El cambio cuida las páginas que hoy aparecen en Google: mismas direcciones y mismos contenidos que ya aparecen.</li>
         </ul>
       </div>
       <div class="group">
@@ -526,7 +529,7 @@
       </div>
       <div class="lot">
         <div class="num">58%</div>
-        <p>de las casas unifamiliares de Miami-Dade tiene un lote de 7.500 pies² o más. <strong>En Miami Gardens, el 86,6%.</strong> Sale de la base pública de propiedades del condado, y nos dice en qué zonas conviene poner más anuncios.</p>
+        <p>de las casas unifamiliares de Miami-Dade tiene un lote de 7.500 pies² o más, donde entra cómodo una casita en el fondo. <strong>En Miami Gardens, el 86,6%.</strong> Sale de la base pública de propiedades del condado, y nos dice en qué zonas conviene poner más anuncios.</p>
       </div>
     </div>
   </div>
@@ -535,14 +538,14 @@
 <section class="google">
   <div class="wrap">
     <h2>En Google, casi ningún constructor anuncia.</h2>
-    <p class="lead">Las búsquedas existen y, en español, cada clic sale barato. Buscando desde Miami "casitas de patio", lo que aparece arriba son galpones prefabricados. Ningún constructor de casitas paga para aparecer ahí en español, salvo uno.</p>
+    <p class="lead">Las búsquedas existen y, en casitas en español, cada clic sale barato. Pérgolas tiene más competencia. Buscando desde Miami "casitas de patio", lo que aparece arriba son galpones prefabricados. Solo un constructor de casitas, Iron Constructor, paga para aparecer ahí en español.</p>
     <table>
-      <thead><tr><th>Lo que buscan</th><th class="n">Búsquedas por mes</th><th class="n">Lo que cuesta cada clic</th></tr></thead>
+      <thead><tr><th>Lo que buscan</th><th class="n">Búsquedas por mes</th><th class="n">Cada clic (USD)</th></tr></thead>
       <tbody>
-        <tr><td>casitas de patio</td><td class="n">320</td><td class="n">USD 0,26 a 1,34</td></tr>
-                <tr><td>casitas para patio</td><td class="n">180</td><td class="n">USD 0,20 a 1,25</td></tr>
-        <tr><td>adu miami</td><td class="n">20</td><td class="n">USD 1,26 a 5,59</td></tr>
-        <tr><td>pergolas miami</td><td class="n">590</td><td class="n">USD 3,06 a 14,56</td></tr>
+        <tr><td>casitas de patio</td><td class="n">320</td><td class="n">0,26 a 1,34</td></tr>
+                <tr><td>casitas para patio</td><td class="n">180</td><td class="n">0,20 a 1,25</td></tr>
+        <tr><td>adu miami <span class="tag">(ADU: casita en el patio, en inglés)</span></td><td class="n">20</td><td class="n">1,26 a 5,59</td></tr>
+        <tr><td>pergolas miami</td><td class="n">590</td><td class="n">3,06 a 14,56</td></tr>
       </tbody>
     </table>
     <p class="src">Planificador de palabras clave de Google, área Miami y Fort Lauderdale, diciembre 2026. El costo es el rango para aparecer arriba de todo.</p>
@@ -567,7 +570,7 @@
 <section class="split">
   <div class="wrap">
     <h2>Cómo se reparte la inversión en anuncios.</h2>
-    <p class="lead">Arrancamos fuerte donde ya sabemos que funciona y abrimos los servicios que el sitio ofrece y hoy nadie anuncia. Todo entra por formulario o WhatsApp, que es lo que ya funcionó con el equipo de Cate.</p>
+    <p class="lead">Arrancamos fuerte donde ya sabemos que funciona y sumamos anuncios para los servicios que el sitio ofrece y todavía no tienen. Todo entra por formulario o WhatsApp, que es lo que ya funcionó con el equipo de Cate.</p>
     <div class="tiers">
       <div class="tier core">
         <p class="lvl">La mayor parte</p>
@@ -590,7 +593,7 @@
         <p>Antes de la temporada de huracanes.</p>
       </div>
     </div>
-    <p class="src">La inversión sube de forma gradual durante enero, para que el costo por consulta no se dispare. Cada mes la movemos hacia los servicios que traen citas más baratas.</p>
+    <p class="note">La inversión llega a los USD 8.000 de forma gradual durante enero, para que el costo por consulta no se dispare. Los dos primeros meses son de ajuste: los servicios nuevos arrancan con un costo por cita más alto y se miden aparte. Cada mes les proponemos mover la inversión hacia lo que trae citas más baratas.</p>
   </div>
 </section>
 
@@ -629,11 +632,23 @@
 
 <section class="terms">
   <div class="wrap">
+    <div class="need">
+      <h3>Lo que necesitamos de ustedes</h3>
+      <ul>
+        <li>Acceso a las dos páginas de Facebook e Instagram y a sus formularios.</li>
+        <li>Acceso al dominio, para publicar el sitio.</li>
+        <li>Una tarjeta principal y una de respaldo en cada cuenta, para que los anuncios no se corten.</li>
+        <li>Un WhatsApp de Estados Unidos por equipo y la lista de vendedoras para el reparto.</li>
+        <li>El precio "desde" de pérgolas y de cada servicio que quieran mostrar.</li>
+        <li>Las piezas editadas antes del día 20, para los anuncios del mes siguiente. Si no llegan, seguimos con los que mejor funcionan.</li>
+        <li>Grabar con su gente: preguntas frecuentes, obras y entregas.</li>
+        <li>Que cada vendedora cargue el resultado de sus citas en la planilla, así medimos por venta.</li>
+      </ul>
+    </div>
     <h3>Cómo trabajamos</h3>
     <ul>
       <li>Reporte mensual por equipo, con costo por cita, y por venta cuando el equipo carga el resultado de cada cita.</li>
       <li>Una reunión por mes y un grupo de WhatsApp para el día a día.</li>
-      <li>Una tarjeta principal y una de respaldo en cada cuenta, para que los anuncios no se corten.</li>
       <li>Arranque en enero de 2027. El plan se paga por mes adelantado, del 1 al 5, en dólares.</li>
       <li>El sitio se paga 50% al empezar y 50% al publicarlo. La publicación depende de tener el acceso al dominio.</li>
       <li>Cubre los equipos de Miami-Dade y Broward. Otras zonas y líneas, como techos, se cotizan aparte.</li>
