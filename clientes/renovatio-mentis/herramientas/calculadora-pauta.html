@@ -4,90 +4,69 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<title>Calculadora de anuncios | Renovatio Mentis</title>
+<title>Calculadora de presupuesto | Renovatio Mentis</title>
 <style>
   :root{
     --bg:#0d0d0c; --panel:#151513; --panel2:#1c1c19; --line:#2c2c27; --line2:#3a3a33;
     --text:#ecebe6; --muted:#a8a69c; --dim:#8a887e;
-    --accent:#c7a56a; --accent-ink:#17140d;
-    --warn:#d9a441; --bad:#e0826b;
+    --accent:#c7a56a; --ok:#9cc196; --bad:#e0826b;
     --mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
     --sans: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
   body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.5}
-  .wrap{max-width:860px;margin:0 auto;padding:28px 18px 80px}
+  .wrap{max-width:760px;margin:0 auto;padding:28px 18px 80px}
   header.top{display:flex;gap:18px;align-items:center;padding-bottom:20px;border-bottom:1px solid var(--line)}
-  header.top img{width:84px;height:auto;display:block;flex:none}
-  h1{font-size:26px;line-height:1.15;margin:0}
-  .how{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:s}
-  .how li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:center;color:var(--muted)}
-  .how li::before{content:counter(s);width:28px;height:28px;display:grid;place-items:center;background:var(--panel2);border:1px solid var(--line2);color:var(--accent);font-weight:700;font-size:14px}
-  .how b{color:var(--text);font-weight:600}
-  .roas-box{margin-top:18px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);color:var(--muted);font-size:15px}
-  .roas-box b{color:var(--text)}
-  section{margin-top:36px}
-  h2{font-size:19px;margin:0 0 14px}
-  label{display:block;font-size:13.5px;color:var(--muted);margin-bottom:6px}
-  input,select{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line2);border-radius:0;padding:11px 12px;font:inherit;font-size:16px;font-variant-numeric:tabular-nums}
-  input:focus,select:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:var(--accent)}
-  input::placeholder{color:var(--dim)}
-  .hint{font-size:12.5px;color:var(--dim);margin-top:5px;line-height:1.4}
-  .basics{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;background:var(--panel);border:1px solid var(--line);padding:18px}
-  .prod{background:var(--panel);border:1px solid var(--line);margin-bottom:12px}
-  .prod-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px 0}
-  .prod-head input{font-weight:600;background:transparent;border-color:transparent;padding:6px 8px;margin-left:-8px}
-  .prod-head input:hover{border-color:var(--line2)}
-  .del{flex:none;background:transparent;border:1px solid var(--line2);color:var(--muted);height:36px;width:36px;font-size:18px;line-height:1;cursor:pointer;border-radius:0}
-  .del:hover{color:var(--bad);border-color:var(--bad)}
-  .prod-in{display:grid;grid-template-columns:1fr 1fr 1fr 1.3fr;gap:12px;padding:10px 14px 14px}
-  .res{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);background:var(--panel2)}
-  .res div{padding:12px 14px}
-  .res div + div{border-left:1px solid var(--line)}
-  .res span{display:block;font-size:12.5px;color:var(--muted)}
-  .res b{display:block;font-family:var(--mono);font-size:20px;margin-top:2px;font-variant-numeric:tabular-nums}
-  .res .day b{color:var(--accent)}
-  .res .floor b{color:var(--bad)}
-  .msg{padding:10px 14px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
-  .msg.warn{color:var(--warn)}
-  .msg.bad{color:var(--bad)}
-  .msg:empty{display:none}
-  .total{background:var(--panel);border:1px solid var(--line)}
-  .trow{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:10px;padding:12px 16px;align-items:baseline}
-  .trow + .trow{border-top:1px solid var(--line)}
-  .trow.head{font-size:12.5px;color:var(--dim);padding-bottom:8px}
-  .trow.sum{border-top:1px solid var(--line2);color:var(--accent);font-weight:700}
-  .trow .n{font-family:var(--mono);text-align:right;font-variant-numeric:tabular-nums}
-  .trow.head .n{font-family:var(--sans)}
-  .notes{margin:12px 0 0;padding:0;list-style:none}
-  .notes li{font-size:14px;padding:3px 0;color:var(--warn)}
-  .notes li.bad{color:var(--bad)}
-  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-  button.btn{font:inherit;font-size:15px;font-weight:600;cursor:pointer;border-radius:0;padding:11px 16px;background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent);white-space:nowrap;transition:transform .12s ease,background .15s ease}
-  button.btn:hover{background:#d4b47c}
-  button.btn.ghost{background:transparent;color:var(--text);border-color:var(--line2)}
-  button.btn.ghost:hover{border-color:var(--accent)}
-  button:active{transform:translateY(1px)}
+  header.top img{width:80px;height:auto;display:block;flex:none}
+  h1{font-size:25px;line-height:1.15;margin:0 0 4px}
+  .lead{margin:0;color:var(--muted);font-size:15px}
+  section{margin-top:34px}
+  h2{font-size:18px;margin:0 0 12px;display:flex;gap:10px;align-items:center}
+  h2 i{font-style:normal;width:26px;height:26px;display:grid;place-items:center;background:var(--panel2);border:1px solid var(--line2);color:var(--accent);font-size:13px;font-weight:700;flex:none}
+  .box{background:var(--panel);border:1px solid var(--line)}
+  .row{display:grid;grid-template-columns:1fr 200px;gap:16px;padding:14px 16px;align-items:center}
+  .row + .row{border-top:1px solid var(--line)}
+  .row label,.row .lbl{display:block;font-weight:600;font-size:15px}
+  .row small{display:block;color:var(--dim);font-size:13px;margin-top:2px;line-height:1.4}
+  input{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line2);border-radius:0;padding:11px 12px;font:inherit;font-size:16px;text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+  input:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:var(--accent)}
+  .out{text-align:right;font-family:var(--mono);font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+  .row.res{background:var(--panel2)}
+  .row.big .out{font-size:24px;color:var(--accent)}
+  .check{margin-top:12px;padding:12px 16px;border:1px solid var(--line);font-weight:600;font-size:15px}
+  .check.ok{color:var(--ok);border-color:#3c4a39}
+  .check.bad{color:var(--bad);border-color:#5a3a32}
+  .check.neutral{color:var(--muted)}
+  .phase{display:grid;grid-template-columns:1fr 92px 120px 110px;gap:12px;padding:14px 16px;align-items:center}
+  .phase + .phase{border-top:1px solid var(--line)}
+  .phase.head{font-size:12.5px;color:var(--dim);padding-top:10px;padding-bottom:8px}
+  .phase.head span:not(:first-child){text-align:right}
+  .phase b{display:block;font-size:15px}
+  .phase small{display:block;color:var(--dim);font-size:13px;line-height:1.4}
+  .phase .out{font-size:16px}
+  .phase.sum{border-top:1px solid var(--line2);color:var(--accent);font-weight:700}
+  .phase.sum .out{color:var(--accent)}
+  .warn{color:var(--bad);font-size:14px;margin:10px 0 0;font-weight:600}
+  .warn:empty{display:none}
+  .note{color:var(--dim);font-size:13.5px;margin:10px 0 0}
+  details{margin-top:12px;border:1px solid var(--line);background:var(--panel)}
+  summary{cursor:pointer;padding:12px 16px;color:var(--accent);font-weight:600;font-size:15px}
+  details .row{border-top:1px solid var(--line)}
   footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);color:var(--dim);font-size:12.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--accent);color:var(--accent-ink);padding:10px 16px;font-weight:600;font-size:14px;pointer-events:none;transition:opacity .2s ease,transform .2s ease}
-  .toast.on{opacity:1;transform:translate(-50%,0)}
-  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-  @media (max-width:700px){
-    .basics{grid-template-columns:1fr}
-    .prod-in{grid-template-columns:1fr 1fr}
-    .res b{font-size:17px}
-    .res div{padding:10px 12px}
-    .trow{grid-template-columns:1.2fr 1fr 1fr}
-    .trow .hide-m{display:none}
-  }
-  @media (max-width:420px){
-    header.top img{width:64px}
-    h1{font-size:22px}
-    .res{grid-template-columns:1fr}
-    .res div + div{border-left:0;border-top:1px solid var(--line)}
-    .res div{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-    .res b{margin-top:0}
+  @media (max-width:620px){
+    .row{grid-template-columns:1fr;gap:8px}
+    .row .out{text-align:left}
+    input{text-align:left}
+    .phase{grid-template-columns:76px 1fr 1fr;row-gap:10px;column-gap:10px}
+    .phase > div:first-child{grid-column:1 / -1}
+    .phase.head{display:none}
+    .phase .m::before,.phase .d::before{display:block;color:var(--dim);font-family:var(--sans);font-size:12px;font-weight:400}
+    .phase .m::before{content:"Por mes"}
+    .phase .d::before{content:"Por día"}
+    .phase.sum > div:first-child{grid-column:auto}
+    .phase.sum{align-items:end}
+    .phase.sum #f-sum{display:none}
   }
 </style>
 </head>
@@ -96,84 +75,138 @@
 
 <header class="top">
   <img src="logo-rm.jpg" alt="Renovatio Mentis">
-  <h1>¿Cuánto poner en anuncios por cada producto?</h1>
+  <div>
+    <h1>Calculadora de presupuesto para Meta</h1>
+    <p class="lead">Completá los recuadros. Todo lo demás se calcula solo.</p>
+  </div>
 </header>
 
-<ol class="how">
-  <li><span>Completá el <b>costo</b> de cada producto (lo que te sale a vos).</span></li>
-  <li><span>Poné cuántas <b>ventas por mes</b> querés sacar con anuncios.</span></li>
-  <li><span>La calculadora te dice <b>cuánto poner por día</b> y qué número mirar en Meta para saber si vas bien.</span></li>
-</ol>
-
-<div class="roas-box"><b>El número a mirar en Meta es el ROAS:</b> cuánto vendés por cada $1 que ponés en anuncios. ROAS 3 = por cada $1 invertido, vendiste $3.</div>
-
 <section>
-  <h2>Datos generales</h2>
-  <div class="basics">
-    <div>
-      <label for="g-com">Comisión por cada venta (%)</label>
-      <input id="g-com" type="text" inputmode="decimal" autocomplete="off">
-      <div class="hint">Lo que te descuentan Pago Nube o Mercado Pago, más Tiendanube. Si no sabés, dejá 8.</div>
+  <h2><i>1</i>¿Cuánto querés facturar?</h2>
+  <div class="box">
+    <div class="row">
+      <div><label for="fact">Facturación objetivo del mes ($)</label><small>Lo que querés vender por la tienda este mes.</small></div>
+      <input id="fact" type="text" inputmode="numeric" autocomplete="off">
     </div>
-    <div>
-      <label for="g-extra">Otros gastos por pedido ($)</label>
-      <input id="g-extra" type="text" inputmode="numeric" autocomplete="off">
-      <div class="hint">Packaging, o el envío si lo pagás vos. Si no hay, 0.</div>
+    <div class="row">
+      <div><label for="ticket">Ticket promedio ($)</label><small>Lo que gasta en promedio cada cliente por compra. Sale de Tiendanube: facturación del mes ÷ cantidad de ventas.</small></div>
+      <input id="ticket" type="text" inputmode="numeric" autocomplete="off">
     </div>
-    <div>
-      <label for="g-profit">Cuánto querés ganar (% del precio)</label>
-      <input id="g-profit" type="text" inputmode="decimal" autocomplete="off">
-      <div class="hint">Lo que te queda limpio después de pagar el anuncio. Sugerido: 15.</div>
+    <div class="row res">
+      <div><span class="lbl">Ventas necesarias en el mes</span><small>Facturación ÷ ticket promedio.</small></div>
+      <div class="out" id="o-ventas">-</div>
+    </div>
+    <div class="row res">
+      <div><span class="lbl">Ventas por día</span><small>Para ver si el objetivo es realista.</small></div>
+      <div class="out" id="o-ventas-dia">-</div>
     </div>
   </div>
 </section>
 
 <section>
-  <h2>Productos</h2>
-  <div id="products"></div>
-  <div class="actions"><button class="btn ghost" id="add" type="button">Agregar producto</button></div>
+  <h2><i>2</i>¿Cuánto invertir?</h2>
+  <div class="box">
+    <div class="row">
+      <div><label for="inv">% de la facturación que ponés en anuncios</label><small>De cada $100 que vendés, cuántos van a Meta. Lo normal: entre 10 y 20.</small></div>
+      <input id="inv" type="text" inputmode="decimal" autocomplete="off">
+    </div>
+    <div class="row">
+      <div><label for="margen">Margen neto (%)</label><small>Lo que te queda de cada venta después de pagar el producto, comisiones, envío e impuestos. ¿No lo sabés? Abajo hay una ayuda.</small></div>
+      <input id="margen" type="text" inputmode="decimal" autocomplete="off">
+    </div>
+    <div class="row res big">
+      <div><span class="lbl">Inversión en el mes</span><small>Facturación objetivo × % que ponés en anuncios.</small></div>
+      <div class="out" id="o-inv-mes">-</div>
+    </div>
+    <div class="row res big">
+      <div><span class="lbl">Presupuesto por día</span><small>Lo que se carga en Meta.</small></div>
+      <div class="out" id="o-inv-dia">-</div>
+    </div>
+    <div class="row res">
+      <div><span class="lbl">Costo por venta objetivo</span><small>Lo máximo a pagarle a Meta por cada venta.</small></div>
+      <div class="out" id="o-cpa">-</div>
+    </div>
+    <div class="row res big">
+      <div><span class="lbl">ROAS objetivo</span><small>El número a superar en Meta. ROAS 6 = por cada $1 en anuncios, vendiste $6.</small></div>
+      <div class="out" id="o-roas">-</div>
+    </div>
+    <div class="row res">
+      <div><span class="lbl">ROAS mínimo (no perder plata)</span><small>Si Meta muestra menos que esto, cada venta pierde plata.</small></div>
+      <div class="out" id="o-roas-min">-</div>
+    </div>
+  </div>
+  <div class="check neutral" id="check" role="status">Cargá el margen neto para validar el objetivo.</div>
+
+  <details>
+    <summary>No sé mi margen neto: calcularlo</summary>
+    <div class="row">
+      <div><label for="h-precio">Precio de venta promedio ($)</label></div>
+      <input id="h-precio" type="text" inputmode="numeric" autocomplete="off">
+    </div>
+    <div class="row">
+      <div><label for="h-costo">Costo del producto promedio ($)</label><small>Lo que te sale a vos.</small></div>
+      <input id="h-costo" type="text" inputmode="numeric" autocomplete="off">
+    </div>
+    <div class="row">
+      <div><label for="h-com">Comisiones e impuestos (%)</label><small>Pago Nube o Mercado Pago, Tiendanube, Ingresos Brutos. Si no sabés, poné 10.</small></div>
+      <input id="h-com" type="text" inputmode="decimal" autocomplete="off">
+    </div>
+    <div class="row">
+      <div><label for="h-env">Envío y packaging que pagás vos ($ por venta)</label><small>0 si el envío lo paga el cliente.</small></div>
+      <input id="h-env" type="text" inputmode="numeric" autocomplete="off">
+    </div>
+    <div class="row res">
+      <div><span class="lbl">Tu margen neto</span><small>Se carga solo arriba.</small></div>
+      <div class="out" id="o-h-margen">-</div>
+    </div>
+  </details>
 </section>
 
 <section>
-  <h2>Total por campaña</h2>
-  <div class="total">
-    <div class="trow head"><span>Campaña</span><span class="n">Por día</span><span class="n">Por mes</span><span class="n hide-m">ROAS a buscar</span></div>
-    <div id="camp-rows"></div>
+  <h2><i>3</i>Cómo repartir el presupuesto</h2>
+  <div class="box">
+    <div class="phase head"><span>Etapa</span><span>%</span><span>Por mes</span><span>Por día</span></div>
+    <div class="phase">
+      <div><b>Presentación</b><small>Gente que no los conoce. Videos, contenido de marca y productos. Excluye a quienes ya compraron.</small></div>
+      <input id="f1" type="text" inputmode="decimal" autocomplete="off" aria-label="Porcentaje Presentación">
+      <div class="out m" id="m1">-</div><div class="out d" id="d1">-</div>
+    </div>
+    <div class="phase">
+      <div><b>Evaluación</b><small>Gente que ya los vio: visitó la tienda, interactuó en Instagram o vio videos. Reseñas, comparativas, prueba social.</small></div>
+      <input id="f2" type="text" inputmode="decimal" autocomplete="off" aria-label="Porcentaje Evaluación">
+      <div class="out m" id="m2">-</div><div class="out d" id="d2">-</div>
+    </div>
+    <div class="phase">
+      <div><b>Conversión</b><small>Agregaron al carrito o empezaron a pagar y no terminaron. Los productos que miraron, combos, envío.</small></div>
+      <input id="f3" type="text" inputmode="decimal" autocomplete="off" aria-label="Porcentaje Conversión">
+      <div class="out m" id="m3">-</div><div class="out d" id="d3">-</div>
+    </div>
+    <div class="phase">
+      <div><b>Recompra</b><small>Ya compraron. Lanzamientos, reposiciones, productos que combinan con lo que compraron.</small></div>
+      <input id="f4" type="text" inputmode="decimal" autocomplete="off" aria-label="Porcentaje Recompra">
+      <div class="out m" id="m4">-</div><div class="out d" id="d4">-</div>
+    </div>
+    <div class="phase sum">
+      <div>Total</div><div class="out" id="f-sum">-</div><div class="out m" id="m-sum">-</div><div class="out d" id="d-sum">-</div>
+    </div>
   </div>
-  <ul class="notes" id="notes"></ul>
-  <div class="actions">
-    <button class="btn" id="copy" type="button">Copiar resumen</button>
-    <button class="btn ghost" id="share" type="button">Guardar link con mis datos</button>
-  </div>
+  <p class="warn" id="f-warn"></p>
+  <p class="note">Los porcentajes son un punto de partida. Con una cuenta nueva y pocos clientes, pesa más Presentación. Con muchos compradores, se puede subir Recompra.</p>
 </section>
 
 <footer>
-  <span>Lo que cargues queda en este navegador. En iPhone se puede borrar con el tiempo: guardá el link con tus datos.</span>
+  <span>Lo que cargues queda guardado en este navegador.</span>
   <span>Dilema Creative</span>
 </footer>
 </div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function(){
-  var KEY = 'rm-calc-v2';
-  var CAMPS = ['Equipamiento', 'Médico y trauma', 'Marca'];
-  var DEFAULTS = {
-    com: 8, extra: 0, profit: 15,
-    products: [
-      {name:'Cinturón Molle IDOGEAR', price:135000, cost:'', sales:6, camp:0},
-      {name:'Porta cargador 9mm doble IDOGEAR', price:27000, cost:'', sales:8, camp:0},
-      {name:'Porta torniquete IDOGEAR', price:19000, cost:'', sales:6, camp:1},
-      {name:'IFAK tipo "Roll 1"', price:45000, cost:'', sales:8, camp:1},
-      {name:'Combo Trauma N.° 1', price:58000, cost:'', sales:6, camp:1},
-      {name:'Remera Renovatio Mentis CQB', price:35000, cost:'', sales:6, camp:2},
-      {name:'Bolsa de descarte IDOGEAR', price:31000, cost:'', sales:0, camp:-1},
-      {name:'Pack de 5 stickers RM | CQB', price:6500, cost:'', sales:0, camp:-1}
-    ]
-  };
-  var clone = function(o){ return JSON.parse(JSON.stringify(o)); };
+  var KEY = 'rm-presupuesto-v1';
+  var DEFAULTS = {fact:3000000, ticket:50000, inv:15, margen:40, f1:60, f2:20, f3:10, f4:10, hprecio:'', hcosto:'', hcom:10, henv:0};
+  var IDS = {fact:'fact', ticket:'ticket', inv:'inv', margen:'margen', f1:'f1', f2:'f2', f3:'f3', f4:'f4', hprecio:'h-precio', hcosto:'h-costo', hcom:'h-com', henv:'h-env'};
 
-  // Lee números como se escriben en Argentina: 60.000 / 12.500,50 / 8,5 / $ 1.200
+  // Lee números como se escriben en Argentina: 3.000.000 / 12.500,50 / 8,5 / $ 1.200 / 15%
   function num(v){
     var s = String(v === null || v === undefined ? '' : v).trim().replace(/[\s$%]/g, '');
     if (s === '') return 0;
@@ -182,209 +215,74 @@
     var n = parseFloat(s);
     return isFinite(n) ? Math.max(0, n) : 0;
   }
-  var hasVal = function(v){ return v !== '' && v !== null && v !== undefined; };
-
-  function sanitize(raw){
-    var d = clone(DEFAULTS);
-    if (!raw || typeof raw !== 'object') return d;
-    ['com','extra','profit'].forEach(function(k){ if (raw[k] !== undefined) d[k] = num(raw[k]); });
-    if (Array.isArray(raw.products)){
-      d.products = raw.products.filter(function(p){ return p && typeof p === 'object'; }).map(function(p){
-        var camp = parseInt(p.camp, 10);
-        if (!(camp >= 0 && camp < CAMPS.length)) camp = -1;
-        return {name: typeof p.name === 'string' ? p.name : 'Producto', price: num(p.price), cost: hasVal(p.cost) ? num(p.cost) : '', sales: num(p.sales), camp: camp};
-      });
-    }
-    return d;
-  }
-
-  function fromHash(){
-    var m = location.hash.match(/^#d=(.+)$/);
-    if (!m) return null;
-    try { return JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[1]))))); } catch(e){ return null; }
-  }
-  var S, h = fromHash();
-  if (h){
-    S = sanitize(h);
-    try { history.replaceState(null, '', location.pathname + location.search); } catch(e){}
-  } else {
-    var stored = null;
-    try { stored = JSON.parse(localStorage.getItem(KEY)); } catch(e){}
-    S = sanitize(stored);
-  }
-
-  var $ = function(id){ return document.getElementById(id); };
-  var money = function(n){ if (!isFinite(n)) return '-'; var r = Math.round(n); return (r < 0 ? '-$' : '$') + Math.abs(r).toLocaleString('es-AR'); };
+  var show = function(v){ return v === '' ? '' : (+v).toLocaleString('es-AR', {maximumFractionDigits:2}); };
+  var money = function(n){ return isFinite(n) ? '$' + Math.round(n).toLocaleString('es-AR') : '-'; };
+  var int = function(n){ return isFinite(n) ? Math.round(n).toLocaleString('es-AR') : '-'; };
+  var dec = function(n){ return isFinite(n) ? n.toLocaleString('es-AR', {maximumFractionDigits:1}) : '-'; };
   var roas = function(n){ return (isFinite(n) && n > 0) ? n.toLocaleString('es-AR', {minimumFractionDigits:1, maximumFractionDigits:1}) : '-'; };
-  var show = function(n){ return n === '' ? '' : (+n).toLocaleString('es-AR', {maximumFractionDigits:2}); };
+  var $ = function(id){ return document.getElementById(id); };
+  var set = function(id, t){ $(id).textContent = t; };
+
+  var S = {};
+  var saved = null;
+  try { saved = JSON.parse(localStorage.getItem(KEY)); } catch(e){}
+  Object.keys(DEFAULTS).forEach(function(k){
+    var v = saved && saved[k] !== undefined ? saved[k] : DEFAULTS[k];
+    S[k] = v === '' ? '' : num(v);
+  });
   var save = function(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} };
 
-  // Arma nodos con textContent (nunca HTML crudo)
-  function el(tag, props){
-    var e = document.createElement(tag);
-    props = props || {};
-    Object.keys(props).forEach(function(k){
-      var v = props[k];
-      if (v === undefined || v === null) return;
-      if (k === 'class') e.className = v;
-      else if (k === 'text') e.textContent = v;
-      else if (k === 'value') e.value = v;
-      else if (k.indexOf('on') === 0) e.addEventListener(k.slice(2), v);
-      else e.setAttribute(k, v);
+  Object.keys(IDS).forEach(function(k){
+    var inp = $(IDS[k]);
+    inp.value = show(S[k]);
+    inp.addEventListener('input', function(){
+      S[k] = inp.value.trim() === '' ? '' : num(inp.value);
+      if (k.charAt(0) === 'h') helper();
+      save(); calc();
     });
-    for (var i = 2; i < arguments.length; i++){
-      var kid = arguments[i];
-      if (kid === null || kid === undefined) continue;
-      if (Array.isArray(kid)) kid.forEach(function(x){ if (x) e.appendChild(x); });
-      else e.appendChild(kid);
-    }
-    return e;
-  }
-
-  [['g-com','com'],['g-extra','extra'],['g-profit','profit']].forEach(function(g){
-    var inp = $(g[0]);
-    inp.value = show(S[g[1]]);
-    inp.addEventListener('input', function(){ S[g[1]] = num(inp.value); save(); calc(); });
-    inp.addEventListener('blur', function(){ inp.value = show(S[g[1]]); });
+    inp.addEventListener('blur', function(){ inp.value = show(S[k]); });
   });
 
-  function numField(i, key, label, placeholder){
-    var id = key + '-' + i;
-    var inp = el('input', {id:id, type:'text', inputmode:'numeric', autocomplete:'off', placeholder:placeholder, value:show(S.products[i][key]),
-      oninput:function(){ S.products[i][key] = (key === 'cost' && inp.value.trim() === '') ? '' : num(inp.value); save(); calc(); },
-      onblur:function(){ if (inp.value.trim() !== '') inp.value = show(S.products[i][key]); }});
-    return el('div', null, el('label', {'for':id, text:label}), inp);
+  function helper(){
+    var p = num(S.hprecio);
+    if (!p){ set('o-h-margen', '-'); return; }
+    var m = (p - num(S.hcosto) - p * num(S.hcom) / 100 - num(S.henv)) / p * 100;
+    set('o-h-margen', dec(m) + '%');
+    if (m > 0){ S.margen = Math.round(m * 10) / 10; $('margen').value = show(S.margen); }
   }
 
-  function renderProducts(){
-    var box = $('products');
-    box.replaceChildren.apply(box, S.products.map(function(p, i){
-      var opts = CAMPS.map(function(c, ci){ return el('option', {value:String(ci), text:c}); });
-      opts.push(el('option', {value:'-1', text:'No lo pauto'}));
-      var sel = el('select', {id:'camp-' + i, onchange:function(){ S.products[i].camp = parseInt(sel.value, 10); save(); calc(); }}, opts);
-      sel.value = String(p.camp);
-      var del = el('button', {class:'del', type:'button', 'aria-label':'Quitar ' + p.name, title:'Quitar', text:'×', onclick:function(){
-        if (!window.confirm('¿Quitar "' + (S.products[i].name || 'este producto') + '"?')) return;
-        S.products.splice(i, 1); save(); renderProducts(); calc();
-      }});
-      return el('article', {class:'prod', 'data-i':String(i)},
-        el('div', {class:'prod-head'},
-          el('input', {'aria-label':'Nombre del producto', value:p.name, oninput:function(e){ S.products[i].name = e.target.value; del.setAttribute('aria-label', 'Quitar ' + e.target.value); save(); }}),
-          del),
-        el('div', {class:'prod-in'},
-          numField(i, 'price', 'Precio ($)'),
-          numField(i, 'cost', 'Costo ($)', 'Completar'),
-          numField(i, 'sales', 'Ventas por mes'),
-          el('div', null, el('label', {'for':'camp-' + i, text:'Campaña'}), sel)),
-        el('div', {class:'res'},
-          el('div', {class:'day'}, el('span', {text:'Poner por día'}), el('b', {'data-o':'day', text:'-'})),
-          el('div', {class:'goal'}, el('span', {text:'ROAS a buscar'}), el('b', {'data-o':'goal', text:'-'})),
-          el('div', {class:'floor'}, el('span', {text:'Si baja de esto, perdés'}), el('b', {'data-o':'floor', text:'-'}))),
-        el('div', {class:'msg', 'data-o':'msg'})
-      );
-    }));
-  }
-
-  function metrics(p){
-    var price = num(p.price);
-    var margin = price - num(p.cost) - price * num(S.com) / 100 - num(S.extra);
-    var maxAd = margin - price * num(S.profit) / 100;
-    return {
-      ok: hasVal(p.cost) && price > 0,
-      margin: margin, maxAd: maxAd,
-      floor: margin > 0 ? price / margin : NaN,
-      goal: maxAd > 0 ? price / maxAd : NaN,
-      month: maxAd > 0 ? maxAd * num(p.sales) : 0,
-      fact: price * num(p.sales)
-    };
-  }
-
-  var summary = [], summaryTotal = 0, warnings = [];
   function calc(){
-    var camps = CAMPS.map(function(n){ return {name:n, month:0, fact:0, sales:0, n:0, missing:0, loss:0}; });
-    S.products.forEach(function(p, i){
-      var card = document.querySelector('.prod[data-i="' + i + '"]');
-      if (!card) return;
-      var r = metrics(p);
-      var set = function(k, v){ card.querySelector('[data-o="' + k + '"]').textContent = v; };
-      var msg = card.querySelector('[data-o="msg"]');
-      var counts = p.camp >= 0 && num(p.sales) > 0;
-      msg.className = 'msg'; msg.textContent = '';
-      if (!r.ok){
-        set('day', '-'); set('goal', '-'); set('floor', '-');
-        msg.className = 'msg warn'; msg.textContent = 'Falta el costo.';
-        if (counts) camps[p.camp].missing++;
-        return;
-      }
-      set('floor', roas(r.floor));
-      if (r.maxAd <= 0){
-        set('day', '-'); set('goal', '-');
-        msg.className = 'msg bad';
-        msg.textContent = r.margin <= 0 ? 'Con este precio y costo, cada venta pierde plata aun sin anuncios.' : 'No deja margen para pagar anuncios y ganar lo que pediste. Mejor venderlo en combo o como agregado.';
-        if (counts) camps[p.camp].loss++;
-        return;
-      }
-      set('goal', roas(r.goal));
-      set('day', p.camp >= 0 ? money(r.month / 30) : 'No se pauta');
-      msg.textContent = 'Podés pagar hasta ' + money(r.maxAd) + ' de anuncios por cada venta.';
-      if (counts){ var c = camps[p.camp]; c.month += r.month; c.fact += r.fact; c.sales += num(p.sales); c.n++; }
-    });
+    var fact = num(S.fact), ticket = num(S.ticket), inv = num(S.inv) / 100, margen = num(S.margen) / 100;
+    var ventas = ticket > 0 ? Math.ceil(fact / ticket) : NaN;
+    set('o-ventas', int(ventas));
+    set('o-ventas-dia', ticket > 0 ? dec(ventas / 30) : '-');
+    var mes = fact * inv;
+    set('o-inv-mes', money(mes));
+    set('o-inv-dia', money(mes / 30));
+    set('o-cpa', ticket > 0 ? money(ticket * inv) : '-');
+    set('o-roas', inv > 0 ? roas(1 / inv) : '-');
+    set('o-roas-min', margen > 0 ? roas(1 / margen) : '-');
 
-    var active = camps.filter(function(c){ return c.n > 0; });
-    var tMonth = 0, tFact = 0, rows = [];
-    active.forEach(function(c){
-      tMonth += c.month; tFact += c.fact;
-      rows.push(el('div', {class:'trow'}, el('span', {text:c.name}), el('span', {class:'n', text:money(c.month / 30)}), el('span', {class:'n', text:money(c.month)}), el('span', {class:'n hide-m', text:roas(c.fact / c.month)})));
-    });
-    if (active.length > 1) rows.push(el('div', {class:'trow sum'}, el('span', {text:'Total'}), el('span', {class:'n', text:money(tMonth / 30)}), el('span', {class:'n', text:money(tMonth)}), el('span', {class:'n hide-m', text:roas(tFact / tMonth)})));
-    if (!rows.length) rows.push(el('div', {class:'trow'}, el('span', {text:'Completá los costos para ver el total.', style:'grid-column:1 / -1;color:var(--muted)'})));
-    var rowsBox = $('camp-rows');
-    rowsBox.replaceChildren.apply(rowsBox, rows);
+    var c = $('check');
+    if (!margen){ c.className = 'check neutral'; c.textContent = 'Cargá el margen neto para validar el objetivo.'; }
+    else if (inv > margen){ c.className = 'check bad'; c.textContent = 'Estás poniendo en anuncios más de lo que te deja cada venta: perdés plata. Bajá el % del paso 2.'; }
+    else if (inv === margen){ c.className = 'check bad'; c.textContent = 'Con este % la pauta se come todo el margen: vendés sin ganar. Bajá el % del paso 2.'; }
+    else { c.className = 'check ok'; c.textContent = 'Objetivo sano: después de pagar los anuncios te queda ' + dec((margen - inv) * 100) + '% de cada venta.'; }
 
-    warnings = [];
-    camps.forEach(function(c){
-      if (c.missing) warnings.push({bad:true, t:c.name + ': falta el costo de ' + c.missing + (c.missing === 1 ? ' producto' : ' productos') + ', el total de esta campaña está incompleto.'});
-      if (c.loss) warnings.push({bad:true, t:c.name + ': ' + c.loss + (c.loss === 1 ? ' producto no deja' : ' productos no dejan') + ' margen para anuncios y no se suma.'});
-    });
-    active.forEach(function(c){
-      if (c.sales / 4.3 < 3.5) warnings.push({bad:false, t:c.name + ': son pocas ventas por semana para una campaña sola. Conviene juntarla con otra.'});
-    });
-    var notes = $('notes');
-    notes.replaceChildren.apply(notes, warnings.map(function(w){ return el('li', {class: w.bad ? 'bad' : null, text:w.t}); }));
-    summary = active; summaryTotal = tMonth;
+    var tot = 0;
+    for (var i = 1; i <= 4; i++){
+      var p = num(S['f' + i]) / 100;
+      tot += p;
+      set('m' + i, money(mes * p));
+      set('d' + i, money(mes * p / 30));
+    }
+    set('f-sum', dec(tot * 100) + '%');
+    set('m-sum', money(mes * tot));
+    set('d-sum', money(mes * tot / 30));
+    set('f-warn', Math.abs(tot - 1) > 0.001 ? 'Los porcentajes de las etapas tienen que sumar 100%.' : '');
   }
 
-  function toast(text){
-    var t = $('toast'); t.textContent = text; t.classList.add('on');
-    clearTimeout(toast._t); toast._t = setTimeout(function(){ t.classList.remove('on'); }, 1800);
-  }
-  function copyText(text, okMsg){
-    var fallback = function(){
-      var ta = el('textarea', {readonly:'', style:'position:fixed;top:0;left:0;opacity:0'});
-      ta.value = text; document.body.appendChild(ta); ta.select();
-      var ok = false; try { ok = document.execCommand('copy'); } catch(e){}
-      ta.remove(); toast(ok ? okMsg : 'No se pudo copiar');
-    };
-    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(function(){ toast(okMsg); }, fallback);
-    else fallback();
-  }
-
-  $('add').addEventListener('click', function(){ S.products.push({name:'Producto nuevo', price:0, cost:'', sales:0, camp:0}); save(); renderProducts(); calc(); });
-  $('copy').addEventListener('click', function(){
-    if (!summary.length){ toast('Primero completá los costos'); return; }
-    var lines = ['Anuncios en Meta, Renovatio Mentis', ''];
-    summary.forEach(function(c){ lines.push(c.name + ': ' + money(c.month / 30) + ' por día. ROAS a buscar: ' + roas(c.fact / c.month) + '.'); });
-    lines.push('', 'Total: ' + money(summaryTotal / 30) + ' por día (' + money(summaryTotal) + ' por mes).');
-    var bad = warnings.filter(function(w){ return w.bad; });
-    if (bad.length) lines.push('', 'Ojo: ' + bad.map(function(w){ return w.t; }).join(' '));
-    copyText(lines.join('\n'), 'Resumen copiado');
-  });
-  $('share').addEventListener('click', function(){
-    var link = location.origin + location.pathname + '#d=' + encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(S)))));
-    copyText(link, 'Link copiado: guardalo en tus notas o WhatsApp');
-  });
-
-  save(); renderProducts(); calc();
+  helper(); calc();
 })();
 </script>
 </body>
