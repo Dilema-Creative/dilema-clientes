@@ -38,18 +38,6 @@
   .check.ok{color:var(--ok);border-color:#3c4a39}
   .check.bad{color:var(--bad);border-color:#5a3a32}
   .check.neutral{color:var(--muted)}
-  .phase{display:grid;grid-template-columns:1fr 92px 120px 110px;gap:12px;padding:14px 16px;align-items:center}
-  .phase + .phase{border-top:1px solid var(--line)}
-  .phase.head{font-size:12.5px;color:var(--dim);padding-top:10px;padding-bottom:8px}
-  .phase.head span:not(:first-child){text-align:right}
-  .phase b{display:block;font-size:15px}
-  .phase small{display:block;color:var(--dim);font-size:13px;line-height:1.4}
-  .phase .out{font-size:16px}
-  .phase.sum{border-top:1px solid var(--line2);color:var(--accent);font-weight:700}
-  .phase.sum .out{color:var(--accent)}
-  .warn{color:var(--bad);font-size:14px;margin:10px 0 0;font-weight:600}
-  .warn:empty{display:none}
-  .note{color:var(--dim);font-size:13.5px;margin:10px 0 0}
   details{margin-top:12px;border:1px solid var(--line);background:var(--panel)}
   summary{cursor:pointer;padding:12px 16px;color:var(--accent);font-weight:600;font-size:15px}
   details .row{border-top:1px solid var(--line)}
@@ -58,16 +46,7 @@
     .row{grid-template-columns:1fr;gap:8px}
     .row .out{text-align:left}
     input{text-align:left}
-    .phase{grid-template-columns:76px 1fr 1fr;row-gap:10px;column-gap:10px}
-    .phase > div:first-child{grid-column:1 / -1}
-    .phase.head{display:none}
-    .phase .m::before,.phase .d::before{display:block;color:var(--dim);font-family:var(--sans);font-size:12px;font-weight:400}
-    .phase .m::before{content:"Por mes"}
-    .phase .d::before{content:"Por día"}
-    .phase.sum > div:first-child{grid-column:auto}
-    .phase.sum{align-items:end}
-    .phase.sum #f-sum{display:none}
-  }
+                    }
 </style>
 </head>
 <body>
@@ -162,37 +141,6 @@
   </details>
 </section>
 
-<section>
-  <h2><i>3</i>Cómo repartir el presupuesto</h2>
-  <div class="box">
-    <div class="phase head"><span>Etapa</span><span>%</span><span>Por mes</span><span>Por día</span></div>
-    <div class="phase">
-      <div><b>Presentación</b><small>Gente que no los conoce. Videos, contenido de marca y productos. Excluye a quienes ya compraron.</small></div>
-      <input id="f1" type="text" inputmode="decimal" autocomplete="off" aria-label="Porcentaje Presentación">
-      <div class="out m" id="m1">-</div><div class="out d" id="d1">-</div>
-    </div>
-    <div class="phase">
-      <div><b>Evaluación</b><small>Gente que ya los conoce: sigue la cuenta, interactuó en Instagram, vio sus videos o visitó la tienda. Ya existe desde el día uno por los seguidores.</small></div>
-      <input id="f2" type="text" inputmode="decimal" autocomplete="off" aria-label="Porcentaje Evaluación">
-      <div class="out m" id="m2">-</div><div class="out d" id="d2">-</div>
-    </div>
-    <div class="phase">
-      <div><b>Conversión</b><small>Agregaron al carrito o empezaron a pagar y no terminaron. Se abre cuando ese público pase las 1.000 personas.</small></div>
-      <input id="f3" type="text" inputmode="decimal" autocomplete="off" aria-label="Porcentaje Conversión">
-      <div class="out m" id="m3">-</div><div class="out d" id="d3">-</div>
-    </div>
-    <div class="phase">
-      <div><b>Recompra</b><small>Ya compraron. Lanzamientos y productos que combinan con lo que compraron. Se abre cuando haya una lista grande de compradores.</small></div>
-      <input id="f4" type="text" inputmode="decimal" autocomplete="off" aria-label="Porcentaje Recompra">
-      <div class="out m" id="m4">-</div><div class="out d" id="d4">-</div>
-    </div>
-    <div class="phase sum">
-      <div>Total</div><div class="out" id="f-sum">-</div><div class="out m" id="m-sum">-</div><div class="out d" id="d-sum">-</div>
-    </div>
-  </div>
-  <p class="warn" id="f-warn"></p>
-  <p class="note">Una cuenta nueva arranca con Presentación y Evaluación (80/20). Conversión y Recompra quedan en 0 hasta que esos públicos crezcan: si se les pone plata antes, no la pueden gastar.</p>
-</section>
 
 <footer>
   <span>Lo que cargues queda guardado en este navegador.</span>
@@ -203,8 +151,8 @@
 <script>
 (function(){
   var KEY = 'rm-presupuesto-v2';
-  var DEFAULTS = {fact:3000000, ticket:50000, inv:15, margen:40, f1:80, f2:20, f3:0, f4:0, hprecio:'', hcosto:'', hcom:10, henv:0};
-  var IDS = {fact:'fact', ticket:'ticket', inv:'inv', margen:'margen', f1:'f1', f2:'f2', f3:'f3', f4:'f4', hprecio:'h-precio', hcosto:'h-costo', hcom:'h-com', henv:'h-env'};
+  var DEFAULTS = {fact:3000000, ticket:50000, inv:15, margen:40, hprecio:'', hcosto:'', hcom:10, henv:0};
+  var IDS = {fact:'fact', ticket:'ticket', inv:'inv', margen:'margen', hprecio:'h-precio', hcosto:'h-costo', hcom:'h-com', henv:'h-env'};
 
   // Lee números como se escriben en Argentina: 3.000.000 / 12.500,50 / 8,5 / $ 1.200 / 15%
   function num(v){
@@ -269,17 +217,6 @@
     else if (inv === margen){ c.className = 'check bad'; c.textContent = 'Con este % la pauta se come todo el margen: vendés sin ganar. Bajá el % del paso 2.'; }
     else { c.className = 'check ok'; c.textContent = 'Objetivo sano: después de pagar los anuncios te queda ' + dec((margen - inv) * 100) + '% de cada venta.'; }
 
-    var tot = 0;
-    for (var i = 1; i <= 4; i++){
-      var p = num(S['f' + i]) / 100;
-      tot += p;
-      set('m' + i, money(mes * p));
-      set('d' + i, money(mes * p / 30));
-    }
-    set('f-sum', dec(tot * 100) + '%');
-    set('m-sum', money(mes * tot));
-    set('d-sum', money(mes * tot / 30));
-    set('f-warn', Math.abs(tot - 1) > 0.001 ? 'Los porcentajes de las etapas tienen que sumar 100%.' : '');
   }
 
   helper(); calc();
