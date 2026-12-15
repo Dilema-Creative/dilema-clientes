@@ -164,15 +164,15 @@
   .split{padding:88px 0;background:var(--sand)}
   .split h2{margin:0 auto;text-align:center;max-width:30ch}
   .split .lead{margin:18px auto 40px;color:var(--muted);text-align:center;max-width:64ch}
-  .split table{max-width:980px}
-  .split td{vertical-align:top}
-  .split td.n{white-space:nowrap}
-  .split td .aud{display:block;font-size:14px;color:var(--muted);margin-top:2px}
-  .split tr.core td{background:#fbf6ea}
-  .split tr.sum td{font-weight:500;border-bottom:2px solid var(--navy)}
-  .bar-c{display:flex;align-items:center;gap:10px;justify-content:flex-end}
-  .bar-c i{display:block;height:6px;border-radius:3px;background:var(--amber)}
-  .split .src{text-align:center}
+  .tiers{max-width:980px;margin:0 auto;display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
+  .tier{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px}
+  .tier.core{grid-row:span 3;background:var(--navy);border-color:var(--navy);color:#c9d1dc}
+  .tier .lvl{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--amber-ink);margin-bottom:8px}
+  .tier.core .lvl{color:var(--amber-soft)}
+  .tier h3{font-size:20px;margin-bottom:8px}
+  .tier.core h3{color:#fff;font-size:28px}
+  .tier p{font-size:16px}
+  .split .src{text-align:center;margin-top:28px}
 
   /* inversión */
   .invest{background:var(--navy);color:#eef1f5;padding:88px 0}
@@ -247,8 +247,8 @@
     .take,.one{padding:26px 22px}
     .pcol{padding:26px 22px}
     .coast,.pages,.invest,.split,.content{padding:60px 0}
-    .learn,.svc{grid-template-columns:1fr}
-    .svc .card.main{grid-row:auto}
+    .learn,.svc,.tiers{grid-template-columns:1fr}
+    .svc .card.main,.tier.core{grid-row:auto}
     .bar-c i{display:none}
     .start,.engines,.scope,.site,.google{padding:60px 0}
     table{font-size:14.5px}
@@ -341,7 +341,7 @@
         <li>Un precio "desde" o una cuota mensual en los anuncios, con el número que definan ustedes.</li>
         <li>Una tanda de videos de preguntas frecuentes: cada vendedora junta las que más le hacen y graba una por video, con la unidad de fondo.</li>
         <li>Prueba con números propios: proyectos entregados, reseñas y el showroom.</li>
-        <li>Anuncios en español y en inglés, y una línea aparte para pérgolas y ampliaciones (additions).</li>
+        <li>Anuncios en español y en inglés, también para pérgolas y ampliaciones (additions).</li>
         <li>Y lo que Coast no tiene: Google, un sitio que convierte y dos páginas en vez de una.</li>
       </ol>
     </div>
@@ -401,7 +401,7 @@
       <div class="row">
         <h3>Facebook e Instagram, todos los equipos</h3>
         <ul>
-          <li>Modular Designs y Miami Income Units, con una campaña por servicio: casitas y efficiencies, pérgolas con cocinas exteriores y patios, ampliaciones. Ventanas de impacto desde abril.</li>
+          <li>Modular Designs y Miami Income Units, con anuncios para cada servicio: casitas y efficiencies, pérgolas con cocinas exteriores y patios, ampliaciones. Ventanas de impacto desde abril.</li>
           <li>Anuncios nuevos todos los meses y revisión semanal de cada cuenta.</li>
           <li>Contenido publicado también en el Instagram y el Facebook de Miami Income Units.</li>
         </ul>
@@ -409,8 +409,8 @@
       <div class="row">
         <h3>Google Ads</h3>
         <ul>
-          <li>Anuncios en las búsquedas, en español y en inglés, separados por servicio: casitas y efficiencies, y pérgolas, que es lo que más se busca en Miami.</li>
-          <li>Filtros para no pagar por quien busca alquilar una efficiency o comprar un galpón.</li>
+          <li>Anuncios en las búsquedas de casitas, efficiencies y pérgolas, en español y en inglés.</li>
+          <li>Filtros para no pagar por búsquedas que no son clientes.</li>
           <li>Volver a mostrarle anuncios a quien ya visitó el sitio y no escribió.</li>
         </ul>
       </div>
@@ -545,7 +545,7 @@
         <tr><td>pergolas miami</td><td class="n">590</td><td class="n">USD 3,06 a 14,56</td></tr>
       </tbody>
     </table>
-    <p class="src">Planificador de palabras clave de Google, área Miami y Fort Lauderdale, diciembre 2026. El costo es el rango para aparecer arriba de todo. Con USD 1.000 por mes se cubren las búsquedas de casitas en español y una parte de pérgolas e inglés. Búsquedas como "efficiency en miami" las hace sobre todo gente que quiere alquilar: esas se excluyen.</p>
+    <p class="src">Planificador de palabras clave de Google, área Miami y Fort Lauderdale, diciembre 2026. El costo es el rango para aparecer arriba de todo.</p>
     <div class="who-pays">
       <h3>Quién paga hoy en Google</h3>
       <table>
@@ -566,23 +566,31 @@
 
 <section class="split">
   <div class="wrap">
-    <h2>Cómo repartiríamos la inversión en anuncios, por servicio.</h2>
-    <p class="lead">Una propuesta para enero sobre USD 8.000 por mes. Una campaña por servicio, y todas entran por formulario o WhatsApp, que es lo que ya funcionó con el equipo de Cate. <strong>Casitas y efficiencies se llevan el 60%</strong>; el resto abre servicios que el sitio ofrece y hoy nadie anuncia.</p>
-    <table>
-      <thead><tr><th>Campaña</th><th class="n">Por mes</th><th class="n">Del total</th></tr></thead>
-      <tbody>
-        <tr class="core"><td>Casitas y efficiencies, Miami Income Units<span class="aud">Formulario y WhatsApp. Quien ya piensa en construir: lo que hoy funciona.</span></td><td class="n">USD 2.600</td><td class="n"><span class="bar-c"><i style="width:90px"></i>32,5%</span></td></tr>
-        <tr class="core"><td>Casitas y efficiencies, Modular Designs<span class="aud">Formulario y WhatsApp, desde la marca de la empresa.</span></td><td class="n">USD 2.200</td><td class="n"><span class="bar-c"><i style="width:76px"></i>27,5%</span></td></tr>
-        <tr><td>Pérgolas, cocinas exteriores y patios<span class="aud">Con precio "desde". Quien quiere mejorar su patio sin una unidad completa.</span></td><td class="n">USD 800</td><td class="n"><span class="bar-c"><i style="width:28px"></i>10%</span></td></tr>
-        <tr><td>Ampliaciones<span class="aud">Sumar un cuarto o un baño a la casa.</span></td><td class="n">USD 400</td><td class="n"><span class="bar-c"><i style="width:14px"></i>5%</span></td></tr>
-        <tr><td>Anuncios en inglés<span class="aud">Dueños que no consumen contenido en español.</span></td><td class="n">USD 400</td><td class="n"><span class="bar-c"><i style="width:14px"></i>5%</span></td></tr>
-        <tr><td>Recordatorio<span class="aud">Quien vio un video o abrió el formulario y no terminó.</span></td><td class="n">USD 400</td><td class="n"><span class="bar-c"><i style="width:14px"></i>5%</span></td></tr>
-        <tr><td>Google, casitas en español<span class="aud">Quien está buscando casitas o efficiencies ahora.</span></td><td class="n">USD 600</td><td class="n"><span class="bar-c"><i style="width:21px"></i>7,5%</span></td></tr>
-        <tr><td>Google, pérgolas en español e inglés<span class="aud">La búsqueda con más volumen del rubro en Miami.</span></td><td class="n">USD 600</td><td class="n"><span class="bar-c"><i style="width:21px"></i>7,5%</span></td></tr>
-        <tr class="sum"><td>Total</td><td class="n">USD 8.000</td><td class="n">100%</td></tr>
-      </tbody>
-    </table>
-    <p class="src">Los montos se alcanzan de forma gradual durante enero, para que el costo por consulta no se dispare, y se reacomodan cada mes según el costo por cita de cada campaña. Ventanas y puertas de impacto se suman en abril, antes de la temporada de huracanes. Del 9 de noviembre al 9 de diciembre, formulario y WhatsApp del equipo de Cate trajeron 144 consultas con USD 2.036.</p>
+    <h2>Cómo se reparte la inversión en anuncios.</h2>
+    <p class="lead">Arrancamos fuerte donde ya sabemos que funciona y abrimos los servicios que el sitio ofrece y hoy nadie anuncia. Todo entra por formulario o WhatsApp, que es lo que ya funcionó con el equipo de Cate.</p>
+    <div class="tiers">
+      <div class="tier core">
+        <p class="lvl">La mayor parte</p>
+        <h3>Casitas y efficiencies</h3>
+        <p>En Modular Designs y en Miami Income Units, cada una con su ángulo. Es lo que hoy trae las citas.</p>
+      </div>
+      <div class="tier">
+        <p class="lvl">Servicios nuevos</p>
+        <h3>Pérgolas, cocinas exteriores, patios y ampliaciones</h3>
+        <p>Con precio "desde", para quien quiere mejorar su casa sin una unidad completa.</p>
+      </div>
+      <div class="tier">
+        <p class="lvl">Quien ya está buscando</p>
+        <h3>Google</h3>
+        <p>Casitas y pérgolas, en español y en inglés.</p>
+      </div>
+      <div class="tier">
+        <p class="lvl">Desde abril</p>
+        <h3>Ventanas y puertas de impacto</h3>
+        <p>Antes de la temporada de huracanes.</p>
+      </div>
+    </div>
+    <p class="src">La inversión sube de forma gradual durante enero, para que el costo por consulta no se dispare. Cada mes la movemos hacia los servicios que traen citas más baratas.</p>
   </div>
 </section>
 
@@ -613,7 +621,7 @@
         </ul>
       </div>
     </div>
-    <div class="ads"><p>La inversión en anuncios, los USD 8.000 propuestos, es aparte: <strong>se paga directo a Meta y a Google con las tarjetas de Modular</strong>, y nunca pasa por nosotros.</p></div>
+    <div class="ads"><p>La inversión en anuncios, USD 8.000 por mes, es aparte: <strong>se paga directo a Meta y a Google con las tarjetas de Modular</strong>, y nunca pasa por nosotros.</p></div>
   </div>
 </section>
 
