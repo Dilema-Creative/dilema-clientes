@@ -331,6 +331,7 @@
   .valid { margin-top: 22px; font-family: var(--mono); font-size: 13px; color: var(--soft); }
   @media (max-width: 1000px) { .cases.c3 { grid-template-columns: minmax(0,1fr); } .cases.c3 .case, .cases.c3 .case + .case { padding: 26px 0 8px; border-left: none; } .cases.c3 .case + .case { border-top: 1px solid var(--line-2); } .tl, .apart-grid { grid-template-columns: repeat(2, minmax(0,1fr)); row-gap: 16px; } .tl div:nth-child(3), .apart-grid div:nth-child(3) { padding-left: 0; border-left: none; } }
   @media (max-width: 640px) { .case-line { grid-template-columns: minmax(0,1fr); gap: 6px; } .timeline, .apart { padding: 22px 22px 24px; } .tl, .apart-grid { grid-template-columns: minmax(0,1fr); } .tl div, .tl div + div, .apart-grid div, .apart-grid div + div { padding: 10px 0; border-left: none; border-top: 1px solid #E0D7C7; } }
+  .pick { margin: 16px auto 0; max-width: 340px; font-size: 14px; color: var(--navy-muted); line-height: 1.5; }
 </style>
 </head>
 <body>
@@ -599,10 +600,10 @@
         <div class="price-col">
           <div class="price-name">Pago único</div>
           <p class="price-sub">La web con sus dos puertas</p>
-          <div class="amount"><span class="cur">USD</span><span class="val">1.100</span><span class="per">una vez</span></div>
+          <div class="amount"><span class="cur">USD</span><span class="val">1.350</span><span class="per">una vez</span></div>
           <ul class="lines">
-            <li><span>Tienda online</span><span>USD 450</span></li>
-            <li><span>Página para negocios + perfil de Google</span><span>USD 650</span></li>
+            <li><span>Tienda online</span><span>USD 600</span></li>
+            <li><span>Página para negocios + perfil de Google</span><span>USD 750</span></li>
           </ul>
           <p class="pay-split">Mitad al arrancar y mitad con todo online.</p>
         </div>
@@ -611,7 +612,13 @@
           <p class="was">Abono <s>USD 1.100</s> <span class="off">15% de descuento</span></p>
           <div class="amount"><span class="cur">USD</span><span class="val">935</span><span class="per">por mes</span></div>
           <p class="for3">los primeros 3 meses, después USD 1.100</p>
-          <p class="per-day">Unos <b>USD 31 por día</b> por el contenido, las redes, los anuncios y el email de las dos puertas.</p>
+          <ul class="lines">
+            <li><span>Contenido y redes</span><span>USD 450</span></li>
+            <li><span>Anuncios en Instagram y Facebook</span><span>USD 300</span></li>
+            <li><span>Anuncios en Google, los dos focos</span><span>USD 350</span></li>
+            <li><span>Email a sus clientes</span><span>incluido</span></li>
+          </ul>
+          <p class="pick">Pueden arrancar por una sola parte y sumar las otras cuando quieran. El 15% de descuento es para el paquete completo.</p>
           <div class="why">
             <b>Por qué el descuento</b>
             <p>Afinar los anuncios hasta encontrar lo que más vende lleva entre 2 y 3 meses. Queremos acompañarlos en ese tramo, así que los primeros 3 meses van con 15% menos. En el primer mes ya tienen el contenido grabado y editado, la web armada y las campañas listas para salir.</p>
@@ -619,10 +626,10 @@
         </div>
       </div>
       <div class="timeline">
-        <b>Cuándo se paga qué</b>
+        <b>Cuándo se paga qué, con el paquete completo</b>
         <div class="tl">
-          <div><span>Al arrancar</span>USD 550 de la web + USD 935 del primer mes</div>
-          <div><span>Con la web online</span>USD 550, el resto de la web</div>
+          <div><span>Al arrancar</span>USD 675 de la web + USD 935 del primer mes</div>
+          <div><span>Con la web online</span>USD 675, el resto de la web</div>
           <div><span>Meses 2 y 3</span>USD 935 por mes</div>
           <div><span>Desde el mes 4</span>USD 1.100 por mes</div>
         </div>
