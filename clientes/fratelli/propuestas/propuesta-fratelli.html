@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#0E1F31">
+<title>Fratelli · Propuesta de trabajo · Dilema creative</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/fila-vereda.webp">
+<style>
+  /* Dilema para Fratelli · v1 */
+  :root {
+    color-scheme: dark;
+    --bg: #0E1F31;
+    --bg-2: #11263C;
+    --surface: #16304A;
+    --line: rgba(244,241,234,0.11);
+    --line-2: rgba(244,241,234,0.2);
+    --text: #F4F1EA;
+    --muted: rgba(244,241,234,0.76);
+    --soft: rgba(244,241,234,0.58);
+    --accent: #E8845A;
+    --accent-soft: rgba(232,132,90,0.13);
+    --paper: #F6F3EE;
+    --navy: #0E2A47;
+    --navy-muted: #3B5674;
+    --green: #2B7356;
+    --r: 16px;
+    --ease: cubic-bezier(.16,1,.3,1);
+    --font: 'Geist', system-ui, sans-serif;
+    --mono: 'Geist Mono', ui-monospace, monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { background: var(--bg); color: var(--text); font-family: var(--font); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  img { display: block; max-width: 100%; height: auto; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+  .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+
+  .d { font-weight: 600; letter-spacing: -0.04em; line-height: 1.04; }
+  .d .lt { font-weight: 300; color: var(--accent); }
+  h2.d { font-size: clamp(32px, 4vw, 52px); margin-bottom: 18px; max-width: 20ch; }
+  .lead { font-size: 18px; color: var(--muted); max-width: 60ch; }
+  .eyebrow { font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 18px; }
+
+  .lockup { font-family: 'Fraunces', serif; font-weight: 700; letter-spacing: -0.02em; color: var(--text); white-space: nowrap; }
+  .lockup em { font-style: italic; font-weight: 500; color: #7FD1AA; }
+  .lockup sup { color: #6FC1E2; font-size: 0.6em; margin-left: 1px; }
+
+  .progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); z-index: 30; pointer-events: none; }
+
+  nav { position: sticky; top: 0; z-index: 20; background: rgba(14,31,49,0.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+  nav .wrap { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  nav .lockup { font-size: 21px; }
+  .nav-right { font-family: var(--mono); font-size: 12.5px; color: var(--soft); }
+  .nav-right b { color: var(--text); font-weight: 500; }
+
+  /* Hero */
+  .hero { position: relative; padding: 64px 0 0; overflow: hidden; background: radial-gradient(900px 560px at 88% 12%, rgba(232,132,90,0.16), transparent 62%), radial-gradient(700px 500px at 0% 100%, rgba(111,193,226,0.08), transparent 60%), linear-gradient(180deg, #11263C 0%, var(--bg) 100%); }
+  .hero-grid { display: grid; grid-template-columns: minmax(0,0.9fr) minmax(0,1.1fr); gap: 56px; align-items: center; }
+  .hero-for { font-family: var(--mono); font-size: 13px; color: var(--accent); margin-bottom: 24px; }
+  .hero h1 { font-size: clamp(40px, 5vw, 66px); line-height: 1.02; margin-bottom: 24px; }
+  .hero h1 .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+  .hero h1 .w > span { display: inline-block; }
+  .hero-sub { font-size: 19px; color: var(--muted); max-width: 36ch; }
+  .hero-fig .frame { border-radius: var(--r); overflow: hidden; box-shadow: 0 40px 100px rgba(3,12,22,0.6); }
+  .hero-fig img { width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: 50% 40%; }
+  .hero-fig figcaption { margin-top: 12px; font-family: var(--mono); font-size: 12.5px; color: var(--soft); }
+
+  .facts { margin-top: 72px; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .fact { padding: 30px 26px 40px 0; min-width: 0; }
+  .fact + .fact { padding-left: 26px; border-left: 1px solid var(--line); }
+  .fact-n { font-family: var(--mono); font-weight: 500; font-size: 46px; line-height: 1; letter-spacing: -0.05em; color: var(--accent); }
+  .fact-l { margin-top: 12px; font-size: 14.5px; color: var(--muted); line-height: 1.45; max-width: 30ch; }
+
+  section { padding: 112px 0; position: relative; }
+  .band { background: var(--bg-2); }
+
+  /* A favor: bento */
+  .bento { margin-top: 48px; display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 16px; }
+  .tile { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; min-width: 0; display: flex; flex-direction: column; transition: transform .5s var(--ease), border-color .5s var(--ease); }
+  .tile:hover { transform: translateY(-4px); border-color: var(--line-2); }
+  .tile h3 { font-weight: 600; letter-spacing: -0.025em; font-size: 22px; line-height: 1.15; margin-bottom: 8px; }
+  .tile p { font-size: 15px; color: var(--muted); }
+  .tile-body { padding: 24px 24px 26px; }
+  .media { overflow: hidden; }
+  .media img { transition: transform 1.2s var(--ease); }
+  .tile:hover .media img, .svc:hover .media img, .door:hover .media img { transform: scale(1.04); }
+  .t-big { grid-row: 1 / 3; }
+  .t-big .media { flex: 1 1 auto; min-height: 360px; position: relative; }
+  .t-big .media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+  .t-quotes { grid-column: 2 / 4; }
+  .quotes { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin-top: 18px; }
+  .quote { background: rgba(0,0,0,0.16); border-radius: 12px; padding: 16px 16px 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; min-width: 0; }
+  .quote q { font-weight: 500; letter-spacing: -0.015em; font-size: 16.5px; line-height: 1.32; quotes: "“" "”"; }
+  .quote span { font-family: var(--mono); font-size: 12px; color: var(--soft); }
+  .t-warm { background: radial-gradient(420px 260px at 100% 0%, rgba(232,132,90,0.22), transparent 70%), var(--surface); }
+  .t-warm .tag, .t-cool .tag { font-family: var(--mono); font-size: 13px; color: var(--accent); margin-bottom: 10px; }
+  .t-cool { background: linear-gradient(160deg, rgba(111,193,226,0.12), transparent 55%), var(--surface); }
+
+  .pull { margin-top: 72px; font-weight: 500; letter-spacing: -0.035em; font-size: clamp(28px, 3.4vw, 42px); line-height: 1.18; max-width: 30ch; }
+  .pull .lt { color: var(--accent); font-weight: 300; }
+
+  /* Dos puertas */
+  .doors { margin-top: 48px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
+  .door { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; min-width: 0; display: grid; grid-template-columns: minmax(0,0.8fr) minmax(0,1.2fr); transition: transform .5s var(--ease), border-color .5s var(--ease); }
+  .door:hover { transform: translateY(-4px); border-color: var(--line-2); }
+  .door .media { position: relative; min-height: 300px; }
+  .door .media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .door-body { padding: 28px 26px 30px; }
+  .door-k { font-family: var(--mono); font-size: 12.5px; color: var(--accent); margin-bottom: 10px; }
+  .door h3 { font-weight: 600; letter-spacing: -0.03em; font-size: 28px; line-height: 1.08; margin-bottom: 10px; }
+  .door p { color: var(--muted); font-size: 15px; }
+  .door .who { margin-top: 16px; font-size: 14px; color: var(--text); }
+  .door .who b { color: var(--accent); font-weight: 500; font-family: var(--mono); font-size: 12.5px; display: block; margin-bottom: 4px; }
+  .third { margin-top: 16px; display: grid; grid-template-columns: auto minmax(0,1fr); gap: 20px; align-items: center; border: 1px dashed rgba(232,132,90,0.5); border-radius: var(--r); padding: 22px 26px; }
+  .third .pill { font-family: var(--mono); font-size: 12.5px; color: var(--bg); background: var(--accent); border-radius: 999px; padding: 6px 14px; white-space: nowrap; }
+  .third p { color: var(--muted); font-size: 15.5px; }
+  .third p b { color: var(--text); font-weight: 600; }
+
+  /* Etapas y servicios */
+  .stage-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
+  .stage-pill { font-family: var(--mono); font-size: 13px; color: var(--bg); background: var(--accent); border-radius: 999px; padding: 5px 13px; }
+  .stage-when { font-family: var(--mono); font-size: 13px; color: var(--soft); }
+  .svc-grid { margin-top: 40px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
+  .svc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; min-width: 0; display: flex; flex-direction: column; transition: transform .5s var(--ease), border-color .5s var(--ease); }
+  .svc:hover { transform: translateY(-4px); border-color: var(--line-2); }
+  .svc .media img { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+  .svc-body { padding: 26px 26px 28px; border-top: 3px solid var(--accent); flex: 1; }
+  .svc-tag { font-family: var(--mono); font-size: 12.5px; color: var(--accent); margin-bottom: 10px; }
+  .svc h3 { font-weight: 600; letter-spacing: -0.025em; font-size: 24px; line-height: 1.12; margin-bottom: 10px; }
+  .svc .goal { color: var(--muted); font-size: 15px; margin-bottom: 20px; }
+  .checks { list-style: none; display: grid; gap: 10px; }
+  .checks li { position: relative; padding-left: 26px; font-size: 15px; line-height: 1.45; }
+  .checks li::before { content: ''; position: absolute; left: 0; top: 0.3em; width: 14px; height: 8px; border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(-45deg); }
+  .svc-wide { margin-top: 40px; display: grid; grid-template-columns: minmax(0,0.85fr) minmax(0,1.15fr); }
+  .svc-wide .media { position: relative; min-height: 380px; }
+  .svc-wide .media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; aspect-ratio: auto; }
+  .svc-wide .svc-body { padding: 40px 40px 42px; align-self: center; border-top: none; }
+  .svc-wide h3 { font-size: 30px; }
+  .svc-wide .checks { grid-template-columns: 1fr 1fr; gap: 12px 28px; }
+  .svc-grid.g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+
+  .work { margin-top: 40px; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); border-top: 1px solid var(--line); }
+  .work div { padding: 22px 22px 0 0; min-width: 0; }
+  .work div + div { padding-left: 22px; border-left: 1px solid var(--line); }
+  .work b { display: block; font-weight: 600; letter-spacing: -0.02em; font-size: 16px; margin-bottom: 4px; }
+  .work span { font-size: 14px; color: var(--muted); }
+
+  .extras { margin-top: 32px; border: 1px dashed rgba(232,132,90,0.5); border-radius: var(--r); padding: 24px; }
+  .extras-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
+  .extras-head p { font-size: 15px; color: var(--muted); }
+  .future-tag { flex: none; font-family: var(--mono); font-size: 12.5px; color: var(--bg); background: var(--accent); border-radius: 999px; padding: 5px 12px; }
+  .extras-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0; }
+  .extras-grid div { padding: 4px 20px 4px 0; min-width: 0; }
+  .extras-grid div + div { padding-left: 20px; border-left: 1px solid var(--line); }
+  .extras-grid b { display: block; font-weight: 600; letter-spacing: -0.02em; font-size: 16px; margin-bottom: 4px; }
+  .extras-grid span { font-size: 14px; color: var(--muted); line-height: 1.5; }
+
+  /* Casos */
+  .cases-label { margin-top: 48px; font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--soft); }
+  .cases { margin-top: 18px; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); border-top: 1px solid var(--line-2); }
+  .case { padding: 28px 32px 8px 0; min-width: 0; }
+  .case + .case { padding-left: 32px; border-left: 1px solid var(--line-2); }
+  .case-who { font-size: 14px; color: var(--soft); }
+  .case-who b { display: block; font-weight: 600; letter-spacing: -0.02em; font-size: 20px; color: var(--text); }
+  .case-n { font-family: var(--mono); font-weight: 500; font-size: 64px; line-height: 0.95; letter-spacing: -0.06em; color: var(--accent); margin: 20px 0 12px; }
+  .case p { color: var(--muted); font-size: 15px; max-width: 34ch; }
+
+  /* Cómo empezamos */
+  .start { margin-top: 48px; max-width: 840px; }
+  .step { display: grid; grid-template-columns: 56px minmax(0,1fr); gap: 4px 18px; padding: 22px 0; border-top: 1px solid var(--line); }
+  .step:last-child { border-bottom: 1px solid var(--line); }
+  .step-n { grid-row: 1 / 3; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--accent); display: grid; place-items: center; font-family: var(--mono); font-size: 15px; color: var(--accent); }
+  .step h3 { font-weight: 600; letter-spacing: -0.02em; font-size: 19px; }
+  .step p { color: var(--muted); font-size: 15px; }
+
+  /* Inversión */
+  .price-sec { text-align: center; }
+  .price-sec h2.d, .price-sec .lead { margin-left: auto; margin-right: auto; }
+  .price-card { position: relative; margin: 48px auto 0; max-width: 960px; background: var(--paper); color: var(--navy); border-radius: 24px; overflow: hidden; box-shadow: 0 40px 100px rgba(3,12,22,0.5); }
+  .price-card::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: linear-gradient(90deg, var(--accent), #F3B998); }
+  .price-cols { display: grid; grid-template-columns: minmax(0,0.85fr) minmax(0,1.15fr); }
+  .price-col { padding: 48px 40px 36px; }
+  .price-col + .price-col { border-left: 1px solid #E6DED0; }
+  .price-name { font-size: 14px; font-weight: 600; color: var(--navy-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .price-sub { font-size: 15px; color: var(--navy-muted); margin-top: 6px; }
+  .amount { display: flex; justify-content: center; align-items: baseline; gap: 10px; margin: 18px 0 12px; color: var(--navy); line-height: 0.9; }
+  .amount .cur { font-size: clamp(20px, 2.2vw, 26px); font-weight: 600; letter-spacing: -0.02em; color: var(--navy-muted); align-self: flex-start; margin-top: 0.35em; }
+  .amount .val { font-size: clamp(60px, 7vw, 92px); font-weight: 600; letter-spacing: -0.055em; font-variant-numeric: tabular-nums; }
+  .amount .per { font-size: 17px; font-weight: 500; color: var(--navy-muted); white-space: nowrap; }
+  .lines { list-style: none; margin: 18px auto 0; max-width: 300px; text-align: left; }
+  .lines li { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; padding: 9px 0; border-top: 1px solid #E6DED0; color: var(--navy); }
+  .lines li span:last-child { font-variant-numeric: tabular-nums; color: var(--navy-muted); white-space: nowrap; }
+  .pay-split { margin-top: 16px; font-size: 14.5px; color: var(--navy-muted); }
+  .was { font-size: 16px; color: var(--navy-muted); margin: 18px 0 0; display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .was s { text-decoration-thickness: 2px; text-decoration-color: #C2412F; }
+  .was .off { font-size: 12.5px; font-weight: 600; color: #fff; background: var(--green); border-radius: 999px; padding: 5px 12px; }
+  .for3 { font-size: 16px; font-weight: 600; color: var(--navy); margin: 0 0 12px; }
+  .per-day { font-size: 16px; color: var(--navy-muted); max-width: 40ch; margin: 0 auto; }
+  .per-day b { color: var(--navy); font-weight: 600; }
+  .why { margin: 22px auto 0; max-width: 460px; text-align: left; background: #EFEAE1; border-left: 3px solid var(--accent); border-radius: 0 12px 12px 0; padding: 16px 20px; }
+  .why b { display: block; font-size: 14.5px; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
+  .why p { font-size: 14.5px; line-height: 1.55; color: var(--navy-muted); margin: 0; }
+  .incl { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px 28px; padding: 30px 44px; border-top: 1px solid #E6DED0; text-align: left; }
+  .incl li { position: relative; padding-left: 26px; font-size: 15px; line-height: 1.4; color: var(--navy); }
+  .incl li::before { content: ''; position: absolute; left: 2px; top: 0.32em; width: 13px; height: 7px; border-left: 2px solid var(--green); border-bottom: 2px solid var(--green); transform: rotate(-45deg); }
+  .flat { background: var(--navy); color: #F4EEE4; padding: 24px 48px; text-align: center; }
+  .flat b { display: block; font-size: 19px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 4px; }
+  .flat span { font-size: 15.5px; color: #C9CDDB; }
+  .conds { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); background: #EFEAE1; text-align: left; }
+  .conds div { padding: 24px 28px 26px; }
+  .conds div + div { border-left: 1px solid #E0D7C7; }
+  .conds b { display: block; font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 4px; }
+  .conds span { font-size: 14px; color: var(--navy-muted); line-height: 1.5; }
+
+  .cc .cc-grid { margin-top: 22px; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); border-top: 1px solid var(--line); }
+  .cc .cc-grid > div { padding: 26px 28px 8px 0; min-width: 0; }
+  .cc .cc-grid > div + div { padding-left: 28px; border-left: 1px solid var(--line); }
+  .cc .cc-grid > div:nth-child(4) { padding-left: 0; border-left: none; }
+  .cc .cc-grid > div:nth-child(n+4) { border-top: 1px solid var(--line); }
+  .cc-n { display: block; font-size: 13px; color: var(--accent); margin-bottom: 10px; }
+  .cc-grid b { display: block; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 6px; }
+  .cc-grid p { font-size: 16px; line-height: 1.55; color: var(--muted); margin: 0; }
+
+  footer { background: #0A1828; border-top: 1px solid var(--line); padding: 56px 0 64px; }
+  footer .wrap { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+  footer .lockup { font-size: 30px; }
+  .foot-txt { margin-top: 10px; color: var(--muted); font-size: 15px; }
+  .foot-links { text-align: right; font-size: 15px; }
+  .foot-links a { display: inline-block; padding: 10px 0; color: var(--text); text-decoration: none; border-bottom: 1px solid var(--line-2); transition: border-color .3s; }
+  .foot-links a:hover { border-color: var(--accent); }
+
+  /* ===== Movimiento ===== */
+  @media (prefers-reduced-motion: no-preference) {
+    .js .rv { opacity: 0; transform: translateY(22px); transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: calc(var(--i, 0) * 70ms); }
+    .js .rv.in { opacity: 1; transform: none; }
+    .js .hero h1 .w > span { transform: translateY(105%); animation: rise .9s var(--ease) forwards; animation-delay: calc(120ms + var(--wi) * 45ms); }
+    .js .hero-sub, .js .hero-for { opacity: 0; animation: fade .9s var(--ease) .55s forwards; }
+    .js .hero-fig { opacity: 0; animation: fade 1s var(--ease) .15s forwards; }
+    .js .hero-fig img { transform: scale(1.12); animation: settle 1.8s var(--ease) .1s forwards; }
+    @keyframes rise { to { transform: none; } }
+    @keyframes fade { to { opacity: 1; } }
+    @keyframes settle { to { transform: scale(1); } }
+    @supports (animation-timeline: scroll()) {
+      .progress { animation: grow linear both; animation-timeline: scroll(root); }
+      @keyframes grow { to { transform: scaleX(1); } }
+    }
+  }
+  @supports not (animation-timeline: scroll()) { .progress { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .progress { display: none; } }
+
+  @media (max-width: 1000px) {
+    .hero-grid { grid-template-columns: minmax(0,1fr); gap: 40px; }
+    .bento { grid-template-columns: 1fr 1fr; }
+    .t-big { grid-row: auto; grid-column: 1 / 3; }
+    .t-big .media { min-height: 0; aspect-ratio: 16/9; }
+    .t-quotes { grid-column: 1 / 3; }
+    .doors { grid-template-columns: minmax(0,1fr); }
+    .svc-grid, .svc-grid.g3 { grid-template-columns: minmax(0,1fr); }
+    .work { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .work div:nth-child(3) { padding-left: 0; border-left: none; }
+    .price-cols { grid-template-columns: minmax(0,1fr); }
+    .price-col + .price-col { border-left: none; border-top: 1px solid #E6DED0; }
+    .incl { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  }
+  @media (max-width: 640px) {
+    .wrap { padding: 0 18px; }
+    section { padding: 76px 0; }
+    .hero { padding-top: 40px; }
+    .hero-sub { font-size: 17px; }
+    .nav-right { display: none; }
+    .facts { margin-top: 48px; grid-template-columns: minmax(0,1fr); }
+    .fact, .fact + .fact { padding: 22px 0 22px; border-left: none; }
+    .fact + .fact { border-top: 1px solid var(--line); }
+    .fact-n { font-size: 38px; }
+    .bento { grid-template-columns: minmax(0,1fr); }
+    .t-big, .t-quotes { grid-column: auto; }
+    .quotes { grid-template-columns: minmax(0,1fr); }
+    .door { grid-template-columns: minmax(0,1fr); }
+    .door .media { min-height: 0; aspect-ratio: 4/3; }
+    .third { grid-template-columns: minmax(0,1fr); gap: 12px; padding: 20px; }
+    .third .pill { justify-self: start; }
+    .svc-body { padding: 24px 20px 26px; }
+    .svc-wide { grid-template-columns: minmax(0,1fr); }
+    .svc-wide .media { min-height: 0; aspect-ratio: 4/3; }
+    .svc-wide .svc-body { padding: 26px 20px 28px; }
+    .svc-wide .checks { grid-template-columns: minmax(0,1fr); }
+    .svc-wide h3 { font-size: 24px; }
+    .work { grid-template-columns: minmax(0,1fr); }
+    .work div, .work div + div { padding: 18px 0 0; border-left: none; }
+    .extras { padding: 20px; }
+    .extras-grid { grid-template-columns: minmax(0,1fr); gap: 14px; }
+    .extras-grid div, .extras-grid div + div { padding: 14px 0 0; border-left: none; border-top: 1px solid var(--line); }
+    .cases { grid-template-columns: minmax(0,1fr); }
+    .case, .case + .case { padding: 26px 0 8px; border-left: none; }
+    .case + .case { border-top: 1px solid var(--line-2); }
+    .case-n { font-size: 54px; }
+    .price-col { padding: 40px 22px 30px; }
+    .incl { grid-template-columns: minmax(0,1fr); padding: 26px 24px; }
+    .flat { padding: 22px 24px; }
+    .conds { grid-template-columns: minmax(0,1fr); }
+    .conds div + div { border-left: none; border-top: 1px solid #E0D7C7; }
+    .amount { flex-wrap: wrap; }
+    .foot-links { text-align: left; }
+  }
+  @media (max-width: 1000px) { .cc .cc-grid { grid-template-columns: minmax(0,1fr); } .cc .cc-grid > div + div { padding-left: 0; border-left: none; border-top: 1px solid var(--line); } .cc .cc-grid > div { padding: 22px 0 18px; } }
+  @media (min-width: 641px) and (max-width: 1000px) { .cases .case:nth-child(3) { padding-left: 0; border-left: none; } .cases .case:nth-child(n+3) { border-top: 1px solid var(--line-2); } }
+  .cases.c3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .case-line { margin-top: 14px; display: grid; grid-template-columns: 160px minmax(0,1fr); gap: 24px; padding: 20px 0; border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); }
+  .case-line b { font-weight: 600; font-size: 18px; letter-spacing: -0.02em; }
+  .case-line span { color: var(--muted); font-size: 15.5px; }
+  .note { margin-top: 24px; font-size: 15px; color: var(--muted); max-width: 80ch; border-left: 3px solid var(--accent); padding: 4px 0 4px 16px; }
+  .timeline { background: #FBF8F3; border-top: 1px solid #E6DED0; padding: 26px 44px 28px; text-align: left; }
+  .timeline > b { display: block; font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 14px; }
+  .tl { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 0; }
+  .tl div { padding: 2px 18px 2px 0; font-size: 14.5px; color: var(--navy); line-height: 1.45; min-width: 0; }
+  .tl div + div { padding-left: 18px; border-left: 1px solid #E0D7C7; }
+  .tl span { display: block; font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: #B5603A; margin-bottom: 6px; }
+  .apart { border-top: 1px solid #E6DED0; padding: 26px 44px 28px; text-align: left; }
+  .apart > b { display: block; font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 14px; }
+  .apart-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .apart-grid div { padding: 2px 18px 2px 0; font-size: 14px; color: var(--navy-muted); line-height: 1.5; min-width: 0; }
+  .apart-grid div + div { padding-left: 18px; border-left: 1px solid #E0D7C7; }
+  .apart-grid span { display: block; font-weight: 600; color: var(--navy); font-size: 14.5px; margin-bottom: 4px; }
+  .cta { text-align: center; }
+  .cta h2.d, .cta .lead { margin-left: auto; margin-right: auto; }
+  .valid { margin-top: 22px; font-family: var(--mono); font-size: 13px; color: var(--soft); }
+  @media (max-width: 1000px) { .cases.c3 { grid-template-columns: minmax(0,1fr); } .cases.c3 .case, .cases.c3 .case + .case { padding: 26px 0 8px; border-left: none; } .cases.c3 .case + .case { border-top: 1px solid var(--line-2); } .tl, .apart-grid { grid-template-columns: repeat(2, minmax(0,1fr)); row-gap: 16px; } .tl div:nth-child(3), .apart-grid div:nth-child(3) { padding-left: 0; border-left: none; } }
+  @media (max-width: 640px) { .case-line { grid-template-columns: minmax(0,1fr); gap: 6px; } .timeline, .apart { padding: 22px 22px 24px; } .tl, .apart-grid { grid-template-columns: minmax(0,1fr); } .tl div, .tl div + div, .apart-grid div, .apart-grid div + div { padding: 10px 0; border-left: none; border-top: 1px solid #E0D7C7; } }
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+
+<nav>
+  <div class="wrap">
+    <span class="lockup">Dilema <em>creative</em><sup>*</sup></span>
+    <span class="nav-right">Propuesta de trabajo · <b>Fratelli</b> · 17/12/2026</span>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-for">Propuesta para Carnicería Fratelli</div>
+        <h1 class="d split">Que los elijan por lo que <span class="lt">preparan</span></h1>
+        <p class="hero-sub">Una tienda online para el barrio, un sitio para los mayoristas y redes que muestren los elaborados de Fratelli. Todo en un solo equipo.</p>
+      </div>
+      <figure class="hero-fig">
+        <div class="frame"><img src="img/fila-vereda.webp" alt="Fila de clientes en la vereda de Fratelli, Av. Emilio Castro esquina Albariño" width="1400" height="735"></div>
+      </figure>
+    </div>
+    <div class="facts">
+      <div class="fact rv"><div class="fact-n"><span class="count" data-to="4.6" data-dec="1">4,6</span> ★</div><div class="fact-l">en Google, con más de 230 opiniones de clientes</div></div>
+      <div class="fact rv" style="--i:1"><div class="fact-n">100%</div><div class="fact-l">carne de ternera, con elaborados propios</div></div>
+      <div class="fact rv" style="--i:2"><div class="fact-n"><span class="count" data-to="4200">4.200</span></div><div class="fact-l">seguidores en Instagram que ya conocen la carnicería</div></div>
+    </div>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <div class="eyebrow rv">Lo que ya tienen</div>
+    <h2 class="d rv">La parte difícil <span class="lt">ya está hecha</span></h2>
+    <p class="lead rv">Clientes que vuelven, un local que se llena y productos que no se consiguen en cualquier lado. Lo que sigue es que eso se vea fuera del barrio y se pueda comprar desde el celular.</p>
+    <div class="bento">
+      <article class="tile t-big rv">
+        <div class="media"><img src="img/hamburguesas.webp" alt="Hamburguesas caseras de Fratelli" width="761" height="761" loading="lazy"></div>
+        <div class="tile-body">
+          <h3>Los elaborados</h3>
+          <p>Milanesas de sabores, hamburguesas caseras, matambres listos. Es lo que los diferencia y lo que mejor se vende online: tiene precio fijo y se pide en dos toques.</p>
+        </div>
+      </article>
+      <article class="tile t-quotes t-warm rv" style="--i:1">
+        <div class="tile-body">
+          <div class="tag">Lo que dicen sus clientes en Google</div>
+          <div class="quotes">
+            <div class="quote"><q>Te asesoran muy bien y te recomiendan qué corte llevar según lo que necesitás</q><span>Opinión en Google</span></div>
+            <div class="quote"><q>Tienen las mejores milanesas del barrio</q><span>Opinión en Google</span></div>
+            <div class="quote"><q>El mejor costillar de la zona</q><span>Opinión en Google</span></div>
+          </div>
+        </div>
+      </article>
+      <article class="tile t-cool rv" style="--i:2">
+        <div class="tile-body">
+          <div class="tag">El trato</div>
+          <h3>Atendido por sus dueños</h3>
+          <p>Los clientes lo repiten: los dueños en el mostrador y carniceros que aconsejan. Eso es contenido que ninguna cadena puede copiar.</p>
+        </div>
+      </article>
+      <article class="tile t-warm rv" style="--i:3">
+        <div class="tile-body">
+          <div class="tag">El oficio</div>
+          <h3>La carne se ve trabajada</h3>
+          <p>El corte, el porcionado, el adobo. Mostrarlo en video es lo que hace que la gente pague por calidad y no compare solo por precio.</p>
+        </div>
+      </article>
+    </div>
+    <p class="pull rv">No se trata de ser los más baratos. Se trata de que se vea <span class="lt">por qué valen lo que valen.</span></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow rv">La idea</div>
+    <h2 class="d rv">Una carnicería, <span class="lt">dos puertas</span></h2>
+    <p class="lead rv">El mismo Fratelli, presentado de dos maneras: para el vecino que quiere comer bien y para el negocio que necesita un proveedor de confianza.</p>
+    <div class="doors">
+      <article class="door rv">
+        <div class="media"><img src="img/asado-plato.webp" alt="Plato de asado con cortes de Fratelli" width="1025" height="1025" loading="lazy"></div>
+        <div class="door-body">
+          <div class="door-k">Puerta 1 · El barrio</div>
+          <h3>Venta minorista</h3>
+          <p>Tienda online para pedir y pagar desde el celular, redes que den ganas de comprar y anuncios para la gente que vive cerca.</p>
+          <p class="who"><b>Para quién</b>Familias de Mataderos, Villa Luro, Liniers y alrededores, por delivery o para pasar por el local.</p>
+        </div>
+      </article>
+      <article class="door rv" style="--i:1">
+        <div class="media"><img src="img/packs-envasados.webp" alt="Cortes envasados con etiqueta Fratelli" width="1120" height="1400" loading="lazy"></div>
+        <div class="door-body">
+          <div class="door-k">Puerta 2 · Los negocios</div>
+          <h3>Venta mayorista</h3>
+          <p>Una página para negocios que muestre la calidad, la variedad y cómo trabajan. Alejandra nos contó que quieren crecer por este lado: esta es la carta de presentación.</p>
+          <p class="who"><b>Para quién</b>Restaurantes, parrillas, rotiserías, caterings y comercios de la zona.</p>
+        </div>
+      </article>
+    </div>
+    <div class="third rv">
+      <span class="pill">+ PedidosYa</span>
+      <p><b>Un tercer canal, con el mismo material.</b> Ahí ya hay gente comprando y sirve para que los conozcan. El alta se hace a nombre de Fratelli y la comisión se acuerda con PedidosYa; nosotros los acompañamos en el trámite y armamos la carta con las mismas fotos de la tienda. La tienda propia es para que esos clientes vuelvan a comprarles directo, sin comisión.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="stage-head rv"><span class="stage-pill">Etapa 1</span><span class="stage-when">Las primeras semanas · pago único</span></div>
+    <h2 class="d rv">La tienda y el sitio, <span class="lt">listos para vender</span></h2>
+    <p class="lead rv">Una sola web con las dos puertas, en el mismo dominio. La armamos en conjunto con ustedes: qué productos van, en qué orden y con qué fotos. Se paga una sola vez y queda para Fratelli.</p>
+    <div class="svc-grid">
+      <article class="svc rv">
+        <div class="media"><img src="img/lomo-etiqueta.webp" alt="Lomo envasado con la etiqueta de Fratelli" width="1120" height="1400" loading="lazy" style="aspect-ratio:16/9;object-position:50% 45%"></div>
+        <div class="svc-body">
+          <div class="svc-tag">Minorista</div>
+          <h3>Tienda online</h3>
+          <p class="goal">Para que el vecino compre sin llamar ni esperar respuesta.</p>
+          <ul class="checks">
+            <li>Todos los productos por categoría, con fotos lindas</li>
+            <li>Los elaborados se pagan directo, con precio fijo</li>
+            <li>Los cortes por peso se ajustan por WhatsApp, como hoy</li>
+            <li>Delivery por zona y envío gratis desde el monto que definan</li>
+            <li>Pago con tarjeta, Mercado Pago o transferencia</li>
+            <li>Los precios los actualizan ustedes desde el celular: les enseñamos</li>
+            <li>Les mostramos de dónde llegó cada venta: Instagram, Google o WhatsApp</li>
+          </ul>
+        </div>
+      </article>
+      <article class="svc rv" style="--i:1">
+        <div class="media"><img src="img/fachada-noche.webp" alt="Fachada de Fratelli Carnicería y Granja de noche" width="720" height="1280" loading="lazy" style="aspect-ratio:16/9;object-position:50% 62%"></div>
+        <div class="svc-body">
+          <div class="svc-tag">Mayorista</div>
+          <h3>Página para negocios</h3>
+          <p class="goal">Para que un negocio que busca proveedor los encuentre y les escriba.</p>
+          <ul class="checks">
+            <li>Quiénes son, dónde están y cómo trabajan</li>
+            <li>Los productos y la variedad, por secciones</li>
+            <li>Formulario de consulta mayorista y botón de WhatsApp</li>
+            <li>El perfil de Google se lo ordenamos nosotros: dirección, fotos y horarios</li>
+            <li>Conectado al perfil, para aparecer en el mapa de Google</li>
+            <li>Cada consulta de un negocio, registrada con su origen</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="stage-head rv"><span class="stage-pill">Etapa 2</span><span class="stage-when">Todos los meses · desde la primera semana</span></div>
+    <h2 class="d rv">Contenido, redes y anuncios, <span class="lt">todos los meses</span></h2>
+    <p class="lead rv">No hay que esperar a la tienda. La primera semana ya salen anuncios con el Instagram y el WhatsApp que tienen hoy, y la primera grabación sirve también para las fotos del catálogo. Cuando la tienda está online, los anuncios pasan a llevar a la tienda.</p>
+    <article class="svc svc-wide rv">
+      <div class="media"><img src="img/carnicero.webp" alt="Carnicero de Fratelli trabajando una pieza en el mostrador" width="720" height="1280" loading="lazy"></div>
+      <div class="svc-body">
+        <div class="svc-tag">Contenido y redes</div>
+        <h3>Grabamos en la carnicería todos los meses</h3>
+        <p class="goal">Nuestro equipo va al local con guiones listos, hasta 4 horas por mes y sin frenar la atención. Los elaborados, el oficio y la gente de Fratelli. Aparecen en cámara solo si quieren.</p>
+        <ul class="checks">
+          <li>Una jornada de grabación por mes en el local</li>
+          <li>Guiones antes de cada jornada</li>
+          <li>Videos editados para redes y anuncios</li>
+          <li>Fotos de los elaborados y cortes principales</li>
+          <li>Calendario mensual de publicaciones</li>
+          <li>Publicaciones e historias en Instagram y Facebook</li>
+        </ul>
+      </div>
+    </article>
+    <div class="svc-grid g3">
+      <article class="svc rv">
+        <div class="svc-body">
+          <div class="svc-tag">Instagram y Facebook</div>
+          <h3>Anuncios para el barrio</h3>
+          <p class="goal">Que la gente de la zona los conozca, compre en la tienda y pase por el local.</p>
+          <ul class="checks">
+            <li>Pedidos por WhatsApp desde la primera semana</li>
+            <li>Ventas en la tienda online</li>
+            <li>Visitas al local</li>
+            <li>Los elaborados como protagonistas</li>
+            <li>Anuncios nuevos todos los meses</li>
+          </ul>
+        </div>
+      </article>
+      <article class="svc rv" style="--i:1">
+        <div class="svc-body">
+          <div class="svc-tag">Google</div>
+          <h3>Los dos focos, en un solo lugar</h3>
+          <p class="goal">Aparecer cuando alguien busca una carnicería cerca o un proveedor de carne.</p>
+          <ul class="checks">
+            <li>Búsquedas de carnicería en la zona</li>
+            <li>El mapa de Google, para llevar gente al local</li>
+            <li>Respuestas a las opiniones de Google</li>
+            <li>Negocios que buscan proveedor de carne</li>
+          </ul>
+        </div>
+      </article>
+      <article class="svc rv" style="--i:2">
+        <div class="svc-body">
+          <div class="svc-tag">Email</div>
+          <h3>Que el que compró, vuelva</h3>
+          <p class="goal">Arranca con los clientes que compren en la tienda. Sin costo aparte.</p>
+          <ul class="checks">
+            <li>Bienvenida al primer pedido</li>
+            <li>Novedades y elaborados del mes</li>
+            <li>Encargos para fechas especiales</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+    <div class="work">
+      <div class="rv"><b>Revisión semanal</b><span>Nosotros miramos todas las semanas qué vende y qué no, y lo ajustamos.</span></div>
+      <div class="rv" style="--i:1"><b>Reporte mensual</b><span>Cuántas ventas y consultas llegaron, de dónde y cuánto costaron.</span></div>
+      <div class="rv" style="--i:2"><b>Reunión mensual</b><span>Con ustedes, para ver los números juntos y decidir lo que sigue.</span></div>
+      <div class="rv" style="--i:3"><b>Grupo de WhatsApp</b><span>Contacto directo con el equipo, en horario laboral.</span></div>
+    </div>
+    <p class="note rv">Los mensajes y pedidos que entran por Instagram, Facebook y WhatsApp los siguen respondiendo ustedes, como hoy: nadie conoce mejor al cliente del mostrador.</p>
+    <div class="extras rv">
+      <div class="extras-head"><span class="future-tag">A definir</span><p>Se suman cuando los quieran y se cotizan en el momento, aparte del pago mensual.</p></div>
+      <div class="extras-grid">
+        <div><b>Videos con clientes reales</b><span>Personas que compran y cocinan sus productos frente a cámara. Es el formato que más vende en anuncios.</span></div>
+        <div><b>Búsqueda activa de mayoristas</b><span>Salir a contactar restaurantes, parrillas y caterings uno por uno. La página y Google traen consultas; los clientes grandes se suman sobre todo saliendo a buscarlos.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="eyebrow rv">Lo que ya hacemos</div>
+    <h2 class="d rv">Comercios de comida que <span class="lt">venden online</span></h2>
+    <p class="lead rv">Pedidos en los meses que trabajamos con ellos, comparados con los meses anteriores.</p>
+    <div class="cases c3">
+      <div class="case rv"><div class="case-who"><b>Avicuatro</b>Carnicería con sucursales en Capital</div><div class="case-n">+<span class="count" data-to="253">253</span>%</div><p>Pedidos de su tienda online: de 49 en septiembre, el primer mes con nosotros, a 173 en noviembre.</p></div>
+      <div class="case rv" style="--i:1"><div class="case-who"><b>Trufa Market</b>Frutos secos, tienda online</div><div class="case-n">+<span class="count" data-to="1000">1.000</span>%</div><p>Pedidos de su tienda online en las primeras semanas con nosotros, contra el promedio de los meses anteriores.</p></div>
+      <div class="case rv" style="--i:2"><div class="case-who"><b>Frizata</b>Alimentos congelados, tienda online</div><div class="case-n">+<span class="count" data-to="50">50</span>%</div><p>Pedidos que llegan desde Instagram y Facebook en noviembre contra octubre, con 25% más clientes nuevos.</p></div>
+    </div>
+    <div class="cases-label rv">Venta a negocios</div>
+    <div class="case-line rv"><b>Friotex</b><span>Equipamiento gastronómico que le vende a empresas: con su página y Google, triplicó en cuatro meses las consultas de negocios.</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="d rv">Cómo <span class="lt">arrancamos</span></h2>
+    <p class="lead rv">Sabemos que diciembre es el mes más pesado de la carnicería. La idea es arrancar después de las Fiestas, la semana del 4 de enero, con todo listo para empezar el año.</p>
+    <div class="start">
+      <div class="step rv"><div class="step-n">1</div><h3>Charla de arranque</h3><p>Una hora con ustedes para definir productos, precios, zonas de envío y qué le ofrecen a un negocio.</p></div>
+      <div class="step rv"><div class="step-n">2</div><h3>Anuncios al aire, la primera semana</h3><p>Con el Instagram y el WhatsApp de hoy, para la gente de la zona. No esperamos a la tienda.</p></div>
+      <div class="step rv"><div class="step-n">3</div><h3>Primera grabación</h3><p>Vamos al local a grabar y sacar las fotos de los elaborados y los cortes principales.</p></div>
+      <div class="step rv"><div class="step-n">4</div><h3>Tienda y página para negocios online</h3><p>Se las mostramos antes de publicar, ajustamos lo que haga falta y salen al aire. Desde ahí, los anuncios llevan también a la tienda.</p></div>
+      <div class="step rv"><div class="step-n">5</div><h3>Ajuste todas las semanas</h3><p>Miramos qué vende y qué consultas llegan, cortamos lo que no funciona y lo charlamos con ustedes una vez por mes.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="price-sec band">
+  <div class="wrap">
+    <div class="eyebrow rv">Inversión</div>
+    <h2 class="d rv">Todo en un <span class="lt">solo paquete</span></h2>
+    <p class="lead rv">Un pago único para armar la web, y un abono mensual con todo adentro: contenido, redes, anuncios y email.</p>
+    <div class="price-card rv">
+      <div class="price-cols">
+        <div class="price-col">
+          <div class="price-name">Pago único</div>
+          <p class="price-sub">La web con sus dos puertas</p>
+          <div class="amount"><span class="cur">USD</span><span class="val">1.100</span><span class="per">una vez</span></div>
+          <ul class="lines">
+            <li><span>Tienda online</span><span>USD 450</span></li>
+            <li><span>Página para negocios + perfil de Google</span><span>USD 650</span></li>
+          </ul>
+          <p class="pay-split">Mitad al arrancar y mitad con todo online.</p>
+        </div>
+        <div class="price-col">
+          <div class="price-name">Abono mensual</div>
+          <p class="was">Abono <s>USD 1.100</s> <span class="off">15% de descuento</span></p>
+          <div class="amount"><span class="cur">USD</span><span class="val">935</span><span class="per">por mes</span></div>
+          <p class="for3">los primeros 3 meses, después USD 1.100</p>
+          <p class="per-day">Unos <b>USD 31 por día</b> por el contenido, las redes, los anuncios y el email de las dos puertas.</p>
+          <div class="why">
+            <b>Por qué el descuento</b>
+            <p>Afinar los anuncios hasta encontrar lo que más vende lleva entre 2 y 3 meses. Queremos acompañarlos en ese tramo, así que los primeros 3 meses van con 15% menos. Mientras tanto, desde el primer mes ya tienen anuncios al aire, la primera grabación publicada y la tienda en marcha.</p>
+          </div>
+        </div>
+      </div>
+      <div class="timeline">
+        <b>Cuándo se paga qué</b>
+        <div class="tl">
+          <div><span>Al arrancar</span>USD 550 de la web + USD 935 del primer mes</div>
+          <div><span>Con la web online</span>USD 550, el resto de la web</div>
+          <div><span>Meses 2 y 3</span>USD 935 por mes</div>
+          <div><span>Desde el mes 4</span>USD 1.100 por mes</div>
+        </div>
+      </div>
+      <ul class="incl">
+        <li>Grabación mensual en el local</li>
+        <li>Publicaciones e historias</li>
+        <li>Anuncios en Instagram y Facebook</li>
+        <li>Anuncios en Google y en el mapa</li>
+        <li>Respuestas a opiniones de Google</li>
+        <li>Email a sus clientes</li>
+        <li>Carta y fotos para PedidosYa</li>
+        <li>Reporte y reunión mensual</li>
+        <li>Grupo de WhatsApp</li>
+      </ul>
+      <div class="flat">
+        <b>Pagan lo mismo por mes aunque inviertan más en publicidad.</b>
+        <span>No cobramos un porcentaje de lo que pongan en anuncios.</span>
+      </div>
+      <div class="apart">
+        <b>Lo que pagan aparte, directo a cada empresa</b>
+        <div class="apart-grid">
+          <div><span>Publicidad</span>Les sugerimos arrancar con unos $450.000 por mes entre Instagram, Facebook y Google, y subirlo cuando los números lo justifiquen. Se paga directo a Meta y a Google.</div>
+          <div><span>Plataforma de la tienda</span>El abono mensual de la plataforma donde corre la tienda y el dominio. Les recomendamos el plan según cuántos productos carguen.</div>
+          <div><span>Comisiones de cobro</span>Las de Mercado Pago en la tienda y las de PedidosYa en cada pedido de la app.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cc">
+  <div class="wrap">
+    <div class="eyebrow rv">Condiciones comerciales</div>
+    <div class="cc-grid">
+      <div class="rv"><span class="cc-n mono">01</span><b>Pago por mes adelantado</b><p>El abono mensual se paga del 1 al 8 de cada mes. La web, mitad al arrancar y mitad con todo online.</p></div>
+      <div class="rv" style="--i:1"><span class="cc-n mono">02</span><b>En dólares o en pesos</b><p>En pesos, al tipo de cambio del día del pago.</p></div>
+      <div class="rv" style="--i:2"><span class="cc-n mono">03</span><b>La publicidad va aparte</b><p>Se paga directo a Meta y a Google desde sus cuentas. No forma parte del abono ni pasa por nosotros.</p></div>
+      <div class="rv"><span class="cc-n mono">04</span><b>Sin permanencia mínima</b><p>Si no les sirve, avisan y cortamos el mes siguiente, sin multa.</p></div>
+      <div class="rv" style="--i:1"><span class="cc-n mono">05</span><b>Todo queda para Fratelli</b><p>La tienda, la página, las cuentas de anuncios y el material grabado, desde el primer día.</p></div>
+      <div class="rv" style="--i:2"><span class="cc-n mono">06</span><b>Validez</b><p>Propuesta válida hasta el 15 de enero de 2027.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2 class="d rv">Si les cierra, <span class="lt">arrancamos en enero</span></h2>
+    <p class="lead rv">Respondan por WhatsApp a Nacho y agendamos la charla de arranque para la semana del 4 de enero. Si prefieren, la repasamos antes en una videollamada de 15 minutos.</p>
+    <p class="valid rv">Propuesta válida hasta el 15 de enero de 2027.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <span class="lockup">Dilema <em>creative</em><sup>*</sup></span>
+      <p class="foot-txt">Nacho · Agencia de marketing digital · Buenos Aires</p>
+    </div>
+    <div class="foot-links">
+      <a href="https://www.instagram.com/dilema.creative/" target="_blank" rel="noopener">@dilema.creative</a><br>
+      <a href="https://dilemacreative.ar" target="_blank" rel="noopener">dilemacreative.ar</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    var h1 = document.querySelector('.hero h1.split');
+    if (h1 && !reduce && 'IntersectionObserver' in window) {
+      h1.setAttribute('aria-label', h1.textContent.replace(/\s+/g, ' ').trim());
+      var wi = 0;
+      var wrapWords = function (text, cls) {
+        var frag = document.createDocumentFragment();
+        text.split(/(\s+)/).forEach(function (t) {
+          if (!t) return;
+          if (/^\s+$/.test(t)) { frag.appendChild(document.createTextNode(' ')); return; }
+          var w = document.createElement('span'); w.className = 'w'; w.setAttribute('aria-hidden', 'true');
+          var s = document.createElement('span'); s.textContent = t; s.style.setProperty('--wi', wi++);
+          if (cls) s.className = cls;
+          w.appendChild(s); frag.appendChild(w);
+        });
+        return frag;
+      };
+      var out = document.createDocumentFragment();
+      Array.prototype.slice.call(h1.childNodes).forEach(function (n) {
+        out.appendChild(wrapWords(n.textContent, n.nodeType === 1 ? n.className : ''));
+      });
+      h1.textContent = ''; h1.appendChild(out);
+    }
+
+    if (!('IntersectionObserver' in window)) return;
+    root.classList.add('js');
+
+    var fmt = function (v, dec) { return v.toLocaleString('es-AR', { minimumFractionDigits: dec, maximumFractionDigits: dec }); };
+    var countUp = function (el) {
+      var to = parseFloat(el.dataset.to), dec = +(el.dataset.dec || 0);
+      if (reduce || to === 0) { el.textContent = fmt(to, dec); return; }
+      var t0 = null, dur = 1300;
+      var step = function (t) {
+        if (!t0) t0 = t;
+        var p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 4);
+        el.textContent = fmt(to * e, dec);
+        if (p < 1) requestAnimationFrame(step);
+      };
+      el.textContent = fmt(0, dec);
+      requestAnimationFrame(step);
+      setTimeout(function () { el.textContent = fmt(to, dec); }, dur + 200);
+    };
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('in');
+        e.target.querySelectorAll('.count').forEach(countUp);
+        if (e.target.classList.contains('count')) countUp(e.target);
+        io.unobserve(e.target);
+      });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.15 });
+    document.querySelectorAll('.rv').forEach(function (el) { io.observe(el); });
+  })();
+</script>
+</body>
+</html>
