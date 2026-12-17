@@ -351,6 +351,29 @@
   @media (max-width: 1000px) { .cases.c3 { grid-template-columns: minmax(0,1fr); } .cases.c3 .case, .cases.c3 .case + .case { padding: 26px 0 8px; border-left: none; } .cases.c3 .case + .case { border-top: 1px solid var(--line-2); } .tl, .apart-grid { grid-template-columns: repeat(2, minmax(0,1fr)); row-gap: 16px; } .tl div:nth-child(3), .apart-grid div:nth-child(3) { padding-left: 0; border-left: none; } }
   @media (max-width: 640px) { .case-line { grid-template-columns: minmax(0,1fr); gap: 6px; } .timeline, .apart { padding: 22px 22px 24px; } .tl, .apart-grid { grid-template-columns: minmax(0,1fr); } .tl div, .tl div + div, .apart-grid div, .apart-grid div + div { padding: 10px 0; border-left: none; border-top: 1px solid #E0D7C7; } }
   .pick { margin: 16px auto 0; max-width: 340px; font-size: 14px; color: var(--navy-muted); line-height: 1.5; }
+  /* Fee pulido y centrado */
+  .price-cols { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .price-col { padding: 52px 44px 44px; text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .price-name { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: 0.16em; color: #2F7D5E; }
+  .price-sub { margin-top: 10px; font-size: 16px; color: var(--navy-muted); }
+  .amount { margin: 22px 0 10px; justify-content: center; }
+  .amount .per { display: none; }
+  .price-cap { min-height: 2.9em; max-width: 30ch; font-size: 14.5px; line-height: 1.45; color: var(--navy-muted); margin: 0 auto; }
+  .price-cap s { display: none; }
+  .price-cap b { color: var(--navy); font-weight: 600; }
+  .price-col .lines { width: 100%; max-width: 340px; margin: 26px auto 0; }
+  .lines li { padding: 11px 0; }
+  .lines li:last-child { border-bottom: 1px solid #E6DED0; }
+  .price-note { border-top: 1px solid #E6DED0; padding: 30px 44px 32px; text-align: center; background: #FBF8F3; }
+  .price-note .off { display: inline-block; font-size: 13px; font-weight: 600; color: #fff; background: var(--green); border-radius: 999px; padding: 6px 14px; }
+  .price-note p { margin: 14px auto 0; max-width: 62ch; font-size: 15px; line-height: 1.55; color: var(--navy-muted); }
+  .timeline, .apart { text-align: center; }
+  .timeline > b, .apart > b { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: #2F7D5E; margin-bottom: 18px; }
+  .tl div, .apart-grid div { padding-left: 18px; padding-right: 18px; }
+  .tl div:first-child, .apart-grid div:first-child { padding-left: 18px; }
+  .timeline { background: transparent; }
+  .incl { justify-content: center; }
+  @media (max-width: 640px) { .price-col { padding: 40px 22px 34px; } .price-note { padding: 26px 22px 28px; } .tl div, .tl div + div, .apart-grid div, .apart-grid div + div { padding: 12px 0; } }
 </style>
 </head>
 <body>
@@ -619,30 +642,31 @@
         <div class="price-col">
           <div class="price-name">Pago único</div>
           <p class="price-sub">La web con sus dos puertas</p>
-          <div class="amount"><span class="cur">USD</span><span class="val">1.350</span><span class="per">una vez</span></div>
+          <div class="amount"><span class="cur">USD</span><span class="val">1.350</span></div>
+          <p class="price-cap">una sola vez · mitad al arrancar y mitad con todo online</p>
           <ul class="lines">
             <li><span>Tienda online</span><span>USD 600</span></li>
-            <li><span>Página para negocios + perfil de Google</span><span>USD 750</span></li>
+            <li><span>Página para negocios</span><span>USD 750</span></li>
+            <li><span>Perfil de Google ordenado</span><span>incluido</span></li>
+            <li><span>Les enseñamos a cargar precios</span><span>incluido</span></li>
           </ul>
-          <p class="pay-split">Mitad al arrancar y mitad con todo online.</p>
         </div>
         <div class="price-col">
           <div class="price-name">Abono mensual</div>
-          <p class="was">Abono <s>USD 1.100</s> <span class="off">15% de descuento</span></p>
-          <div class="amount"><span class="cur">USD</span><span class="val">935</span><span class="per">por mes</span></div>
-          <p class="for3">los primeros 3 meses, después USD 1.100</p>
+          <p class="price-sub">Contenido, redes, anuncios y email</p>
+          <div class="amount"><span class="cur">USD</span><span class="val">935</span></div>
+          <p class="price-cap">por mes los primeros 3 meses · después <b>USD 1.100</b></p>
           <ul class="lines">
             <li><span>Contenido y redes</span><span>USD 450</span></li>
             <li><span>Anuncios en Instagram y Facebook</span><span>USD 300</span></li>
-            <li><span>Anuncios en Google, los dos focos</span><span>USD 350</span></li>
+            <li><span>Anuncios en Google</span><span>USD 350</span></li>
             <li><span>Email a sus clientes</span><span>incluido</span></li>
           </ul>
-          <p class="pick">Pueden arrancar por una sola parte y sumar las otras cuando quieran. El 15% de descuento es para el paquete completo.</p>
-          <div class="why">
-            <b>Por qué el descuento</b>
-            <p>Afinar los anuncios hasta encontrar lo que más vende lleva entre 2 y 3 meses. Queremos acompañarlos en ese tramo, así que los primeros 3 meses van con 15% menos. En el primer mes ya tienen el contenido grabado y editado, la web armada y las campañas listas para salir.</p>
-          </div>
         </div>
+      </div>
+      <div class="price-note">
+        <span class="off">15% de descuento los primeros 3 meses</span>
+        <p>Afinar los anuncios hasta encontrar lo que más vende lleva entre 2 y 3 meses, y queremos acompañarlos en ese tramo. El descuento es para el paquete completo: también pueden arrancar por una sola parte y sumar las otras cuando quieran.</p>
       </div>
       <div class="timeline">
         <b>Cuándo se paga qué, con el paquete completo</b>
