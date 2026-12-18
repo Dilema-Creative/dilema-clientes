@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
 <title>Intro Arquitectura · Propuesta sitio web + SEO/GEO</title>
-<meta name="description" content="Propuesta de Dilema Creative para Intro Arquitectura: rediseño del sitio web y trabajo mensual de SEO y GEO, con análisis de la competencia.">
+<meta name="description" content="Propuesta de Dilema Creative para Intro Arquitectura: rediseño del sitio web (estándar o autoadministrable), cotizador interactivo y trabajo mensual de SEO y GEO, con análisis de la competencia.">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -177,6 +178,7 @@
   .foot-contact a { color:rgba(255,255,255,.7); text-decoration:none; }
   .foot-contact a:hover { color:var(--sky); }
 
+  @media (max-width:1280px) { .nav-sub, .nav-divider { display:none; } .nav-links { gap:18px; } }
   @media (max-width:1024px) {
     .price-grid { grid-template-columns:repeat(3,1fr); gap:24px 14px; }
     .fee-row { grid-template-columns:repeat(2,1fr); }
@@ -339,6 +341,59 @@
   .work .go { margin-top:auto; padding-top:10px; font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--acc-deep); }
   @media (max-width:900px) { .works { grid-template-columns:1fr; } .work, .work.big { grid-column:span 1; } }
   @media print { .work { break-inside:avoid; } }
+
+  .hero-meta > div { min-width:0; }
+  /* datos estructurados */
+  table.schema td:first-child { white-space:normal; min-width:170px; }
+  table.schema td:nth-child(2) { min-width:190px; }
+  table.schema td small { display:block; margin-top:5px; font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:.02em; color:var(--acc-deep); }
+  /* cotizador */
+  .cot { display:grid; grid-template-columns:1fr 1fr; gap:34px; align-items:start; }
+  .chat { background:#fff; border:1px solid var(--line); border-radius:22px; overflow:hidden; box-shadow:0 24px 60px -34px rgba(12,23,56,.4); }
+  .chat-head { display:flex; gap:12px; align-items:center; padding:16px 20px; border-bottom:1px solid var(--line); background:#fff; }
+  .av { width:40px; height:40px; border-radius:50%; background:var(--acc-ink); color:#fff; display:grid; place-items:center; font-family:'Poppins',sans-serif; font-weight:600; font-size:14px; flex-shrink:0; }
+  .chat-head b { display:block; font-family:'Poppins',sans-serif; font-weight:600; font-size:14.5px; color:var(--navy); }
+  .chat-head small { font-size:12px; color:var(--ash); }
+  .chat-body { padding:20px; display:flex; flex-direction:column; gap:11px; background:#FAFBFC; }
+  .bub { max-width:90%; background:#fff; border:1px solid var(--line); border-radius:4px 16px 16px 16px; padding:11px 14px; font-size:14px; color:var(--text); line-height:1.5; }
+  .bub.me { align-self:flex-end; background:var(--acc-ink); color:#fff; border-color:var(--acc-ink); border-radius:16px 4px 16px 16px; }
+  .chips { display:flex; flex-wrap:wrap; gap:7px; }
+  .chips span { font-size:12.5px; border:1px solid var(--line); background:#fff; border-radius:999px; padding:6px 12px; color:var(--ash); }
+  .chips span.on { background:var(--acc-soft); border-color:var(--acc); color:var(--acc-deep); font-weight:600; }
+  .res { background:var(--acc-ink); color:#fff; border-radius:16px; padding:16px 18px; }
+  .res .k { font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--acc-light); margin-bottom:6px; }
+  .res .v { font-family:'Poppins',sans-serif; font-weight:700; font-size:22px; letter-spacing:-.02em; }
+  .res p { font-size:12.5px; color:rgba(255,255,255,.65); margin-top:4px; }
+  .mini-form { display:grid; gap:7px; }
+  .mini-form i { display:block; font-style:normal; font-size:12.5px; color:var(--ash); border:1px solid var(--line); background:#fff; border-radius:10px; padding:9px 12px; }
+  .mini-form b { display:block; text-align:center; background:var(--acc); color:#fff; border-radius:10px; padding:10px; font-family:'Poppins',sans-serif; font-weight:600; font-size:13.5px; }
+  .mock-note { font-size:12px; color:var(--ash); margin-top:12px; font-style:italic; }
+  .flow { list-style:none; counter-reset:f; }
+  .flow li { counter-increment:f; display:grid; grid-template-columns:46px 1fr; gap:14px; padding:18px 0; border-bottom:1px solid var(--line); }
+  .flow li:first-child { padding-top:4px; }
+  .flow li:last-child { border-bottom:none; }
+  .flow li::before { content:counter(f,decimal-leading-zero); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--acc-deep); background:var(--acc-soft); border-radius:999px; height:26px; display:grid; place-items:center; }
+  .flow h4 { font-family:'Poppins',sans-serif; font-weight:600; font-size:16px; color:var(--navy); margin-bottom:4px; letter-spacing:-.01em; }
+  .flow p { font-size:14px; color:var(--ash); }
+  .pdf-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+  @media (max-width:1024px) { .pdf-grid { grid-template-columns:repeat(2,1fr); } }
+  .pdf { background:#fff; border:1px solid var(--line); border-radius:18px; padding:20px 22px; }
+  .pdf .p { font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--acc-deep); margin-bottom:8px; }
+  .pdf h4 { font-family:'Poppins',sans-serif; font-weight:600; font-size:15.5px; color:var(--navy); margin-bottom:6px; line-height:1.3; }
+  .pdf p { font-size:13.5px; color:var(--ash); }
+  /* inversión: adicional */
+  .addon { display:grid; grid-template-columns:1.5fr 1fr; gap:30px; border:1px dashed var(--acc-light); background:rgba(127,208,198,.07); border-radius:24px; padding:32px 30px; margin-bottom:28px; }
+  .addon h4 { font-family:'Poppins',sans-serif; font-weight:600; font-size:20px; color:#fff; margin-bottom:14px; letter-spacing:-.01em; line-height:1.3; }
+  .addon ul { list-style:none; display:flex; flex-direction:column; gap:7px; }
+  .addon li { font-size:13.5px; color:rgba(255,255,255,.72); padding-left:20px; position:relative; }
+  .addon li::before { content:'+'; position:absolute; left:0; color:var(--acc-light); font-weight:700; }
+  .addon-price { display:flex; flex-direction:column; justify-content:flex-end; border-left:1px solid rgba(255,255,255,.14); padding-left:28px; }
+  @media (max-width:900px) {
+    .cot, .addon { grid-template-columns:1fr; }
+    .addon-price { border-left:none; padding-left:0; border-top:1px solid rgba(255,255,255,.14); padding-top:20px; }
+    .pdf-grid { grid-template-columns:1fr; }
+  }
+  @media print { .chat, .pdf, .addon { break-inside:avoid; } }
 </style>
 
 <body>
@@ -350,7 +405,7 @@
     <div class="nav-sub">Intro Arquitectura · Sitio + SEO/GEO</div>
   </div>
   <div class="nav-links">
-    <a href="#hoy">Hoy</a><a href="#mercado">Competencia</a><a href="#sitio">Sitio nuevo</a><a href="#seo">SEO/GEO</a><a href="#proceso">Plazos</a><a href="#trabajos">Trabajos</a><a href="#inversion">Inversión</a>
+    <a href="#hoy">Hoy</a><a href="#mercado">Competencia</a><a href="#sitio">Sitio nuevo</a><a href="#seo">SEO/GEO</a><a href="#datos">Schema</a><a href="#cotizador">Cotizador</a><a href="#proceso">Plazos</a><a href="#trabajos">Trabajos</a><a href="#inversion">Inversión</a>
   </div>
 </nav>
 
@@ -365,7 +420,7 @@
     <div class="brand-tag"><span class="dot"></span>Rediseño web + SEO/GEO mensual · introarquitectura.com.ar</div>
     <h1>Intro ya construyó oficinas para Microsoft, Endava y Campari. <em>Falta que el sitio lo cuente.</em></h1>
     <p class="hero-sub">Proponemos un sitio nuevo, más moderno, que explique en segundos qué hace Intro, para quién y con qué resultados. Y un trabajo mensual de SEO y GEO para que aparezca cuando una empresa busca quién le diseñe y construya la oficina, en Google y en las respuestas de ChatGPT, Gemini y los resúmenes con IA de Google.</p>
-    <div class="hero-meta"><div><div class="hm-label">Proyecto</div><div class="hm-value">Sitio nuevo + SEO/GEO</div></div><div class="hl"><div class="hm-label">Sitio online en</div><div class="hm-value">3 a 4 semanas</div></div><div><div class="hm-label">Sitio</div><div class="hm-value">USD 850 · pago único</div></div><div><div class="hm-label">SEO/GEO</div><div class="hm-value">USD 300 / mes</div></div></div>
+    <div class="hero-meta"><div><div class="hm-label">Proyecto</div><div class="hm-value">Sitio nuevo + SEO/GEO</div></div><div class="hl"><div class="hm-label">Sitio online en</div><div class="hm-value">3 a 5 semanas</div></div><div><div class="hm-label">Sitio · pago único</div><div class="hm-value">USD 850 o 1.200</div></div><div><div class="hm-label">SEO/GEO</div><div class="hm-value">USD 300 / mes</div></div></div>
   </div>
 </header>
 
@@ -373,9 +428,9 @@
   <div class="wrap">
     <div class="kicker">01 · Dónde estamos</div>
     <h2 class="section-title">Las obras son de primer nivel.<br>El sitio <em>no les hace justicia</em>.</h2>
-    <p class="lead">Recorrimos introarquitectura.com.ar página por página. Intro tiene lo más difícil de conseguir: clientes grandes, 15 años de trayectoria y un portfolio fotografiado. Lo que falla es cómo se cuenta y cómo lo leen Google y las IA.</p>
+    <p class="lead">Recorrimos introarquitectura.com.ar página por página. Intro tiene lo más difícil de conseguir: clientes grandes, casi 20 años de trayectoria y un portfolio fotografiado. Lo que falla es cómo se cuenta y cómo lo leen Google y las IA.</p>
     <div class="stats">
-      <div class="stat"><div class="v"><span>+</span>15</div><div class="k">años de trayectoria</div></div>
+      <div class="stat"><div class="v">20</div><div class="k">años en 2027</div></div>
       <div class="stat"><div class="v"><span>+</span>350</div><div class="k">oficinas</div></div>
       <div class="stat"><div class="v"><span>+</span>8.000</div><div class="k">personas trabajando</div></div>
       <div class="stat"><div class="v">27</div><div class="k">proyectos en el sitio</div></div>
@@ -383,7 +438,7 @@
     <div class="diag">
       <div class="diag-col ok"><h3>Lo que ya está</h3><ul>
         <li><strong>Clientes que pocos competidores pueden mostrar</strong>: Microsoft, Endava, Campari, UdeSA, Andreani, Kimberly Clark, NBCU, Raghsa, Medallia, entre otros.</li>
-        <li><strong>Cifras fuertes</strong>: más de 15 años, más de 350 oficinas y más de 8.000 personas trabajando en espacios de Intro.</li>
+        <li><strong>Cifras fuertes</strong>: casi 20 años, más de 350 oficinas y más de 8.000 personas trabajando en espacios de Intro.</li>
         <li><strong>27 proyectos</strong> con buenas fotos, en CABA, Zona Norte y Rosario.</li>
         <li><strong>Tres formas de trabajar claras</strong>: Proyecto, Construcción y Design &amp; Build.</li>
         <li><strong>Un diferencial propio</strong>: el Índice INTRO de costo por m².</li>
@@ -394,7 +449,6 @@
         <li><strong>Las cifras no las lee nadie más que el visitante.</strong> Son contadores animados: en el código figuran en 0, así que Google y las IA leen «0 oficinas» y «0 años».</li>
         <li><strong>Los proyectos son solo fotos.</strong> Sin desafío, solución, plazo ni testimonio. Es el mejor argumento de venta y hoy no tiene texto.</li>
         <li><strong>Sin base de SEO</strong>: ninguna página tiene meta descripción, no hay datos estructurados, las imágenes se llaman «1», «2» o «todos-02» y algunas páginas se titulan «novedades» o «design-build».</li>
-        <li><strong>Errores a la vista</strong>: 8 proyectos llevan a vistas previas del editor, el menú «Servicios» no lleva a ningún lado, «Proyecto» y «Proyectos» conviven, y hay erratas («Meridonial», «Rugus Laminar»).</li>
         <li><strong>El contacto tiene fricción</strong>: un formulario de 12 campos y el WhatsApp escondido arriba en un ícono.</li>
         <li><strong>El blog está frenado</strong> desde septiembre y el post del Índice INTRO no muestra ningún valor ni lleva a contacto.</li>
       </ul></div>
@@ -446,7 +500,7 @@
     <div class="msg">
       <div class="msg-col before"><div class="msg-k">Hoy</div><p class="msg-h">«Creamos culturas. Diseñamos y construimos espacios de trabajo.»</p><p class="msg-s">No dice oficinas, ni corporativas, ni dónde. Las cifras están, pero animadas.</p></div>
       <div class="msg-arrow">→</div>
-      <div class="msg-col after"><div class="msg-k">Dirección propuesta</div><p class="msg-h">«Diseñamos y construimos oficinas corporativas llave en mano, con plazo y costo bajo control.»</p><p class="msg-s">Debajo, de un vistazo: +15 años · +350 oficinas · +8.000 personas · Microsoft, Endava, Campari, UdeSA.</p></div>
+      <div class="msg-col after"><div class="msg-k">Dirección propuesta</div><p class="msg-h">«Diseñamos y construimos oficinas corporativas llave en mano, con plazo y costo bajo control.»</p><p class="msg-s">Debajo, de un vistazo: casi 20 años · +350 oficinas · +8.000 personas · Microsoft, Endava, Campari, UdeSA.</p></div>
     </div>
     <p class="fine">La frase final la definimos con Intro en la primera etapa. Es un ejemplo de hacia dónde va el mensaje.</p>
 
@@ -460,13 +514,25 @@
         <tr><td><strong>Construcción</strong></td><td>Obra con dirección propia o con documentación de terceros, plazos y garantía.</td><td>construcción de oficinas · remodelación de oficinas</td></tr>
         <tr><td><strong>Para quién</strong></td><td>Una página por tipo de cliente, a definir con Intro (por ejemplo: corporativos y multinacionales, empresas que se mudan o crecen, desarrolladoras y gerenciadoras).</td><td>mudanza de oficinas · fit out de oficinas</td></tr>
         <tr><td><strong>Proyectos</strong></td><td>Cada obra como caso: desafío, solución, m², plazo, año y testimonio. Con filtros por sector y por servicio.</td><td>oficinas de [cliente] · oficinas en Rosario, Núñez, Vicente López…</td></tr>
-        <tr><td><strong>Índice INTRO</strong></td><td>El costo por m² como herramienta propia: qué incluye, rangos orientativos y pedido de estimación.</td><td>cuánto cuesta el m² de una oficina · costo de obra de oficinas</td></tr>
+        <tr><td><strong>Índice INTRO</strong></td><td>El costo por m² como herramienta propia: los valores principales a la vista y el informe completo descargable en PDF, con aviso al equipo comercial.</td><td>cuánto cuesta el m² de una oficina · costo de obra de oficinas</td></tr>
         <tr><td><strong>Nosotros · Novedades · Contacto</strong></td><td>Equipo, artículos y un contacto corto, con WhatsApp visible en todo el sitio.</td><td>—</td></tr>
       </tbody>
     </table></div>
     <div class="callout">
       <h3>Lo que se gana con cada caso bien contado.</h3>
       <p>Hoy hay 27 proyectos con fotos y sin texto. Escritos como casos, son 27 páginas que Google puede mostrar, que las IA pueden citar y que un gerente de RR. HH. o de Facilities puede reenviar a su jefe para convencerlo.</p>
+    </div>
+    <div class="callout">
+      <h3>El Índice INTRO, en dos niveles.</h3>
+      <p>Los valores principales quedan publicados en su página, a la vista de Google y de las IA, que es lo que permite que lo tomen como referencia. El informe completo se descarga en PDF dejando nombre, mail y empresa, y al equipo comercial le llega el aviso: quién lo descargó, de qué empresa y cuándo. Cada descarga es un contacto que ya mostró interés en costos de obra. Va incluido en las dos versiones del sitio.</p>
+    </div>
+    <div class="callout">
+      <h3>Con el manual de marca de Intro y su gente adelante.</h3>
+      <p>El diseño parte del manual de marca de Intro y no de una plantilla. Las protagonistas son las obras y el equipo, con fotos reales, sin imágenes de banco. Los textos se escriben a partir de lo que nos cuenta su equipo, con sus datos y su forma de hablar, y cada pieza pasa por revisión de diseño y de redacción antes de llegarles. Después, Intro revisa el diseño en dos rondas y el sitio de prueba en una más.</p>
+    </div>
+    <div class="callout">
+      <h3>El código es de Intro.</h3>
+      <p>El sitio queda en un repositorio a nombre de Intro, con su documentación, así su persona de IT o cualquier desarrollador puede modificarlo sin depender de nosotros. Coordinamos con quien hoy maneja el servidor y el hosting, no hacemos ningún cambio sin avisar antes, y cada cambio del mes queda listado en el reporte.</p>
     </div>
   </div>
 </section>
@@ -477,14 +543,14 @@
     <h2 class="section-title">Que aparezcan en Google<br>y en las <em>respuestas de la IA</em>.</h2>
     <p class="lead">Cada vez más empresas preguntan directamente a ChatGPT, Gemini o a Google: «¿quién diseña y construye oficinas corporativas en Buenos Aires?». El SEO trabaja para aparecer en los resultados de búsqueda. El GEO trabaja para que las IA conozcan a Intro, lo entiendan y lo recomienden en sus respuestas.</p>
     <div class="svc-grid obj">
-      <div class="svc new"><div class="svc-head"><h3>SEO técnico</h3></div><p class="svc-role">Search Console, velocidad, datos estructurados (empresa, servicios, proyectos, preguntas frecuentes), títulos, descripciones, imágenes y enlaces internos. Revisión mensual de errores e indexación.</p></div>
+      <div class="svc new"><div class="svc-head"><h3>SEO técnico</h3></div><p class="svc-role">Search Console, velocidad, sitemap y robots.txt, datos estructurados (detalle en la sección siguiente), títulos, descripciones, imágenes y enlaces internos. Revisión mensual de errores e indexación.</p></div>
       <div class="svc new"><div class="svc-head"><h3>Contenido</h3></div><p class="svc-role"><strong>2 piezas por mes</strong>: artículos que responden preguntas reales de quien está por armar una oficina, o casos nuevos escritos como historia. Siempre con un camino al contacto.</p></div>
       <div class="svc new"><div class="svc-head"><h3>GEO</h3></div><p class="svc-role">Respuestas claras y datos citables en el sitio, perfil de Google Business, presencia en directorios del rubro (ArchDaily, Archello) y control mensual de qué responden las IA cuando se les pregunta por el rubro.</p></div>
     </div>
     <div style="height:40px"></div>
     <div class="step"><div class="step-label">Meses 1 y 2</div><div><h3>Base y medición</h3><p>Configuramos Search Console y la medición de consultas, armamos el mapa de palabras clave y el listado de preguntas que vamos a monitorear en las IA. Medimos dónde aparece Intro el primer día, para poder comparar.</p><div class="tags"><span class="tag">Search Console</span><span class="tag">Palabras clave</span><span class="tag">Línea de base en IA</span></div></div></div>
     <div class="step"><div class="step-label">Meses 3 a 6</div><div><h3>Contenido y autoridad</h3><p>Casos, guías y artículos sobre costo por m², mudanzas, normativa y tendencias de oficinas. Perfil de Google Business completo y menciones en directorios y medios del rubro.</p><div class="tags"><span class="tag">2 piezas por mes</span><span class="tag">Google Business</span><span class="tag">Directorios</span></div></div></div>
-    <div class="step"><div class="step-label">Todos los meses</div><div><h3>Reporte simple</h3><p>Qué búsquedas suben, cuántas visitas y consultas llegan desde Google, y si Intro aparece o no en las respuestas de las IA. Con lo que hicimos y lo que sigue.</p><div class="tags"><span class="tag">Posiciones</span><span class="tag">Consultas</span><span class="tag">Presencia en IA</span></div></div></div>
+    <div class="step"><div class="step-label">Todos los meses</div><div><h3>Cambios en el sitio y reporte simple</h3><p>Actualizaciones, cambios y secciones nuevas en el sitio entran en el abono; lo único que no entra es rehacerlo desde cero. Cada mes, un reporte con qué búsquedas suben, cuántas visitas y consultas llegan desde Google, si Intro aparece en las respuestas de las IA y la lista de cambios hechos en el sitio.</p><div class="tags"><span class="tag">Cambios en el sitio</span><span class="tag">Posiciones</span><span class="tag">Consultas</span><span class="tag">Presencia en IA</span></div></div></div>
     <div class="callout">
       <h3>El SEO se ve en meses, no en semanas.</h3>
       <p>Lo esperable es ver los primeros movimientos aprox. desde el tercer mes y resultados consolidados entre el sexto y el noveno. Por eso conviene arrancar junto con el sitio nuevo: el sitio pone la base y el trabajo mensual la hace crecer.</p>
@@ -492,17 +558,101 @@
   </div>
 </section>
 
+<section id="datos">
+  <div class="wrap">
+    <div class="kicker">05 · Datos estructurados</div>
+    <h2 class="section-title">Qué le decimos a Google<br><em>en cada página</em>.</h2>
+    <p class="lead">Los datos estructurados son etiquetas dentro del código de cada página. El visitante no las ve: Google y las IA las leen para entender quién es Intro, qué servicios presta y qué datos tiene cada obra. Van incluidos en las dos versiones del sitio y, en la autoadministrable, se completan solos con lo que cargan en el panel.</p>
+    <div class="tbl-wrap"><table class="schema">
+      <thead><tr><th>Dónde va</th><th>Qué ficha lleva</th><th>Para qué sirve</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Todo el sitio</strong></td><td><strong>Ficha de la empresa</strong><small>Organization · GeneralContractor · WebSite</small></td><td>Nombre, logo, dirección, zona de trabajo, año de fundación y redes. Une el sitio, el perfil de Google y LinkedIn como una sola empresa, para que no la confundan con otra.</td></tr>
+        <tr><td><strong>Design &amp; Build, Proyecto y Construcción</strong></td><td><strong>Ficha de cada servicio</strong><small>Service</small></td><td>Qué servicio es, quién lo presta y en qué zona.</td></tr>
+        <tr><td><strong>Preguntas de cada servicio</strong></td><td><strong>Preguntas y respuestas</strong><small>FAQPage</small></td><td>Las preguntas que frenan una decisión (plazos, imprevistos, si se puede contratar solo una parte), visibles en la página y marcadas para Google.</td></tr>
+        <tr><td><strong>Cada proyecto y cada caso</strong></td><td><strong>Ficha de cada obra</strong><small>CreativeWork · ImageObject</small></td><td>Cliente, año, m², ubicación y fotos con su descripción. Ayuda a que las obras queden asociadas a Intro, también en Google Imágenes.</td></tr>
+        <tr><td><strong>Índice INTRO</strong></td><td><strong>Dato con fecha</strong><small>Dataset</small></td><td>Lo marca como dato propio, con período y fecha de actualización, para que Google y las IA lo identifiquen como fuente sobre costo de obra.</td></tr>
+        <tr><td><strong>Novedades</strong></td><td><strong>Artículo</strong><small>Article</small></td><td>Autor y fechas de publicación y de actualización.</td></tr>
+        <tr><td><strong>Páginas internas</strong></td><td><strong>Ruta de la página</strong><small>BreadcrumbList</small></td><td>Muestra en Google dónde está la página (Proyectos › Microsoft) en lugar de la dirección larga.</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout">
+      <h3>Detalle técnico, en corto.</h3>
+      <p>Formato JSON-LD con el vocabulario estándar de schema.org, el que recomienda Google. Se genera solo desde el contenido: cuando se suma una obra, su página sale con su ficha, sin tocar código. Junto con esto van el sitemap (la lista de páginas que se envía a Google) y el robots.txt (qué puede recorrer cada buscador, incluidos los de IA). Antes de lanzar validamos todo con la herramienta de resultados enriquecidos de Google, y cada mes revisamos en Search Console que no aparezcan errores.</p>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="cotizador">
+  <div class="wrap">
+    <div class="kicker">06 · Adicional · Cotizador guiado</div>
+    <h2 class="section-title">Un cotizador guiado<br>que le <em>avisa al equipo comercial</em>.</h2>
+    <p class="lead">La idea que surgió en su reunión de gerencia, llevada al sitio: en lugar de un formulario, unas pocas preguntas de opción múltiple, una por vez, con la estética de Intro. Quien está por armar o mudar una oficina se lleva una referencia de costo y un informe para su caso. Intro se lleva un contacto con todo el contexto para hacer el seguimiento.</p>
+
+    <div class="cot">
+      <div>
+        <div class="chat" aria-label="Ejemplo de cómo se ve el cotizador">
+          <div class="chat-head"><div class="av">i</div><div><b>Cotizador Intro</b><small>Un minuto, seis preguntas</small></div></div>
+          <div class="chat-body">
+            <div class="bub">¿Qué necesitan?</div>
+            <div class="chips"><span>Oficina nueva</span><span class="on">Reforma de la actual</span><span>Mudanza y adecuación</span></div>
+            <div class="bub">¿Cuántos m²?</div>
+            <div class="chips"><span>Menos de 300</span><span class="on">300 a 800</span><span>800 a 2.000</span><span>Más de 2.000</span></div>
+            <div class="bub">¿Dónde está la oficina?</div>
+            <div class="chips"><span class="on">CABA</span><span>Zona Norte</span><span>Otra zona</span></div>
+            <div class="bub">¿En qué tipo de edificio?</div>
+            <div class="chips"><span class="on">Torre corporativa</span><span>Edificio de oficinas</span><span>Otro</span></div>
+            <div class="bub">¿Qué nivel de terminación? Cada opción, con la foto de una obra de Intro.</div>
+            <div class="chips"><span>Funcional</span><span class="on">Corporativa</span><span>Premium</span></div>
+            <div class="bub">¿Para cuándo?</div>
+            <div class="chips"><span>Menos de 3 meses</span><span class="on">3 a 6 meses</span><span>Más adelante</span></div>
+            <div class="res"><div class="k">Referencia orientativa</div><div class="v">USD ··· a ··· por m²</div><p>Con los valores del Índice INTRO. Es una referencia, no un presupuesto.</p></div>
+            <div class="bub">Te mandamos el informe completo para tu caso, con plazos y una obra parecida.</div>
+            <div class="mini-form"><i>Nombre y apellido</i><i>Mail de la empresa</i><i>Empresa y cargo</i><i>☐ Acepto que Intro me contacte por este proyecto</i><b>Recibir el informe</b></div>
+          </div>
+        </div>
+        <p class="mock-note">Ejemplo ilustrativo. Las preguntas, los textos y el diseño final se definen con Intro.</p>
+      </div>
+      <ol class="flow">
+        <li><div><h4>Contesta seis preguntas</h4><p>Qué necesitan, m², ubicación, tipo de edificio, terminación y plazo. Todas de opción múltiple: se responde en un minuto.</p></div></li>
+        <li><div><h4>Ve una referencia de costo</h4><p>Un rango calculado con los valores del Índice INTRO. Intro decide cuánto se muestra en pantalla: el rango, uno más amplio o nada hasta que deje sus datos.</p></div></li>
+        <li><div><h4>Recibe su informe en PDF</h4><p>Se arma en el momento con sus respuestas y le llega por mail firmado por el equipo comercial. También se descarga en pantalla, por si un filtro de correo lo retiene.</p></div></li>
+        <li><div><h4>Victoria recibe el aviso</h4><p>Cuando el contacto cumple las condiciones que define Intro, por ejemplo más de 500 m² o plazo menor a 6 meses, le llega un mail con nombre, empresa, cargo, respuestas y rango. Todos los contactos quedan en una planilla de Google de Intro.</p></div></li>
+      </ol>
+    </div>
+
+    <div style="height:44px"></div>
+    <h3 class="sub-h">El informe que recibe <span>armado para su caso, con el diseño del sitio</span></h3>
+    <div class="pdf-grid">
+      <div class="pdf"><div class="p">Página 1</div><h4>Su proyecto y la referencia</h4><p>«Reforma de 300 a 800 m² en CABA para [Empresa]», con el rango por m², el total estimado y la foto de la obra de Intro más parecida.</p></div>
+      <div class="pdf"><div class="p">Página 2</div><h4>Plazos típicos</h4><p>Relevamiento, diseño, aprobación del edificio y obra, en semanas, para ese tamaño de proyecto.</p></div>
+      <div class="pdf"><div class="p">Página 3</div><h4>Una obra parecida</h4><p>Un caso real de Intro de tamaño y tipo similar, con fotos, m² y plazo.</p></div>
+      <div class="pdf"><div class="p">Página 4</div><h4>Antes de arrancar</h4><p>Lista de chequeo: reglamento de obra del edificio, horarios, seguros, habilitaciones y qué pedirle a la administración. Cierra con el contacto del equipo comercial.</p></div>
+    </div>
+
+    <div class="callout">
+      <h3>Automático, y sin hacerse pasar por nadie.</h3>
+      <p>Es un cotizador, no un asistente virtual: no improvisa respuestas ni simula ser una persona. Las preguntas, los valores y los textos los define Intro, así nunca aparece un precio que Intro no aprobó. La gente de Intro aparece donde de verdad interviene: el informe lo firma el equipo comercial y, si el contacto responde el mail, le contesta Victoria.</p>
+    </div>
+    <div class="callout">
+      <h3>Qué incluye y qué necesitamos de Intro.</h3>
+      <p>Hasta seis preguntas, una plantilla de informe y dos rondas de ajustes antes de activarlo. Los valores se actualizan desde el panel en la opción B, o los actualizamos nosotros dentro del abono en la opción A. De Intro necesitamos los rangos de costo por m² según tipo de obra y terminación, los plazos típicos y las condiciones para avisar al equipo comercial. Se activa cuando Intro aprueba esos valores, sin frenar el lanzamiento del sitio.</p>
+    </div>
+    <p class="fine">Por dentro: funciona dentro del sitio, sin plataformas de chat de terceros. El PDF se genera en Cloudflare, los mails salen con Resend desde el dominio de Intro sin tocar el correo actual, y cada consulta se mide en Google Analytics.</p>
+  </div>
+</section>
+
 <section id="proceso">
   <div class="wrap">
-    <div class="kicker">05 · Plazos y proceso</div>
+    <div class="kicker">07 · Plazos y proceso</div>
     <h2 class="section-title">El sitio nuevo online<br>en <em>3 a 4 semanas</em>.</h2>
-    <p class="lead">Primero se valida el diseño y después se construye: no se programa nada hasta que Intro lo apruebe. Así los cambios se hacen cuando todavía son fáciles y el plazo no se estira.</p>
+    <p class="lead">Primero se valida el diseño y después se construye: no se programa nada hasta que Intro lo apruebe. Así los cambios se hacen cuando todavía son fáciles y el plazo no se estira. La versión autoadministrable suma una semana por el armado del panel (4 a 5 semanas), y el cotizador se entrega junto con el sitio.</p>
     <div class="gantt"><div class="g-grid">
       <div class="g-h"></div><div class="g-h">Semana 1</div><div class="g-h">Semana 2</div><div class="g-h">Semana 3</div><div class="g-h">Semana 4</div>
       <div class="g-l">Mensaje y estructura</div><div class="g-row"><div class="g-bar" style="grid-column:1/2">Reunión</div></div>
       <div class="g-l">Diseño</div><div class="g-row"><div class="g-bar" style="grid-column:2/4">Inicio y páginas tipo</div></div>
       <div class="g-l">Desarrollo y textos</div><div class="g-row"><div class="g-bar solid" style="grid-column:4/7">Construcción · textos · proyectos</div></div>
       <div class="g-l">Revisión y lanzamiento</div><div class="g-row"><div class="g-bar flex" style="grid-column:6/9">Ajustes · redirecciones · online</div></div>
+      <div class="g-l">Cotizador (opcional)</div><div class="g-row"><div class="g-bar" style="grid-column:3/5">Valores de Intro</div><div class="g-bar flex" style="grid-column:5/9">Armado · activación</div></div>
     </div>
     <div class="g-foot"><span><i style="background:var(--acc-soft);border:1px solid var(--acc-line)"></i>Definición y diseño</span><span><i style="background:var(--acc-ink)"></i>Construcción</span><span><i style="background:repeating-linear-gradient(135deg,var(--acc-soft) 0 3px,#fff 3px 6px);border:1px dashed var(--acc-line)"></i>Lanzamiento entre la semana 3 y la 4, según las revisiones</span></div>
     </div>
@@ -516,18 +666,22 @@
     <div style="height:40px"></div>
     <div class="step"><div class="step-label">Semana 1</div><div><h3>Mensaje y estructura</h3><p>Una reunión para definir el mensaje, los tipos de cliente y qué casos se destacan. Con eso armamos el mapa del sitio y las palabras clave de cada sección.</p><div class="tags"><span class="tag">Mensaje</span><span class="tag">Mapa del sitio</span><span class="tag">Palabras clave</span></div></div></div>
     <div class="step"><div class="step-label">Semanas 1 y 2</div><div><h3>Diseño</h3><p>Diseñamos el inicio y las páginas tipo (servicio, caso y contacto) para celular y computadora. Intro lo revisa y lo aprueba antes de avanzar.</p><div class="tags"><span class="tag">Identidad de Intro</span><span class="tag">Mobile · Desktop</span><span class="tag">Aprobación</span></div></div></div>
-    <div class="step"><div class="step-label">Semanas 2 y 3</div><div><h3>Desarrollo y textos</h3><p>Construimos el sitio, escribimos los textos de cada sección y cargamos los proyectos con la información que nos pasen. Intro puede sumar proyectos y novedades sin depender de nosotros.</p><div class="tags"><span class="tag">Textos con SEO</span><span class="tag">Carga de proyectos</span><span class="tag">Autogestionable</span></div></div></div>
-    <div class="step"><div class="step-label">Semanas 3 y 4</div><div><h3>Lanzamiento sin perder lo que ya hay</h3><p>Publicamos en el dominio actual, redirigimos las direcciones viejas para no perder visitas ni posiciones, y dejamos funcionando el WhatsApp, el formulario y la medición de consultas.</p><div class="tags"><span class="tag">introarquitectura.com.ar</span><span class="tag">Redirecciones</span><span class="tag">Medición</span></div></div></div>
+    <div class="step"><div class="step-label">Semanas 2 y 3</div><div><h3>Desarrollo y textos</h3><p>Construimos el sitio, escribimos los textos de cada sección y cargamos los proyectos con la información que nos pasen. En la versión autoadministrable armamos además el panel y grabamos la capacitación.</p><div class="tags"><span class="tag">Textos con SEO</span><span class="tag">Carga de proyectos</span><span class="tag">Panel (autoadministrable)</span></div></div></div>
+    <div class="step"><div class="step-label">Semanas 3 y 4</div><div><h3>Lanzamiento sin perder lo que ya hay</h3><p>Publicamos en el dominio actual y redirigimos cada dirección vieja a su página nueva o a la más parecida, así ningún enlace que ya circula termina en error y no se pierden visitas ni posiciones. Dejamos funcionando el WhatsApp, el formulario y la medición de consultas, y en las semanas siguientes revisamos en Search Console que Google lea bien el sitio nuevo.</p><div class="tags"><span class="tag">introarquitectura.com.ar</span><span class="tag">Redirecciones</span><span class="tag">Medición</span></div></div></div>
     <div class="callout">
       <h3>Qué necesitamos de Intro para cumplir el plazo.</h3>
-      <p>En la primera semana, las fotos en alta de los proyectos y, por cada caso que quieran destacar, unos pocos datos: qué pidió el cliente, qué resolvieron, m², plazo y, si se puede, una frase del cliente. Con eso escribimos nosotros. Y las revisiones del diseño y del sitio de prueba devueltas en <strong>hasta 2 días hábiles</strong>.</p>
+      <p>En la primera semana, las fotos en alta de los proyectos y, por cada caso que quieran destacar, unos pocos datos: qué pidió el cliente, qué resolvieron, m², plazo y, si se puede, una frase del cliente. Con eso escribimos nosotros. Y las revisiones del diseño y del sitio de prueba devueltas en <strong>hasta 2 días hábiles</strong>. Si suman el cotizador, los rangos de costo y los plazos típicos antes del fin de la semana 2.</p>
+    </div>
+    <div class="callout">
+      <h3>30 días de ajustes sin costo después de publicar.</h3>
+      <p>Cualquier detalle que aparezca con el sitio ya online lo resolvemos sin costo durante el primer mes. Después, toda modificación o actualización que no implique hacer un sitio nuevo se sigue haciendo dentro del abono.</p>
     </div>
   </div>
 </section>
 
 <section class="alt" id="trabajos">
   <div class="wrap">
-    <div class="kicker">06 · Sitios que hicimos</div>
+    <div class="kicker">08 · Sitios que hicimos</div>
     <h2 class="section-title">Algunos sitios<br>que <em>ya están online</em>.</h2>
     <p class="lead">Cada uno con su identidad y su objetivo: que se entienda rápido qué hace la empresa y que sea fácil consultar. Estos son algunos, entre otros. Pueden entrar a verlos.</p>
     <div class="works">
@@ -558,36 +712,65 @@
 
 <section class="dark" id="inversion">
   <div class="wrap">
-    <div class="kicker">07 · Inversión</div>
+    <div class="kicker">09 · Inversión</div>
     <h2 class="section-title">Un sitio nuevo<br>y <em>un trabajo que lo hace crecer</em>.</h2>
-    <p class="lead">Valores en dólares, más IVA si corresponde.</p>
+    <p class="lead">Valores en dólares, más IVA si corresponde. El sitio se elige en una de sus dos versiones y va junto con el abono de SEO/GEO. Si tienen quién cargue y van a publicar seguido, conviene la B. Si prefieren no ocuparse, la A. El cotizador es opcional y se suma a cualquiera de las dos.</p>
 
-    <div class="price-grid two">
+    <div class="price-grid">
       <div class="price-card">
-        <div class="price-type">Pago único</div>
+        <div class="price-type">Pago único · Opción A</div>
         <h4>Sitio nuevo</h4>
-        <ul><li>Mensaje y mapa del sitio</li><li>Diseño para celular y computadora</li><li>Páginas por servicio, por tipo de cliente y por caso</li><li>Textos con base de SEO</li><li>Sección del Índice INTRO</li><li>WhatsApp, formulario corto y medición</li><li>Redirecciones de las direcciones viejas</li></ul>
+        <ul><li>Mensaje y mapa del sitio</li><li>Diseño a medida, desde el manual de marca de Intro</li><li>Páginas por servicio, por tipo de cliente y por caso</li><li>Textos con base de SEO</li><li>Datos estructurados, sitemap y robots.txt</li><li>Índice INTRO publicado y descargable en PDF, con aviso al equipo comercial</li><li>WhatsApp, formulario corto y medición</li><li>Redirecciones de las direcciones viejas</li><li>30 días de ajustes sin costo después de publicar</li></ul>
         <div class="price-num">USD 850</div>
         <div class="price-save">50% al aprobar · 50% al lanzar<br>Online en 3 a 4 semanas</div>
+        <div class="price-delta">Los proyectos, novedades e índices nuevos los cargamos nosotros, dentro del abono.</div>
       </div>
-      <div class="price-card featured"><div class="price-badge">Recomendado junto al sitio</div>
+      <div class="price-card">
+        <div class="price-type">Pago único · Opción B</div>
+        <h4>Sitio autoadministrable</h4>
+        <ul><li>Todo lo de la opción A</li><li>Panel con usuario y contraseña</li><li>Cargan proyectos, novedades e índices</li><li>Editan textos y fotos de las páginas</li><li>El sitio arma cada página solo, sin desarmar el diseño</li><li>Capacitación grabada y manual paso a paso</li><li>Panel y hosting sin costo hasta 20 usuarios, a nombre de Intro</li></ul>
+        <div class="price-num">USD 1.200</div>
+        <div class="price-save">50% al aprobar · 50% al lanzar<br>Online en 4 a 5 semanas</div>
+        <div class="price-delta">Cargan ustedes cuando quieran, sin depender de nosotros.</div>
+      </div>
+      <div class="price-card featured"><div class="price-badge">Va junto al sitio</div>
         <div class="price-type">Abono mensual</div>
         <h4>SEO + GEO</h4>
-        <ul><li>SEO técnico y revisión mensual</li><li>2 piezas de contenido por mes</li><li>Google Business y directorios</li><li>Monitoreo de presencia en IA</li><li>Reporte mensual</li></ul>
+        <ul><li>SEO técnico y revisión mensual</li><li>2 piezas de contenido por mes</li><li>Google Business y directorios</li><li>Monitoreo de presencia en IA</li><li>Cambios, actualizaciones y secciones nuevas en el sitio</li><li>Reporte mensual, con la lista de cambios hechos</li></ul>
         <div class="price-num">USD 300 <span>/ mes</span></div>
         <div class="price-save">Arranca el mes del lanzamiento</div>
+        <div class="price-delta">Lo único que no entra es rehacer el sitio desde cero. Con la opción A incluye además la carga de contenido; con la B revisamos lo que cargan para que también posicione.</div>
       </div>
     </div>
 
-    <div class="pr-sub"><h3>Forma de pago del sitio</h3><span>50% y 50%</span></div>
-    <div class="pay"><div class="fee"><div class="k">Al aprobar la propuesta · 50%</div><div class="v">USD 425</div></div><div class="fee"><div class="k">Al lanzar el sitio · 50%</div><div class="v">USD 425</div></div></div>
-    <div class="note">No incluye hosting ni dominio (siguen a nombre de Intro), producción de fotos o video, versión en inglés ni inversión en publicidad paga.</div>
+    <div class="addon">
+      <div>
+        <div class="price-type">Adicional opcional · se suma a la opción A o a la B</div>
+        <h4>Cotizador guiado</h4>
+        <ul>
+          <li>Seis preguntas de opción múltiple, una por vez, con la estética del sitio</li>
+          <li>Referencia de costo con los valores del Índice INTRO</li>
+          <li>Informe PDF armado para cada caso, por mail y descargable en pantalla</li>
+          <li>Aviso al equipo comercial cuando el contacto cumple las condiciones de Intro</li>
+          <li>Planilla de Google con todos los contactos, a nombre de Intro</li>
+          <li>Mails desde el dominio de Intro y medición de cada consulta</li>
+        </ul>
+      </div>
+      <div class="addon-price">
+        <div class="price-num">USD 550</div>
+        <div class="price-save">50% al aprobar · 50% al activarse<br>Se activa cuando Intro aprueba los valores<br><b>No cambia el abono mensual</b></div>
+      </div>
+    </div>
+
+    <div class="pr-sub"><h3>Primeros 12 meses</h3><span>pago único + 12 meses de abono</span></div>
+    <div class="pay"><div class="fee"><div class="k">Opción A · USD 850 + USD 300 / mes</div><div class="v">USD 4.450 <span>en el primer año</span></div></div><div class="fee"><div class="k">Opción B · USD 1.200 + USD 300 / mes</div><div class="v">USD 4.800 <span>en el primer año</span></div></div></div>
+    <div class="note">Con el cotizador, se suman USD 550 por única vez. Los pagos únicos se dividen en 50% al aprobar la propuesta y 50% al lanzar. El código, el dominio, el panel, la planilla y las cuentas quedan a nombre de Intro. No incluye producción de fotos o video, versión en inglés ni inversión en publicidad paga. Los servicios que usan el índice descargable y el cotizador (Cloudflare y Resend) tienen planes gratuitos que alcanzan para el volumen esperado, hasta 100 mails por día. Si algún día se supera, el plan pago de Resend arranca en USD 20 por mes.</div>
   </div>
 </section>
 
 <div class="closing">
   <h2>Intro tiene las obras, los clientes y los números.<br>Falta que <em>los encuentre quien los está buscando</em>.</h2>
-  <p>Con la propuesta aprobada, coordinamos la reunión de mensaje y estructura. En 3 a 4 semanas, el sitio nuevo está online.</p>
+  <p>Con la propuesta aprobada, coordinamos la reunión de mensaje y estructura. En 3 a 5 semanas, según la versión, el sitio nuevo está online.</p>
 </div>
 
 <footer>
