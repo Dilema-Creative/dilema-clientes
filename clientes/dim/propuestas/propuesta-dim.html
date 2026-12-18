@@ -168,6 +168,9 @@
   .work div + div { padding-left: 22px; border-left: 1px solid var(--line); }
   .work b { display: block; font-weight: 600; letter-spacing: -0.02em; font-size: 16px; margin-bottom: 4px; }
   .work span { font-size: 14px; color: var(--muted); }
+  .sites { margin-top: 44px; }
+  .sites-k { font-family: var(--mono); font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0; }
+  .work.w2 { margin-top: 14px; grid-template-columns: repeat(2, minmax(0,1fr)); }
 
   .extras { margin-top: 32px; border: 1px dashed rgba(79,162,126,0.5); border-radius: var(--r); padding: 24px; }
   .extras-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
@@ -310,6 +313,8 @@
     .svc-wide .checks { grid-template-columns: minmax(0,1fr); }
     .svc-wide h3 { font-size: 24px; }
     .work { grid-template-columns: minmax(0,1fr); }
+    .work.w2 { grid-template-columns: minmax(0,1fr); }
+    .work.w2 div + div { padding-left: 0; }
     .work div, .work div + div { padding: 18px 0 0; border-left: none; }
     .extras { padding: 20px; }
     .extras-grid { grid-template-columns: minmax(0,1fr); gap: 14px; }
@@ -447,7 +452,7 @@
     </div>
     <div class="facts">
       <div class="fact rv"><div class="fact-n"><span class="count" data-to="5" data-dec="1">5,0</span> ★</div><div class="fact-l">en Google con 260 opiniones, en el primer año del centro</div></div>
-      <div class="fact rv" style="--i:1"><div class="fact-n"><span class="count" data-to="8">8</span></div><div class="fact-l">cursos ya grabados, en español, para colegas de todo el país y de afuera</div></div>
+      <div class="fact rv" style="--i:1"><div class="fact-n"><span class="count" data-to="8">8</span></div><div class="fact-l">cursos en español, siete grabados y uno en vivo, para colegas de todo el país y de afuera</div></div>
       <div class="fact rv" style="--i:2"><div class="fact-n"><span class="count" data-to="1000">1.000</span></div><div class="fact-l">búsquedas por mes de “panorámica dental” solo en Capital</div></div>
     </div>
   </div>
@@ -551,13 +556,13 @@
         <div class="svc-body">
           <div class="svc-tag">Instagram y Facebook · Los cursos</div>
           <h3>Que los colegas conozcan los cursos</h3>
-          <p class="goal">Anuncios que llevan al colega al curso indicado y cierran la compra en el sitio. Arrancamos por Argentina, donde el sitio ya cobra.</p>
+          <p class="goal">Anuncios que llevan al colega al curso indicado. Arrancamos por Argentina, donde el sitio ya cobra, y con los primeros resultados definimos qué camino vende mejor cada curso.</p>
           <ul class="checks">
+            <li>Cursos grabados: venta directa en el sitio</li>
+            <li>Curso en vivo: una clase gratis antes de vender, si los números lo piden</li>
             <li>Anuncios por curso, empezando por el que más venda</li>
-            <li>Latinoamérica y España cuando el sitio cobre en dólares</li>
-            <li>Venta directa en el sitio de cursos</li>
             <li>Un segundo aviso a quien miró un curso y no lo compró</li>
-            <li>Anuncios nuevos todos los meses</li>
+            <li>Latinoamérica y España cuando el sitio cobre en dólares</li>
             <li>Ventas medidas por curso y por país</li>
           </ul>
         </div>
@@ -568,6 +573,13 @@
       <div class="rv" style="--i:1"><b>Reporte mensual</b><span>Los dos negocios por separado: consultas, ventas y cuánto costó cada una.</span></div>
       <div class="rv" style="--i:2"><b>Reunión mensual</b><span>Con ustedes, para ver los números juntos y decidir lo que sigue.</span></div>
       <div class="rv" style="--i:3"><b>Grupo de WhatsApp</b><span>Con ustedes, su CM y su programador, en horario laboral.</span></div>
+    </div>
+    <div class="sites rv">
+      <p class="sites-k">Dos mejoras para pasarle a su programador</p>
+      <div class="work w2">
+        <div><b>Las 260 opiniones, a la vista</b><span>El centro tiene 5,0 estrellas en Google y el sitio no lo muestra. Ponerlas cerca del botón de WhatsApp le da confianza a quien llega desde un anuncio.</span></div>
+        <div><b>Opiniones de alumnos en cada curso</b><span>Ya pasaron más de 100 alumnos y las páginas de los cursos no muestran ninguna opinión. Dos o tres por curso ayudan al colega a decidirse.</span></div>
+      </div>
     </div>
   </div>
 </section>
