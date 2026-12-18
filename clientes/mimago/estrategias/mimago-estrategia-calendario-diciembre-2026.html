@@ -134,7 +134,7 @@ let c=wd.map(w=>`<div class="wd">${w}</div>`).join('')+'<div class="day empty"><
 for(let d=1;d<=31;d++){const p=P[d],s=S[d]||[];
  c+=`<div class="day${d<3?' past':''}"><div class="n">${d}</div>`+(p?(p[0]?`<div class="pp"><img src="img-calendario-diciembre-2026/${p[0]}.jpg" alt="" loading="lazy"></div>`:`<div class="pp pend">${p[2]}</div>`)+`<div class="pt">${p[1]}</div>`:'')+(X[d]||[]).map(x=>`<div class="pp"><img src="img-calendario-diciembre-2026/${x[0]}.jpg" alt="" loading="lazy"></div><div class="pt">${x[1]} <span style="opacity:.7;font-weight:600">(colab)</span></div>`).join('')+(s.length?`<div class="ss">${s.map(([n,m])=>`<div class="s${m?' m':''}"><img src="img-calendario-diciembre-2026/s${n}.jpg" alt="" loading="lazy"></div>`).join('')}</div>`:'')+'</div>'}
 document.getElementById('cal').innerHTML=c;
-const T={18:'La mesa del 24 se arma sola. Bueno, casi: el brindis lo ponés vos 😉<br><br>Alfajores, alfajorcitos, anillitos azucarados y pan dulce con frutas y con chips. Buscalos en tu súper con la paloma en el paquete.<br><br>¿Qué no puede faltar en tu mesa de Navidad? 🎄',
+const T={18:'La mesa del 24 se arma sola. Bueno, casi: el brindis lo ponés vos 😉<br><br>Alfajores, alfajorcitos, anillitos azucarados y pan dulce con frutas y con chips.<br><br>¿Qué no puede faltar en tu mesa de Navidad? 🎄',
 4:'Calendario de adviento Mimago 🎄 Faltan 20 rodajas para Navidad. Las vamos abriendo en nuestras historias.',
 7:'Tapas, dulce de leche y baño de chocolate. Harina, masa y horno. Así se hace la magia en nuestra planta 🍫',
 15:'Con chips. Muchos chips. Para los que van directo al chocolate 🍫',
