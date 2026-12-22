@@ -345,6 +345,19 @@ a.cr:hover{border-color:var(--sky);transform:translateY(-3px)}
 a.cr .go{margin-top:auto;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--sky-deep)}
 .year img{width:104px;height:104px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px var(--line);object-fit:contain;padding:15px;display:block;margin-bottom:16px}
 .year h5{margin:6px 0 4px}
+.yr{display:grid;grid-template-columns:150px 170px minmax(0,1fr);gap:30px;align-items:center;padding:26px 0;border-top:1px solid var(--line)}
+.yr:first-of-type{border-top:none;padding-top:0}
+.yr .w{font-family:var(--display);font-weight:300;font-size:27px;line-height:1.1}
+.yr .w small{display:block;font-family:var(--body);font-weight:400;font-size:14px;color:var(--mute);margin-top:6px}
+.yr img{width:150px;height:150px;border-radius:50%;background:#fff;object-fit:contain;padding:24px}
+.yr h3{font-family:var(--display);font-weight:600;font-size:23px;line-height:1.25}
+.yr p{color:var(--mute);margin-top:6px;font-size:15px}.yr p b{color:var(--ink)}
+.tn-reels b{font-family:var(--display);font-size:17px}
+@media (max-width:640px){.yr{grid-template-columns:92px minmax(0,1fr);gap:8px 18px}.yr .w{grid-column:1/-1;font-size:24px;margin-bottom:8px}.yr img{width:92px;height:92px;padding:14px}.yr h3{font-size:19px}}
+section.dark .back,.hero .back{color:#7fd0f0}
+.dont.d4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:900px){.dont.d4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.dont.d4{grid-template-columns:minmax(0,1fr)}}
 .stats.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .back{display:inline-block;margin-top:28px;color:var(--sky-deep);font-weight:600}
 @media (max-width:900px){.loop{grid-template-columns:minmax(0,1fr);gap:22px}.loop::before{top:20px;bottom:40px;left:28px;right:auto;border-top:none;border-left:2px dashed var(--sky)}
@@ -385,10 +398,10 @@ a.cr .go{margin-top:auto;font-family:var(--mono);font-size:11px;letter-spacing:.
 <section class="white" id="ritmo"><div class="wrap">
 <div class="sec-head"><div class="kicker">04 · El ritmo</div><h2>Un reel cada dos meses, <b>siempre igual de simple</b></h2></div>
 <ol class="loop">
-<li><i>1</i><h4>Llega la caja</h4><p>Con los productos de la receta.</p></li>
-<li><i>2</i><h4>Se cocina</h4><p>Con una fecha de entrega acordada.</p></li>
-<li><i>3</i><h4>Lo vemos juntos</h4><p>Y va el OK.</p></li>
-<li><i>4</i><h4>Sale en colaboración</h4><p>Y al mes siguiente, la réplica en TikTok.</p></li>
+<li><i>1</i><h4>La receta</h4><p>Cada creador nos cuenta qué quiere hacer.</p></li>
+<li><i>2</i><h4>Los productos</h4><p>Mimago se los manda.</p></li>
+<li><i>3</i><h4>El video</h4><p>En la fecha que acordamos.</p></li>
+<li><i>4</i><h4>A publicar</h4><p>Con el OK de Mimago, en colaboración.</p></li>
 </ol></div></section>
 
 <section class="dark" id="cuenta"><div class="wrap">
