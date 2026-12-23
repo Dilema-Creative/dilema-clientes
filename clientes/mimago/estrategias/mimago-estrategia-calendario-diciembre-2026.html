@@ -101,7 +101,7 @@ img{max-width:100%}
   </div>
   <div>
     <h2>Almanaque de diciembre</h2>
-    <p class="sub">Arriba el posteo del día; abajo las historias, en el orden en que salen.</p>
+    <p class="sub">Arriba el posteo del día; abajo las historias, en el orden en que salen. Al final, los primeros posteos de enero.</p>
     <div class="legend"><span><i class="k" style="background:var(--sky)"></i>Posteo en producción</span></div>
     <div class="cal" id="cal"></div>
   </div>
@@ -116,22 +116,23 @@ img{max-width:100%}
 
 <script>
 {
-const P={4:['p03','Calendario de adviento','Placa'],7:['p07','Lo que lleva el alfajor','Carrusel'],9:['p09','La pelea de la Navidad','Placa'],15:['p04','Pan dulce con chips','Placa'],18:['p18reel','La mesa se arma sola','Reel'],23:['p18','¿Ya tenés todo para el 24?','Carrusel'],26:['p26pan','El primer corte es sagrado','Reel'],29:['p29','3 rellenos para tu pionono','Carrusel'],31:['p21','Este año brindamos distinto','Placa']};
+const P={4:['p03','Calendario de adviento','Placa'],7:['p07','Lo que lleva el alfajor','Carrusel'],9:['p09','La pelea de la Navidad','Placa'],15:['p04','Pan dulce con chips','Placa'],18:['p18reel','La mesa se arma sola','Reel'],23:['p18','¿Ya tenés todo para el 24?','Carrusel'],26:['p26pan','El primer corte es sagrado','Reel'],29:['p29','3 rellenos para tu pionono','Carrusel'],32:['p21','Este año brindamos distinto','Placa'],33:[null,'¿Dónde vas a comer tu sanguchito?','Placa'],35:['p35','La hamburguesa es lo de menos','Reel']};
 const X={21:[['p21tini','Reel con Tini Migliore','Reel colab','Lo sube Tini en colaboración con @mimagoarg: aparece en los dos perfiles. De nuestro lado no hay que hacer nada.']]};
+const L=d=>d>31?`${d-31}/1`:`${d}/12`;
 const adv=d=>[['adv'+d,0],['abierta',0]];
 const S={3:adv(3),5:[['chips',1]],8:adv(8),12:adv(12),16:adv(16),21:adv(21),22:[['carta',1]],24:[['24mesa',0],['24navidad',0]],25:[['camara',0]],28:[['inoc1',0],['inoc2',0]],30:[['30ruleta',0],['30caja',1]],31:[['2027',0]]};
 const days=[...new Set([...Object.keys(P),...Object.keys(X)])].map(Number).sort((a,b)=>b-a);
 let all=[],man=0,aut=0;for(const k in S)for(const [n,m] of S[k]){m?man++:aut++}
-document.getElementById('nums').innerHTML=[[Object.keys(P).length+Object.values(X).flat().length,'posteos en el feed'],[aut+man,'historias'],[5,'días de adviento'],[2+Object.values(X).flat().length,'reels']].map(([n,l])=>`<div class="num"><b>${n}</b><span>${l}</span></div>`).join('');
-const tile=(d,p)=>p[0]?`<div class="t"><img src="img-calendario-diciembre-2026/${p[0]}.jpg" alt="${p[1]}" loading="lazy"><span class="d">${d}/12</span></div>`:`<div class="t pend"><span class="d">${d}/12</span>${p[1]}<i>${p[2]} · en producción</i></div>`;
+document.getElementById('nums').innerHTML=[[Object.keys(P).filter(d=>d<32).length+Object.values(X).flat().length,'posteos en el feed'],[aut+man,'historias'],[5,'días de adviento'],[2+Object.values(X).flat().length,'reels']].map(([n,l])=>`<div class="num"><b>${n}</b><span>${l}</span></div>`).join('');
+const tile=(d,p)=>p[0]?`<div class="t"><img src="img-calendario-diciembre-2026/${p[0]}.jpg" alt="${p[1]}" loading="lazy"><span class="d">${L(d)}</span></div>`:`<div class="t pend"><span class="d">${L(d)}</span>${p[1]}<i>${p[2]} · en producción</i></div>`;
 let f=days.map(d=>(X[d]||[]).map(x=>tile(d,x)).join('')+(P[d]?tile(d,P[d]):'')).join('')+'<div class="sep">Posteos anteriores</div>';
 for(let i=0;i<12;i++)f+=`<div class="t old"><img src="img-calendario-diciembre-2026/ig${String(i).padStart(2,'0')}.jpg" alt="" loading="lazy"></div>`;
 document.getElementById('feed').innerHTML=f;
 const wd=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
 const first=(new Date(2026,11,1).getDay()+6)%7;
 let c=wd.map(w=>`<div class="wd">${w}</div>`).join('')+'<div class="day empty"></div>'.repeat(first);
-for(let d=1;d<=31;d++){const p=P[d],s=S[d]||[];
- c+=`<div class="day${d<3?' past':''}"><div class="n">${d}</div>`+(p?(p[0]?`<div class="pp"><img src="img-calendario-diciembre-2026/${p[0]}.jpg" alt="" loading="lazy"></div>`:`<div class="pp pend">${p[2]}</div>`)+`<div class="pt">${p[1]}</div>`:'')+(X[d]||[]).map(x=>`<div class="pp"><img src="img-calendario-diciembre-2026/${x[0]}.jpg" alt="" loading="lazy"></div><div class="pt">${x[1]} <span style="opacity:.7;font-weight:600">(colab)</span></div>`).join('')+(s.length?`<div class="ss">${s.map(([n,m])=>`<div class="s${m?' m':''}"><img src="img-calendario-diciembre-2026/s${n}.jpg" alt="" loading="lazy"></div>`).join('')}</div>`:'')+'</div>'}
+for(let d=1;d<=35;d++){const p=P[d],s=S[d]||[];
+ c+=`<div class="day${d<3?' past':''}"><div class="n">${d>31?`${d-31} <small style="font-size:.62em;font-weight:700">ene</small>`:d}</div>`+(p?(p[0]?`<div class="pp"><img src="img-calendario-diciembre-2026/${p[0]}.jpg" alt="" loading="lazy"></div>`:`<div class="pp pend">${p[2]}</div>`)+`<div class="pt">${p[1]}</div>`:'')+(X[d]||[]).map(x=>`<div class="pp"><img src="img-calendario-diciembre-2026/${x[0]}.jpg" alt="" loading="lazy"></div><div class="pt">${x[1]} <span style="opacity:.7;font-weight:600">(colab)</span></div>`).join('')+(s.length?`<div class="ss">${s.map(([n,m])=>`<div class="s${m?' m':''}"><img src="img-calendario-diciembre-2026/s${n}.jpg" alt="" loading="lazy"></div>`).join('')}</div>`:'')+'</div>'}
 document.getElementById('cal').innerHTML=c;
 const T={18:'La mesa del 24 se arma sola. Bueno, casi: el brindis lo ponés vos 😉<br><br>Alfajores, alfajorcitos, anillitos azucarados y pan dulce con frutas y con chips.<br><br>¿Qué no puede faltar en tu mesa de Navidad? 🎄',
 4:'Calendario de adviento Mimago 🎄 Faltan 20 rodajas para Navidad. Las vamos abriendo en nuestras historias.',
@@ -140,10 +141,11 @@ const T={18:'La mesa del 24 se arma sola. Bueno, casi: el brindis lo ponés vos 
 9:'Frutas o chips: ¿quién se lleva el cinturón? Votá en los comentarios 🥊',
 26:'El primer corte es sagrado. El segundo, también 😋<br>Con uno nunca alcanza.',
 29:'¿Salado o dulce? Un pionono, tres rellenos y una sola pregunta: ¿de qué team sos? 👇<br><br>Team clásico: jamón y queso.<br>Team palmitos: atún y palmitos.<br>Team postre: dulce de leche y frutillas.',
-31:'Este año brindamos distinto. Chin chin 🥂',
+32:'Este año brindamos distinto. Chin chin 🥂',
+35:'Spoiler: la hamburguesa es lo de menos 🍔<br>Todo empieza con un buen pan.',
 23:'¿Ya tenés todo para el 24? Deslizá y armá tu mesa de punta a punta ✨'};
 const dn=['dom','lun','mar','mié','jue','vie','sáb'];
-document.getElementById('caps').innerHTML=[...days].reverse().map(d=>{const p=P[d];if(!p)return (X[d]||[]).map(x=>`<div class="cp"><img src="img-calendario-diciembre-2026/${x[0]}.jpg" alt=""><div><b>${dn[new Date(2026,11,d).getDay()]} ${d}/12 · ${x[1]}</b><p>${x[3]}</p></div></div>`).join('');const im=p[0]?`<img src="img-calendario-diciembre-2026/${p[0]}.jpg" alt="">`:`<div class="cp-pend">${p[2]}</div>`;const t=T[d]?`<p>${T[d]}<br><span class="tag">#SiempreMimago</span></p>`:`<p class="soon">Texto en preparación</p>`;return `<div class="cp">${im}<div><b>${dn[new Date(2026,11,d).getDay()]} ${d}/12 · ${p[1]}</b>${t}</div></div>`+(X[d]||[]).map(x=>`<div class="cp"><img src="img-calendario-diciembre-2026/${x[0]}.jpg" alt=""><div><b>${dn[new Date(2026,11,d).getDay()]} ${d}/12 · ${x[1]}</b><p>${x[3]}</p></div></div>`).join('')}).join('');
+document.getElementById('caps').innerHTML=[...days].reverse().map(d=>{const p=P[d];if(!p)return (X[d]||[]).map(x=>`<div class="cp"><img src="img-calendario-diciembre-2026/${x[0]}.jpg" alt=""><div><b>${dn[new Date(2026,11,d).getDay()]} ${L(d)} · ${x[1]}</b><p>${x[3]}</p></div></div>`).join('');const im=p[0]?`<img src="img-calendario-diciembre-2026/${p[0]}.jpg" alt="">`:`<div class="cp-pend">${p[2]}</div>`;const t=T[d]?`<p>${T[d]}<br><span class="tag">#SiempreMimago</span></p>`:`<p class="soon">Texto en preparación</p>`;return `<div class="cp">${im}<div><b>${dn[new Date(2026,11,d).getDay()]} ${L(d)} · ${p[1]}</b>${t}</div></div>`+(X[d]||[]).map(x=>`<div class="cp"><img src="img-calendario-diciembre-2026/${x[0]}.jpg" alt=""><div><b>${dn[new Date(2026,11,d).getDay()]} ${L(d)} · ${x[1]}</b><p>${x[3]}</p></div></div>`).join('')}).join('');
 
 }
 </script>
