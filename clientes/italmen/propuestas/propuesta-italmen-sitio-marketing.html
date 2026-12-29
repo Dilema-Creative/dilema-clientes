@@ -532,6 +532,17 @@
     .mock { text-align: left; }
     .f-name { font-size: 26px; }
   }
+  /* Tarjeta de precio prolija: columnas iguales y filas alineadas */
+  .price-col { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .price-col .amount { margin: 22px 0 6px; }
+  .price-col .was { margin: 0 0 12px; min-height: 30px; }
+  .price-col .price-cap { min-height: 0; max-width: 32ch; text-wrap: balance; }
+  .was .off.alt { background: var(--navy); }
+  .price-col .pay-split { max-width: 340px; text-wrap: balance; }
+  .price-foot { border-top: 1px solid #E6DED0; padding: 28px 40px 34px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+  .price-foot .pay-split { margin: 0; max-width: none; }
+  .price-foot .why { margin: 0; max-width: 620px; }
+  @media (max-width: 640px) { .price-foot { padding: 24px 22px 28px; } }
 </style>
 </head>
 <body>
@@ -788,7 +799,8 @@
           <div class="name-row"><span class="price-name">Sitio nuevo</span></div>
           <p class="price-sub">Diseño a medida, castellano e inglés</p>
           <div class="amount"><span class="cur">USD</span><span class="val">1.450</span></div>
-          <p class="price-cap"><b>Pago único</b>, no es un abono · USD 725 al arrancar y USD 725 con el sitio online</p>
+          <p class="was"><span class="off alt">Pago único</span></p>
+          <p class="price-cap">USD&nbsp;725 al arrancar y USD&nbsp;725 con el sitio online</p>
           <ul class="lines">
             <li><span>Diseño a medida</span><span>incluido</span></li>
             <li><span>Castellano e inglés</span><span>incluido</span></li>
@@ -800,9 +812,9 @@
         <div class="price-col">
           <div class="name-row"><span class="price-name">Marketing completo</span></div>
           <p class="price-sub">Sitio al día, contenido, redes y publicidad</p>
-          <p class="was"><s>USD 2.000</s><span class="off">USD 300 menos por mes</span></p>
           <div class="amount"><span class="cur">USD</span><span class="val">1.700</span></div>
-          <p class="price-cap"><b>Por mes</b>, los primeros 3 meses · desde el cuarto, USD 2.000 · arranca con el sitio online</p>
+          <p class="was"><s>USD 2.000</s><span class="off">Por mes · USD 300 menos</span></p>
+          <p class="price-cap">Los primeros 3 meses. Desde el cuarto, USD&nbsp;2.000</p>
           <ul class="lines">
             <li><span>SEO y presencia en la IA</span><span>incluido</span></li>
             <li><span>Cambios del sitio</span><span>incluido</span></li>
@@ -813,11 +825,14 @@
             <li><span>Anuncios en Instagram y Facebook: armado y manejo</span><span>incluido</span></li>
             <li><span>Reporte mensual</span><span>incluido</span></li>
           </ul>
-          <p class="pay-split">La inversión en anuncios no está incluida: se paga directo a Google y a Meta.</p>
-          <div class="why">
-            <b>Por qué los primeros 3 meses salen menos</b>
-            <p>Los primeros meses son de armar la base: redes desde cero, primeras campañas y primeras consultas. Por eso les bonificamos USD 300 por mes durante los primeros 3 meses. Desde el cuarto, el mensual es USD 2.000. Al tercer mes revisamos juntos qué funcionó y qué sigue.</p>
-          </div>
+
+        </div>
+      </div>
+      <div class="price-foot">
+        <p class="pay-split">La inversión en anuncios no está incluida: se paga directo a Google y a Meta.</p>
+        <div class="why">
+          <b>Por qué los primeros 3 meses salen menos</b>
+          <p>Los primeros meses son de armar la base: redes desde cero, primeras campañas y primeras consultas. Por eso les bonificamos USD 300 por mes durante los primeros 3 meses. Desde el cuarto, el mensual es USD 2.000. Al tercer mes revisamos juntos qué funcionó y qué sigue.</p>
         </div>
       </div>
       <div class="flat">
