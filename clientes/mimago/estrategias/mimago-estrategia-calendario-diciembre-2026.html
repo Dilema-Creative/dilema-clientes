@@ -1,5 +1,5 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Mimago · calendario de diciembre</title>
+<title>Mimago · calendario de enero</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
@@ -76,19 +76,25 @@ h2{font-weight:900;font-size:28px;letter-spacing:-.02em;margin:0 0 6px;line-heig
 .cp .soon{color:var(--soft);font-style:italic}
 .small{font-size:13px;color:var(--soft);margin-top:14px}
 img{max-width:100%}
+.tabs{display:flex;gap:10px;margin-top:20px}.tabs button{font:800 16px Montserrat,sans-serif;color:#fff;background:rgba(255,255,255,.16);border:0;border-radius:99px;padding:11px 22px;cursor:pointer}.tabs button[aria-pressed=true]{background:var(--yel);color:var(--choc)}.tabs button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.inf{background:#f4ece1;color:var(--choc);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.15}.t.inf img,.pp.inf img{width:54%;height:auto;aspect-ratio:1;border-radius:50%;margin-bottom:6px}.inf b{font-weight:900;font-size:15px}.inf small{font-size:9px;font-weight:600;max-width:96%;overflow-wrap:anywhere}
+.pp.inf b{font-size:13px}.pp.inf small{display:none}.pt span{display:block;font-weight:600;color:var(--soft)}.cp img.cara{aspect-ratio:1;border-radius:50%}
+.ss.g .s{width:calc(50% - 2px)}
+@media(max-width:700px){.day.nada{display:none}.ss.g{width:auto}.ss.g .s{width:62px}}
 </style>
 </head><body>
 
 <section class="band top"><div class="wrap">
-  <h1>Mimago en Instagram: <b>diciembre</b></h1>
-  <p>Así va a quedar el feed de @mimagoarg con los posteos de diciembre, y qué sale cada día en el feed y en historias.</p>
+  <h1>Mimago en Instagram: <b id="mes">enero</b></h1>
+  <p id="intro"></p>
+  <div class="tabs"><button data-k="ene" aria-pressed="true">Enero</button><button data-k="dic" aria-pressed="false">Diciembre</button></div>
   <div class="nums" id="nums"></div>
 </div></section>
 
 <section class="band"><div class="wrap main">
   <div>
     <h2>El feed</h2>
-    <p class="sub">Diciembre arriba (en celeste, lo que estamos produciendo) y debajo los últimos posteos de la cuenta.</p>
+    <p class="sub" id="subf"></p>
     <div class="phone">
       <div class="ph-h"><img src="img-calendario-diciembre-2026/avatar.jpg" alt="Mimago"><div class="st"><div><b>332</b>posteos</div><div><b>7.549</b>seguidores</div><div><b>277</b>seguidos</div></div></div>
       <div class="bio"><b>Mimago</b>⭐️ Con Mimago, tus días se vuelven mágicos
@@ -100,9 +106,8 @@ img{max-width:100%}
     </div>
   </div>
   <div>
-    <h2>Almanaque de diciembre</h2>
-    <p class="sub">Arriba el posteo del día; abajo las historias, en el orden en que salen. Al final, los primeros posteos de enero.</p>
-    <div class="legend"><span><i class="k" style="background:var(--sky)"></i>Posteo en producción</span></div>
+    <h2>Almanaque de <span id="mes2">enero</span></h2>
+    <p class="sub">Arriba el posteo del día; abajo las historias, en el orden en que salen.</p>
     <div class="cal" id="cal"></div>
   </div>
 </div></section>
@@ -116,37 +121,59 @@ img{max-width:100%}
 
 <script>
 {
-const P={4:['p03','Calendario de adviento','Placa'],7:['p07','Lo que lleva el alfajor','Carrusel'],9:['p09','La pelea de la Navidad','Placa'],15:['p04','Pan dulce con chips','Placa'],18:['p18reel','La mesa se arma sola','Reel'],23:['p18','¿Ya tenés todo para el 24?','Carrusel'],26:['p26pan','El primer corte es sagrado','Reel'],29:['p29','3 rellenos para tu pionono','Carrusel'],32:['p21','Este año brindamos distinto','Placa'],33:[null,'¿Dónde vas a comer tu sanguchito?','Placa'],35:['p35','La hamburguesa es lo de menos','Reel']};
-const X={21:[['p21tini','Reel con Tini Migliore','Reel colab','Lo sube Tini en colaboración con @mimagoarg: aparece en los dos perfiles. De nuestro lado no hay que hacer nada.']]};
-const L=d=>d>31?`${d-31}/1`:`${d}/12`;
 const adv=d=>[['adv'+d,0],['abierta',0]];
-const S={3:adv(3),5:[['chips',1]],8:adv(8),12:adv(12),16:adv(16),21:adv(21),22:[['carta',1]],24:[['24mesa',0],['24navidad',0]],25:[['camara',0]],28:[['inoc1',0],['inoc2',0]],30:[['30ruleta',0],['30caja',1]],31:[['2027',0]]};
-const days=[...new Set([...Object.keys(P),...Object.keys(X)])].map(Number).sort((a,b)=>b-a);
-let all=[],man=0,aut=0;for(const k in S)for(const [n,m] of S[k]){m?man++:aut++}
-document.getElementById('nums').innerHTML=[[Object.keys(P).filter(d=>d<32).length+Object.values(X).flat().length,'posteos en el feed'],[aut+man,'historias'],[5,'días de adviento'],[2+Object.values(X).flat().length,'reels']].map(([n,l])=>`<div class="num"><b>${n}</b><span>${l}</span></div>`).join('');
-const tile=(d,p)=>p[0]?`<div class="t"><img src="img-calendario-diciembre-2026/${p[0]}.jpg" alt="${p[1]}" loading="lazy"><span class="d">${L(d)}</span></div>`:`<div class="t pend"><span class="d">${L(d)}</span>${p[1]}<i>${p[2]} · en producción</i></div>`;
-let f=days.map(d=>(X[d]||[]).map(x=>tile(d,x)).join('')+(P[d]?tile(d,P[d]):'')).join('')+'<div class="sep">Posteos anteriores</div>';
-for(let i=0;i<12;i++)f+=`<div class="t old"><img src="img-calendario-diciembre-2026/ig${String(i).padStart(2,'0')}.jpg" alt="" loading="lazy"></div>`;
-document.getElementById('feed').innerHTML=f;
-const wd=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
-const first=(new Date(2026,11,1).getDay()+6)%7;
-let c=wd.map(w=>`<div class="wd">${w}</div>`).join('')+'<div class="day empty"></div>'.repeat(first);
-for(let d=1;d<=35;d++){const p=P[d],s=S[d]||[];
- c+=`<div class="day${d<3?' past':''}"><div class="n">${d>31?`${d-31} <small style="font-size:.62em;font-weight:700">ene</small>`:d}</div>`+(p?(p[0]?`<div class="pp"><img src="img-calendario-diciembre-2026/${p[0]}.jpg" alt="" loading="lazy"></div>`:`<div class="pp pend">${p[2]}</div>`)+`<div class="pt">${p[1]}</div>`:'')+(X[d]||[]).map(x=>`<div class="pp"><img src="img-calendario-diciembre-2026/${x[0]}.jpg" alt="" loading="lazy"></div><div class="pt">${x[1]} <span style="opacity:.7;font-weight:600">(colab)</span></div>`).join('')+(s.length?`<div class="ss">${s.map(([n,m])=>`<div class="s${m?' m':''}"><img src="img-calendario-diciembre-2026/s${n}.jpg" alt="" loading="lazy"></div>`).join('')}</div>`:'')+'</div>'}
-document.getElementById('cal').innerHTML=c;
-const T={18:'La mesa del 24 se arma sola. Bueno, casi: el brindis lo ponés vos 😉<br><br>Alfajores, alfajorcitos, anillitos azucarados y pan dulce con frutas y con chips.<br><br>¿Qué no puede faltar en tu mesa de Navidad? 🎄',
+const D='img-calendario-diciembre-2026/';
+const M={
+ene:{y:2027,m:0,n:31,nom:'enero',intro:'Así va a quedar el feed de @mimagoarg con los posteos de enero, y qué sale cada día en el feed y en historias. En la segunda mitad del mes mostramos la planta.',
+ subf:'Enero arriba y debajo los últimos posteos de la cuenta. Los reels de los influencers van con su foto de perfil hasta que tengamos los videos.',
+ P:{1:['p21','Este año brindamos distinto','Placa'],4:['p35','La hamburguesa es lo de menos','Reel'],6:['e06','Los Reyes Mimagos','Carrusel'],9:['e09','¿Adivinás cuál es?','Reel'],11:['e11','Las tortillas se fueron de vacaciones','Carrusel'],18:['e18','Así se hace tu pan, contado por tu pan','Reel'],25:['e25','¿Hay algo más lindo que un buen alfajor?','Reel'],28:['e28','Se viene algo grande','Placa'],30:['e30','Esto era lo grande','Reel']},
+ X:{13:[['i-juli','Receta de Juli','Reel colab','El texto lo escribe Juli. Sale en colaboración con @mimagoarg y aparece en los dos perfiles.','Juli','@casirecetas_']],15:[['i-gaspi','Receta de Gaspi','Reel colab','El texto lo escribe Gaspi. Sale en colaboración con @mimagoarg y aparece en los dos perfiles.','Gaspi','@gaspar.carreira']],17:[['i-thomi','Receta de Thomi','Reel colab','El texto lo escribe Thomi. Sale en colaboración con @mimagoarg y aparece en los dos perfiles.','Thomi','@thomicatena']],20:[['i-gaston','Receta de Gastón','Reel colab','El texto lo escribe Gastón. Sale en colaboración con @mimagoarg y aparece en los dos perfiles.','Gastón','@gastongbg']],22:[['i-umami','Receta de Umami','Reel colab','El texto lo escribe Umami. Sale en colaboración con @mimagoarg y aparece en los dos perfiles.','Umami','@umami.latam']],27:[['i-simon','Receta de Simón','Reel colab','El texto lo escribe Simón. Sale en colaboración con @mimagoarg y aparece en los dos perfiles.','Simón','@lasrecetasdesimon']]},
+ S:{8:[['frio',0]],14:[['35a',0],['35b',0]],19:[['pronostico',0]],23:[['tostado',1]]},
+ N:{8:'Un alfajor frío… peeero ayuda',14:'Qué cenar si hace 35 grados',19:'Pronóstico de merienda',23:'¿Tostado o de miga? Con encuesta'},
+ nums:[[15,'posteos en el feed'],[6,'son de influencers'],[11,'reels en total'],[4,'días con historias']],
+ old:['p29','p26pan','p18','p21tini','p18reel','p04','p09','p07','p03','ig00','ig01','ig02'],
+ T:{1:'Este año brindamos distinto. Chin chin 🥂',
+4:'Spoiler: la hamburguesa es lo de menos 🍔<br>Todo empieza con un buen pan.',
+6:'Llegaron los Reyes Mimagos 👑👑👑<br><br>Melchor trajo el regalo. Gaspar, la corona. Baltasar trajo al camello.<br><br>¿Cuál pasó por tu casa? Contanos 👇',
+9:'La tía dijo las dunas de Gesell. El tío, el mar de noche 🔍<br><br>¿Vos cuántos adivinaste? Contanos en los comentarios.',
+11:'Hace calor y las tortillas ya se fueron de vacaciones 🏖️<br><br>Te dejaron la cena resuelta: queso crema, lechuga, tomate, jamón y queso. Enrollás, cortás y listo. Sin horno y en 5 minutos.<br><br>Guardala para esta noche.',
+18:'Me enrosqué, dormí cinco minutitos más, tomé color y salí a desfilar 🍞<br><br>Así se hace tu pan, contado por tu pan. Poné la tostadora, que ya salgo para allá.',
+25:'¿Hay algo más lindo que encontrar un buen alfajor? 🍫<br><br>De chocolate blanco, de maicena, conitos… Pasá a ver cómo se hacen en nuestra planta.<br><br>¿Cuál es el tuyo?',
+28:'Se viene algo grande 👀<br><br>¿Qué te imaginás que hay ahí abajo? Te leemos.',
+30:'Esto era lo grande: Mimago sigue creciendo 💛<br><br>Un espacio nuevo para producir más y seguir apostando a la industria argentina. Gracias por ser parte.'}},
+dic:{y:2026,m:11,n:31,nom:'diciembre',intro:'Así quedó el feed de @mimagoarg con los posteos de diciembre, y qué salió cada día en el feed y en historias.',subf:'Diciembre arriba y debajo los posteos anteriores.',
+ P:{4:['p03','Calendario de adviento','Placa'],7:['p07','Lo que lleva el alfajor','Carrusel'],9:['p09','La pelea de la Navidad','Placa'],15:['p04','Pan dulce con chips','Placa'],18:['p18reel','La mesa se arma sola','Reel'],23:['p18','¿Ya tenés todo para el 24?','Carrusel'],26:['p26pan','El primer corte es sagrado','Reel'],29:['p29','3 rellenos para tu pionono','Carrusel']},
+ X:{21:[['p21tini','Reel con Tini Migliore','Reel colab','Lo sube Tini en colaboración con @mimagoarg: aparece en los dos perfiles. De nuestro lado no hay que hacer nada.']]},
+ S:{3:adv(3),5:[['chips',1]],8:adv(8),12:adv(12),16:adv(16),21:adv(21),22:[['carta',1]],24:[['24mesa',0],['24navidad',0]],25:[['camara',0]],28:[['inoc1',0],['inoc2',0]],30:[['30ruleta',0],['30caja',1]],31:[['2027',0]]},
+ old:[...Array(12)].map((_,i)=>'ig'+String(i).padStart(2,'0')),
+ T:{18:'La mesa del 24 se arma sola. Bueno, casi: el brindis lo ponés vos 😉<br><br>Alfajores, alfajorcitos, anillitos azucarados y pan dulce con frutas y con chips.<br><br>¿Qué no puede faltar en tu mesa de Navidad? 🎄',
 4:'Calendario de adviento Mimago 🎄 Faltan 20 rodajas para Navidad. Las vamos abriendo en nuestras historias.',
 7:'Tapas, dulce de leche y baño de chocolate. Harina, masa y horno. Así se hace la magia en nuestra planta 🍫',
 15:'Con chips. Muchos chips. Para los que van directo al chocolate 🍫',
 9:'Frutas o chips: ¿quién se lleva el cinturón? Votá en los comentarios 🥊',
 26:'El primer corte es sagrado. El segundo, también 😋<br>Con uno nunca alcanza.',
 29:'¿Salado o dulce? Un pionono, tres rellenos y una sola pregunta: ¿de qué team sos? 👇<br><br>Team clásico: jamón y queso.<br>Team palmitos: atún y palmitos.<br>Team postre: dulce de leche y frutillas.',
-32:'Este año brindamos distinto. Chin chin 🥂',
-35:'Spoiler: la hamburguesa es lo de menos 🍔<br>Todo empieza con un buen pan.',
-23:'¿Ya tenés todo para el 24? Deslizá y armá tu mesa de punta a punta ✨'};
-const dn=['dom','lun','mar','mié','jue','vie','sáb'];
-document.getElementById('caps').innerHTML=[...days].reverse().map(d=>{const p=P[d];if(!p)return (X[d]||[]).map(x=>`<div class="cp"><img src="img-calendario-diciembre-2026/${x[0]}.jpg" alt=""><div><b>${dn[new Date(2026,11,d).getDay()]} ${L(d)} · ${x[1]}</b><p>${x[3]}</p></div></div>`).join('');const im=p[0]?`<img src="img-calendario-diciembre-2026/${p[0]}.jpg" alt="">`:`<div class="cp-pend">${p[2]}</div>`;const t=T[d]?`<p>${T[d]}<br><span class="tag">#SiempreMimago</span></p>`:`<p class="soon">Texto en preparación</p>`;return `<div class="cp">${im}<div><b>${dn[new Date(2026,11,d).getDay()]} ${L(d)} · ${p[1]}</b>${t}</div></div>`+(X[d]||[]).map(x=>`<div class="cp"><img src="img-calendario-diciembre-2026/${x[0]}.jpg" alt=""><div><b>${dn[new Date(2026,11,d).getDay()]} ${L(d)} · ${x[1]}</b><p>${x[3]}</p></div></div>`).join('')}).join('');
-
+23:'¿Ya tenés todo para el 24? Deslizá y armá tu mesa de punta a punta ✨'}}
+};
+const $=i=>document.getElementById(i),wd=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'],dn=['dom','lun','mar','mié','jue','vie','sáb'];
+const inf=(x,c)=>`<div class="${c} inf"><img src="${D}${x[0]}.jpg" alt=""><b>${x[4]}</b><small>${x[5]}</small>`;
+function ver(k){const o=M[k],{P,X,S,T}=o,L=d=>`${d}/${o.m+1}`;
+ $('mes').textContent=o.nom;$('mes2').textContent=o.nom;$('intro').textContent=o.intro;$('subf').textContent=o.subf;
+ document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+ const days=[...new Set([...Object.keys(P),...Object.keys(X)])].map(Number).sort((a,b)=>a-b),xs=Object.values(X).flat();
+ const nums=o.nums||[[Object.keys(P).length+xs.length,'posteos en el feed'],[Object.values(S).flat().length,'historias'],[5,'días de adviento'],[2+xs.length,'reels']];
+ $('nums').innerHTML=nums.map(([n,l])=>`<div class="num"><b>${n}</b><span>${l}</span></div>`).join('');
+ const tile=(d,p)=>p[4]?inf(p,'t')+`<span class="d">${L(d)}</span></div>`:`<div class="t"><img src="${D}${p[0]}.jpg" alt="${p[1]}" loading="lazy"><span class="d">${L(d)}</span></div>`;
+ const it=d=>[...(X[d]||[]),...(P[d]?[P[d]]:[])];
+ $('feed').innerHTML=[...days].reverse().map(d=>it(d).map(x=>tile(d,x)).join('')).join('')+'<div class="sep">Posteos anteriores</div>'+o.old.map(n=>`<div class="t old"><img src="${D}${n}.jpg" alt="" loading="lazy"></div>`).join('');
+ const first=(new Date(o.y,o.m,1).getDay()+6)%7;
+ let c=wd.map(w=>`<div class="wd">${w}</div>`).join('')+'<div class="day empty"></div>'.repeat(first);
+ for(let d=1;d<=o.n;d++){const s=S[d]||[],i=it(d);
+  c+=`<div class="day${i.length||s.length?'':' nada'}"><div class="n">${d}</div>`+i.map(p=>(p[4]?inf(p,'pp')+'</div>':`<div class="pp"><img src="${D}${p[0]}.jpg" alt="" loading="lazy"></div>`)+`<div class="pt">${p[1]}<span>${p[2]}</span></div>`).join('')+(s.length?`<div class="ss${o.N?' g':''}">${s.map(([n,m])=>`<div class="s${m?' m':''}"><img src="${D}s${n}.jpg" alt="" loading="lazy"></div>`).join('')}</div>${i.length?'':`<div class="pt">${(o.N||{})[d]||''}<span>${s.length>1?'Historias':'Historia'}</span></div>`}`:'')+'</div>'}
+ $('cal').innerHTML=c;
+ $('caps').innerHTML=days.map(d=>it(d).map(p=>`<div class="cp"><img src="${D}${p[0]}.jpg" alt=""${p[4]?' class="cara"':''}><div><b>${dn[new Date(o.y,o.m,d).getDay()]} ${L(d)} · ${p[1]}</b>${p[3]?`<p>${p[3]}</p>`:`<p>${T[d]}<br><span class="tag">#SiempreMimago</span></p>`}</div></div>`).join('')).join('')}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>ver(b.dataset.k));
+ver('ene');
 }
 </script>
 
