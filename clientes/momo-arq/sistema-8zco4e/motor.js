@@ -31,16 +31,23 @@
     presAprobado(obraId) { const l = M.presDe(obraId).filter((p) => p.estado === 'aprobado'); return l[l.length - 1] || null; },
     presBorrador: (obraId) => M.presDe(obraId).find((p) => p.estado === 'borrador') || null,
     presVigente: (obraId) => M.presAprobado(obraId) || M.presBorrador(obraId) || M.presDe(obraId).slice(-1)[0] || null,
+    /* honorarios: se definen en cada presupuesto (no hay un % fijo del estudio). null = todavía sin definir */
+    honDe: (p) => (p && p.honorarios != null && p.honorarios !== '') ? Number(p.honorarios) : null,
+    honCalc: (p) => M.honDe(p) || 0,
+    /* lo que el cliente le paga directo al proveedor: cuenta para la obra, pero no suma honorarios ni pasa por la caja de Momo */
     totPres(p) {
-      const o = M.obra(p.obra); const hon = (o ? o.honorarios : DB.config.honorarios) / 100;
-      const t = { ARS: { costo: 0, venta: 0, hon: 0, total: 0 }, USD: { costo: 0, venta: 0, hon: 0, total: 0 } };
-      p.items.forEach((i) => { const m = t[i.mon]; m.costo += i.cant * i.costo; m.venta += i.cant * i.venta; });
-      MON.forEach((k) => { const m = t[k]; m.costo = r2(m.costo); m.venta = r2(m.venta); m.hon = r2(m.venta * hon); m.total = r2(m.venta + m.hon); });
+      const hon = M.honCalc(p) / 100;
+      const t = { ARS: { costo: 0, venta: 0, hon: 0, total: 0, directo: 0 }, USD: { costo: 0, venta: 0, hon: 0, total: 0, directo: 0 } };
+      p.items.forEach((i) => { const m = t[i.mon]; if (i.directo) { m.directo += i.cant * i.venta; return; } m.costo += i.cant * i.costo; m.venta += i.cant * i.venta; });
+      MON.forEach((k) => { const m = t[k]; m.costo = r2(m.costo); m.venta = r2(m.venta); m.directo = r2(m.directo); m.hon = r2(m.venta * hon); m.total = r2(m.venta + m.hon); });
       return t;
     },
     margenItem: (i) => i.venta > 0 ? r2((i.venta - i.costo) / i.venta * 100) : 0,
 
     /* ---------- certificados ---------- */
+    /* emitido = enviado al cliente con sus 4 documentos; aprobado = el cliente lo aprobó y recién ahí entra a la cuenta (A con factura, B sin factura) */
+    certAprobado: (c) => !!(c && c.estado === 'emitido' && c.aprobado),
+    edValidas: (c) => (c.ed || []).filter((e) => e.ok !== false),
     certsDe: (obraId, conBorrador) => DB.certificados.filter((c) => c.obra === obraId && c.estado !== 'anulado' && (conBorrador || c.estado === 'emitido')).sort((a, b) => a.num - b.num),
     borradorDe: (obraId) => DB.certificados.find((c) => c.obra === obraId && c.estado === 'borrador') || null,
     /* % acumulado de un ítem en los certificados emitidos anteriores al número dado (o todos) */
@@ -49,44 +56,50 @@
     },
     acumTotal: (obraId, itemId) => M.acumAnterior(obraId, itemId, null),
     calcCert(cert) {
-      const o = M.obra(cert.obra); const p = M.presAprobado(cert.obra);
-      const hon = o.honorarios / 100; const split = o.splitMO / 100; const ant = (o.anticipo && o.anticipo.fecha ? o.anticipo.pct : 0) / 100;
+      const o = M.obra(cert.obra); const p = (cert.pres && DB.presupuestos.find((x) => x.id === cert.pres)) || M.presAprobado(cert.obra);
+      const honPct = cert.honPct != null ? cert.honPct : M.honCalc(p); const hon = honPct / 100; const split = o.splitMO / 100; const ant = (o.anticipo && o.anticipo.fecha ? o.anticipo.pct : 0) / 100;
       const base = M.indiceBase(); const idx = M.indice(cert.mesCAC);
       const res = {}; const lineas = [];
-      MON.forEach((k) => { res[k] = { basico: 0, hon: 0, dem: 0, eco: 0, honED: 0, cac: 0, cacMO: 0, cacMat: 0, anticipo: 0, subtotal: 0, iva: 0, total: 0 }; });
+      MON.forEach((k) => { res[k] = { basico: 0, hon: 0, dem: 0, eco: 0, honED: 0, ed: 0, cert: 0, cac: 0, cacMO: 0, cacMat: 0, cacBase: 0, anticipo: 0, subtotal: 0, iva: 0, total: 0, directo: 0 }; });
       (p ? p.items : []).forEach((i) => {
         const pct = Number(cert.avances[i.id]) || 0; if (!pct) return;
-        const imp = r2(i.cant * i.venta * pct / 100); res[i.mon].basico += imp;
-        lineas.push({ item: i, pct, imp });
+        const imp = r2(i.cant * i.venta * pct / 100);
+        if (i.directo) res[i.mon].directo += imp; else res[i.mon].basico += imp;
+        lineas.push({ item: i, pct, imp, directo: !!i.directo });
       });
-      (cert.ed || []).forEach((e) => { const imp = r2(e.cant * e.precio); if (e.tipo === 'demasia') res[e.mon].dem += imp; else res[e.mon].eco += imp; });
+      M.edValidas(cert).forEach((e) => { const imp = r2(e.cant * e.precio); if (e.tipo === 'demasia') res[e.mon].dem += imp; else res[e.mon].eco += imp; });
       const cac = { falta: !idx, mes: cert.mesCAC, pctMO: 0, pctMat: 0 };
       if (idx && base) { cac.pctMO = r2((idx.mo / base.mo - 1) * 100); cac.pctMat = r2((idx.mat / base.mat - 1) * 100); }
       MON.forEach((k) => {
         const m = res[k];
-        m.basico = r2(m.basico); m.hon = r2(m.basico * hon); m.dem = r2(m.dem); m.eco = r2(m.eco); m.honED = r2(m.dem * hon);
-        if (k === 'ARS' && idx) { m.cacMO = r2(m.basico * split * cac.pctMO / 100); m.cacMat = r2(m.basico * (1 - split) * cac.pctMat / 100); m.cac = r2(m.cacMO + m.cacMat); }
+        m.basico = r2(m.basico); m.directo = r2(m.directo); m.hon = r2(m.basico * hon); m.dem = r2(m.dem); m.eco = r2(m.eco); m.honED = r2(m.dem * hon);
+        m.cert = r2(m.basico + m.hon); m.ed = r2(m.dem - m.eco + m.honED);
+        /* lo anticipado ya se cobró y no está ejecutado al precio de hoy: no ajusta por CAC. Ajusta solo la parte no anticipada del avance */
+        m.cacBase = r2(m.basico * (1 - ant));
+        if (k === 'ARS' && idx) { m.cacMO = r2(m.cacBase * split * cac.pctMO / 100); m.cacMat = r2(m.cacBase * (1 - split) * cac.pctMat / 100); m.cac = r2(m.cacMO + m.cacMat); }
         m.anticipo = r2((m.basico + m.hon) * ant);
-        m.subtotal = r2(m.basico + m.hon + m.dem - m.eco + m.honED + m.cac - m.anticipo);
+        m.subtotal = r2(m.cert + m.ed + m.cac - m.anticipo);
         m.iva = cert.comp && cert.comp !== 'sin' ? r2(m.subtotal * DB.config.iva / 100) : 0;
         m.total = r2(m.subtotal + m.iva);
       });
-      return { mon: res, cac, lineas, anticipoPct: ant * 100, hon: o.honorarios, split: o.splitMO };
+      return { mon: res, cac, lineas, anticipoPct: ant * 100, hon: honPct, split: o.splitMO };
     },
     /* Validación del certificado: lo que bloquea la emisión */
     erroresCert(cert) {
       const err = []; const p = M.presAprobado(cert.obra);
-      if (!p) err.push('La obra no tiene presupuesto aprobado');
+      if (!p) err.push('La obra no tiene presupuesto aprobado'); else if (M.honDe(p) == null) err.push('El presupuesto aprobado no tiene honorarios definidos');
       if (!cert.fecha) err.push('Fecha del certificado');
       if (!M.indice(cert.mesCAC)) err.push('Índice CAC de ' + M.mesTxt(cert.mesCAC) + ' (no está cargado)');
-      let algo = (cert.ed || []).length > 0;
+      let algo = M.edValidas(cert).length > 0;
       (p ? p.items : []).forEach((i) => {
         const v = Number(cert.avances[i.id]) || 0; if (v) algo = true;
         if (v < 0) err.push('Avance negativo en "' + i.desc + '"');
         if (M.acumAnterior(cert.obra, i.id, cert.num) + v > 100.0001) err.push('"' + i.desc + '" pasa el 100%');
       });
-      (cert.ed || []).forEach((e) => { if (!e.desc || !(e.cant > 0) || !(e.precio > 0)) err.push('Demasía o economía incompleta'); });
+      if ((cert.ed || []).some((e) => e.ok === false)) err.push('Hay demasías o economías sin guardar (tocá Guardar en cada renglón)');
+      M.edValidas(cert).forEach((e) => { if (!e.desc || !(e.cant > 0) || !(e.precio > 0)) err.push('Demasía o economía incompleta'); });
       if (!algo) err.push('No hay avance ni demasías cargadas');
+      else if (p && !err.length) { const k = M.calcCert(cert); if (!MON.some((x) => k.mon[x].subtotal > 0.5)) err.push('El certificado da $ 0 o negativo: no hay nada para cobrarle al cliente (los pagos directos se registran aparte)'); }
       return Array.from(new Set(err));
     },
     mesTxt(mes) { if (!mes) return ''; const [a, m] = mes.split('-'); return ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'][Number(m) - 1] + ' ' + a; },
@@ -97,19 +110,23 @@
       const o = M.obra(obraId); const out = [];
       if (o.anticipo && o.anticipo.fecha) {
         const p = M.presAprobado(obraId);
-        if (p) {
+        if (o.anticipo.importes) out.push({ id: 'ant-' + obraId, tipo: 'anticipo', obra: obraId, fecha: o.anticipo.fecha, comp: o.anticipo.comp, nombre: 'Anticipo ' + o.anticipo.pct + '%', importes: Object.assign(cero(), o.anticipo.importes), iva: Object.assign(cero(), o.anticipo.iva || {}) });
+        else if (p) {
           const t = M.totPres(p); const imp = cero(); const iva = cero();
           MON.forEach((k) => { const n = r2(t[k].total * o.anticipo.pct / 100); iva[k] = o.anticipo.comp !== 'sin' ? r2(n * DB.config.iva / 100) : 0; imp[k] = r2(n + iva[k]); });
           out.push({ id: 'ant-' + obraId, tipo: 'anticipo', obra: obraId, fecha: o.anticipo.fecha, comp: o.anticipo.comp, nombre: 'Anticipo ' + o.anticipo.pct + '%', importes: imp, iva });
         }
       }
-      M.certsDe(obraId).forEach((c) => {
+      M.certsDe(obraId).filter(M.certAprobado).forEach((c) => {
         const k = M.calcCert(c); const imp = cero(); const iva = cero();
         MON.forEach((m) => { imp[m] = k.mon[m].total; iva[m] = k.mon[m].iva; });
-        out.push({ id: c.id, tipo: 'certificado', obra: obraId, fecha: c.fecha, comp: c.comp, nombre: 'Certificado N° ' + c.num, num: c.num, importes: imp, iva });
+        out.push({ id: c.id, tipo: 'certificado', obra: obraId, fecha: c.aprobado.fecha || c.aprobado.ts.slice(0, 10), comp: c.comp, nombre: 'Certificado N° ' + c.num, num: c.num, importes: imp, iva });
       });
       return out.sort((a, b) => a.fecha.localeCompare(b.fecha));
     },
+    /* cuenta A = con factura (A o B); cuenta B = sin factura */
+    ctaDe: (cargo) => cargo.comp === 'sin' ? 'B' : 'A',
+    congelarAnticipo(obraId) { const o = M.obra(obraId); delete o.anticipo.importes; const c = M.cargos(obraId).find((x) => x.tipo === 'anticipo'); if (c) { o.anticipo.importes = c.importes; o.anticipo.iva = c.iva; } },
     cargo(id) { const oid = id.startsWith('ant-') ? id.slice(4) : (M.cert(id) || {}).obra; return oid ? M.cargos(oid).find((c) => c.id === id) : null; },
     /* Un cobro vale si no está anulado y su cheque no fue rechazado (rechazo = el comprobante vuelve a deberse) */
     cobroVale(c) { if (c.anulado) return 0; if (c.cheque) { const ch = M.cheque(c.cheque); if (ch && ch.estado === 'rechazado') return 0; } return Number(c.importe) || 0; },
@@ -123,17 +140,22 @@
       return { cobrado: cob, saldo, estado, total };
     },
     /* Cuenta corriente de una obra: comprobantes al debe, cobros al haber, saldo corrido por moneda */
-    ctaCte(obraId, verSin) {
-      const filas = [];
-      M.cargos(obraId).filter((c) => verSin || c.comp !== 'sin').forEach((c) => {
+    /* cuenta corriente (A o B) de una o varias obras: comprobantes al debe, cobros al haber, saldo corrido por moneda.
+       Cada comprobante lleva un color, y sus cobros parciales el mismo: así se ve qué pago corresponde a qué certificado */
+    ctaCte(obraIds, cta) {
+      const ids = Array.isArray(obraIds) ? obraIds : [obraIds]; const filas = []; const cargos = [];
+      ids.forEach((oid) => M.cargos(oid).filter((c) => M.ctaDe(c) === cta).forEach((c) => cargos.push(c)));
+      cargos.sort((a, b) => a.fecha.localeCompare(b.fecha)).forEach((c, n) => {
+        c.color = n % 6;
         MON.forEach((k) => { if (c.importes[k]) filas.push({ fecha: c.fecha, orden: 0, tipo: 'cargo', mon: k, cargo: c, debe: c.importes[k], haber: 0 }); });
         M.cobrosDe(c.id).forEach((cb) => filas.push({ fecha: cb.fecha, orden: 1, tipo: 'cobro', mon: cb.mon, cargo: c, cobro: cb, debe: 0, haber: M.cobroVale(cb) }));
       });
       filas.sort((a, b) => a.fecha.localeCompare(b.fecha) || a.orden - b.orden);
-      const saldo = cero();
-      filas.forEach((f) => { saldo[f.mon] = r2(saldo[f.mon] + f.debe - f.haber); f.saldo = saldo[f.mon]; });
-      return { filas, saldo };
+      const saldo = cero(), total = cero(), cobrado = cero();
+      filas.forEach((f) => { saldo[f.mon] = r2(saldo[f.mon] + f.debe - f.haber); f.saldo = saldo[f.mon]; total[f.mon] = r2(total[f.mon] + f.debe); cobrado[f.mon] = r2(cobrado[f.mon] + f.haber); });
+      return { filas, saldo, total, cobrado, cargos };
     },
+    porCobrarCta(obraId, cta) { const s = cero(); M.cargos(obraId).filter((c) => M.ctaDe(c) === cta).forEach((c) => { const e = M.estadoCargo(c); MON.forEach((k) => { s[k] = r2(s[k] + Math.max(0, e.saldo[k])); }); }); return s; },
     porCobrar(obraId, verSin) { const s = cero(); M.cargos(obraId).filter((c) => verSin || c.comp !== 'sin').forEach((c) => { const e = M.estadoCargo(c); MON.forEach((k) => { s[k] = r2(s[k] + Math.max(0, e.saldo[k])); }); }); return s; },
     cobradoObra(obraId, verSin) { const s = cero(); M.cargos(obraId).filter((c) => verSin || c.comp !== 'sin').forEach((c) => { const e = M.estadoCargo(c); MON.forEach((k) => { s[k] = r2(s[k] + e.cobrado[k]); }); }); return s; },
 
@@ -144,9 +166,9 @@
     /* el bloque del proveedor en la planilla: lo pactado y lo pagado, renglón por renglón, con su saldo */
     fichaProv(obraId, provId, mon) {
       const p = M.presAprobado(obraId); const filas = [];
-      const items = (p ? p.items : []).filter((i) => i.prov === provId && i.mon === mon);
+      const items = (p ? p.items : []).filter((i) => i.prov === provId && i.mon === mon && !i.directo);
       if (items.length) filas.push({ fecha: p.aprobado.ts.slice(0, 10), txt: 'Presupuesto aprobado', sub: items.length + (items.length === 1 ? ' ítem' : ' ítems'), costo: r2(items.reduce((s, i) => s + i.cant * i.costo, 0)), pago: 0 });
-      M.certsDe(obraId).forEach((c) => (c.ed || []).filter((e) => e.prov === provId && e.costo && e.mon === mon).forEach((e) => filas.push({ fecha: c.fecha, txt: (e.tipo === 'demasia' ? 'Demasía: ' : 'Economía: ') + e.desc, sub: 'Certificado N° ' + c.num, costo: r2(e.cant * e.costo) * (e.tipo === 'demasia' ? 1 : -1), pago: 0 })));
+      M.certsDe(obraId).forEach((c) => M.edValidas(c).filter((e) => e.prov === provId && e.costo && e.mon === mon).forEach((e) => filas.push({ fecha: c.fecha, txt: (e.tipo === 'demasia' ? 'Demasía: ' : 'Economía: ') + e.desc, sub: 'Certificado N° ' + c.num, costo: r2(e.cant * e.costo) * (e.tipo === 'demasia' ? 1 : -1), pago: 0 })));
       M.costosDe(obraId, provId).filter((c) => c.mon === mon).forEach((c) => filas.push({ fecha: c.fecha, txt: c.desc, sub: c.obs || '', costo: c.importe, pago: 0, costoId: c.id }));
       M.pagosDe(obraId, provId).filter((x) => x.mon === mon && !x.anulado).forEach((x) => filas.push({ fecha: x.fecha, txt: 'Pago', sub: x.detalle || '', costo: 0, pago: x.importe }));
       filas.sort((a, b) => a.fecha.localeCompare(b.fecha)); let s = 0;
@@ -157,11 +179,11 @@
       const p = M.presAprobado(obraId); const map = {};
       const fila = (id) => map[id] || (map[id] = { prov: id, pactado: cero(), devengado: cero(), pagado: cero(), items: 0 });
       (p ? p.items : []).forEach((i) => {
-        if (!i.prov) return; const f = fila(i.prov); f.items++;
+        if (!i.prov || i.directo) return; const f = fila(i.prov); f.items++;
         f.pactado[i.mon] = r2(f.pactado[i.mon] + i.cant * i.costo);
         f.devengado[i.mon] = r2(f.devengado[i.mon] + i.cant * i.costo * M.acumTotal(obraId, i.id) / 100);
       });
-      M.certsDe(obraId).forEach((c) => (c.ed || []).forEach((e) => {
+      M.certsDe(obraId).forEach((c) => M.edValidas(c).forEach((e) => {
         if (!e.prov || !e.costo) return; const f = fila(e.prov); const n = r2(e.cant * e.costo) * (e.tipo === 'demasia' ? 1 : -1);
         f.pactado[e.mon] = r2(f.pactado[e.mon] + n); f.devengado[e.mon] = r2(f.devengado[e.mon] + n);
       }));
@@ -175,9 +197,11 @@
     },
 
     /* ---------- caja chica ---------- */
-    cajaDe: (obraId) => DB.caja.filter((c) => c.obra === obraId).sort((a, b) => b.fecha.localeCompare(a.fecha)),
-    cajaSaldo(obraId) { return r2(M.cajaDe(obraId).filter((c) => !c.anulado).reduce((s, c) => s + (c.tipo === 'reposicion' ? c.importe : -c.importe), 0)); },
-    cajaGastado(obraId) { return r2(M.cajaDe(obraId).filter((c) => !c.anulado && c.tipo === 'gasto').reduce((s, c) => s + c.importe, 0)); },
+    /* ---------- caja chica: una sola caja del estudio, arranca en cero. Cada movimiento se puede vincular a una obra, pero no depende de ella ---------- */
+    cajaMovs: () => DB.caja.slice().sort((a, b) => b.fecha.localeCompare(a.fecha) || String(b.id).localeCompare(String(a.id))),
+    cajaSaldo() { return r2(DB.caja.filter((c) => !c.anulado).reduce((s, c) => s + (c.tipo === 'reposicion' ? c.importe : -c.importe), 0)); },
+    cajaGastado(obraId) { return r2(DB.caja.filter((c) => !c.anulado && c.tipo === 'gasto' && c.imputa === obraId).reduce((s, c) => s + c.importe, 0)); },
+    cajaAportes() { const a = {}; DB.caja.filter((c) => !c.anulado && c.tipo === 'reposicion' && String(c.origen).startsWith('socio:')).forEach((c) => { const u = c.origen.slice(6); a[u] = r2((a[u] || 0) + c.importe); }); return a; },
 
     /* ---------- resumen de obra (todas las cifras salen de las reglas de arriba) ---------- */
     resumen(obraId, verSin) {
@@ -194,19 +218,19 @@
       return {
         pres: t, aprobado: !!ap, avance: pesoTot ? r2(pesoHecho / pesoTot * 100) : 0, certificado,
         cobrado: M.cobradoObra(obraId, verSin), porCobrar: M.porCobrar(obraId, verSin),
-        pactado, pagado, aPagar, caja, cajaSaldo: M.cajaSaldo(obraId), margen
+        pactado, pagado, aPagar, caja, margen
       };
     },
     aDefinirDe: (obraId) => DB.aDefinir.filter((a) => a.obra === obraId),
     /* el certificado donde ya se cobró algo que estaba a definir */
-    aDefinirCert: (id) => DB.certificados.find((c) => c.estado === 'emitido' && (c.ed || []).some((e) => e.origen === id)),
+    aDefinirCert: (id) => DB.certificados.find((c) => c.estado === 'emitido' && M.edValidas(c).some((e) => e.origen === id)),
     /* cómo viene la obra: lo previsto al aprobar contra lo que pasó hasta hoy, en pesos */
     balance(obraId, verSin) {
       const p = M.presAprobado(obraId); if (!p) return null;
       const t = M.totPres(p).ARS; let ajustes = 0, costoED = 0, ganED = 0;
       M.certsDe(obraId).forEach((c) => {
         const k = M.calcCert(c).mon.ARS; ajustes += k.dem - k.eco + k.honED + k.cac;
-        (c.ed || []).filter((e) => e.mon === 'ARS').forEach((e) => { const s = e.tipo === 'demasia' ? 1 : -1; costoED += s * e.cant * e.costo; ganED += s * e.cant * (e.precio - e.costo); });
+        M.edValidas(c).filter((e) => e.mon === 'ARS').forEach((e) => { const s = e.tipo === 'demasia' ? 1 : -1; costoED += s * e.cant * e.costo; ganED += s * e.cant * (e.precio - e.costo); });
       });
       const extra = M.costosDe(obraId).filter((c) => c.mon === 'ARS').reduce((s, c) => s + c.importe, 0);
       const caja = M.cajaGastado(obraId); const r = M.resumen(obraId, verSin);
@@ -241,7 +265,7 @@
       return DB.obras.filter((o) => o.cliente === clienteId).map((o) => {
         const cargos = M.cargos(o.id).filter((c) => verSin || c.comp !== 'sin'); const tot = cero();
         cargos.forEach((c) => MON.forEach((k) => { tot[k] = r2(tot[k] + c.importes[k]); }));
-        return { obra: o, facturado: tot, cobrado: M.cobradoObra(o.id, verSin), saldo: M.porCobrar(o.id, verSin) };
+        return { obra: o, facturado: tot, cobrado: M.cobradoObra(o.id, verSin), saldo: M.porCobrar(o.id, verSin), saldoA: M.porCobrarCta(o.id, 'A'), saldoB: M.porCobrarCta(o.id, 'B') };
       });
     },
 
@@ -320,13 +344,24 @@
     });
     DB.cheques.filter((c) => c.tipo === 'propio' && M.estadoCheque(c) === 'debitado').forEach((c) => add(porNombre(c.banco), c.pago, 'Débito cheque propio N° ' + c.numero, -c.importe));
     DB.gastos.filter((g) => !g.anulado).forEach((g) => add(g.medio === 'efectivo' ? ef : porNombre('Banco Galicia'), g.fecha, g.desc, -g.importe));
-    DB.caja.filter((c) => !c.anulado && c.tipo === 'reposicion').forEach((c) => add(ef, c.fecha, 'Fondo caja chica · ' + (M.obra(c.obra) || {}).nombre, -c.importe));
+    /* la caja chica se repone desde el efectivo del estudio o con plata de una obra; el aporte personal de un socio no sale de ninguna cuenta */
+    DB.caja.filter((c) => !c.anulado && c.tipo === 'reposicion' && (!c.origen || c.origen === 'estudio')).forEach((c) => add(ef, c.fecha, 'Reposición caja chica', -c.importe));
     ctas.forEach((c) => {
       c.movs.sort((a, b) => a.fecha.localeCompare(b.fecha)); let s = c.inicial;
       c.movs.forEach((m) => { s = r2(s + m.imp); m.saldo = s; }); c.saldo = s;
       c.aDebitar = r2(DB.cheques.filter((q) => q.tipo === 'propio' && M.estadoCheque(q) === 'emitido' && q.banco === c.nombre).reduce((x, q) => x + q.importe, 0));
     });
     return ctas;
+  };
+
+  /* ---------- seguros: vigencia de cada póliza ---------- */
+  M.estadoSeguro = function (s) {
+    const d = dias(s.hasta);
+    if (s.baja) return { k: 'baja', txt: 'De baja', d, cls: '' };
+    if (d < 0) return { k: 'vencido', txt: 'Vencido hace ' + (-d) + (d === -1 ? ' día' : ' días'), d, cls: 'b-bad' };
+    if (dias(s.desde) > 0) return { k: 'futuro', txt: 'Arranca el ' + s.desde.split('-').reverse().join('/'), d, cls: 'b-info' };
+    if (d <= 30) return { k: 'porvencer', txt: d === 0 ? 'Vence hoy' : 'Vence en ' + d + (d === 1 ? ' día' : ' días'), d, cls: 'b-warn' };
+    return { k: 'vigente', txt: 'Vigente', d, cls: 'b-ok' };
   };
 
   /* Cobros de ejemplo marcados "auto": se completan con el saldo exacto del comprobante, en orden */

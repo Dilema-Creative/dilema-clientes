@@ -29,10 +29,10 @@
     ].map(([id, num, nombre]) => ({ id, num, nombre }));
 
     const equipo = [
-      { id: 'u1', nombre: 'Ale', apellido: 'Socio', perfil: 'socio', mail: 'ale@momoarq.ar' },
-      { id: 'u2', nombre: 'María', apellido: 'Socia', perfil: 'socio', mail: 'maria@momoarq.ar' },
-      { id: 'u3', nombre: 'Andy', apellido: 'Arquitecto', perfil: 'arq', mail: 'andy@momoarq.ar' },
-      { id: 'u4', nombre: 'Carla', apellido: 'Administración', perfil: 'adm', mail: 'administracion@momoarq.ar' }
+      { id: 'u1', nombre: 'Ale', apellido: 'Socio', perfil: 'socio', mail: 'ale@momoarq.ar', activo: true },
+      { id: 'u2', nombre: 'María', apellido: 'Socia', perfil: 'socio', mail: 'maria@momoarq.ar', activo: true },
+      { id: 'u3', nombre: 'Andy', apellido: 'Arquitecto', perfil: 'arq', mail: 'andy@momoarq.ar', activo: true },
+      { id: 'u4', nombre: 'Carla', apellido: 'Administración', perfil: 'adm', mail: 'administracion@momoarq.ar', activo: true }
     ];
 
     const clientes = [
@@ -71,7 +71,7 @@
       i307: [{ prov: 'p6', monto: 9800000, nota: 'Perfilería negra, 45 días' }, { prov: 'p11', monto: 9350000, nota: 'Perfilería aluminio natural' }, { prov: 'p10', monto: 10400000, nota: 'Marco de hierro, 60 días' }]
     };
     const presupuestos = [
-      { id: 'pr1', obra: 'o1', version: 1, estado: 'aprobado', fecha: dia(-88), aprobado: { por: 'u1', ts: ts(-82) }, items: [
+      { id: 'pr1', obra: 'o1', version: 1, estado: 'aprobado', honorarios: 12, fecha: dia(-88), aprobado: { por: 'u1', ts: ts(-82) }, items: [
         ['i101', 'r01', 'Visita a obra y relevamiento', 'gl', 1, 280000, 380000, 'p1'],
         ['i102', 'r02', 'Aviso de obra y programa de seguridad e higiene', 'gl', 1, 420000, 560000, 'p1'],
         ['i103', 'r03', 'Demolición de tabiques existentes', 'm2', 85, 9800, 13900, 'p1'],
@@ -86,9 +86,10 @@
         ['i112', 'r09', 'Bocas de iluminación y tomas', 'u', 46, 68000, 94000, 'p4'],
         ['i113', 'r10', 'Frente vidriado templado con puerta', 'gl', 1, 6200000, 8450000, 'p6'],
         ['i114', 'r17', 'Limpieza periódica y final de obra', 'gl', 1, 520000, 720000, 'p1'],
-        ['i115', 'r17', 'Seguros de accidentes personales', 'gl', 1, 310000, 310000, 'p1']
+        ['i115', 'r17', 'Seguros de accidentes personales', 'gl', 1, 310000, 310000, 'p1'],
+        ['i116', 'r15', 'Equipo de aire acondicionado del salón (lo compra la marca)', 'u', 1, 0, 5800000, 'p7']
       ].map(it) },
-      { id: 'pr2', obra: 'o2', version: 1, estado: 'aprobado', fecha: dia(-55), aprobado: { por: 'u2', ts: ts(-48) }, items: [
+      { id: 'pr2', obra: 'o2', version: 1, estado: 'aprobado', honorarios: 12, fecha: dia(-55), aprobado: { por: 'u2', ts: ts(-48) }, items: [
         ['i201', 'r03', 'Demolición de tabiques y apertura de vanos', 'm2', 60, 10400, 14600, 'p1'],
         ['i202', 'r05', 'Revoque y carpeta planta alta', 'm2', 95, 16800, 23200, 'p1'],
         ['i203', 'r05', 'Colocación de pisos planta baja', 'm2', 110, 12900, 17800, 'p1'],
@@ -99,7 +100,7 @@
         ['i208', 'r16', 'Caldera dual y radiadores', 'gl', 1, 4300, 5250, 'p7', 'USD'],
         ['i209', 'r17', 'Ayuda de gremios', 'gl', 1, 640000, 880000, 'p1']
       ].map(it) },
-      { id: 'pr3', obra: 'o3', version: 1, estado: 'borrador', fecha: dia(-6), items: [
+      { id: 'pr3', obra: 'o3', version: 1, estado: 'borrador', honorarios: null, fecha: dia(-6), items: [
         ['i301', 'r01', 'Relevamiento y armado de cómputos', 'gl', 1, 350000, 480000, 'p1'],
         ['i302', 'r03', 'Desarme de puestos y divisiones existentes', 'm2', 310, 6100, 8700, 'p1'],
         ['i303', 'r04', 'Cielorraso acústico', 'm2', 480, 27800, 38900, 'p2'],
@@ -109,52 +110,57 @@
         ['i307', 'r10', 'Mamparas vidriadas salas', 'gl', 1, 9800000, 13300000, 'p6'],
         ['i308', 'r15', 'Adecuación de conductos y rejillas', 'gl', 1, 6400, 8100, 'p7', 'USD']
       ].map(it) },
-      { id: 'pr5', obra: 'o5', version: 1, estado: 'rechazado', fecha: dia(-35), rechazado: { por: 'u2', ts: ts(-20), motivo: 'El cliente eligió otra propuesta' }, items: [
+      { id: 'pr5', obra: 'o5', version: 1, estado: 'rechazado', honorarios: 12, fecha: dia(-35), rechazado: { por: 'u2', ts: ts(-20), motivo: 'El cliente eligió otra propuesta' }, items: [
         ['i501', 'r03', 'Demolición y retiro de mobiliario existente', 'gl', 1, 900000, 1250000, 'p1'],
         ['i502', 'r07', 'Barra de café en madera y acero', 'u', 1, 5200000, 7100000, 'p5'],
         ['i503', 'r09', 'Iluminación y tomas', 'gl', 1, 2100000, 2850000, 'p4']
       ].map(it) },
-      { id: 'pr4', obra: 'o4', version: 1, estado: 'aprobado', fecha: dia(-150), aprobado: { por: 'u1', ts: ts(-146) }, items: [
+      { id: 'pr4', obra: 'o4', version: 1, estado: 'aprobado', honorarios: 10, fecha: dia(-150), aprobado: { por: 'u1', ts: ts(-146) }, items: [
         ['i401', 'r07', 'Estructura de stand y módulos de exhibición', 'gl', 1, 7400000, 9900000, 'p5'],
         ['i402', 'r09', 'Iluminación y conexión eléctrica', 'gl', 1, 1850000, 2500000, 'p4'],
         ['i403', 'r17', 'Montaje, desmontaje y fletes', 'gl', 1, 1600000, 2200000, 'p1']
       ].map(it) }
     ];
 
-    presupuestos.forEach((p) => p.items.forEach((i) => { i.iibb = 0; i.interno = i.costo ? Math.round((i.venta / i.costo - 1) * 10000) / 100 : 0; if (notas[i.id]) i.nota = notas[i.id]; if (cotiz[i.id]) i.cotizaciones = cotiz[i.id]; }));
+    presupuestos.forEach((p) => p.items.forEach((i) => { if (i.id === 'i116') { i.directo = true; i.costo = 0; } i.iibb = 0; i.interno = i.costo ? Math.round((i.venta / i.costo - 1) * 10000) / 100 : 0; if (notas[i.id]) i.nota = notas[i.id]; if (cotiz[i.id]) i.cotizaciones = cotiz[i.id]; }));
 
     const obras = [
-      { id: 'o1', foto: 'https://freight.cargo.site/w/1200/q/75/i/3926d9ae4138ebf8f5b9852a5c731d74b86f8a50676b5f8f424340cd228ed3e1/Owoko7-copia.jpg', num: 412, nombre: 'Ferro · Local Palermo Soho', cliente: 'c1', dir: 'Gurruchaga 1720, CABA', estado: 'curso', inicio: dia(-80), fin: dia(25), resp: 'u3', honorarios: 12, splitMO: 40, anticipo: { pct: 30, fecha: dia(-81), comp: 'A' } },
-      { id: 'o2', foto: 'https://freight.cargo.site/w/1200/q/75/i/b43d5bcc59db66093dfde715d6ba34624140051e0672fe64e1601a12035657e5/TB-Piso-24-.jpg', num: 415, nombre: 'Casa Arrieta · Reforma integral', cliente: 'c2', dir: 'Lavalleja 1180, CABA', estado: 'curso', inicio: dia(-45), fin: dia(70), resp: 'u3', honorarios: 12, splitMO: 40, anticipo: { pct: 25, fecha: dia(-47), comp: 'B' } },
-      { id: 'o3', foto: 'https://freight.cargo.site/w/1200/q/75/i/550d7d6aa31322879b04544fc120b9bfab8d04b0c9d06bf08722e2827320c776/Oficina3Web.jpg', num: 418, nombre: 'Nórdica · Oficinas piso 7', cliente: 'c3', dir: 'Bouchard 547, CABA', estado: 'presupuesto', inicio: '', fin: '', resp: 'u3', honorarios: 12, splitMO: 40, anticipo: { pct: 30, fecha: '', comp: '' } },
-      { id: 'o5', foto: 'https://freight.cargo.site/w/1200/q/75/i/3a67bdd4ea1c66d81c182881b8ef443df4d061263197bde7cf28073f7ac8aec0/3.jpg', num: 410, nombre: 'Lumbre · Café Belgrano', cliente: 'c6', dir: 'Av. Cabildo 2240, CABA', estado: 'archivada', motivo: 'El cliente eligió otra propuesta', inicio: '', fin: '', resp: 'u3', honorarios: 12, splitMO: 40, anticipo: { pct: 30, fecha: '', comp: '' } },
-      { id: 'o4', foto: 'https://freight.cargo.site/w/1200/q/75/i/2e8bc68e19aefe45af1c2a64b4c3313e13eb4f343e717dac196d68b9a7fb89df/0.jpg', num: 402, nombre: 'Vértice · Stand Expo Retail', cliente: 'c4', dir: 'La Rural, Palermo', estado: 'terminada', inicio: dia(-140), fin: dia(-118), resp: 'u3', honorarios: 10, splitMO: 40, anticipo: { pct: 50, fecha: dia(-144), comp: 'A' } }
+      { id: 'o1', foto: 'https://freight.cargo.site/w/1200/q/75/i/3926d9ae4138ebf8f5b9852a5c731d74b86f8a50676b5f8f424340cd228ed3e1/Owoko7-copia.jpg', num: 412, nombre: 'Ferro · Local Palermo Soho', cliente: 'c1', dir: 'Gurruchaga 1720, CABA', estado: 'curso', inicio: dia(-80), fin: dia(25), resp: 'u3', splitMO: 40, anticipo: { pct: 30, fecha: dia(-81), comp: 'A' } },
+      { id: 'o2', foto: 'https://freight.cargo.site/w/1200/q/75/i/b43d5bcc59db66093dfde715d6ba34624140051e0672fe64e1601a12035657e5/TB-Piso-24-.jpg', num: 415, nombre: 'Casa Arrieta · Reforma integral', cliente: 'c2', dir: 'Lavalleja 1180, CABA', estado: 'curso', inicio: dia(-45), fin: dia(70), resp: 'u3', splitMO: 40, anticipo: { pct: 25, fecha: dia(-47), comp: 'B' } },
+      { id: 'o3', foto: 'https://freight.cargo.site/w/1200/q/75/i/550d7d6aa31322879b04544fc120b9bfab8d04b0c9d06bf08722e2827320c776/Oficina3Web.jpg', num: 418, nombre: 'Nórdica · Oficinas piso 7', cliente: 'c3', dir: 'Bouchard 547, CABA', estado: 'presupuesto', inicio: '', fin: '', resp: 'u3', splitMO: 40, anticipo: { pct: 30, fecha: '', comp: '' } },
+      { id: 'o5', foto: 'https://freight.cargo.site/w/1200/q/75/i/3a67bdd4ea1c66d81c182881b8ef443df4d061263197bde7cf28073f7ac8aec0/3.jpg', num: 410, nombre: 'Lumbre · Café Belgrano', cliente: 'c6', dir: 'Av. Cabildo 2240, CABA', estado: 'archivada', motivo: 'El cliente eligió otra propuesta', inicio: '', fin: '', resp: 'u3', splitMO: 40, anticipo: { pct: 30, fecha: '', comp: '' } },
+      { id: 'o4', foto: 'https://freight.cargo.site/w/1200/q/75/i/2e8bc68e19aefe45af1c2a64b4c3313e13eb4f343e717dac196d68b9a7fb89df/0.jpg', num: 402, nombre: 'Vértice · Stand Expo Retail', cliente: 'c4', dir: 'La Rural, Palermo', estado: 'terminada', inicio: dia(-140), fin: dia(-118), resp: 'u3', splitMO: 40, anticipo: { pct: 50, fecha: dia(-144), comp: 'A' } }
     ];
 
     const indicesCAC = [
       { mes: '2026-03', mo: 16205.2, mat: 22204.2 }, { mes: '2026-04', mo: 16611.4, mat: 22731.8 },
       { mes: '2026-05', mo: 16992.7, mat: 23210.5 }, { mes: '2026-06', mo: 17418.3, mat: 23702.9 },
       { mes: '2026-07', mo: 17889.6, mat: 24247.1 }, { mes: '2026-08', mo: 18318.2, mat: 24733.6 },
-      { mes: '2026-09', mo: 18757.9, mat: 25276.4 }
+      { mes: '2026-09', mo: 18757.9, mat: 25276.4 }, { mes: '2026-10', mo: 19184.6, mat: 25788.3 }
     ];
 
     const certificados = [
       { id: 'ce1', obra: 'o1', num: 1, fecha: dia(-48), mesCAC: '2026-08', comp: 'A',
         avances: { i101: 100, i102: 100, i103: 100, i104: 100, i105: 40, i106: 50, i107: 60, i112: 20, i114: 30, i115: 50 },
         ed: [{ id: 'ed1', tipo: 'demasia', desc: 'Refuerzo de estructura para cartel de fachada', cant: 1, mo: 500000, mat: 750000, precio: 1250000, costo: 900000, prov: 'p1', mon: 'ARS' }],
-        creado: { por: 'u4', ts: ts(-48, 16) } },
+        creado: { por: 'u4', ts: ts(-48, 16) }, enviado: { por: 'u4', ts: ts(-48, 17) }, aprobado: { por: 'u1', ts: ts(-47, 12) } },
       { id: 'ce2', obra: 'o1', num: 2, fecha: dia(-16), mesCAC: '2026-09', comp: 'A',
-        avances: { i105: 60, i106: 50, i107: 40, i108: 70, i109: 60, i111: 100, i112: 60, i113: 50, i114: 30, i115: 50 },
+        avances: { i105: 60, i106: 50, i107: 40, i108: 70, i109: 60, i111: 100, i112: 60, i113: 50, i114: 30, i115: 50, i116: 100 },
         ed: [{ id: 'ed2', tipo: 'economia', desc: 'Se mantiene el solado existente en depósito', cant: 22, mo: 4100, mat: 6100, precio: 10200, costo: 7200, prov: 'p1', mon: 'ARS' }],
-        creado: { por: 'u4', ts: ts(-16, 15) } },
+        creado: { por: 'u4', ts: ts(-16, 15) }, enviado: { por: 'u4', ts: ts(-16, 16) }, aprobado: { por: 'u1', ts: ts(-15, 11) } },
       { id: 'ce3', obra: 'o2', num: 1, fecha: dia(-11), mesCAC: '2026-09', comp: 'sin',
         avances: { i201: 100, i202: 50, i204: 20, i205: 40, i206: 50, i207: 30, i209: 30 },
         ed: [{ id: 'ed3', tipo: 'demasia', desc: 'Vestidor suite (pedido nuevo del cliente)', cant: 1, mo: 1500000, mat: 2400000, precio: 3900000, costo: 2850000, prov: 'p5', mon: 'ARS' }],
-        creado: { por: 'u1', ts: ts(-11, 11) } },
+        creado: { por: 'u1', ts: ts(-11, 11) }, enviado: { por: 'u1', ts: ts(-11, 12) }, aprobado: { por: 'u1', ts: ts(-10, 10) } },
       { id: 'ce4', obra: 'o4', num: 1, fecha: dia(-125), mesCAC: '2026-05', comp: 'A',
-        avances: { i401: 60, i402: 50, i403: 40 }, ed: [], creado: { por: 'u4', ts: ts(-125, 12) } },
+        avances: { i401: 60, i402: 50, i403: 40 }, ed: [], creado: { por: 'u4', ts: ts(-125, 12) }, enviado: { por: 'u4', ts: ts(-125, 13) }, aprobado: { por: 'u1', ts: ts(-124, 10) } },
       { id: 'ce5', obra: 'o4', num: 2, fecha: dia(-117), mesCAC: '2026-06', comp: 'A',
-        avances: { i401: 40, i402: 50, i403: 60 }, ed: [], creado: { por: 'u4', ts: ts(-117, 12) } }
+        avances: { i401: 40, i402: 50, i403: 60 }, ed: [], creado: { por: 'u4', ts: ts(-117, 12) }, enviado: { por: 'u4', ts: ts(-117, 13) }, aprobado: { por: 'u1', ts: ts(-116, 10) } },
+      /* enviado al cliente con sus 4 documentos, todavía sin aprobar: no entra a la cuenta hasta que lo aprueben */
+      { id: 'ce6', obra: 'o1', num: 3, fecha: dia(-2), mesCAC: '2026-10',
+        avances: { i108: 30, i109: 20, i110: 50, i112: 20, i113: 25, i114: 20 },
+        ed: [{ id: 'ed4', tipo: 'demasia', desc: 'Zócalo de acero en vidriera (pedido de la marca)', cant: 14, mo: 18000, mat: 26000, precio: 44000, costo: 31000, prov: 'p5', mon: 'ARS' }],
+        creado: { por: 'u4', ts: ts(-2, 15) }, enviado: { por: 'u4', ts: ts(-2, 16) } }
     ];
 
     const cheques = [
@@ -194,13 +200,17 @@
       { id: 'pg11', obra: 'o4', prov: 'p1', fecha: dia(-100), importe: 1600000, mon: 'ARS', medio: 'efectivo', detalle: 'Montaje y fletes', creado: { por: 'u4', ts: ts(-100) } }
     ];
 
+    /* caja chica: una sola, arranca en cero. Reposición: de dónde sale la plata (efectivo del estudio, plata de una obra o aporte personal de un socio). Gasto: a qué se imputa (una obra o la oficina) */
     const caja = [
-      { id: 'cc1', obra: 'o1', fecha: dia(-60), tipo: 'reposicion', desc: 'Fondo inicial caja de obra', importe: 400000, resp: 'u3', creado: { por: 'u4', ts: ts(-60) } },
-      { id: 'cc2', obra: 'o1', fecha: dia(-52), tipo: 'gasto', desc: 'Fletes de escombros', importe: 96000, resp: 'u3', creado: { por: 'u3', ts: ts(-52) } },
-      { id: 'cc3', obra: 'o1', fecha: dia(-31), tipo: 'gasto', desc: 'Ferretería: tarugos, tornillería, discos', importe: 58300, resp: 'u3', creado: { por: 'u3', ts: ts(-31) } },
-      { id: 'cc4', obra: 'o1', fecha: dia(-8), tipo: 'gasto', desc: 'Volquete', importe: 145000, resp: 'u3', creado: { por: 'u3', ts: ts(-8) } },
-      { id: 'cc5', obra: 'o2', fecha: dia(-40), tipo: 'reposicion', desc: 'Fondo inicial caja de obra', importe: 300000, resp: 'u3', creado: { por: 'u4', ts: ts(-40) } },
-      { id: 'cc6', obra: 'o2', fecha: dia(-22), tipo: 'gasto', desc: 'Protección de pisos y cinta', importe: 41200, resp: 'u3', creado: { por: 'u3', ts: ts(-22) } }
+      { id: 'cc1', fecha: dia(-60), tipo: 'reposicion', origen: 'estudio', desc: 'Primer fondo de la caja chica', importe: 400000, resp: 'u4', creado: { por: 'u4', ts: ts(-60) } },
+      { id: 'cc2', fecha: dia(-52), tipo: 'gasto', imputa: 'o1', desc: 'Fletes de escombros', importe: 96000, resp: 'u3', creado: { por: 'u3', ts: ts(-52) } },
+      { id: 'cc7', fecha: dia(-45), tipo: 'gasto', imputa: 'oficina', desc: 'Café, agua y artículos de limpieza', importe: 38500, resp: 'u4', creado: { por: 'u4', ts: ts(-45) } },
+      { id: 'cc5', fecha: dia(-40), tipo: 'reposicion', origen: 'socio:u2', desc: 'Puso María de su bolsillo', importe: 300000, resp: 'u2', creado: { por: 'u2', ts: ts(-40) } },
+      { id: 'cc3', fecha: dia(-31), tipo: 'gasto', imputa: 'o1', desc: 'Ferretería: tarugos, tornillería, discos', importe: 58300, resp: 'u3', creado: { por: 'u3', ts: ts(-31) } },
+      { id: 'cc6', fecha: dia(-22), tipo: 'gasto', imputa: 'o2', desc: 'Protección de pisos y cinta', importe: 41200, resp: 'u3', creado: { por: 'u3', ts: ts(-22) } },
+      { id: 'cc8', fecha: dia(-18), tipo: 'reposicion', origen: 'obra:o2', desc: 'Efectivo que dejó el cliente para gastos chicos', importe: 150000, resp: 'u3', creado: { por: 'u1', ts: ts(-18) } },
+      { id: 'cc9', fecha: dia(-11), tipo: 'gasto', imputa: 'oficina', desc: 'Cadetería: trámites en el GCBA', importe: 27000, resp: 'u4', creado: { por: 'u4', ts: ts(-11) } },
+      { id: 'cc4', fecha: dia(-8), tipo: 'gasto', imputa: 'o1', desc: 'Volquete', importe: 145000, resp: 'u3', creado: { por: 'u3', ts: ts(-8) } }
     ];
 
     const gastos = [
@@ -213,14 +223,16 @@
     const tareas = [
       { id: 't1', obra: 'o1', titulo: 'Pedir planos de fachada aprobados por la marca', resp: 'u3', vence: dia(-2), col: 'curso', creado: { por: 'u2', ts: ts(-10) } },
       { id: 't2', obra: 'o1', titulo: 'Comparar 3 cotizaciones de iluminación de fachada', resp: 'u3', vence: dia(4), col: 'pendiente', creado: { por: 'u2', ts: ts(-7) } },
-      { id: 't3', obra: 'o1', titulo: 'Certificado 3: relevar avance con fotos', resp: 'u3', vence: dia(6), col: 'pendiente', creado: { por: 'u1', ts: ts(-3) } },
+      { id: 't3', obra: 'o1', titulo: 'Certificado 4: relevar avance con fotos', resp: 'u3', vence: dia(6), col: 'pendiente', creado: { por: 'u1', ts: ts(-3) } },
       { id: 't4', obra: 'o1', titulo: 'Depositar cheque Santander de Ferro', resp: 'u4', vence: dia(3), col: 'pendiente', creado: { por: 'u4', ts: ts(-9) } },
       { id: 't5', obra: 'o2', titulo: 'Confirmar con Tomás el modelo de grifería', resp: 'u3', vence: dia(1), col: 'revision', creado: { por: 'u2', ts: ts(-5) } },
       { id: 't6', obra: 'o2', titulo: 'Pedir presupuesto de vestidor a Ordóñez', resp: 'u3', vence: dia(-12), col: 'hecha', creado: { por: 'u2', ts: ts(-18) } },
       { id: 't7', obra: 'o3', titulo: 'Cerrar cómputo de mamparas con Vidrios del Plata', resp: 'u3', vence: dia(2), col: 'curso', creado: { por: 'u1', ts: ts(-5) } },
       { id: 't8', obra: 'o3', titulo: 'Enviar presupuesto a Paula (Nórdica)', resp: 'u1', vence: dia(5), col: 'pendiente', creado: { por: 'u1', ts: ts(-4) } },
       { id: 't9', obra: '', titulo: 'Renovar seguro de accidentes personales del equipo', resp: 'u4', vence: dia(9), col: 'pendiente', creado: { por: 'u2', ts: ts(-2) } },
-      { id: 't10', obra: 'o4', titulo: 'Archivar fotos finales del stand para portfolio', resp: 'u3', vence: dia(-30), col: 'hecha', creado: { por: 'u2', ts: ts(-40) } }
+      { id: 't10', obra: 'o4', titulo: 'Archivar fotos finales del stand para portfolio', resp: 'u3', vence: dia(-30), col: 'hecha', creado: { por: 'u2', ts: ts(-40) } },
+      { id: 't11', obra: 'o1', tipo: 'reunion', titulo: 'Visita de obra con Julieta (Ferro)', resp: 'u3', vence: dia(1), hora: '09:30', duracion: 60, lugar: 'Gurruchaga 1720, CABA', participantes: ['u3', 'u2'], col: 'pendiente', creado: { por: 'u2', ts: ts(-3) } },
+      { id: 't12', obra: 'o3', tipo: 'reunion', titulo: 'Presentar el presupuesto a Paula (Nórdica)', resp: 'u1', vence: dia(5), hora: '11:00', duracion: 60, lugar: 'Bouchard 547, CABA', participantes: ['u1', 'u3'], col: 'pendiente', cal: true, creado: { por: 'u1', ts: ts(-2) } }
     ];
 
     const documentos = [
@@ -279,10 +291,29 @@
       { id: 'ad3', obra: 'o1', rubro: 'r07', desc: 'Exhibidores de vidriera', estimado: 1900000, prov: 'p5', mon: 'ARS' }
     ];
 
+    /* seguros: personas (equipo fijo y temporales por obra), autos y oficina. Datos de ejemplo */
+    const seguros = [
+      { id: 'sg1', tipo: 'ap', desc: 'Accidentes personales · equipo del estudio', aseguradora: 'Federación Patronal', poliza: 'AP-118204', desde: dia(-356), hasta: dia(9), cubre: 'Ale, María, Andy y Carla' },
+      { id: 'sg2', tipo: 'temporal', desc: 'Personal temporal · Ferro', obra: 'o1', aseguradora: 'Federación Patronal', poliza: 'AP-120577', desde: dia(-80), hasta: dia(25), cubre: '3 personas de la cuadrilla', personas: [['Ramón Gauna', '30.118.442'], ['Darío Medina', '35.904.117'], ['Brian Ojeda', '41.220.981']] },
+      { id: 'sg3', tipo: 'temporal', desc: 'Personal temporal · Casa Arrieta', obra: 'o2', aseguradora: 'Federación Patronal', poliza: 'AP-120934', desde: dia(-45), hasta: dia(-3), cubre: '2 personas de la cuadrilla', personas: [['Ramón Gauna', '30.118.442'], ['Lucas Peralta', '38.440.215']] },
+      { id: 'sg4', tipo: 'auto', desc: 'Automotor · Fiat Strada AB 123 CD', aseguradora: 'Federación Patronal', poliza: 'AU-77120', desde: dia(-225), hasta: dia(140), cubre: 'Camioneta del estudio, todo riesgo con franquicia' },
+      { id: 'sg5', tipo: 'oficina', desc: 'Integral de comercio · oficina Gutenberg', aseguradora: 'Federación Patronal', poliza: 'IC-30981', desde: dia(-165), hasta: dia(200), cubre: 'Incendio, robo, cristales y responsabilidad civil' }
+    ];
+    const solicitudesSeguro = [
+      { id: 'ss1', tipo: 'temporal', obra: 'o2', desde: dia(-2), hasta: dia(70), personas: [['Ramón Gauna', '30.118.442'], ['Lucas Peralta', '38.440.215']], detalle: 'Renovar la cobertura de la cuadrilla hasta el fin de obra.', estado: 'enviada', canal: 'WhatsApp', creado: { por: 'u4', ts: ts(-1, 10) } }
+    ];
+
     return {
       version: 1,
       contadores: { obra: 418, id: 1000 },
-      config: { honorarios: 12, splitMO: 40, iva: 21, tcRef: 1485 },
+      config: { splitMO: 40, iva: 21, tcRef: 1655, dolar: { compra: 1605, venta: 1655, fecha: ts(-1, 18), fuente: 'Banco Nación' }, drive: 'Momo / Sistema', productor: { nombre: '', mail: '', tel: '' } },
+      /* qué puede hacer cada perfil: lo cambian los socios desde Configuración > Equipo y accesos */
+      permisos: {
+        socio: { plata: 1, saldos: 1, teso: 1, costos: 1, editarPres: 1, aprobar: 1, emitir: 1, margen: 1, sin: 1, caja: 1, seguros: 1, archivar: 1, config: 1, accesos: 1 },
+        adm: { plata: 1, saldos: 0, teso: 1, costos: 1, editarPres: 1, aprobar: 0, emitir: 1, margen: 0, sin: 0, caja: 1, seguros: 1, archivar: 1, config: 1, accesos: 0 },
+        arq: { plata: 0, saldos: 0, teso: 0, costos: 0, editarPres: 0, aprobar: 0, emitir: 0, margen: 0, sin: 0, caja: 1, seguros: 1, archivar: 0, config: 0, accesos: 0 }
+      },
+      seguros, solicitudesSeguro,
       rubros, unidades: ['gl', 'm2', 'ml', 'm3', 'u', 'kg'],
       bancos: ['Banco Galicia', 'Banco Santander', 'Banco Macro', 'Banco Nación', 'Banco Provincia', 'BBVA', 'Banco Credicoop', 'Banco Patagonia', 'Banco Supervielle', 'Banco ICBC'],
       equipo, clientes, proveedores, obras, presupuestos, certificados, indicesCAC,

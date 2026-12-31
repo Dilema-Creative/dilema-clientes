@@ -28,44 +28,57 @@
   const esMovil = () => window.matchMedia('(max-width: 640px)').matches;
 
   /* ================= base ================= */
-  const KEY = 'momo-argos-maqueta-v4';
+  const KEY = 'momo-argos-maqueta-v5';
   let DB;
   function normalizar(db) {
     db.config.baseCAC = db.config.baseCAC || '2026-03';
     db.certificados.forEach((c) => { if (!c.estado) c.estado = 'emitido'; c.ed = (c.ed || []).map((e) => Object.assign({ mo: 0, mat: e.precio || 0 }, e)); });
+    db.permisos = db.permisos || JSON.parse(JSON.stringify(PERM_DEF)); ['adm', 'arq'].forEach((pf) => { if (db.permisos[pf]) db.permisos[pf].accesos = 0; });
+    (db.caja || []).forEach((c) => { if (c.obra && !c.imputa && c.tipo === 'gasto') c.imputa = c.obra; if (c.tipo === 'reposicion' && !c.origen) c.origen = 'estudio'; });
+    db.obras.forEach((o) => { if (o.honorarios != null) { db.presupuestos.filter((p) => p.obra === o.id && p.honorarios === undefined).forEach((p) => { p.honorarios = o.honorarios; }); delete o.honorarios; } }); db.seguros = db.seguros || []; db.solicitudesSeguro = db.solicitudesSeguro || [];
+    db.equipo.forEach((u) => { if (u.activo == null) u.activo = true; });
+    db.config.dolar = db.config.dolar || { compra: 0, venta: db.config.tcRef || 0, fecha: '', fuente: 'Banco Nación' }; db.config.productor = db.config.productor || { nombre: '', mail: '', tel: '' }; db.config.drive = db.config.drive || 'Momo / Sistema';
     db.presupuestos.forEach((p) => p.items.forEach((i) => { if (i.iibb == null) i.iibb = 0; if (i.interno == null) i.interno = i.costo ? r2((i.venta / i.costo - 1) * 100) : 0; }));
     ['clientes', 'proveedores'].forEach((k) => db[k].forEach((x) => { if (x.archivado == null) x.archivado = false; }));
     db.facturasCompra = db.facturasCompra || []; db.notasCredito = db.notasCredito || []; db.arcaRecibidos = db.arcaRecibidos || []; db.padron = db.padron || {}; db.cuentas = db.cuentas || []; db.costosObra = db.costosObra || []; db.aDefinir = db.aDefinir || [];
     const fe = [];
     db.obras.forEach((o) => { if (o.anticipo && o.anticipo.fecha && o.anticipo.comp && o.anticipo.comp !== 'sin' && !o.anticipo.fe) fe.push({ f: o.anticipo.fecha, l: o.anticipo.comp, set: (x) => { o.anticipo.fe = x; } }); });
-    db.certificados.forEach((c) => { if (c.estado === 'emitido' && c.comp && c.comp !== 'sin' && !c.fe) fe.push({ f: c.fecha, l: c.comp, set: (x) => { c.fe = x; } }); });
+    db.certificados.forEach((c) => { if (c.estado === 'emitido' && c.aprobado && c.comp && c.comp !== 'sin' && !c.fe) fe.push({ f: c.aprobado.fecha || c.aprobado.ts.slice(0, 10), l: c.comp, set: (x) => { c.fe = x; } }); });
     fe.sort((a, b) => a.f.localeCompare(b.f)).forEach((x) => x.set(nuevoFE(db, x.l, x.f)));
     return db;
   }
+  /* lo ya emitido no cambia si después se aprueba otra versión del presupuesto */
+  function congelar() {
+    DB.obras.forEach((o) => { if (o.anticipo && o.anticipo.fecha && !o.anticipo.importes) M.congelarAnticipo(o.id); });
+    DB.certificados.forEach((c) => { if (c.estado === 'emitido' && c.honPct == null) { const p = M.presAprobado(c.obra); if (p) { c.pres = p.id; c.honPct = M.honCalc(p); } } });
+  }
   function cargar() {
-    try { const s = localStorage.getItem(KEY); if (s) { const d = JSON.parse(s); if (d && d.version === 1) { DB = d; M.usar(DB); return; } } } catch (e) { /* base nueva */ }
-    DB = normalizar(window.MOMO_SEED()); M.usar(DB); M.resolverAutos(); guardar();
+    try { const s = localStorage.getItem(KEY); if (s) { const d = JSON.parse(s); if (d && d.version === 1) { DB = normalizar(d); M.usar(DB); congelar(); return; } } } catch (e) { /* base nueva */ }
+    DB = normalizar(window.MOMO_SEED()); M.usar(DB); M.resolverAutos(); congelar(); guardar();
   }
   function guardar() { try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) { toast('No se pudo guardar en este navegador.', 'warning'); } }
   const nid = (p) => p + (++DB.contadores.id);
-  const creado = () => ({ por: UI.usuario, ts: new Date().toISOString() });
-  function log(txt, obra) { DB.auditoria.unshift({ ts: new Date().toISOString(), por: UI.usuario, txt, obra: obra || '' }); DB.auditoria = DB.auditoria.slice(0, 200); }
+  const creado = () => ({ por: yo().id, ts: new Date().toISOString(), fecha: hoy() });
+  function log(txt, obra, sin) { const l = { ts: new Date().toISOString(), por: yo().id, txt, obra: obra || '' }; if (sin) l.sin = true; DB.auditoria.unshift(l); DB.auditoria = DB.auditoria.slice(0, 200); }
 
   /* ================= perfiles ================= */
-  const PERM = {
-    socio: { costos: 1, margen: 1, sin: 1, plata: 1, teso: 1, config: 1, aprobar: 1, editarPres: 1, emitir: 1, archivar: 1 },
-    adm: { costos: 1, margen: 0, sin: 0, plata: 1, teso: 1, config: 1, aprobar: 0, editarPres: 1, emitir: 1, archivar: 1 },
-    arq: { costos: 0, margen: 0, sin: 0, plata: 0, teso: 0, config: 0, aprobar: 0, editarPres: 0, emitir: 0, archivar: 0 }
+  /* permisos por perfil: los editan los socios en Configuración > Equipo y accesos (se guardan en la base) */
+  const PERM_DEF = {
+    socio: { plata: 1, saldos: 1, teso: 1, costos: 1, editarPres: 1, aprobar: 1, emitir: 1, margen: 1, sin: 1, caja: 1, seguros: 1, archivar: 1, config: 1, accesos: 1 },
+    adm: { plata: 1, saldos: 0, teso: 1, costos: 1, editarPres: 1, aprobar: 0, emitir: 1, margen: 0, sin: 0, caja: 1, seguros: 1, archivar: 1, config: 1, accesos: 0 },
+    arq: { plata: 0, saldos: 0, teso: 0, costos: 0, editarPres: 0, aprobar: 0, emitir: 0, margen: 0, sin: 0, caja: 1, seguros: 1, archivar: 0, config: 0, accesos: 0 }
   };
+  const PERM_FILAS = [['plata', 'Cobros, pagos y cheques (ver y cargar)'], ['saldos', 'Ver saldos de bancos y efectivo'], ['teso', 'Tesorería y facturación'], ['costos', 'Presupuestos: ver costos y proveedores'], ['editarPres', 'Presupuestos: editar borradores'], ['aprobar', 'Presupuestos: aprobar (congela el contrato)'], ['emitir', 'Certificados: emitir y registrar la aprobación del cliente'], ['margen', 'Márgenes y ganancia'], ['sin', 'Cuenta B (sin factura)'], ['caja', 'Caja chica'], ['seguros', 'Seguros'], ['archivar', 'Archivar y desarchivar clientes y proveedores'], ['config', 'Configuración'], ['accesos', 'Dar y sacar accesos']];
   const PERFIL_TXT = { socio: 'Socio', adm: 'Administración', arq: 'Arquitecto' };
   const UI = { usuario: 'u1', obras: { estado: 'curso', q: '' }, clientes: { tab: 'activos', q: '' }, proveedores: { tab: 'activos', q: '', rubro: '' }, tareas: { vista: 'todas', obra: '' }, teso: { cheques: 'cartera', anulados: false, cuenta: '' }, certDraft: null };
   try { const u = localStorage.getItem('momo-usuario'); if (u) UI.usuario = u; } catch (e) { /* nada */ }
-  const yo = () => M.usuario(UI.usuario) || DB.equipo[0];
+  const activos = () => DB.equipo.filter((u) => u.activo !== false);
+  const yo = () => { const u = M.usuario(UI.usuario); return u && u.activo !== false ? u : (activos().find((x) => x.perfil === 'socio') || DB.equipo[0]); };
   const perfil = () => yo().perfil;
-  const puede = (k) => !!PERM[perfil()][k];
+  const puede = (k) => !!(((DB && DB.permisos) || PERM_DEF)[perfil()] || {})[k];
 
   /* quien no ve plata tampoco la lee en el historial */
-  const actividadVisible = (l) => puede('plata') ? l : l.filter((x) => !/cobro|pago|cheque|\$|USD|gasto|caja|certificado N° \d+ \(/i.test(x.txt));
+  const actividadVisible = (l) => { if (!puede('sin')) l = l.filter((x) => !x.sin && !/cuenta B|sin factura/i.test(x.txt)); return puede('plata') ? l : l.filter((x) => !/cobro|pago|cheque|\$|USD|gasto|caja|certificado N° \d+ \(/i.test(x.txt)); };
 
   /* totales en pesos y en dólares: lado a lado si hay dos, uno solo alineado a la derecha si hay uno */
   const bloquesTotales = (bloques, enCard) => { const b = bloques.filter(Boolean).map((x) => enCard ? '<div class="card"><div class="card-b">' + x + '</div></div>' : '<div>' + x + '</div>'); return '<div class="totales' + (b.length === 1 ? ' uno' : '') + '">' + b.join('') + '</div>'; };
@@ -79,10 +92,17 @@
   const doble = (o, fn) => { const f = fn || fmt; const a = []; if (o.ARS || !o.USD) a.push(f(o.ARS, 'ARS')); if (o.USD) a.push(f(o.USD, 'USD')); return a.join(' · '); };
   const ESTADO_OBRA = { presupuesto: ['Presupuestando', ''], curso: ['En curso', 'b-info'], terminada: ['Terminada', 'b-ok'], archivada: ['Archivada', ''] };
   const estadoObra = (o) => badge(ESTADO_OBRA[o.estado][0], ESTADO_OBRA[o.estado][1]);
-  const ESTADO_CARGO = { Cobrado: 'b-ok', Parcial: 'b-warn', Pendiente: 'b-bad' };
+  const ESTADO_CARGO = { Cobrado: 'b-ok', Parcial: 'b-warn', Pendiente: 'b-info' };
   const compTxt = (c) => c === 'sin' ? 'Sin factura' : c ? 'Factura ' + c : '';
   const vacio = (icono, txt, extra) => '<div class="vacio-estado">' + ic(icono) + '<div>' + esc(txt) + '</div>' + (extra || '') + '</div>';
   const certNombre = (c) => 'Certificado N° ' + c.num;
+  const ctaNombre = (c) => c === 'B' ? 'Cuenta B · sin factura' : 'Cuenta A · con factura';
+  const punto = (n) => '<i class="cc-dot cc-' + (n || 0) + '" aria-hidden="true"></i>';
+  const carpetaObra = (o) => 'Obras / ' + o.num + ' ' + o.nombre;
+  const btnDrive = (ruta, txt) => '<button type="button" class="btn sm" data-accion="drive" data-ruta="' + esc(ruta) + '">' + ic('google-drive-logo') + esc(txt || 'Guardar en Drive') + '</button>';
+  const compDeCargo = (id) => { const cg = M.cargo(id); if (cg) return cg.comp; const ce = M.cert(id); return ce ? ce.comp : ''; };
+  function aDrive(ruta) { log('Guardó en Drive: ' + ruta, '', /Cuenta B/.test(ruta)); guardar(); toast('Guardado en Drive: ' + DB.config.drive + ' / ' + ruta + '. En la maqueta es simulado.', 'google-drive-logo'); }
+  const cifraH = (l, v, s, cls) => '<div class="cifra' + (cls ? ' ' + cls : '') + '"><div class="l">' + esc(l) + '</div><div class="v">' + v + '</div><div class="s">' + esc(s) + '</div></div>';
 
   /* ================= navegación ================= */
   function ruta() { const h = (location.hash || '#/inicio').replace(/^#\/?/, ''); const partes = h.split('/').filter(Boolean); return partes.length ? partes : ['inicio']; }
@@ -93,10 +113,12 @@
     const item = (href, icono, txt, activo, cuenta) => '<a href="#/' + href + '"' + (activo ? ' aria-current="page"' : '') + '>' + ic(icono) + '<span>' + txt + '</span>' + (cuenta ? '<span class="cuenta">' + cuenta + '</span>' : '') + '</a>';
     let h = '<div class="nav-grupo">' + item('inicio', 'house', 'Inicio', r === 'inicio') + item('obras', 'buildings', 'Obras', r === 'obras' || r === 'obra') + item('tareas', 'kanban', 'Tareas', r === 'tareas', vencidas) + '</div>';
     h += '<div class="nav-grupo"><h3>Contactos</h3>' + item('clientes', 'users-three', 'Clientes', r === 'clientes') + item('proveedores', 'toolbox', 'Proveedores', r === 'proveedores') + '</div>';
-    if (puede('teso') || puede('config')) {
+    if (puede('teso') || puede('config') || puede('caja') || puede('seguros')) {
       h += '<div class="nav-grupo"><h3>Administración</h3>';
       if (puede('teso')) h += item('tesoreria', 'bank', 'Tesorería', r === 'tesoreria', chq);
       if (puede('teso')) h += item('facturacion', 'receipt', 'Facturación', r === 'facturacion', DB.arcaRecibidos.filter((x) => !M.facturaDuplicada(x.prov, x.tipo, x.numero)).length);
+      if (puede('caja')) h += item('caja', 'wallet', 'Caja chica', r === 'caja');
+      if (puede('seguros')) h += item('seguros', 'shield-check', 'Seguros', r === 'seguros', DB.seguros.filter((x) => !x.baja && !x.reemplazo && ['vencido', 'porvencer'].includes(M.estadoSeguro(x).k)).length);
       if (puede('config')) h += item('config', 'gear-six', 'Configuración', r === 'config');
       h += '</div>';
     }
@@ -104,21 +126,21 @@
     const tb = (href, icono, txt, activo, cuenta) => '<a href="#/' + href + '"' + (activo ? ' aria-current="page"' : '') + '>' + ic(icono) + '<span>' + txt + '</span>' + (cuenta ? '<b>' + cuenta + '</b>' : '') + '</a>';
     setHTML($('#tabbar'), tb('inicio', 'house', 'Inicio', r === 'inicio') + tb('obras', 'buildings', 'Obras', r === 'obras' || r === 'obra') + tb('tareas', 'kanban', 'Tareas', r === 'tareas', vencidas) + (puede('teso') ? tb('tesoreria', 'bank', 'Tesorería', r === 'tesoreria', chq) : tb('clientes', 'users-three', 'Contactos', r === 'clientes' || r === 'proveedores')));
     const u = yo();
-    setHTML($('#yo'), '<span class="av grande">' + esc(iniciales(u)) + '</span><span class="yo-txt"><b>' + esc(u.nombre) + '</b><span>' + esc(PERFIL_TXT[u.perfil]) + '</span></span><label class="yo-sel"><span class="sr-only">Ver como</span><select class="input" id="ver-como-2">' + DB.equipo.map((x) => '<option value="' + x.id + '"' + (x.id === UI.usuario ? ' selected' : '') + '>' + esc(x.nombre + ' · ' + PERFIL_TXT[x.perfil]) + '</option>').join('') + '</select></label>');
+    setHTML($('#yo'), '<span class="av grande">' + esc(iniciales(u)) + '</span><span class="yo-txt"><b>' + esc(u.nombre) + '</b><span>' + esc(PERFIL_TXT[u.perfil]) + '</span></span><label class="yo-sel"><span class="sr-only">Ver como</span><select class="input" id="ver-como-2">' + activos().map((x) => '<option value="' + x.id + '"' + (x.id === UI.usuario ? ' selected' : '') + '>' + esc(x.nombre + ' · ' + PERFIL_TXT[x.perfil]) + '</option>').join('') + '</select></label>');
   }
   function migas(arr) {
     const tm = $('#titulo-movil'); if (tm) tm.textContent = arr[arr.length - 1][0];
     setHTML($('#migas'), arr.length < 2 ? '' : arr.map((m, i) => i === arr.length - 1 ? '<b>' + esc(m[0]) + '</b>' : '<a href="' + m[1] + '">' + esc(m[0]) + '</a>' + ic('caret-right')).join(''));
   }
   function pintarVerComo() {
-    setHTML($('#ver-como'), DB.equipo.map((u) => '<option value="' + u.id + '"' + (u.id === UI.usuario ? ' selected' : '') + '>' + esc(u.nombre + ' · ' + PERFIL_TXT[u.perfil]) + '</option>').join(''));
+    setHTML($('#ver-como'), activos().map((u) => '<option value="' + u.id + '"' + (u.id === UI.usuario ? ' selected' : '') + '>' + esc(u.nombre + ' · ' + PERFIL_TXT[u.perfil]) + '</option>').join(''));
   }
 
   function render(animar) {
     const p = ruta();
-    const vistas = { inicio: vInicio, obras: vObras, obra: vObra, tareas: vTareas, clientes: vClientes, proveedores: vProveedores, tesoreria: vTesoreria, facturacion: vFacturacion, config: vConfig };
+    const vistas = { inicio: vInicio, obras: vObras, obra: vObra, tareas: vTareas, clientes: vClientes, proveedores: vProveedores, tesoreria: vTesoreria, facturacion: vFacturacion, caja: vCaja, seguros: vSeguros, config: vConfig };
     let V = vistas[p[0]] || vInicio;
-    if (((p[0] === 'tesoreria' || p[0] === 'facturacion') && !puede('teso')) || (p[0] === 'config' && !puede('config'))) V = vInicio;
+    if (((p[0] === 'tesoreria' || p[0] === 'facturacion') && !puede('teso')) || (p[0] === 'config' && !puede('config')) || (p[0] === 'caja' && !puede('caja')) || (p[0] === 'seguros' && !puede('seguros'))) V = vInicio;
     if (p[0] === 'obra' && !M.obra(p[1])) V = vObras;
     const html = V(p);
     setHTML($('#vista'), '<div class="' + (animar ? 'entra' : '') + '">' + html + '</div>');
@@ -202,6 +224,12 @@
         a.push({ n: 'warn', i: 'bank', t: 'Cheque propio N° ' + c.numero + ' debita en ' + M.dias(c.pago) + ' días', s: fmt(c.importe) + ' en ' + c.banco + '. Que haya fondos ese día.', href: '#/tesoreria/cheques', b: 'Ver' });
       });
     }
+    if (puede('emitir')) DB.certificados.filter((c) => c.estado === 'emitido' && !c.aprobado).forEach((c) => {
+      const o = M.obra(c.obra); if (!o) return; const env = c.enviado ? -M.dias(c.enviado.ts.slice(0, 10)) : null;
+      a.push(env == null
+        ? { n: 'warn', i: 'paper-plane-tilt', t: o.nombre + ': certificado N° ' + c.num + ' emitido, falta mandarlo al cliente', s: 'Los 4 documentos (certificado, economías y demasías, ajuste CAC y orden de pago) están listos.', href: '#/obra/' + o.id + '/certificados', b: 'Ver' }
+        : { n: env > 7 ? 'warn' : '', i: 'paper-plane-tilt', t: o.nombre + ': certificado N° ' + c.num + ' espera la aprobación del cliente', s: 'Enviado ' + (env <= 0 ? 'hoy' : 'hace ' + env + (env === 1 ? ' día' : ' días')) + '. Cuando lo aprueben se factura o pasa a la cuenta B.', href: '#/obra/' + o.id + '/certificados', b: 'Ver' });
+    });
     DB.obras.filter((o) => o.estado === 'curso').forEach((o) => {
       const b = M.borradorDe(o.id);
       if (b && puede('emitir')) a.push({ n: 'warn', i: 'file-text', t: o.nombre + ': certificado N° ' + b.num + ' para revisar', s: 'Lo cargó ' + (M.usuario(b.creado.por) || {}).nombre + '. Revisá el avance y emitilo.', href: '#/obra/' + o.id + '/certificado/' + b.id, b: 'Revisar' });
@@ -211,7 +239,7 @@
     if (puede('plata')) {
       DB.obras.forEach((o) => M.cargos(o.id).filter((c) => verSin || c.comp !== 'sin').forEach((c) => {
         const e = M.estadoCargo(c); const d = -M.dias(c.fecha);
-        if (e.estado !== 'Cobrado' && d > 10) a.push({ n: d > 30 ? 'bad' : 'warn', i: 'hand-coins', t: (M.cliente(o.cliente) || {}).razon + ' debe ' + doble(e.saldo), s: c.nombre + ' de ' + o.nombre + ' · emitido hace ' + d + ' días', href: '#/obra/' + o.id + '/cuenta', b: 'Ver cuenta' });
+        if (e.estado !== 'Cobrado' && d > 10) a.push({ n: d > 30 ? 'bad' : 'warn', i: 'hand-coins', t: (M.cliente(o.cliente) || {}).razon + ' debe ' + doble({ ARS: Math.max(0, e.saldo.ARS), USD: Math.max(0, e.saldo.USD) }), s: c.nombre + ' de ' + o.nombre + (verSin ? ' · ' + ctaNombre(M.ctaDe(c)) : '') + ' · ' + (c.tipo === 'anticipo' ? 'emitido' : 'aprobado') + ' hace ' + d + ' días', href: '#/obra/' + o.id + '/cuenta', b: 'Ver cuenta' });
       }));
       let aPagar = 0, nObras = 0; DB.obras.filter((o) => o.estado === 'curso').forEach((o) => { const r = M.resumen(o.id, verSin); if (r.aPagar.ARS > 0) { aPagar += r.aPagar.ARS; nObras++; } });
       if (aPagar > 0) a.push({ n: '', i: 'toolbox', t: 'Proveedores con avance certificado sin pagar: ' + fmt(aPagar), s: 'En ' + nObras + (nObras === 1 ? ' obra' : ' obras') + '. Sale del avance de cada certificado contra lo pagado.', href: '#/obras', b: 'Ver obras' });
@@ -222,8 +250,12 @@
       else if (!M.indice(hoy().slice(0, 7))) a.push({ n: '', i: 'chart-line-up', t: 'Índice CAC de ' + M.mesTxt(hoy().slice(0, 7)) + ' todavía sin cargar', s: 'Se usa para los certificados del mes que viene. Cargalo cuando se publique.', href: '#/config/cac', b: 'Cargar' });
     }
     DB.presupuestos.filter((p) => p.estado === 'borrador').forEach((p) => { const o = M.obra(p.obra); a.push({ n: '', i: 'list-checks', t: 'Presupuesto de ' + o.nombre + ' en borrador', s: 'Versión ' + p.version + ' · ' + p.items.length + ' ítems' + (puede('aprobar') ? '. Revisalo y aprobalo para arrancar la obra.' : '. Lo aprueba un socio.'), href: '#/obra/' + o.id + '/presupuesto', b: 'Abrir' }); });
-    DB.tareas.filter((t) => t.resp === UI.usuario && t.col !== 'hecha' && t.vence && M.dias(t.vence) < 0).forEach((t) => a.push({ n: 'bad', i: 'clock', t: 'Tarea vencida: ' + t.titulo, s: (t.obra ? M.obra(t.obra).nombre + ' · ' : '') + 'venció el ' + fFecha(t.vence), href: '#/tareas', b: 'Ver' }));
-    DB.tareas.filter((t) => t.resp === UI.usuario && t.col !== 'hecha' && t.vence && M.dias(t.vence) >= 0 && M.dias(t.vence) <= 3).forEach((t) => { const d = M.dias(t.vence); a.push({ n: d === 0 ? 'warn' : '', i: 'check-square', t: 'Tarea: ' + t.titulo, s: (t.obra ? M.obra(t.obra).nombre + ' · ' : '') + (d === 0 ? 'vence hoy' : 'vence en ' + d + (d === 1 ? ' día' : ' días')), href: '#/tareas', b: 'Ver' }); });
+    /* las tareas no van acá: tienen su propia tarjeta en Inicio (Mis tareas pendientes) */
+    if (puede('seguros')) DB.seguros.filter((s) => !s.baja && !s.reemplazo).forEach((s) => {
+      const e = M.estadoSeguro(s); const pedido = DB.solicitudesSeguro.some((q) => q.estado === 'enviada' && q.tipo === s.tipo && (q.obra || '') === (s.obra || ''));
+      if (e.k === 'vencido') a.push({ n: 'bad', i: 'shield-warning', t: 'Seguro vencido: ' + s.desc, s: s.aseguradora + ' · póliza ' + s.poliza + ' · ' + e.txt.toLowerCase() + (pedido ? ' · la renovación ya se le pidió al productor' : ''), href: '#/seguros', b: 'Ver' });
+      else if (e.k === 'porvencer') a.push({ n: e.d <= 10 && !pedido ? 'warn' : '', i: 'shield-check', t: 'Seguro por vencer: ' + s.desc, s: e.txt + ' · ' + s.aseguradora + (pedido ? ' · renovación pedida' : ''), href: '#/seguros', b: 'Ver' });
+    });
     if (puede('plata')) {
       const cuit = DB.clientes.filter((c) => !c.archivado && !c.cf && !M.cuitValido(c.cuit)).length + DB.proveedores.filter((p) => !p.archivado && !p.interno && !M.cuitValido(p.cuit)).length;
       if (cuit) a.push({ n: '', i: 'identification-card', t: cuit + ' contactos con CUIT a completar', s: 'No se pueden facturar ni pagar con retenciones hasta completarlo.', href: '#/proveedores', b: 'Completar' });
@@ -253,11 +285,23 @@
       kpis = '<div class="kpis" data-stagger>' + kpi('buildings', 'Obras en curso', String(curso.length), 'a cargo del estudio') + kpi('list-checks', 'Mis tareas abiertas', String(mias.length), 'en todas las obras') + kpi('clock', 'Vencidas', String(mias.filter((t) => t.vence && M.dias(t.vence) < 0).length), 'para ponerse al día', mias.some((t) => t.vence && M.dias(t.vence) < 0)) + kpi('file-text', 'Certificados para revisar', String(DB.certificados.filter((c) => c.estado === 'borrador').length), 'cargados y sin emitir') + '</div>';
     }
     const al = alertas();
-    const alHtml = al.length ? '<ul class="alertas">' + al.map((x) => '<li><span class="ic ' + x.n + '">' + ic(x.i) + '</span><div><div class="t">' + esc(x.t) + '</div><div class="s">' + esc(x.s) + '</div></div><a class="btn sm" href="' + x.href + '">' + esc(x.b) + '</a></li>').join('') + '</ul>' : vacio('check-circle', 'Nada pendiente para hoy.');
+    const visibles = al.length > 6 && !UI.todosAvisos ? al.slice(0, 6) : al;
+    const alHtml = al.length ? '<ul class="alertas">' + visibles.map((x) => '<li><span class="ic ' + x.n + '">' + ic(x.i) + '</span><div><div class="t">' + esc(x.t) + '</div><div class="s">' + esc(x.s) + '</div></div><a class="btn sm" href="' + x.href + '">' + esc(x.b) + '</a></li>').join('') + '</ul>' + (al.length > 6 ? '<button type="button" class="btn sm ghost ver-mas" data-accion="todos-avisos">' + (UI.todosAvisos ? 'Ver solo los más urgentes' : 'Ver los ' + al.length + ' avisos') + '</button>' : '') : vacio('check-circle', 'Nada pendiente para hoy.');
     const act = actividadVisible(DB.auditoria).slice(0, 5).map((x) => '<li><span class="av">' + esc(iniciales(M.usuario(x.por))) + '</span><div>' + esc(x.txt) + (x.obra && M.obra(x.obra) ? '<div class="tenue">' + esc(M.obra(x.obra).nombre) + '</div>' : '') + '</div><span class="cuando">' + fRel(x.ts) + '</span></li>').join('');
     const hoyTxt = new Date().toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long' });
     return '<div class="encabezado"><div><h1>' + saludo + ', ' + esc(u.nombre) + '</h1><p>' + esc(hoyTxt.charAt(0).toUpperCase() + hoyTxt.slice(1)) + ' · ' + al.length + ' avisos para hoy</p></div></div>' + kpis +
-      '<div class="grilla-2 parejo"><div class="card"><div class="card-h"><h2>Para hoy</h2><span class="sub">' + al.length + ' avisos</span></div><div class="card-b">' + alHtml + '</div></div><div class="pila">' + (puede('plata') ? cardFlujo() : '') + '<div class="card"><div class="card-h"><h2>Actividad reciente</h2><span class="sub">Cada carga queda firmada</span></div><div class="card-b"><ul class="actividad">' + act + '</ul></div></div></div></div>';
+      '<div class="grilla-2 parejo"><div class="pila">' + (puede('plata') ? '' : cardTareas()) + '<div class="card"><div class="card-h"><h2>Para hoy</h2><span class="sub">' + al.length + ' avisos</span></div><div class="card-b">' + alHtml + '</div></div>' + (puede('plata') ? cardTareas() : '') + '</div><div class="pila">' + (puede('plata') ? cardFlujo() : '') + '<div class="card"><div class="card-h"><h2>Actividad reciente</h2><span class="sub">Cada carga queda firmada</span></div><div class="card-b"><ul class="actividad">' + act + '</ul></div></div></div></div>';
+  }
+  /* tareas y reuniones abiertas de quien usa el sistema, la más urgente primero */
+  function cardTareas() {
+    const mias = DB.tareas.filter((t) => t.resp === UI.usuario && t.col !== 'hecha').sort((a, b) => (a.vence || '9').localeCompare(b.vence || '9') || (a.hora || '').localeCompare(b.hora || ''));
+    const li = mias.slice(0, 6).map((t) => {
+      const d = t.vence ? M.dias(t.vence) : null;
+      const cuando = d == null ? 'sin fecha' : d < 0 ? 'venció hace ' + (-d) + (d === -1 ? ' día' : ' días') : d === 0 ? 'hoy' : d === 1 ? 'mañana' : fFecha(t.vence);
+      const reu = t.tipo === 'reunion';
+      return '<li><span class="ic ' + (d != null && d < 0 ? 'bad' : d === 0 ? 'warn' : '') + '">' + ic(reu ? 'calendar-dots' : 'check-square') + '</span><div><div class="t">' + esc(t.titulo) + '</div><div class="s">' + esc((reu ? 'Reunión · ' : '') + (t.obra && M.obra(t.obra) ? M.obra(t.obra).nombre : 'General') + ' · ' + cuando + (t.hora ? ' a las ' + t.hora : '') + (reu ? (t.cal ? ' · en el calendario' : ' · falta agendar') : '')) + '</div></div>' + (reu && !t.cal ? '<a class="btn sm" href="' + esc(urlCalendar(t)) + '" target="_blank" rel="noopener" data-accion="agendar" data-id="' + t.id + '">' + ic('calendar-plus') + 'Agendar</a>' : '<button type="button" class="btn sm" data-accion="editar-tarea" data-id="' + t.id + '">Abrir</button>') + '</li>';
+    }).join('');
+    return '<div class="card"><div class="card-h"><h2>Mis tareas pendientes</h2><span class="sub">' + mias.length + (mias.length === 1 ? ' abierta' : ' abiertas') + '</span><div class="der"><a class="btn sm ghost" href="#/tareas">Ver tablero</a></div></div><div class="card-b">' + (li ? '<ul class="alertas">' + li + '</ul>' + (mias.length > 6 ? '<p class="tenue m0">Y ' + (mias.length - 6) + ' más en el tablero.</p>' : '') : vacio('check-circle', 'No tenés tareas pendientes.')) + '</div></div>';
   }
   function cardFlujo() {
     const meses = M.flujoMensual(6, puede('sin'));
@@ -317,7 +361,7 @@
       const r = M.resumen(o.id, verSin);
       return '<tr class="clic" data-ir="#/obra/' + o.id + '"><td><span class="nro">' + o.num + '</span><b>' + esc(o.nombre) + '</b><span class="sec">' + esc((M.cliente(o.cliente) || {}).razon) + ' · ' + esc(o.dir) + '</span></td><td>' + estadoObra(o) + '</td><td>' + (r.aprobado ? barra(r.avance) : '<span class="tenue">Sin contrato</span>') + '</td><td class="num">' + doble({ ARS: r.pres.ARS.total, USD: r.pres.USD.total }, fmtM) + '</td>' + (puede('plata') ? '<td class="num">' + doble(r.porCobrar, fmtM) + '</td>' : '') + '<td>' + persona(o.resp) + '</td><td class="tenue">' + (o.inicio ? fFecha(o.inicio) : '') + (o.fin ? ' al ' + fFecha(o.fin) : '') + '</td></tr>';
     }).join('') + '</tbody></table></div>';
-    return '<div class="encabezado"><div><h1>Obras</h1><p>Cada obra junta su presupuesto, certificados, proveedores, cuenta del cliente, caja chica y documentos.</p></div><div class="acciones">' + (puede('editarPres') ? '<button class="btn primary" data-accion="nueva-obra">' + ic('plus') + 'Nueva obra</button>' : '') + '</div></div>' +
+    return '<div class="encabezado"><div><h1>Obras</h1><p>Cada obra junta su presupuesto, certificados, proveedores, cuenta del cliente y documentos.</p></div><div class="acciones">' + (puede('editarPres') ? '<button class="btn primary" data-accion="nueva-obra">' + ic('plus') + 'Nueva obra</button>' : '') + '</div></div>' +
       '<div class="toolbar"><div class="filtros"><div class="segmentado">' + seg + '</div>' + verBtn + '</div><div class="acciones"><label class="buscar">' + ic('magnifying-glass') + '<input class="input" id="f-obras-q" placeholder="Buscar obra, cliente o dirección" value="' + esc(f.q) + '" aria-label="Buscar obras"></label></div></div>' + cuerpo;
   }
   /* ================= OBRA (ficha con pestañas) ================= */
@@ -327,7 +371,7 @@
     UI.certDraft = null;
     migas([['Obras', '#/obras'], [o.nombre, '#/obra/' + o.id]]);
     const cli = M.cliente(o.cliente); const r = M.resumen(o.id, puede('sin'));
-    const tabs = [['resumen', 'Resumen', 'squares-four'], ['presupuesto', 'Presupuesto', 'list-checks'], ['certificados', 'Certificados', 'file-text', M.certsDe(o.id, true).filter((c) => puede('sin') || c.comp !== 'sin').length], ['proveedores', 'Proveedores', 'toolbox', 0, 'plata'], ['cuenta', 'Cuenta del cliente', 'hand-coins', 0, 'plata'], ['caja', 'Caja chica', 'wallet'], ['documentos', 'Documentos', 'files', DB.documentos.filter((d) => d.obra === o.id).length]]
+    const tabs = [['resumen', 'Resumen', 'squares-four'], ['presupuesto', 'Presupuesto', 'list-checks'], ['certificados', 'Certificados', 'file-text', M.certsDe(o.id, true).filter((c) => puede('sin') || c.comp !== 'sin').length], ['proveedores', 'Proveedores', 'toolbox', 0, 'plata'], ['cuenta', 'Cuenta del cliente', 'hand-coins', 0, 'plata'], ['documentos', 'Documentos', 'files', DB.documentos.filter((d) => d.obra === o.id).length]]
       .filter((t) => !t[4] || puede(t[4]));
     const tabsHtml = '<nav class="tabs" aria-label="Secciones de la obra">' + tabs.map((t) => '<a href="#/obra/' + o.id + '/' + t[0] + '"' + (t[0] === tab ? ' aria-current="page"' : '') + '>' + ic(t[2]) + t[1] + (t[3] ? '<span class="cuenta">' + t[3] + '</span>' : '') + '</a>').join('') + '</nav>';
     const anillo = r.aprobado ? '<div class="anillo"><svg viewBox="0 0 64 64" aria-hidden="true"><circle class="an-fondo" cx="32" cy="32" r="27" pathLength="100"/><circle class="an-valor" cx="32" cy="32" r="27" pathLength="100" stroke-dasharray="100" stroke-dashoffset="' + (100 - Math.min(100, r.avance)).toFixed(1) + '"/></svg><span class="an-txt"><b>' + Math.round(r.avance) + '%</b>avance</span></div>' : '';
@@ -335,22 +379,21 @@
     const cab = '<header class="obra-hero' + (o.foto ? '' : ' sin-foto') + '">' + (o.foto ? '<img class="oh-img" data-foto src="' + esc(o.foto) + '" alt="">' : '') + '<div class="oh-scrim"></div>' +
       '<div class="oh-c"><div class="oh-txt"><div class="oh-top">' + esc(ESTADO_OBRA[o.estado][0]) + ' · Obra ' + o.num + (o.motivo && o.estado === 'archivada' ? ' · ' + esc(o.motivo) : '') + '</div><h1>' + esc(o.nombre) + '</h1><div class="oh-meta">' + meta + '</div></div>' + anillo + '</div>' +
       (puede('editarPres') ? '<button class="btn oh-editar" data-accion="editar-obra" data-id="' + o.id + '" aria-label="Editar obra">' + ic('pencil-simple') + '<span>Editar</span></button>' : '') + '</header>';
-    const T = { resumen: tResumen, presupuesto: tPresupuesto, certificados: tCertificados, proveedores: tProveedores, cuenta: tCuenta, caja: tCaja, documentos: tDocs }[tab] || tResumen;
+    const T = { resumen: tResumen, presupuesto: tPresupuesto, certificados: tCertificados, proveedores: tProveedores, cuenta: tCuenta, documentos: tDocs }[tab] || tResumen;
     return cab + tabsHtml + T(o);
   }
   function tResumen(o) {
     const verSin = puede('sin'); const r = M.resumen(o.id, verSin); const tot = { ARS: r.pres.ARS.total, USD: r.pres.USD.total };
     const cifra = (l, v, s) => '<div class="cifra"><div class="l">' + esc(l) + '</div><div class="v">' + v + '</div><div class="s">' + esc(s) + '</div></div>';
-    let cifras = cifra('Contrato con honorarios', esc(doble(tot)), r.aprobado ? 'Presupuesto aprobado, honorarios ' + o.honorarios + '%' : 'Presupuesto en borrador') +
+    const hon = M.honDe(M.presVigente(o.id));
+    let cifras = cifra('Contrato con honorarios', esc(doble(tot)), (r.aprobado ? 'Presupuesto aprobado' : 'Presupuesto en borrador') + (hon == null ? ', honorarios sin definir' : ', honorarios ' + hon + '%') + (r.pres.ARS.directo ? '. Aparte, ' + fmt(r.pres.ARS.directo) + ' que el cliente paga directo' : '')) +
       cifra('Avance de obra', Math.round(r.avance) + '%', M.certsDe(o.id).length + ' certificados emitidos');
     if (puede('plata')) {
       cifras += cifra('Cobrado (con IVA)', esc(doble(r.cobrado)), 'Por cobrar: ' + doble(r.porCobrar)) +
         cifra('Costo pactado con proveedores', esc(doble(r.pactado)), 'Pagado: ' + doble(r.pagado)) +
         cifra('A pagar por avance', esc(doble(r.aPagar)), 'Lo certificado a cada proveedor menos lo pagado');
-      cifras += cifra('Caja chica', esc(fmt(r.cajaSaldo)), 'Gastado en obra: ' + fmt(r.caja));
-    } else {
-      cifras += cifra('Caja chica', esc(fmt(r.cajaSaldo)), 'Gastado en obra: ' + fmt(r.caja));
     }
+    if (r.caja || puede('caja')) cifras += cifra('Gastos de caja chica', esc(fmt(r.caja)), 'Imputados a esta obra desde la caja del estudio');
     const rubros = M.avanceRubros(o.id);
     const rubHtml = rubros.length ? '<div class="tabla-wrap"><table><tbody>' + rubros.map((x) => '<tr><td><span class="nro">' + esc(M.rubro(x.rubro).num) + '</span>' + esc(M.rubro(x.rubro).nombre) + '</td><td class="num">' + barra(x.pct) + '</td></tr>').join('') + '</tbody></table></div>' : '<div class="card-b">' + vacio('list-checks', 'El avance aparece cuando el presupuesto está aprobado.') + '</div>';
     const act = actividadVisible(DB.auditoria.filter((x) => x.obra === o.id)).slice(0, 6).map((x) => '<li><span class="av">' + esc(iniciales(M.usuario(x.por))) + '</span><div>' + esc(x.txt) + '</div><span class="cuando">' + fRel(x.ts) + '</span></li>').join('');
@@ -389,21 +432,23 @@
     const cols = 7 + (conCostos ? 2 : 0) + (verMargen ? 1 : 0) + (editable ? 1 : 0);
     let filas = '';
     porRubro.forEach((x) => {
-      const sub = x.items.reduce((s, i) => { s[i.mon] = (s[i.mon] || 0) + i.cant * i.venta; return s; }, {});
+      const sub = x.items.reduce((s, i) => { if (!i.directo) s[i.mon] = (s[i.mon] || 0) + i.cant * i.venta; return s; }, {});
       filas += '<tr class="rubro"><td colspan="' + (cols - (editable ? 2 : 1)) + '"><span class="nro">' + esc(x.r.num) + '</span>' + esc(x.r.nombre) + '</td><td class="num">' + doble({ ARS: sub.ARS || 0, USD: sub.USD || 0 }) + '</td>' + (editable ? '<td></td>' : '') + '</tr>';
       x.items.forEach((i, k) => {
         const pv = M.prov(i.prov);
-        const extra = (i.soloCosto ? ' ' + badge('Solo costo') : '') + (conCostos && i.cotizaciones && i.cotizaciones.length ? ' <button type="button" class="chip-mini" data-accion="ver-cotiz" data-id="' + i.id + '">' + ic('scales') + i.cotizaciones.length + ' cotizaciones</button>' : '') + (i.nota ? '<span class="sec" title="' + esc(i.nota) + '">' + esc(i.nota) + '</span>' : '');
+        const extra = (i.soloCosto ? ' ' + badge('Solo costo') : '') + (i.directo ? ' ' + badge('Lo paga el cliente directo', 'b-info') : '') + (conCostos && i.cotizaciones && i.cotizaciones.length ? ' <button type="button" class="chip-mini" data-accion="ver-cotiz" data-id="' + i.id + '">' + ic('scales') + i.cotizaciones.length + ' cotizaciones</button>' : '') + (i.nota ? '<span class="sec" title="' + esc(i.nota) + '">' + esc(i.nota) + '</span>' : '');
         filas += '<tr><td class="wrap"><span class="nro">' + esc(x.r.num + '.' + (k + 1)) + '</span>' + esc(i.desc) + monTag(i.mon) + extra + '</td><td>' + esc(i.unidad) + '</td><td class="num">' + fmtInput(i.cant) + '</td>' +
-          (conCostos ? '<td class="num">' + fmt(i.costo, i.mon) + '</td><td class="num">' + fmt(i.cant * i.costo, i.mon) + '</td>' : '') +
-          '<td class="num">' + fmt(i.venta, i.mon) + '</td>' + (verMargen ? '<td class="num">' + pct(M.margenItem(i)) + '</td>' : '') +
+          (conCostos ? (i.directo ? '<td class="num tenue">-</td><td class="num tenue">-</td>' : '<td class="num">' + fmt(i.costo, i.mon) + '</td><td class="num">' + fmt(i.cant * i.costo, i.mon) + '</td>') : '') +
+          '<td class="num">' + fmt(i.venta, i.mon) + '</td>' + (verMargen ? '<td class="num">' + (i.directo ? '<span class="tenue">-</span>' : pct(M.margenItem(i))) + '</td>' : '') +
           '<td>' + (conCostos ? (pv ? esc(pv.razon) : '<span class="badge b-warn">Sin proveedor</span>') : '') + '</td><td class="num">' + (p.estado === 'aprobado' ? barra(M.acumTotal(p.obra, i.id)) : '') + '</td><td class="num"><b>' + fmt(i.cant * i.venta, i.mon) + '</b></td>' +
           (editable ? '<td><div class="acc-fila"><button class="btn sm icon ghost" data-accion="editar-item" data-id="' + i.id + '" aria-label="Editar ítem">' + ic('pencil-simple') + '</button><button class="btn sm icon ghost" data-accion="quitar-item" data-id="' + i.id + '" aria-label="Quitar ítem">' + ic('trash') + '</button></div></td>' : '') + '</tr>';
       });
     });
     const tot = (k) => {
-      if (!t[k].venta) return '';
-      return '<div class="desglose">' + (conCostos ? '<span>Costo total</span><span class="r">' + fmt(t[k].costo, k) + '</span>' : '') + '<span>Subtotal de obra</span><span class="r">' + fmt(t[k].venta, k) + '</span><span>Honorarios ' + o.honorarios + '%</span><span class="r">' + fmt(t[k].hon, k) + '</span><span class="sep"></span><span class="total">Total ' + (k === 'USD' ? 'en dólares' : 'en pesos') + '</span><span class="r total">' + fmt(t[k].total, k) + '</span>' + (verMargen ? '<span class="nota">Margen previsto ' + pct(t[k].total ? (t[k].total - t[k].costo) / t[k].total * 100 : 0) + ' (venta + honorarios contra costo)</span>' : '') + '</div>';
+      if (!t[k].venta && !t[k].directo) return '';
+      const hon = M.honDe(p);
+      return '<div class="desglose">' + (conCostos ? '<span>Costo total</span><span class="r">' + fmt(t[k].costo, k) + '</span>' : '') + '<span>Subtotal de obra</span><span class="r">' + fmt(t[k].venta, k) + '</span><span>Honorarios ' + (hon == null ? 'sin definir' : hon + '%') + '</span><span class="r">' + fmt(t[k].hon, k) + '</span><span class="sep"></span><span class="total">Total ' + (k === 'USD' ? 'en dólares' : 'en pesos') + '</span><span class="r total">' + fmt(t[k].total, k) + '</span>' +
+        (t[k].directo ? '<span>Pagos directos del cliente</span><span class="r">' + fmt(t[k].directo, k) + '</span><span>Total de la obra</span><span class="r">' + fmt(t[k].total + t[k].directo, k) + '</span><span class="nota">Lo que el cliente le paga directo al proveedor cuenta para la obra, pero no suma honorarios ni pasa por la caja de Momo.</span>' : '') + (verMargen ? '<span class="nota">Margen previsto ' + pct(t[k].total ? (t[k].total - t[k].costo) / t[k].total * 100 : 0) + ' (venta + honorarios contra costo)</span>' : '') + '</div>';
     };
     const head = '<tr><th>Ítem</th><th>Unidad</th><th class="num">Cant.</th>' + (conCostos ? '<th class="num">Costo unit.</th><th class="num">Costo total</th>' : '') + '<th class="num">Precio unit.</th>' + (verMargen ? '<th class="num">Margen</th>' : '') + '<th>' + (conCostos ? 'Proveedor' : '') + '</th><th class="num">' + (p.estado === 'aprobado' ? 'Avance' : '') + '</th><th class="num">Total</th>' + (editable ? '<th></th>' : '') + '</tr>';
     return { tabla: p.items.length ? '<div class="tabla-wrap"><table><thead>' + head + '</thead><tbody>' + filas + '</tbody></table></div>' : '<div class="card">' + vacio('list-checks', 'Todavía no hay ítems. Sumalos rubro por rubro.') + '</div>', totales: bloquesTotales([tot('ARS'), tot('USD')], true) };
@@ -420,9 +465,11 @@
     else if (sel.estado === 'rechazado') aviso = '<div class="bloqueado">' + ic('x-circle') + '<div><b>No aceptado por el cliente.</b> ' + esc(sel.rechazado.motivo || '') + ' · ' + fFecha(sel.rechazado.ts.slice(0, 10)) + '. Queda guardado: si vuelve, se arma una versión nueva desde acá.</div></div>';
     else if (sel.estado === 'reemplazado') aviso = '<div class="bloqueado">' + ic('clock-counter-clockwise') + '<div>Versión reemplazada. Queda guardada como historia.</div></div>';
     else {
-      const sinProv = sel.items.filter((i) => !i.prov).length;
-      aviso = '<div class="aviso info">' + ic('pencil-simple') + '<div><b>Borrador.</b> Se puede editar hasta que un socio lo apruebe. ' + (sinProv && puede('costos') ? sinProv + ' ítems sin proveedor asignado.' : '') + '</div></div>';
+      const sinProv = sel.items.filter((i) => !i.prov && !i.directo).length;
+      aviso = '<div class="aviso info">' + ic('pencil-simple') + '<div><b>Borrador.</b> Se puede editar hasta que un socio lo apruebe. ' + (M.honDe(sel) == null ? '<b>Faltan definir los honorarios.</b> ' : '') + (sinProv && puede('costos') ? sinProv + ' ítems sin proveedor asignado.' : '') + '</div></div>';
     }
+    const honV = M.honDe(sel);
+    if (editable) aviso += '<div class="hon-ctrl"><label for="pr-hon">Honorarios de este presupuesto</label><span class="hon-in-w"><input class="input der hon-in" id="pr-hon" inputmode="decimal" value="' + (honV == null ? '' : fmtInput(honV)) + '" placeholder="Sin definir"><span>%</span></span><button type="button" class="btn sm" data-accion="guardar-hon" data-id="' + sel.id + '">Guardar</button><span class="ayuda">No hay un porcentaje fijo: se define en cada presupuesto.</span></div>';
     const acciones = '<div class="toolbar"><div class="filtros">' + chips + '</div><div class="acciones">' +
       '<button class="btn" data-accion="imprimir-pres" data-id="' + sel.id + '" data-importes="0">' + ic('printer') + 'Sin importes</button><button class="btn" data-accion="imprimir-pres" data-id="' + sel.id + '" data-importes="1">' + ic('printer') + 'Para el cliente</button>' + (puede('costos') ? '<button class="btn" data-accion="imprimir-pres" data-id="' + sel.id + '" data-importes="costos">' + ic('printer') + 'Planilla de costos</button>' : '') +
       (editable ? '<button class="btn" data-accion="nuevo-item" data-id="' + sel.id + '">' + ic('plus') + 'Agregar ítem</button>' : '') +
@@ -462,41 +509,73 @@
     if (!ap) return '<div class="card">' + vacio('file-text', 'Para certificar hace falta el presupuesto aprobado.', '<p><a class="btn" href="#/obra/' + o.id + '/presupuesto">Ir al presupuesto</a></p>') + '</div>';
     const filas = certs.filter((c) => verSin || c.comp !== 'sin').map((c) => {
       if (c.estado === 'borrador') return '<tr class="clic" data-ir="#/obra/' + o.id + '/certificado/' + c.id + '"><td><b>' + certNombre(c) + '</b></td><td>' + fFecha(c.fecha) + '</td><td colspan="' + (puede('plata') ? 5 : 2) + '"><span class="badge b-warn">' + ic('pencil-simple') + 'Borrador cargado por ' + esc((M.usuario(c.creado.por) || {}).nombre) + '</span></td><td><span class="btn sm">' + (puede('emitir') ? 'Revisar y emitir' : 'Seguir cargando') + '</span></td></tr>';
-      const k = M.calcCert(c); const cargo = M.cargo(c.id); const e = M.estadoCargo(cargo);
-      return '<tr class="clic" data-accion="ver-cert" data-id="' + c.id + '"><td><b>' + certNombre(c) + '</b></td><td>' + fFecha(c.fecha) + '</td><td>' + esc(M.mesTxt(c.mesCAC)) + '</td><td class="num">' + doble({ ARS: k.mon.ARS.basico, USD: k.mon.USD.basico }) + '</td>' +
-        (puede('plata') ? '<td class="num">' + fmt(k.mon.ARS.cac) + '</td><td class="num"><b>' + doble({ ARS: k.mon.ARS.total, USD: k.mon.USD.total }) + '</b></td><td>' + esc(compTxt(c.comp)) + '</td>' : '') + '<td>' + (puede('plata') ? badge(e.estado, ESTADO_CARGO[e.estado]) : badge('Emitido', 'b-ok')) + '</td></tr>';
+      const k = M.calcCert(c); const ini = '<tr class="clic" data-accion="ver-cert" data-id="' + c.id + '"><td><b>' + certNombre(c) + '</b></td><td>' + fFecha(c.fecha) + '</td><td>' + esc(M.mesTxt(c.mesCAC)) + '</td><td class="num">' + doble({ ARS: k.mon.ARS.basico, USD: k.mon.USD.basico }) + '</td>';
+      if (!c.aprobado) return ini + (puede('plata') ? '<td class="num">' + fmt(k.mon.ARS.cac) + '</td><td class="num"><b>' + doble({ ARS: k.mon.ARS.subtotal, USD: k.mon.USD.subtotal }) + '</b><span class="sec">más IVA si se factura</span></td><td><span class="tenue">Al aprobar</span></td>' : '') + '<td>' + (c.enviado ? badge('Enviado · falta aprobación', 'b-info') : badge('Emitido · falta enviar', 'b-warn')) + '</td></tr>';
+      const cargo = M.cargo(c.id); const e = M.estadoCargo(cargo);
+      return ini + (puede('plata') ? '<td class="num">' + fmt(k.mon.ARS.cac) + '</td><td class="num"><b>' + doble({ ARS: k.mon.ARS.total, USD: k.mon.USD.total }) + '</b></td><td>' + esc(compTxt(c.comp)) + (verSin ? '<span class="sec">' + esc(ctaNombre(M.ctaDe(cargo))) + '</span>' : '') + '</td>' : '') + '<td>' + (puede('plata') ? badge(e.estado, ESTADO_CARGO[e.estado]) : badge('Aprobado', 'b-ok')) + '</td></tr>';
     }).join('');
-    return '<div class="toolbar"><div class="filtros"><span class="suave">Cada certificado trae el avance acumulado y arma la liquidación al cliente sola: avance + honorarios + demasías y economías + ajuste CAC, menos anticipo.</span></div><div class="acciones">' + nuevo + '</div></div>' +
+    return '<div class="toolbar"><div class="filtros"><span class="suave">Al emitir se arman los 4 documentos para el cliente: certificado, economías y demasías, ajuste CAC y orden de pago. Cuando el cliente lo aprueba, se factura (cuenta A) o pasa a la cuenta B.</span></div><div class="acciones">' + nuevo + '</div></div>' +
       (filas ? '<div class="tabla-wrap"><table><thead><tr><th>Certificado</th><th>Fecha</th><th>Índice CAC</th><th class="num">Avance del mes</th>' + (puede('plata') ? '<th class="num">Ajuste CAC</th><th class="num">A cobrar</th><th>Comprobante</th>' : '') + '<th>Estado</th></tr></thead><tbody>' + filas + '</tbody></table></div>' : '<div class="card">' + vacio('file-text', 'Todavía no hay certificados.') + '</div>');
   }
 
-  function docCert(c, conPlata) {
-    const o = M.obra(c.obra); const cli = M.cliente(o.cliente); const k = M.calcCert(c);
-    const filas = k.lineas.map((l) => '<tr><td>' + esc(M.rubro(l.item.rubro).num) + '. ' + esc(l.item.desc) + monTag(l.item.mon) + '</td><td class="num">' + pct(M.acumAnterior(c.obra, l.item.id, c.num)) + '</td><td class="num">' + pct(l.pct) + '</td><td class="num">' + pct(M.acumAnterior(c.obra, l.item.id, c.num) + l.pct) + '</td>' + (conPlata ? '<td class="num">' + fmt(l.imp, l.item.mon) + '</td>' : '') + '</tr>').join('');
-    const ed = (c.ed || []).map((e) => '<tr><td>' + (e.tipo === 'demasia' ? 'Demasía: ' : 'Economía: ') + esc(e.desc) + '</td><td class="num" colspan="3">' + fmtInput(e.cant) + ' × ' + fmt(e.precio, e.mon) + '</td>' + (conPlata ? '<td class="num">' + (e.tipo === 'demasia' ? '' : '-') + fmt(e.cant * e.precio, e.mon) + '</td>' : '') + '</tr>').join('');
-    const des = (m) => {
-      const x = k.mon[m]; if (!x.basico && !x.dem && !x.eco) return '';
-      return '<div class="desglose"><span>Avance del mes</span><span class="r">' + fmt(x.basico, m) + '</span><span>Honorarios ' + k.hon + '%</span><span class="r">' + fmt(x.hon, m) + '</span>' +
-        (x.dem ? '<span>Demasías</span><span class="r">' + fmt(x.dem, m) + '</span><span>Honorarios sobre demasías</span><span class="r">' + fmt(x.honED, m) + '</span>' : '') +
-        (x.eco ? '<span class="menos">Economías</span><span class="r menos">-' + fmt(x.eco, m) + '</span>' : '') +
-        (m === 'ARS' ? '<span>Ajuste CAC ' + esc(M.mesTxt(c.mesCAC)) + '</span><span class="r">' + fmt(x.cac) + '</span><span class="nota">Mano de obra ' + k.split + '% × ' + pct(k.cac.pctMO) + ' + materiales ' + (100 - k.split) + '% × ' + pct(k.cac.pctMat) + ', contra base ' + esc(M.mesTxt(DB.config.baseCAC)) + '</span>' : '<span class="nota">Los ítems en dólares no llevan ajuste CAC.</span>') +
-        (x.anticipo ? '<span class="menos">Descuento anticipo ' + pct(k.anticipoPct) + '</span><span class="r menos">-' + fmt(x.anticipo, m) + '</span>' : '') +
-        '<span class="sep"></span><span>Subtotal</span><span class="r">' + fmt(x.subtotal, m) + '</span>' + (x.iva ? '<span>IVA ' + DB.config.iva + '%</span><span class="r">' + fmt(x.iva, m) + '</span>' : '') +
-        '<span class="total">Total a cobrar' + (m === 'USD' ? ' en dólares' : '') + '</span><span class="r total">' + fmt(x.total, m) + '</span></div>';
-    };
-    return '<div class="doc imprimible"><div class="doc-cab"><img class="logo" src="' + esc($('.brand .logo').getAttribute('src')) + '" alt="MOMO"><div><h3>' + certNombre(c) + ' · ' + esc(o.nombre) + '</h3><div class="s">' + esc(cli.razon) + (cli.cuit ? ' · CUIT ' + cuitFmt(cli.cuit) : '') + '</div><div class="s">' + esc(o.dir) + '</div></div><div class="der">' + fLarga(c.fecha) + '<br>Obra ' + o.num + (c.estado === 'emitido' ? '<br>' + esc(compTxt(c.comp)) + (c.fe ? ' N° ' + esc(c.fe.pv + '-' + c.fe.nro) + '<br><span class="mono">CAE ' + esc(c.fe.cae) + '</span>' : '') : '') + '</div></div>' +
-      '<table><thead><tr><th>Ítem</th><th class="num">Anterior</th><th class="num">Este mes</th><th class="num">Acumulado</th>' + (conPlata ? '<th class="num">Importe</th>' : '') + '</tr></thead><tbody>' + filas + ed + '</tbody></table>' +
-      (conPlata ? '<div class="sp"></div>' + bloquesTotales([des('ARS'), des('USD')]) : '') + '</div>';
+  /* los 4 documentos que se le mandan al cliente con cada certificado (antes de la factura) */
+  const DOCS_CERT = [['cert', '1. Certificado'], ['ed', '2. Economías y demasías'], ['cac', '3. Ajuste CAC'], ['op', '4. Orden de pago']];
+  function docCab(c, titulo) {
+    const o = M.obra(c.obra); const cli = M.cliente(o.cliente);
+    return '<div class="doc-cab"><img class="logo" src="' + esc($('.brand .logo').getAttribute('src')) + '" alt="MOMO"><div><h3>' + esc(titulo) + ' · ' + esc(o.nombre) + '</h3><div class="s">' + esc(cli.razon) + (cli.cuit ? ' · CUIT ' + cuitFmt(cli.cuit) : '') + '</div><div class="s">' + esc(o.dir) + '</div></div><div class="der">' + fLarga(c.fecha) + '<br>Obra ' + o.num + ' · ' + certNombre(c) + (c.aprobado && c.comp ? '<br>' + esc(compTxt(c.comp)) + (c.fe ? ' N° ' + esc(c.fe.pv + '-' + c.fe.nro) + '<br><span class="mono">CAE ' + esc(c.fe.cae) + '</span>' : '') : '') + '</div></div>';
+  }
+  function docCert(c, conPlata, doc) {
+    doc = doc || 'cert';
+    const k = M.calcCert(c); const U = k.mon.USD;
+    const mons = ['ARS'].concat(U.basico || U.dem || U.eco || U.directo ? ['USD'] : []);
+    let cuerpo = '';
+    if (doc === 'ed') {
+      const ed = M.edValidas(c);
+      cuerpo = ed.length ? '<table><thead><tr><th>Concepto</th><th class="num">Cant.</th><th class="num">Mano de obra</th><th class="num">Materiales</th>' + (conPlata ? '<th class="num">Importe</th>' : '') + '</tr></thead><tbody>' + ed.map((e) => '<tr><td>' + (e.tipo === 'demasia' ? 'Demasía: ' : 'Economía: ') + esc(e.desc) + monTag(e.mon) + '</td><td class="num">' + fmtInput(e.cant) + '</td><td class="num">' + fmt(e.mo, e.mon) + '</td><td class="num">' + fmt(e.mat, e.mon) + '</td>' + (conPlata ? '<td class="num">' + (e.tipo === 'demasia' ? '' : '-') + fmt(e.cant * e.precio, e.mon) + '</td>' : '') + '</tr>').join('') + '</tbody></table>' : '<p class="suave">Este certificado no tiene demasías ni economías.</p>';
+      if (conPlata && ed.length) cuerpo += '<div class="sp"></div>' + bloquesTotales(mons.map((m) => { const x = k.mon[m]; if (!x.dem && !x.eco) return ''; return '<div class="desglose">' + (x.dem ? '<span>Demasías</span><span class="r">' + fmt(x.dem, m) + '</span><span>Honorarios ' + k.hon + '% sobre demasías</span><span class="r">' + fmt(x.honED, m) + '</span>' : '') + (x.eco ? '<span class="menos">Economías</span><span class="r menos">-' + fmt(x.eco, m) + '</span>' : '') + '<span class="sep"></span><span class="total">Total economías y demasías</span><span class="r total">' + fmt(x.ed, m) + '</span></div>'; }));
+    } else if (doc === 'cac') {
+      const x = k.mon.ARS; const base = M.indiceBase(); const idx = M.indice(c.mesCAC); const n = (v) => v == null ? '-' : fmtInput(v);
+      cuerpo = '<table><thead><tr><th>Índice CAC</th><th class="num">Mano de obra</th><th class="num">Materiales</th></tr></thead><tbody><tr><td>Base: ' + esc(M.mesTxt(DB.config.baseCAC)) + '</td><td class="num">' + n(base && base.mo) + '</td><td class="num">' + n(base && base.mat) + '</td></tr><tr><td>Aplicado: ' + esc(M.mesTxt(c.mesCAC)) + '</td><td class="num">' + n(idx && idx.mo) + '</td><td class="num">' + n(idx && idx.mat) + '</td></tr><tr><td><b>Variación</b></td><td class="num"><b>' + pct(k.cac.pctMO) + '</b></td><td class="num"><b>' + pct(k.cac.pctMat) + '</b></td></tr></tbody></table>';
+      if (conPlata) cuerpo += '<div class="sp"></div><div class="desglose"><span>Avance del mes en pesos</span><span class="r">' + fmt(x.basico) + '</span>' + (k.anticipoPct ? '<span class="menos">Parte anticipada (' + pct(k.anticipoPct) + '), no ajusta</span><span class="r menos">-' + fmt(r2(x.basico - x.cacBase)) + '</span>' : '') + '<span>Base que ajusta</span><span class="r">' + fmt(x.cacBase) + '</span><span>Mano de obra ' + k.split + '% × ' + pct(k.cac.pctMO) + '</span><span class="r">' + fmt(x.cacMO) + '</span><span>Materiales ' + (100 - k.split) + '% × ' + pct(k.cac.pctMat) + '</span><span class="r">' + fmt(x.cacMat) + '</span><span class="sep"></span><span class="total">Ajuste CAC</span><span class="r total">' + fmt(x.cac) + '</span><span class="nota">Lo anticipado se cobró por adelantado, así que no se ajusta. Tampoco ajustan las demasías, los pagos directos del cliente ni los ítems en dólares.</span></div>';
+    } else if (doc === 'op') {
+      cuerpo = conPlata ? bloquesTotales(mons.map((m) => {
+        const x = k.mon[m]; if (!x.cert && !x.ed && !x.cac) return '';
+        return '<div class="desglose"><span>1. Certificado (avance + honorarios ' + k.hon + '%)</span><span class="r">' + fmt(x.cert, m) + '</span><span>2. Economías y demasías</span><span class="r">' + fmt(x.ed, m) + '</span>' + (m === 'ARS' ? '<span>3. Ajuste CAC</span><span class="r">' + fmt(x.cac) + '</span>' : '') + (x.anticipo ? '<span class="menos">Descuento anticipo ' + pct(k.anticipoPct) + '</span><span class="r menos">-' + fmt(x.anticipo, m) + '</span>' : '') +
+          '<span class="sep"></span>' + (x.iva ? '<span>Subtotal</span><span class="r">' + fmt(x.subtotal, m) + '</span><span>IVA ' + DB.config.iva + '%</span><span class="r">' + fmt(x.iva, m) + '</span>' : '') + '<span class="total">Total a pagar' + (m === 'USD' ? ' en dólares' : '') + '</span><span class="r total">' + fmt(x.total, m) + '</span>' +
+          (!c.aprobado ? '<span class="nota">Más IVA ' + DB.config.iva + '% si se factura: se define cuando el cliente aprueba.</span>' : c.comp === 'sin' ? '<span class="nota">Sin factura.</span>' : '') + '</div>';
+      })) : '<p class="suave">Los importes no se muestran en tu perfil.</p>';
+      if (conPlata && (k.mon.ARS.directo || U.directo)) cuerpo += '<p class="tenue">Aparte, el cliente le paga directo al proveedor ' + esc(doble({ ARS: k.mon.ARS.directo, USD: U.directo })) + ': no pasa por Momo ni suma honorarios.</p>';
+    } else {
+      const pc = (c.pres && DB.presupuestos.find((x) => x.id === c.pres)) || M.presAprobado(c.obra); const nro = (it) => M.rubro(it.rubro).num + '.' + ((pc ? pc.items.filter((y) => y.rubro === it.rubro).findIndex((y) => y.id === it.id) : 0) + 1);
+      const fila = (l) => '<tr><td>' + esc(nro(l.item)) + ' ' + esc(l.item.desc) + monTag(l.item.mon) + '</td><td class="num">' + pct(M.acumAnterior(c.obra, l.item.id, c.num)) + '</td><td class="num">' + pct(l.pct) + '</td><td class="num">' + pct(M.acumAnterior(c.obra, l.item.id, c.num) + l.pct) + '</td>' + (conPlata ? '<td class="num">' + fmt(l.imp, l.item.mon) + '</td>' : '') + '</tr>';
+      const cab = '<thead><tr><th>Ítem</th><th class="num">Anterior</th><th class="num">Este mes</th><th class="num">Acumulado</th>' + (conPlata ? '<th class="num">Importe</th>' : '') + '</tr></thead>';
+      const lin = k.lineas.filter((l) => !l.directo), dir = k.lineas.filter((l) => l.directo);
+      cuerpo = lin.length ? '<table>' + cab + '<tbody>' + lin.map(fila).join('') + '</tbody></table>' : '<p class="suave">Sin avance de obra este mes.</p>';
+      if (conPlata) cuerpo += '<div class="sp"></div>' + bloquesTotales(mons.map((m) => { const x = k.mon[m]; if (!x.basico) return ''; return '<div class="desglose"><span>Avance del mes</span><span class="r">' + fmt(x.basico, m) + '</span><span>Honorarios ' + k.hon + '%</span><span class="r">' + fmt(x.hon, m) + '</span><span class="sep"></span><span class="total">Certificado del mes' + (m === 'USD' ? ' en dólares' : '') + '</span><span class="r total">' + fmt(x.cert, m) + '</span></div>'; }));
+      if (dir.length) cuerpo += '<div class="sp"></div><p><b>Pagos directos del cliente</b><br><span class="tenue">El cliente le paga directo al proveedor. Se certifica el avance para llevar la cuenta de la obra, pero no suma honorarios ni lo cobra Momo.</span></p><table>' + cab + '<tbody>' + dir.map(fila).join('') + '</tbody></table>';
+    }
+    const titulo = { cert: 'Certificado', ed: 'Economías y demasías', cac: 'Ajuste CAC', op: 'Orden de pago' }[doc] || 'Certificado';
+    return '<div class="doc imprimible">' + docCab(c, titulo) + cuerpo + '</div>';
   }
   function verCert(id) {
-    const c = M.cert(id); const o = M.obra(c.obra); const conPlata = puede('plata');
-    const cargo = M.cargo(c.id); const e = M.estadoCargo(cargo);
-    const cobros = M.cobrosDe(c.id).map((cb) => '<tr class="' + (M.cobroVale(cb) || cb.anulado ? (cb.anulado ? 'anulado' : '') : 'anulado') + '"><td>' + fFecha(cb.fecha) + '</td><td>' + esc(medioTxt(cb)) + '</td><td class="num">' + fmt(cb.importe, cb.mon) + '</td></tr>').join('');
-    abrirDrawer('<div class="d-h"><div><h2>' + certNombre(c) + '</h2><div class="sub">' + esc(o.nombre) + ' · ' + (conPlata ? e.estado : 'Emitido') + '</div></div><div class="der no-print"><button class="btn sm" data-accion="imprimir">' + ic('printer') + 'Imprimir</button><button class="btn sm icon ghost" data-accion="cerrar-drawer" aria-label="Cerrar">' + ic('x') + '</button></div></div><div class="d-b">' +
-      docCert(c, conPlata) +
-      (conPlata ? '<div class="d-sec no-print"><h3>Cobros de este certificado</h3>' + (cobros ? '<div class="tabla-wrap"><table><tbody>' + cobros + '</tbody></table></div>' : '<p class="suave m0">Todavía sin cobros.</p>') + '<p class="suave">Saldo: <b>' + doble(e.saldo) + '</b></p>' +
-        '<div class="toolbar"><div class="acciones">' + (puede('aprobar') ? '<button class="btn peligro" data-accion="anular-cert" data-id="' + c.id + '">' + ic('prohibit') + 'Anular certificado</button>' : '') + '</div></div></div>' : '') +
-      '<p class="tenue no-print">Emitido el ' + fFecha(c.creado.ts.slice(0, 10)) + ' por ' + esc((M.usuario((c.emitido || c.creado).por) || {}).nombre) + '.</p></div>');
+    const c = M.cert(id); const o = M.obra(c.obra); const cli = M.cliente(o.cliente); const conPlata = puede('plata'); const doc = UI.certDoc || 'cert';
+    const apr = M.certAprobado(c); const cargo = apr ? M.cargo(c.id) : null; const e = cargo ? M.estadoCargo(cargo) : null;
+    const estado = c.estado === 'anulado' ? 'Anulado' : !apr ? (c.enviado ? 'Enviado el ' + fFecha(c.enviado.ts.slice(0, 10)) + ', falta la aprobación del cliente' : 'Emitido, falta mandarlo al cliente') : (conPlata ? e.estado + (puede('sin') ? ' · ' + ctaNombre(M.ctaDe(cargo)) : '') : 'Aprobado por el cliente');
+    const tabs = '<div class="segmentado tabs-doc no-print" role="group" aria-label="Documentos del certificado">' + DOCS_CERT.map(([k2, t]) => '<button type="button" data-accion="cert-doc" data-id="' + c.id + '" data-doc="' + k2 + '" aria-pressed="' + (doc === k2) + '">' + t + '</button>').join('') + '</div>';
+    let acc = '';
+    if (!apr && c.estado === 'emitido' && puede('emitir')) {
+      const k = M.calcCert(c); const asunto = certNombre(c) + ' · ' + o.nombre;
+      const cuerpoMail = 'Hola, te mandamos el ' + certNombre(c) + ' de ' + o.nombre + ' con sus 4 documentos: certificado, economías y demasías, ajuste CAC y orden de pago.\n\nTotal de la orden de pago: ' + doble({ ARS: k.mon.ARS.subtotal, USD: k.mon.USD.subtotal }) + ', más IVA si corresponde.\n\nCuando lo apruebes, emitimos la factura.\n\nMomo';
+      acc = '<a class="btn" href="' + esc('mailto:' + (cli.mail || '') + '?subject=' + encodeURIComponent(asunto) + '&body=' + encodeURIComponent(cuerpoMail)) + '" data-accion="enviar-cert" data-id="' + c.id + '">' + ic('paper-plane-tilt') + (c.enviado ? 'Reenviar al cliente' : 'Enviar al cliente') + '</a><button type="button" class="btn primary" data-accion="aprobar-cert" data-id="' + c.id + '">' + ic('seal-check') + 'Aprobado por el cliente</button>';
+    }
+    const cobros = apr ? M.cobrosDe(c.id).map((cb) => '<tr class="' + (M.cobroVale(cb) ? '' : 'anulado') + '"><td>' + '<span class="nw">' + punto((M.ctaCte(c.obra, M.ctaDe(cargo)).cargos.find((y) => y.id === c.id) || {}).color || 0) + fFecha(cb.fecha) + '</span>' + '</td><td>' + esc(medioTxt(cb)) + '</td><td class="num">' + fmt(cb.importe, cb.mon) + '</td></tr>').join('') : '';
+    abrirDrawer('<div class="d-h"><div><h2>' + certNombre(c) + '</h2><div class="sub">' + esc(o.nombre) + ' · ' + esc(estado) + '</div></div><div class="der no-print"><button class="btn sm" data-accion="imprimir">' + ic('printer') + 'Imprimir</button><button class="btn sm icon ghost" data-accion="cerrar-drawer" aria-label="Cerrar">' + ic('x') + '</button></div></div><div class="d-b">' +
+      (acc ? '<div class="aviso info no-print">' + ic('paper-plane-tilt') + '<div>Al cliente se le mandan los 4 documentos antes de la factura. Cuando lo aprueba, se factura y entra a la cuenta A, o entra sin factura a la cuenta B.</div></div><div class="toolbar no-print"><div class="filtros"></div><div class="acciones">' + acc + '</div></div>' : '') +
+      tabs + docCert(c, conPlata, doc) +
+      '<div class="toolbar no-print"><div class="filtros"></div><div class="acciones">' + btnDrive(carpetaObra(o) + ' / Certificados / ' + certNombre(c) + ' (4 documentos en PDF)') + '</div></div>' +
+      (apr && conPlata ? '<div class="d-sec no-print"><h3>Cobros de este certificado</h3>' + (cobros ? '<div class="tabla-wrap"><table><tbody>' + cobros + '</tbody></table></div>' : '<p class="suave m0">Todavía sin cobros.</p>') + '<p class="suave">Debe: <b>' + doble({ ARS: Math.max(0, e.saldo.ARS), USD: Math.max(0, e.saldo.USD) }) + '</b></p></div>' : '') +
+      (puede('aprobar') && c.estado === 'emitido' ? '<div class="toolbar no-print"><div class="acciones"><button class="btn peligro" data-accion="anular-cert" data-id="' + c.id + '">' + ic('prohibit') + 'Anular certificado</button></div></div>' : '') +
+      '<p class="tenue no-print">Emitido el ' + fFecha((c.emitido || c.creado).ts.slice(0, 10)) + ' por ' + esc((M.usuario((c.emitido || c.creado).por) || {}).nombre) + (c.enviado ? '. Enviado el ' + fFecha(c.enviado.ts.slice(0, 10)) : '') + (c.aprobado ? '. Aprobado por el cliente el ' + fFecha(c.aprobado.ts.slice(0, 10)) + ' (lo registró ' + esc((M.usuario(c.aprobado.por) || {}).nombre || '') + ')' : '') + '.</p></div>');
   }
 
   /* ---------- editor de certificado ---------- */
@@ -519,7 +598,7 @@
       x.items.forEach((i) => {
         const ant = M.acumAnterior(o.id, i.id, d.num); const v = Number(d.avances[i.id]) || 0; const lleno = ant >= 100;
         if (lleno && !UI.verCompletos) return;
-        filas += '<tr data-fila="' + i.id + '"><td class="wrap">' + esc(i.desc) + monTag(i.mon) + '<span class="sec">' + fmtInput(i.cant) + ' ' + esc(i.unidad) + '</span></td>' + (verPlata ? '<td class="num">' + fmt(i.cant * i.venta, i.mon) + '</td>' : '') +
+        filas += '<tr data-fila="' + i.id + '"><td class="wrap">' + esc(i.desc) + monTag(i.mon) + (i.directo ? ' ' + badge('Lo paga el cliente directo', 'b-info') : '') + '<span class="sec">' + fmtInput(i.cant) + ' ' + esc(i.unidad) + '</span></td>' + (verPlata ? '<td class="num">' + fmt(i.cant * i.venta, i.mon) + '</td>' : '') +
           '<td class="num">' + pct(ant) + '</td><td class="num celda-in"><input class="input pct-in" data-pct="' + i.id + '" inputmode="decimal" value="' + (v ? fmtInput(v) : '') + '" placeholder="' + (lleno ? 'Completo' : '0') + '"' + (lleno ? ' disabled' : '') + ' aria-label="Avance de este mes, ' + esc(i.desc) + '"></td>' +
           '<td class="num" data-acum="' + i.id + '">' + barraAcum(ant, v) + '</td>' + (verPlata ? '<td class="num" data-imp="' + i.id + '">' + (v ? fmt(i.cant * i.venta * v / 100, i.mon) : '<span class="tenue">-</span>') + '</td>' : '') + '</tr>';
       });
@@ -528,7 +607,7 @@
     const mesesOpt = meses.map((m) => [m, M.mesTxt(m) + (M.indice(m) ? '' : ' (sin índice cargado)')]);
     return '<div class="encabezado"><div><h1>Certificado N° ' + d.num + '</h1><p>' + esc(o.nombre) + ' · cargá el avance de este mes por ítem. El acumulado y la liquidación se calculan solos.</p></div><div class="acciones"><a class="btn" href="#/obra/' + o.id + '/certificados">Volver</a></div></div>' +
       '<div class="cert-layout"><div class="pila">' +
-      '<div class="card"><div class="card-h"><h2>Datos</h2></div><div class="card-b"><div class="fila-3"><div class="campo"><label for="ce-fecha">Fecha del certificado</label><input class="input" type="date" id="ce-fecha" value="' + esc(d.fecha) + '"></div><div class="campo"><label for="ce-mes">Índice CAC a aplicar</label><select class="input" id="ce-mes">' + opciones(mesesOpt, d.mesCAC) + '</select><span class="ayuda">Por defecto, el del mes anterior.</span></div><div class="campo"><span class="lbl">Condiciones de la obra</span><span class="suave">Honorarios ' + o.honorarios + '% · CAC ' + o.splitMO + '/' + (100 - o.splitMO) + ' · anticipo ' + (o.anticipo.fecha ? o.anticipo.pct + '%' : 'no') + '</span></div></div></div></div>' +
+      '<div class="card"><div class="card-h"><h2>Datos</h2></div><div class="card-b"><div class="fila-3"><div class="campo"><label for="ce-fecha">Fecha del certificado</label><input class="input" type="date" id="ce-fecha" value="' + esc(d.fecha) + '"></div><div class="campo"><label for="ce-mes">Índice CAC a aplicar</label><select class="input" id="ce-mes">' + opciones(mesesOpt, d.mesCAC) + '</select><span class="ayuda">Por defecto, el del mes anterior.</span></div><div class="campo"><span class="lbl">Condiciones de la obra</span><span class="suave">Honorarios ' + (M.honDe(ap) == null ? 'sin definir' : M.honDe(ap) + '%') + ' · CAC ' + o.splitMO + '/' + (100 - o.splitMO) + ' · anticipo ' + (o.anticipo.fecha ? o.anticipo.pct + '%' : 'no') + '</span></div></div></div></div>' +
       '<div class="card"><div class="card-h"><h2>Avance del mes</h2><span class="sub">No deja pasar del 100% acumulado</span>' + (completos ? '<div class="der"><button class="btn sm ghost" data-accion="ver-completos">' + (UI.verCompletos ? 'Ocultar' : 'Mostrar') + ' ' + completos + ' ítems ya completos</button></div>' : '') + '</div><div class="sp"></div><div class="tabla-wrap"><table><thead><tr><th>Ítem</th>' + (verPlata ? '<th class="num">Total ítem</th>' : '') + '<th class="num">Anterior</th><th class="num">Este mes %</th><th class="num">Acumulado</th>' + (verPlata ? '<th class="num">Importe</th>' : '') + '</tr></thead><tbody>' + filas + '</tbody></table></div></div>' +
       '<div class="card" id="ce-ed">' + edHtml(d) + '</div>' +
       '</div><aside class="cert-panel" id="ce-panel">' + panelCert(d) + '</aside></div><div class="ce-barra" id="ce-barra">' + barraCert(d) + '</div>';
@@ -538,24 +617,28 @@
     const pend = M.aDefinirDe(d.obra).filter((a) => !M.aDefinirCert(a.id) && !d.ed.some((e) => e.origen === a.id));
     const pendientes = pend.length ? '<div class="a-definir"><span>A definir con el cliente:</span>' + pend.map((a) => '<button type="button" class="chip" data-accion="pasar-demasia" data-id="' + a.id + '">' + ic('plus') + esc(a.desc) + '</button>').join('') + '</div>' : '';
     const provs = DB.proveedores.filter((p) => !p.archivado).map((p) => [p.id, p.razon]);
-    const filas = d.ed.map((e, k) => '<div class="ed-fila" data-ed="' + k + '"><div class="campo"><label>Tipo</label><select class="input" data-edc="tipo">' + opciones([['demasia', 'Demasía'], ['economia', 'Economía']], e.tipo) + '</select></div><div class="campo ed-desc"><label>Descripción</label><input class="input" data-edc="desc" value="' + esc(e.desc) + '" placeholder="Qué se agregó o qué no se hizo"></div><div class="campo"><label>Cant.</label><input class="input der" data-edc="cant" inputmode="decimal" value="' + fmtInput(e.cant) + '"></div><div class="campo"><label>Mano de obra</label><input class="input der" data-edc="mo" inputmode="decimal" value="' + fmtInput(e.mo) + '"></div><div class="campo"><label>Materiales</label><input class="input der" data-edc="mat" inputmode="decimal" value="' + fmtInput(e.mat) + '"></div>' +
-      (puede('costos') ? '<div class="campo"><label>Costo Momo</label><input class="input der" data-edc="costo" inputmode="decimal" value="' + fmtInput(e.costo) + '"></div><div class="campo"><label>Proveedor</label><select class="input" data-edc="prov">' + opciones(provs, e.prov, 'Sin proveedor') + '</select></div>' : '<div></div><div></div>') +
-      '<button class="btn icon ghost" data-accion="quitar-ed" data-i="' + k + '" aria-label="Quitar renglón">' + ic('x') + '</button><div class="ed-total" data-edtot="' + k + '">Precio unitario al cliente: <b>' + esc(fmt(e.precio, e.mon)) + '</b> · total ' + esc(fmt(e.precio * e.cant, e.mon)) + '</div></div>').join('');
-    return '<div class="card-h"><h2>Demasías y economías del mes</h2><span class="sub">Mano de obra y materiales por separado, como en la planilla. Se cobran completas en este certificado.</span><div class="der"><button class="btn sm" data-accion="agregar-ed">' + ic('plus') + 'Agregar</button></div></div><div class="card-b">' + pendientes + (filas || '<p class="suave m0">Sin demasías ni economías este mes.</p>') + '</div>';
+    const filas = d.ed.map((e, k) => {
+      if (e.ok !== false) return '<div class="ed-ok" data-ed="' + k + '">' + badge(e.tipo === 'demasia' ? 'Demasía' : 'Economía', e.tipo === 'demasia' ? 'b-info' : 'b-ink') + '<div class="ed-txt"><b>' + esc(e.desc) + '</b><span class="sec">' + fmtInput(e.cant) + ' × ' + esc(fmt(e.precio, e.mon)) + ' (mano de obra ' + esc(fmt(e.mo, e.mon)) + ' + materiales ' + esc(fmt(e.mat, e.mon)) + ')' + (e.prov && puede('costos') ? ' · ' + esc((M.prov(e.prov) || {}).razon || '') : '') + '</span></div><b class="ed-imp">' + (e.tipo === 'demasia' ? '' : '-') + esc(fmt(e.precio * e.cant, e.mon)) + '</b><div class="acc-fila"><button type="button" class="btn sm ghost" data-accion="editar-ed" data-i="' + k + '">' + ic('pencil-simple') + 'Editar</button><button type="button" class="btn sm icon ghost" data-accion="quitar-ed" data-i="' + k + '" aria-label="Quitar renglón">' + ic('trash') + '</button></div></div>';
+      return '<div class="ed-fila editando" data-ed="' + k + '"><div class="campo"><label>Tipo</label><select class="input" data-edc="tipo">' + opciones([['demasia', 'Demasía'], ['economia', 'Economía']], e.tipo) + '</select></div><div class="campo ed-desc"><label>Descripción</label><input class="input" data-edc="desc" value="' + esc(e.desc) + '" placeholder="Qué se agregó o qué no se hizo"></div><div class="campo"><label>Cant.</label><input class="input der" data-edc="cant" inputmode="decimal" value="' + fmtInput(e.cant) + '"></div><div class="campo"><label>Mano de obra</label><input class="input der" data-edc="mo" inputmode="decimal" value="' + fmtInput(e.mo) + '"></div><div class="campo"><label>Materiales</label><input class="input der" data-edc="mat" inputmode="decimal" value="' + fmtInput(e.mat) + '"></div>' +
+        (puede('costos') ? '<div class="campo"><label>Costo Momo</label><input class="input der" data-edc="costo" inputmode="decimal" value="' + fmtInput(e.costo) + '"></div><div class="campo"><label>Proveedor</label><select class="input" data-edc="prov">' + opciones(provs, e.prov, 'Sin proveedor') + '</select></div>' : '<div></div><div></div>') +
+        '<button class="btn icon ghost" data-accion="quitar-ed" data-i="' + k + '" aria-label="Quitar renglón">' + ic('x') + '</button><div class="ed-pie"><span class="ed-total" data-edtot="' + k + '">Precio unitario al cliente: <b>' + esc(fmt(e.precio, e.mon)) + '</b> · total ' + esc(fmt(e.precio * e.cant, e.mon)) + '</span><button type="button" class="btn sm primary" data-accion="guardar-ed" data-i="' + k + '">' + ic('check') + 'Guardar</button></div></div>';
+    }).join('');
+    return '<div class="card-h"><h2>Demasías y economías del mes</h2><span class="sub">Mano de obra y materiales por separado, como en la planilla. Cada renglón se confirma con Guardar.</span><div class="der"><button class="btn sm" data-accion="agregar-ed">' + ic('plus') + 'Agregar</button></div></div><div class="card-b">' + pendientes + (filas || '<p class="suave m0">Sin demasías ni economías este mes.</p>') + '</div>';
   }
   function panelCert(d) {
     const o = M.obra(d.obra); const k = M.calcCert(d); const err = M.erroresCert(d);
-    let h = '<div class="card"><div class="card-h"><h2>Liquidación al cliente</h2></div><div class="card-b">';
+    let h = '<div class="card"><div class="card-h"><h2>Orden de pago al cliente</h2></div><div class="card-b">';
     if (k.cac.falta) h += '<div class="aviso bad">' + ic('warning') + '<div>No hay índice CAC cargado para ' + esc(M.mesTxt(d.mesCAC)) + '. Elegí otro mes o cargalo en Configuración. Sin índice no se emite (la planilla daba -100%).</div></div>';
     if (puede('plata')) {
       ['ARS', 'USD'].forEach((m) => {
         const x = k.mon[m]; if (!x.basico && !x.dem && !x.eco && m === 'USD') return;
-        h += '<div class="desglose"><span>Avance del mes</span><span class="r">' + fmt(x.basico, m) + '</span><span>Honorarios ' + k.hon + '%</span><span class="r">' + fmt(x.hon, m) + '</span>' + (x.dem || x.eco ? '<span>Demasías − economías</span><span class="r">' + fmt(x.dem - x.eco, m) + '</span><span>Honorarios s/ demasías</span><span class="r">' + fmt(x.honED, m) + '</span>' : '') + (m === 'ARS' ? '<span>Ajuste CAC</span><span class="r">' + (k.cac.falta ? '<span class="tenue">falta índice</span>' : fmt(x.cac)) + '</span>' : '') + (x.anticipo ? '<span class="menos">Anticipo ' + pct(k.anticipoPct) + '</span><span class="r menos">-' + fmt(x.anticipo, m) + '</span>' : '') + '<span class="sep"></span><span class="total">Neto ' + (m === 'USD' ? 'USD' : 'pesos') + '</span><span class="r total">' + fmt(x.subtotal, m) + '</span><span class="nota">Más IVA si se factura.</span></div>' + (m === 'ARS' && (k.mon.USD.basico || k.mon.USD.dem) ? '<div class="sp"></div>' : '');
+        h += '<div class="desglose"><span>Avance del mes</span><span class="r">' + fmt(x.basico, m) + '</span><span>Honorarios ' + k.hon + '%</span><span class="r">' + fmt(x.hon, m) + '</span>' + (x.dem || x.eco ? '<span>Demasías − economías</span><span class="r">' + fmt(x.dem - x.eco, m) + '</span><span>Honorarios s/ demasías</span><span class="r">' + fmt(x.honED, m) + '</span>' : '') + (m === 'ARS' ? '<span>Ajuste CAC' + (k.anticipoPct ? ' (sin lo anticipado)' : '') + '</span><span class="r">' + (k.cac.falta ? '<span class="tenue">falta índice</span>' : fmt(x.cac)) + '</span>' : '') + (x.anticipo ? '<span class="menos">Anticipo ' + pct(k.anticipoPct) + '</span><span class="r menos">-' + fmt(x.anticipo, m) + '</span>' : '') + '<span class="sep"></span><span class="total">Neto ' + (m === 'USD' ? 'USD' : 'pesos') + '</span><span class="r total">' + fmt(x.subtotal, m) + '</span><span class="nota">Más IVA si se factura.' + (x.directo ? ' Aparte, ' + esc(fmt(x.directo, m)) + ' que el cliente paga directo (no suma honorarios).' : '') + '</span></div>' + (m === 'ARS' && (k.mon.USD.basico || k.mon.USD.dem) ? '<div class="sp"></div>' : '');
       });
     } else h += '<p class="suave m0">Cargás el avance y lo emite Administración o un socio. Los importes no se muestran en tu perfil.</p>';
     h += '</div>';
     if (err.length) h += '<div class="card-b"><div class="aviso warn">' + ic('info') + '<div>Para emitir falta: ' + err.map(esc).join('; ') + '.</div></div></div>';
     h += '<div class="m-f"><button class="btn" data-accion="guardar-cert">' + ic('floppy-disk') + 'Guardar borrador</button>' + (puede('emitir') ? '<button class="btn primary" data-accion="emitir-cert"' + (err.length ? ' disabled' : '') + '>' + ic('seal-check') + 'Emitir</button>' : '') + '</div></div>';
+    if (puede('emitir')) h += '<p class="tenue">Al emitir se arman los 4 documentos para mandarle al cliente. Entra a su cuenta cuando lo aprueba.</p>';
     return h;
   }
   function barraCert(d) {
@@ -575,12 +658,12 @@
     });
     despuesDePintar();
   }
-  function persistirCert(estado, comp) {
+  function persistirCert(estado) {
     const d = UI.certDraft; const o = M.obra(d.obra);
     const datos = { obra: d.obra, num: d.num, fecha: d.fecha, mesCAC: d.mesCAC, avances: Object.fromEntries(Object.entries(d.avances).filter(([, v]) => Number(v) > 0)), ed: d.ed.map((e) => Object.assign({}, e)), estado };
     let c = d.id ? M.cert(d.id) : null;
     if (c) Object.assign(c, datos); else { c = Object.assign({ id: nid('ce'), creado: creado() }, datos); DB.certificados.push(c); }
-    if (estado === 'emitido') { c.comp = comp; c.emitido = creado(); if (comp !== 'sin') c.fe = nuevoFE(DB, comp, c.fecha); log('Emitió el certificado N° ' + c.num + ' (' + compTxt(comp) + ')', o.id); }
+    if (estado === 'emitido') { const pa = M.presAprobado(c.obra); if (pa) { c.pres = pa.id; c.honPct = M.honCalc(pa); } c.emitido = creado(); log('Emitió el certificado N° ' + c.num + ' con sus 4 documentos', o.id); }
     else log('Guardó el certificado N° ' + c.num + ' en borrador', o.id);
     guardar(); UI.certDraft = null; return c;
   }
@@ -623,38 +706,35 @@
   function verRecibo(id) {
     const p = DB.pagos.find((x) => x.id === id); const o = M.obra(p.obra); const pv = M.prov(p.prov);
     const f = M.provDeObra(o.id).find((x) => x.prov === p.prov);
-    abrirDrawer('<div class="d-h"><div><h2>Orden de pago</h2><div class="sub">' + esc(pv.razon) + ' · ' + esc(o.nombre) + '</div></div><div class="der no-print"><button class="btn sm" data-accion="imprimir">' + ic('printer') + 'Imprimir</button><button class="btn sm icon ghost" data-accion="cerrar-drawer" aria-label="Cerrar">' + ic('x') + '</button></div></div><div class="d-b"><div class="doc imprimible"><div class="doc-cab"><img class="logo" src="' + esc($('.brand .logo').getAttribute('src')) + '" alt="MOMO"><div><h3>Orden de pago N° ' + esc(p.id.replace(/\D/g, '').padStart(5, '0')) + '</h3><div class="s">' + esc(pv.razon) + (pv.cuit ? ' · CUIT ' + cuitFmt(pv.cuit) : '') + '</div><div class="s">' + esc(o.nombre) + ' · ' + esc(o.dir) + '</div></div><div class="der">' + fLarga(p.fecha) + '<br>Obra ' + o.num + '</div></div>' +
+    abrirDrawer('<div class="d-h"><div><h2>Orden de pago</h2><div class="sub">' + esc(pv.razon) + ' · ' + esc(o.nombre) + '</div></div><div class="der no-print">' + btnDrive(carpetaObra(o) + ' / Pagos a proveedores / ' + pv.razon + ' ' + p.fecha + '.pdf', 'Drive') + '<button class="btn sm" data-accion="imprimir">' + ic('printer') + 'Imprimir</button><button class="btn sm icon ghost" data-accion="cerrar-drawer" aria-label="Cerrar">' + ic('x') + '</button></div></div><div class="d-b"><div class="doc imprimible"><div class="doc-cab"><img class="logo" src="' + esc($('.brand .logo').getAttribute('src')) + '" alt="MOMO"><div><h3>Orden de pago N° ' + esc(p.id.replace(/\D/g, '').padStart(5, '0')) + '</h3><div class="s">' + esc(pv.razon) + (pv.cuit ? ' · CUIT ' + cuitFmt(pv.cuit) : '') + '</div><div class="s">' + esc(o.nombre) + ' · ' + esc(o.dir) + '</div></div><div class="der">' + fLarga(p.fecha) + '<br>Obra ' + o.num + '</div></div>' +
       '<dl class="kv"><dt>Concepto</dt><dd>' + esc(p.detalle || 'Pago a cuenta') + '</dd><dt>Medio</dt><dd>' + esc(medioTxt(p)) + '</dd>' + (pv.cbu ? '<dt>CBU</dt><dd class="mono">' + esc(pv.cbu) + '</dd>' : '') + '<dt>Importe</dt><dd><b>' + fmt(p.importe, p.mon) + '</b></dd></dl>' +
       (f ? '<div class="sp"></div><div class="desglose"><span>Pactado en la obra</span><span class="r">' + fmt(f.pactado[p.mon], p.mon) + '</span><span>Certificado a la fecha</span><span class="r">' + fmt(f.devengado[p.mon], p.mon) + '</span><span>Pagado (incluye este pago)</span><span class="r">' + fmt(f.pagado[p.mon], p.mon) + '</span><span class="sep"></span><span class="total">Resta del contrato</span><span class="r total">' + fmt(f.resta[p.mon], p.mon) + '</span></div>' : '') +
       '<div class="firmas"><span>Autorizó</span><span>Recibí conforme</span></div></div>' + (p.anulado ? '<div class="aviso bad">' + ic('prohibit') + '<div>Pago anulado.</div></div>' : '') + '</div>');
   }
+  /* cuenta corriente del cliente: A = con factura, B = sin factura (solo quien puede ver lo sin factura).
+     La deuda figura siempre: total de lo aprobado menos los pagos. Cada comprobante y sus pagos parciales llevan el mismo color */
   function tCuenta(o) {
-    const verSin = puede('sin'); const cc = M.ctaCte(o.id, verSin); const cli = M.cliente(o.cliente);
-    const cargos = M.cargos(o.id).filter((c) => verSin || c.comp !== 'sin');
-    const resumen = cargos.map((c) => { const e = M.estadoCargo(c); return '<tr class="clic" ' + (c.tipo === 'certificado' ? 'data-accion="ver-cert" data-id="' + c.id + '"' : '') + '><td><b>' + esc(c.nombre) + '</b><span class="sec">' + fFecha(c.fecha) + '</span></td><td>' + (c.comp === 'sin' ? badge('Sin factura', 'b-ink') : esc(compTxt(c.comp))) + '</td><td class="num">' + doble(c.importes) + '</td><td class="num">' + doble(e.cobrado) + '</td><td class="num"><b>' + (e.estado === 'Cobrado' ? '-' : doble({ ARS: Math.max(0, e.saldo.ARS), USD: Math.max(0, e.saldo.USD) })) + '</b></td><td>' + badge(e.estado, ESTADO_CARGO[e.estado]) + '</td></tr>'; }).join('');
+    const verSin = puede('sin'); const cta = verSin && UI.cta === 'B' ? 'B' : 'A';
+    const cc = M.ctaCte(o.id, cta); const debe = M.porCobrarCta(o.id, cta);
+    const seg = verSin ? '<div class="segmentado" role="group" aria-label="Cuenta">' + ['A', 'B'].map((k) => { const s = M.porCobrarCta(o.id, k); return '<button type="button" data-accion="f-cta" data-v="' + k + '" aria-pressed="' + (cta === k) + '">' + ctaNombre(k) + (s.ARS > 0.5 || s.USD > 0.5 ? '<span class="cuenta">debe ' + esc(doble(s, fmtM)) + '</span>' : '') + '</button>'; }).join('') + '</div>' : '';
+    const filas = cc.cargos.map((c) => { const e = M.estadoCargo(c); const sal = { ARS: Math.max(0, e.saldo.ARS), USD: Math.max(0, e.saldo.USD) }; return '<tr class="clic" ' + (c.tipo === 'certificado' ? 'data-accion="ver-cert" data-id="' + c.id + '"' : '') + '><td>' + punto(c.color) + '<b>' + esc(c.nombre) + '</b><span class="sec">' + (c.tipo === 'certificado' ? 'Aprobado el ' : 'Emitido el ') + fFecha(c.fecha) + '</span></td><td>' + (c.comp === 'sin' ? badge('Sin factura', 'b-ink') : esc(compTxt(c.comp))) + '</td><td class="num">' + doble(c.importes) + '</td><td class="num">' + doble(e.cobrado) + '</td><td class="num"><b>' + (e.estado === 'Cobrado' ? '-' : doble(sal)) + '</b></td><td>' + badge(e.estado, ESTADO_CARGO[e.estado]) + '</td><td>' + (e.estado !== 'Cobrado' ? '<button type="button" class="btn sm" data-accion="nuevo-cobro" data-obra="' + o.id + '" data-cargo="' + c.id + '">Cobrar</button>' : '') + '</td></tr>'; }).join('');
     const movs = (mon) => {
-      const f = cc.filas.filter((x) => x.mon === mon); if (!f.length) return '';
-      return '<div class="sp"></div><div class="tabla-wrap"><table><thead><tr><th>Fecha</th><th>Movimiento</th><th class="num">Debe</th><th class="num">Haber</th><th class="num">Saldo ' + (mon === 'USD' ? 'USD' : '$') + '</th></tr></thead><tbody>' + f.map((x) => '<tr class="' + (x.cobro && !M.cobroVale(x.cobro) ? 'anulado' : '') + '"><td>' + fFecha(x.fecha) + '</td><td>' + (x.tipo === 'cargo' ? esc(x.cargo.nombre) + ' · ' + esc(compTxt(x.cargo.comp)) : 'Cobro ' + esc(medioTxt(x.cobro)) + ' <span class="tenue">· ' + esc(x.cargo.nombre) + '</span>' + (x.cobro.anulado ? ' ' + badge('Anulado') : '')) + '</td><td class="num">' + (x.debe ? fmt(x.debe, mon) : '') + '</td><td class="num">' + (x.haber || (x.cobro && x.cobro.importe) ? fmt(x.cobro ? x.cobro.importe : x.haber, mon) : '') + '</td><td class="num"><b>' + fmt(x.saldo, mon) + '</b></td></tr>').join('') + '</tbody></table></div>';
+      const f = cc.filas.filter((y) => y.mon === mon); if (!f.length) return '';
+      const dos = cc.filas.some((y) => y.mon === 'USD') && cc.filas.some((y) => y.mon === 'ARS');
+      return '<div class="sp"></div>' + (dos ? '<div class="seccion-h"><h2>' + (mon === 'USD' ? 'Movimientos en dólares' : 'Movimientos en pesos') + '</h2></div>' : '') + '<div class="tabla-wrap"><table class="tabla-libro"><thead><tr><th>Fecha</th><th>Movimiento</th><th class="num">Debe</th><th class="num">Pagos</th><th class="num">Saldo ' + (mon === 'USD' ? 'USD' : '$') + '</th></tr></thead><tbody>' + f.map((y) => '<tr class="' + (y.cobro && !M.cobroVale(y.cobro) ? 'anulado' : '') + '"><td>' + '<span class="nw">' + punto(y.cargo.color) + fFecha(y.fecha) + '</span>' + '</td><td>' + (y.tipo === 'cargo' ? '<b>' + esc(y.cargo.nombre) + '</b> · ' + esc(compTxt(y.cargo.comp)) : 'Pago ' + esc(medioTxt(y.cobro)) + ' <span class="tenue">· a cuenta de ' + esc(y.cargo.nombre) + '</span>' + (y.cobro.anulado ? ' ' + badge('Anulado') : '')) + '</td><td class="num">' + (y.debe ? fmt(y.debe, mon) : '') + '</td><td class="num">' + (y.haber || (y.cobro && y.cobro.importe) ? fmt(y.cobro ? y.cobro.importe : y.haber, mon) : '') + '</td><td class="num"><b>' + fmt(y.saldo, mon) + '</b></td></tr>').join('') + '</tbody></table></div>';
     };
-    return '<div class="toolbar"><div class="filtros"><span class="suave">' + esc(cli.razon) + ' · saldo de esta obra: <b>' + doble(cc.saldo) + '</b>' + (!verSin ? ' · comprobantes con factura' : '') + '</span></div><div class="acciones"><button class="btn primary" data-accion="nuevo-cobro" data-obra="' + o.id + '">' + ic('hand-coins') + 'Registrar cobro</button></div></div>' +
-      '<div class="tabla-wrap"><table><thead><tr><th>Comprobante</th><th>Tipo</th><th class="num">Total</th><th class="num">Cobrado</th><th class="num">Saldo</th><th>Estado</th></tr></thead><tbody>' + (resumen || '<tr><td colspan="6">' + vacio('receipt', 'Sin comprobantes todavía.') + '</td></tr>') + '</tbody></table></div>' +
-      movs('ARS') + movs('USD');
-  }
-
-  /* ---------- caja chica ---------- */
-  function tCaja(o) {
-    const movs = M.cajaDe(o.id); const saldo = M.cajaSaldo(o.id);
-    const filas = movs.map((c) => '<tr class="' + (c.anulado ? 'anulado' : '') + '"><td>' + fFecha(c.fecha) + '</td><td>' + esc(c.desc) + '</td><td>' + (c.tipo === 'gasto' ? 'Gasto' : 'Reposición') + '</td><td>' + persona(c.resp) + '</td><td class="num">' + (c.tipo === 'gasto' ? '-' : '') + fmt(c.importe) + '</td><td>' + (c.anulado ? badge('Anulado') : '<button class="btn sm ghost" data-accion="anular-caja" data-id="' + c.id + '">Anular</button>') + '</td></tr>').join('');
-    return '<div class="resumen-grid"><div class="cifra"><div class="l">Saldo de la caja</div><div class="v' + (saldo < 0 ? ' tenue' : '') + '">' + fmt(saldo) + '</div><div class="s">Reposiciones menos gastos</div></div><div class="cifra"><div class="l">Gastado en esta obra</div><div class="v">' + fmt(M.cajaGastado(o.id)) + '</div><div class="s">Suma al costo real de la obra</div></div><div class="cifra"><div class="l">Responsable</div><div class="v">' + esc((M.usuario(o.resp) || {}).nombre || '-') + '</div><div class="s">Quien rinde la caja</div></div></div>' +
-      '<div class="toolbar"><div class="filtros"><span class="suave">Gastos chicos de obra: fletes, ferretería, volquetes. Los gastos del estudio van en Tesorería.</span></div><div class="acciones">' + (puede('plata') ? '<button class="btn" data-accion="nueva-caja" data-obra="' + o.id + '" data-tipo="reposicion">' + ic('arrow-circle-up') + 'Reponer</button>' : '') + '<button class="btn primary" data-accion="nueva-caja" data-obra="' + o.id + '" data-tipo="gasto">' + ic('plus') + 'Cargar gasto</button></div></div>' +
-      (filas ? '<div class="tabla-wrap"><table><thead><tr><th>Fecha</th><th>Concepto</th><th>Tipo</th><th>Responsable</th><th class="num">Importe</th><th></th></tr></thead><tbody>' + filas + '</tbody></table></div>' : '<div class="card">' + vacio('wallet', 'Sin movimientos de caja chica.') + '</div>');
+    return '<div class="toolbar"><div class="filtros">' + seg + '</div><div class="acciones">' + btnDrive(carpetaObra(o) + ' / ' + ctaNombre(cta) + '.xlsx') + '<button type="button" class="btn" data-accion="excel-cta" data-obra="' + o.id + '" data-cta="' + cta + '">' + ic('microsoft-excel-logo') + 'Excel</button><button class="btn primary" data-accion="nuevo-cobro" data-obra="' + o.id + '" data-cta="' + cta + '">' + ic('hand-coins') + 'Registrar cobro</button></div></div>' +
+      '<div class="resumen-grid">' + cifraH('Total de la cuenta', esc(doble(cc.total)), cc.cargos.length + (cc.cargos.length === 1 ? ' comprobante aprobado' : ' comprobantes aprobados')) + cifraH('Pagos recibidos', esc(doble(cc.cobrado)), 'Parciales y totales') + cifraH('Debe', esc(doble(debe)), 'Total menos pagos') + '</div>' +
+      (cta === 'B' ? '<p class="tenue">Cuenta B: lo que el cliente aprobó sin factura. La deuda figura igual hasta que se cobre.</p>' : '') +
+      '<div class="tabla-wrap"><table><thead><tr><th>Comprobante</th><th>Tipo</th><th class="num">Total</th><th class="num">Pagado</th><th class="num">Debe</th><th>Estado</th><th></th></tr></thead><tbody>' + (filas || '<tr><td colspan="7">' + vacio('receipt', cta === 'B' ? 'Sin comprobantes sin factura.' : 'Sin comprobantes todavía. Los certificados entran cuando el cliente los aprueba.') + '</td></tr>') + '</tbody></table></div>' +
+      (cc.cargos.length ? '<p class="tenue">Cada comprobante tiene un color, y sus pagos parciales el mismo: así se ve qué pago corresponde a qué certificado.</p>' : '') + movs('ARS') + movs('USD');
   }
 
   /* ---------- documentos de la obra ---------- */
   function tDocs(o) {
     const docs = DB.documentos.filter((d) => d.obra === o.id).sort((a, b) => b.fecha.localeCompare(a.fecha));
     const icono = { Plano: 'blueprint', Imagen: 'image', Trámite: 'stamp', 'Fotos de obra': 'images', Documento: 'file-text' };
-    return '<div class="toolbar"><div class="filtros"><span class="suave">Planos, fotos de avance, trámites y documentación interna de la obra, en un solo lugar.</span></div><div class="acciones"><button class="btn primary" data-accion="subir-doc" data-obra="' + o.id + '">' + ic('upload-simple') + 'Subir archivo</button></div></div>' +
+    return '<div class="toolbar"><div class="filtros"><span class="suave">Planos, fotos de avance, trámites y documentación interna de la obra, en un solo lugar.</span></div><div class="acciones">' + btnDrive(carpetaObra(o) + ' / Documentos', 'Copiar a Drive') + '<button class="btn primary" data-accion="subir-doc" data-obra="' + o.id + '">' + ic('upload-simple') + 'Subir archivo</button></div></div>' +
       (docs.length ? '<div class="tabla-wrap"><table><thead><tr><th>Archivo</th><th>Tipo</th><th>Subido por</th><th>Fecha</th></tr></thead><tbody>' + docs.map((d) => '<tr><td>' + ic(icono[d.tipo] || 'file') + ' ' + esc(d.nombre) + '</td><td>' + esc(d.tipo) + '</td><td>' + persona(d.por) + '</td><td>' + fFecha(d.fecha) + '</td></tr>').join('') + '</tbody></table></div>' : '<div class="card">' + vacio('files', 'Sin documentos todavía.') + '</div>');
   }
 
@@ -665,16 +745,23 @@
       const items = lista.filter((x) => x.col === k).sort((a, b) => (a.vence || '9').localeCompare(b.vence || '9'));
       return '<section class="k-col" data-col="' + k + '"><h3>' + t + '<span class="n">' + items.length + '</span></h3>' + items.map((x) => {
         const d = x.vence ? M.dias(x.vence) : null; const mal = d != null && d < 0 && k !== 'hecha';
-        return '<article class="k-card" draggable="true" data-tarea="' + x.id + '"><div class="t">' + esc(x.titulo) + '</div><div class="o">' + esc(x.obra && M.obra(x.obra) ? M.obra(x.obra).nombre : 'General') + '</div><div class="pie"><span class="av" title="' + esc((M.usuario(x.resp) || {}).nombre || '') + '">' + esc(iniciales(M.usuario(x.resp))) + '</span>' + (x.vence ? '<span class="vence' + (mal ? ' mal' : '') + '">' + ic('calendar-blank') + fFecha(x.vence) + '</span>' : '') + '<span class="mover">' + (ci > 0 ? '<button class="btn sm icon ghost" data-accion="mover-tarea" data-id="' + x.id + '" data-dir="-1" aria-label="Mover a la izquierda">' + ic('caret-left') + '</button>' : '') + (ci < 3 ? '<button class="btn sm icon ghost" data-accion="mover-tarea" data-id="' + x.id + '" data-dir="1" aria-label="Mover a la derecha">' + ic('caret-right') + '</button>' : '') + '<button class="btn sm icon ghost" data-accion="editar-tarea" data-id="' + x.id + '" aria-label="Editar tarea">' + ic('pencil-simple') + '</button></span></div></article>';
+        return '<article class="k-card" draggable="true" data-tarea="' + x.id + '"><div class="t">' + esc(x.titulo) + '</div><div class="o">' + esc(x.obra && M.obra(x.obra) ? M.obra(x.obra).nombre : 'General') + '</div>' + (x.tipo === 'reunion' ? '<div class="reu">' + ic('calendar-dots') + '<span>' + esc('Reunión' + (x.hora ? ' a las ' + x.hora : '') + (x.lugar ? ' · ' + x.lugar : '')) + '</span><a class="btn sm ghost" href="' + esc(urlCalendar(x)) + '" target="_blank" rel="noopener" data-accion="agendar" data-id="' + x.id + '">' + ic(x.cal ? 'arrow-square-out' : 'calendar-plus') + (x.cal ? 'En Calendar' : 'Agendar') + '</a></div>' : '') + '<div class="pie"><span class="av" title="' + esc((M.usuario(x.resp) || {}).nombre || '') + '">' + esc(iniciales(M.usuario(x.resp))) + '</span>' + (x.vence ? '<span class="vence' + (mal ? ' mal' : '') + '">' + ic('calendar-blank') + fFecha(x.vence) + '</span>' : '') + '<span class="mover">' + (ci > 0 ? '<button class="btn sm icon ghost" data-accion="mover-tarea" data-id="' + x.id + '" data-dir="-1" aria-label="Mover a la izquierda">' + ic('caret-left') + '</button>' : '') + (ci < 3 ? '<button class="btn sm icon ghost" data-accion="mover-tarea" data-id="' + x.id + '" data-dir="1" aria-label="Mover a la derecha">' + ic('caret-right') + '</button>' : '') + '<button class="btn sm icon ghost" data-accion="editar-tarea" data-id="' + x.id + '" aria-label="Editar tarea">' + ic('pencil-simple') + '</button></span></div></article>';
       }).join('') + '</section>';
     }).join('') + '</div>';
+  }
+  /* link a Google Calendar con la reunión armada (fecha, hora, lugar e invitados) */
+  function urlCalendar(t) {
+    const f = (t.vence || hoy()).replace(/-/g, ''); const hm = String(t.hora || '10:00').split(':').map(Number); const dur = Number(t.duracion) || 60;
+    const ini = hm[0] * 60 + (hm[1] || 0); const fin = Math.min(ini + dur, 23 * 60 + 59); const hh = (mins) => String(Math.floor(mins / 60)).padStart(2, '0') + String(mins % 60).padStart(2, '0') + '00';
+    const o = t.obra && M.obra(t.obra); const mails = (t.participantes || []).map((id) => (M.usuario(id) || {}).mail).filter(Boolean).concat(String(t.invitados || '').split(/[\s,;]+/).filter(Boolean)).join(',');
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(t.titulo) + '&dates=' + f + 'T' + hh(ini) + '/' + f + 'T' + hh(fin) + '&ctz=America/Argentina/Buenos_Aires&details=' + encodeURIComponent((o ? 'Obra: ' + o.nombre + '\n' : '') + 'Desde el sistema de Momo.') + (t.lugar ? '&location=' + encodeURIComponent(t.lugar) : '') + (mails ? '&add=' + encodeURIComponent(mails) : '');
   }
   function vTareas() {
     migas([['Tareas', '#/tareas']]);
     const f = UI.tareas;
     const lista = DB.tareas.filter((t) => (f.vista === 'todas' || t.resp === UI.usuario) && (!f.obra || t.obra === f.obra || (f.obra === 'general' && !t.obra)));
     const obrasOpt = [['', 'Todas las obras'], ['general', 'General (sin obra)']].concat(DB.obras.filter((o) => o.estado !== 'archivada').map((o) => [o.id, o.nombre]));
-    return '<div class="encabezado"><div><h1>Tareas</h1><p>Como el Trello, pero cada tarjeta es de una obra y de una persona. Arrastrá para cambiar de columna.</p></div><div class="acciones"><button class="btn primary" data-accion="nueva-tarea" data-obra="' + (f.obra === 'general' ? '' : f.obra) + '">' + ic('plus') + 'Nueva tarea</button></div></div>' +
+    return '<div class="encabezado"><div><h1>Tareas</h1><p>Como el Trello, pero cada tarjeta es de una obra y de una persona. Las reuniones se agendan en Google Calendar con un toque. Arrastrá para cambiar de columna.</p></div><div class="acciones"><button class="btn primary" data-accion="nueva-tarea" data-obra="' + (f.obra === 'general' ? '' : f.obra) + '">' + ic('plus') + 'Nueva tarea o reunión</button></div></div>' +
       '<div class="toolbar"><div class="filtros"><div class="segmentado"><button type="button" data-accion="f-tareas" data-v="todas" aria-pressed="' + (f.vista === 'todas') + '">Todas</button><button type="button" data-accion="f-tareas" data-v="mias" aria-pressed="' + (f.vista === 'mias') + '">Mis tareas</button></div><select class="input" id="f-tareas-obra" aria-label="Filtrar por obra">' + opciones(obrasOpt, f.obra) + '</select></div></div>' + kanban(lista);
   }
   function montarKanban() {
@@ -701,7 +788,7 @@
     const filas = lista.map((c) => {
       const obras = DB.obras.filter((o) => o.cliente === c.id); const deuda = M.cero(); obras.forEach((o) => { const s = M.porCobrar(o.id, verSin); deuda.ARS += s.ARS; deuda.USD += s.USD; });
       const cuitOk = c.cf || M.cuitValido(c.cuit);
-      return '<tr class="clic" data-accion="ver-cliente" data-id="' + c.id + '"><td><b>' + esc(c.razon) + '</b><span class="sec">' + (c.cuit ? 'CUIT ' + cuitFmt(c.cuit) : 'Sin CUIT') + '</span></td><td>' + esc(c.iva) + '</td><td>' + esc(c.contacto) + '<span class="sec">' + esc(c.tel) + '</span></td><td class="num">' + obras.length + '</td>' + (puede('plata') ? '<td class="num">' + doble(deuda, fmtM) + '</td>' : '') + '<td>' + (cuitOk ? '' : badge('CUIT a completar', 'b-warn', 'warning')) + '</td></tr>';
+      return '<tr class="clic" data-accion="ver-cliente" data-id="' + c.id + '"><td><b>' + esc(c.razon) + '</b><span class="sec">' + (c.cuit ? 'CUIT ' + cuitFmt(c.cuit) : 'Sin CUIT') + '</span></td><td>' + esc(c.iva) + '</td><td>' + esc(c.contacto) + '<span class="sec">' + esc(c.tel) + '</span></td><td class="num">' + obras.length + '</td>' + (puede('plata') ? '<td class="num">' + doble(deuda, fmtM) + '</td>' : '') + '<td><div class="acc-fila">' + (cuitOk ? '' : badge('CUIT a completar', 'b-warn', 'warning')) + (puede('archivar') ? '<button type="button" class="btn sm ghost" data-accion="archivar-cliente" data-id="' + c.id + '">' + ic(c.archivado ? 'arrow-counter-clockwise' : 'archive') + (c.archivado ? 'Desarchivar' : 'Archivar') + '</button>' : '') + '</div></td></tr>';
     }).join('');
     return '<div class="encabezado"><div><h1>Clientes</h1><p>CUIT validado al cargar. Los clientes viejos se archivan: dejan de aparecer pero conservan toda su historia.</p></div><div class="acciones"><button class="btn primary" data-accion="nuevo-cliente">' + ic('plus') + 'Nuevo cliente</button></div></div>' +
       '<div class="toolbar"><div class="filtros"><div class="segmentado"><button type="button" data-accion="f-clientes" data-v="activos" aria-pressed="' + (f.tab === 'activos') + '">Activos</button><button type="button" data-accion="f-clientes" data-v="archivados" aria-pressed="' + (f.tab === 'archivados') + '">Archivados<span class="cuenta">' + DB.clientes.filter((c) => c.archivado).length + '</span></button></div></div><div class="acciones"><label class="buscar">' + ic('magnifying-glass') + '<input class="input" id="f-clientes-q" placeholder="Buscar nombre, CUIT o contacto" value="' + esc(f.q) + '" aria-label="Buscar clientes"></label></div></div>' +
@@ -709,9 +796,10 @@
   }
   function verCliente(id) {
     const c = M.cliente(id); const usos = M.usosCliente(id); const verSin = puede('sin');
-    const cta = M.ctaCliente(id, verSin); const tot = { fac: M.cero(), cob: M.cero(), sal: M.cero() };
-    cta.forEach((x) => M.MON.forEach((k) => { tot.fac[k] += x.facturado[k]; tot.cob[k] += x.cobrado[k]; tot.sal[k] += x.saldo[k]; }));
-    const tabla = cta.length ? '<div class="tabla-wrap"><table><thead><tr><th>Obra</th>' + (puede('plata') ? '<th class="num">Facturado</th><th class="num">Cobrado</th><th class="num">Saldo</th>' : '<th>Estado</th>') + '</tr></thead><tbody>' + cta.map((x) => '<tr class="clic" data-ir="#/obra/' + x.obra.id + (puede('plata') ? '/cuenta' : '') + '"><td><span class="nro">' + x.obra.num + '</span>' + esc(x.obra.nombre) + '</td>' + (puede('plata') ? '<td class="num">' + doble(x.facturado) + '</td><td class="num">' + doble(x.cobrado) + '</td><td class="num"><b>' + doble(x.saldo) + '</b></td>' : '<td>' + estadoObra(x.obra) + '</td>') + '</tr>').join('') + '</tbody>' + (puede('plata') && cta.length > 1 ? '<tfoot><tr><td>Total del cliente</td><td class="num">' + doble(tot.fac) + '</td><td class="num">' + doble(tot.cob) + '</td><td class="num">' + doble(tot.sal) + '</td></tr></tfoot>' : '') + '</table></div>' : '<p class="suave m0">Sin obras.</p>';
+    const cta = M.ctaCliente(id, verSin); const tot = { fac: M.cero(), cob: M.cero(), a: M.cero(), b: M.cero() };
+    cta.forEach((x) => M.MON.forEach((k) => { tot.fac[k] += x.facturado[k]; tot.cob[k] += x.cobrado[k]; tot.a[k] += x.saldoA[k]; tot.b[k] += x.saldoB[k]; }));
+    const pl = puede('plata');
+    const tabla = cta.length ? '<div class="tabla-wrap"><table><thead><tr><th>Obra</th>' + (pl ? '<th class="num">Total</th><th class="num">Pagado</th><th class="num">Debe' + (verSin ? ' cuenta A' : '') + '</th>' + (verSin ? '<th class="num">Debe cuenta B</th>' : '') : '<th>Estado</th>') + '</tr></thead><tbody>' + cta.map((x) => '<tr class="clic" data-ir="#/obra/' + x.obra.id + (pl ? '/cuenta' : '') + '"><td><span class="nro">' + x.obra.num + '</span>' + esc(x.obra.nombre) + '</td>' + (pl ? '<td class="num">' + doble(x.facturado) + '</td><td class="num">' + doble(x.cobrado) + '</td><td class="num"><b>' + doble(x.saldoA) + '</b></td>' + (verSin ? '<td class="num"><b>' + doble(x.saldoB) + '</b></td>' : '') : '<td>' + estadoObra(x.obra) + '</td>') + '</tr>').join('') + '</tbody>' + (pl && cta.length > 1 ? '<tfoot><tr><td>Total del cliente</td><td class="num">' + doble(tot.fac) + '</td><td class="num">' + doble(tot.cob) + '</td><td class="num">' + doble(tot.a) + '</td>' + (verSin ? '<td class="num">' + doble(tot.b) + '</td>' : '') + '</tr></tfoot>' : '') + '</table></div>' : '<p class="suave m0">Sin obras.</p>';
     abrirDrawer('<div class="d-h"><div><h2>' + esc(c.razon) + '</h2><div class="sub">' + esc(c.iva) + (c.archivado ? ' · Archivado' : '') + '</div></div><div class="der"><button class="btn sm icon ghost" data-accion="cerrar-drawer" aria-label="Cerrar">' + ic('x') + '</button></div></div><div class="d-b">' +
       '<dl class="kv"><dt>CUIT</dt><dd>' + (c.cuit ? cuitFmt(c.cuit) + (M.cuitValido(c.cuit) ? '' : ' ' + badge('No válido', 'b-bad')) : (c.cf ? 'Consumidor final' : badge('A completar', 'b-warn'))) + '</dd><dt>Contacto</dt><dd>' + esc(c.contacto) + '</dd><dt>Teléfono</dt><dd>' + esc(c.tel || '-') + '</dd><dt>Mail</dt><dd>' + esc(c.mail || '-') + '</dd><dt>Dirección</dt><dd>' + esc(c.dir || '-') + '</dd></dl>' +
       '<div class="d-sec"><h3>' + (puede('plata') ? 'Cuenta corriente por obra' : 'Obras') + '</h3>' + tabla + '</div>' +
@@ -726,7 +814,7 @@
     const aPagar = (id) => { const s = M.cero(); DB.obras.forEach((o) => { const f2 = M.provDeObra(o.id).find((x) => x.prov === id); if (f2) { s.ARS += Math.max(0, f2.aPagar.ARS); s.USD += Math.max(0, f2.aPagar.USD); } }); return s; };
     const filas = lista.map((p) => {
       const cuitOk = p.interno || M.cuitValido(p.cuit);
-      return '<tr class="clic" data-accion="ver-proveedor" data-id="' + p.id + '"><td><b>' + esc(p.razon) + '</b>' + (p.interno ? ' ' + badge('Propio') : '') + '<span class="sec">' + (p.cuit ? 'CUIT ' + cuitFmt(p.cuit) : p.interno ? 'Cuadrilla propia' : 'Sin CUIT') + '</span></td><td class="wrap">' + p.rubros.map((r) => badge(M.rubro(r).nombre)).join(' ') + '</td><td>' + esc(p.contacto) + '<span class="sec">' + esc(p.tel) + '</span></td>' + (puede('plata') ? '<td class="num">' + doble(aPagar(p.id), fmtM) + '</td>' : '') + '<td>' + (cuitOk ? '' : badge('CUIT a completar', 'b-warn', 'warning')) + '</td></tr>';
+      return '<tr class="clic" data-accion="ver-proveedor" data-id="' + p.id + '"><td><b>' + esc(p.razon) + '</b>' + (p.interno ? ' ' + badge('Propio') : '') + '<span class="sec">' + (p.cuit ? 'CUIT ' + cuitFmt(p.cuit) : p.interno ? 'Cuadrilla propia' : 'Sin CUIT') + '</span></td><td class="wrap">' + p.rubros.map((r) => badge(M.rubro(r).nombre)).join(' ') + '</td><td>' + esc(p.contacto) + '<span class="sec">' + esc(p.tel) + '</span></td>' + (puede('plata') ? '<td class="num">' + doble(aPagar(p.id), fmtM) + '</td>' : '') + '<td><div class="acc-fila">' + (cuitOk ? '' : badge('CUIT a completar', 'b-warn', 'warning')) + (puede('archivar') ? '<button type="button" class="btn sm ghost" data-accion="archivar-proveedor" data-id="' + p.id + '">' + ic(p.archivado ? 'arrow-counter-clockwise' : 'archive') + (p.archivado ? 'Desarchivar' : 'Archivar') + '</button>' : '') + '</div></td></tr>';
     }).join('');
     return '<div class="encabezado"><div><h1>Proveedores</h1><p>Cada proveedor con su rubro (no más "Ángel albañil" en el nombre) y CUIT validado.</p></div><div class="acciones"><button class="btn primary" data-accion="nuevo-proveedor">' + ic('plus') + 'Nuevo proveedor</button></div></div>' +
       '<div class="toolbar"><div class="filtros"><div class="segmentado"><button type="button" data-accion="f-prov" data-v="activos" aria-pressed="' + (f.tab === 'activos') + '">Activos</button><button type="button" data-accion="f-prov" data-v="archivados" aria-pressed="' + (f.tab === 'archivados') + '">Archivados<span class="cuenta">' + DB.proveedores.filter((c) => c.archivado).length + '</span></button></div><select class="input" id="f-prov-rubro" aria-label="Filtrar por rubro">' + opciones([['', 'Todos los rubros']].concat(DB.rubros.map((r) => [r.id, r.nombre])), f.rubro) + '</select></div><div class="acciones"><label class="buscar">' + ic('magnifying-glass') + '<input class="input" id="f-prov-q" placeholder="Buscar nombre, CUIT o rubro" value="' + esc(f.q) + '" aria-label="Buscar proveedores"></label></div></div>' +
@@ -744,9 +832,9 @@
 
   /* ================= TESORERÍA ================= */
   function vTesoreria(p) {
-    const tab = p[1] || 'bancos'; migas([['Tesorería', '#/tesoreria']]);
+    const verSaldos = puede('saldos'); let tab = p[1] || (verSaldos ? 'bancos' : 'cobros'); if (tab === 'bancos' && !verSaldos) tab = 'cobros'; migas([['Tesorería', '#/tesoreria']]);
     const verSin = puede('sin');
-    const tabs = '<nav class="tabs">' + [['bancos', 'Bancos y efectivo', 'bank'], ['cobros', 'Cobros', 'hand-coins'], ['pagos', 'Pagos', 'money'], ['cheques', 'Cheques', 'money-wavy'], ['gastos', 'Gastos del estudio', 'storefront']].map((t) => '<a href="#/tesoreria/' + t[0] + '"' + (t[0] === tab ? ' aria-current="page"' : '') + '>' + ic(t[2]) + t[1] + '</a>').join('') + '</nav>';
+    const tabs = '<nav class="tabs">' + [['bancos', 'Bancos y efectivo', 'bank'], ['cobros', 'Cobros', 'hand-coins'], ['pagos', 'Pagos', 'money'], ['cheques', 'Cheques', 'money-wavy'], ['gastos', 'Gastos del estudio', 'storefront']].filter((t) => t[0] !== 'bancos' || verSaldos).map((t) => '<a href="#/tesoreria/' + t[0] + '"' + (t[0] === tab ? ' aria-current="page"' : '') + '>' + ic(t[2]) + t[1] + '</a>').join('') + '</nav>';
     let cuerpo = '';
     if (tab === 'bancos') {
       const ctas = M.bancos(); const total = ctas.reduce((s2, c) => s2 + c.saldo, 0);
@@ -759,7 +847,7 @@
           return '<div class="seccion-h"><h2>' + (elegida ? 'Movimientos de ' + esc(elegida.nombre) : 'Últimos movimientos') + '</h2>' + (elegida ? '<button class="btn sm ghost" data-accion="ver-cuenta" data-id="' + elegida.id + '">Ver todas las cuentas</button>' : '') + '</div><div class="tabla-wrap"><table><thead><tr><th>Fecha</th><th>Movimiento</th>' + (elegida ? '' : '<th>Cuenta</th>') + '<th class="num">Entra</th><th class="num">Sale</th>' + (elegida ? '<th class="num">Saldo</th>' : '') + '</tr></thead><tbody>' + lista.map((x) => '<tr><td>' + fFecha(x.fecha) + '</td><td>' + esc(x.txt) + '</td>' + (elegida ? '' : '<td>' + esc(x.cta) + '</td>') + '<td class="num">' + (x.imp > 0 ? '<b>' + fmt(x.imp) + '</b>' : '') + '</td><td class="num">' + (x.imp < 0 ? fmt(-x.imp) : '') + '</td>' + (elegida ? '<td class="num"><b>' + fmt(x.saldo) + '</b></td>' : '') + '</tr>').join('') + '</tbody></table></div><p class="tenue">Cada saldo sale de los mismos cobros, pagos, cheques y gastos que ya se cargaron. Tocá una cuenta para ver solo sus movimientos.</p>';
         })();
     } else if (tab === 'cobros') {
-      const lista = DB.cobros.filter((c) => (UI.teso.anulados || !c.anulado) && (verSin || (M.cargo(c.cargo) || {}).comp !== 'sin')).sort((a, b) => b.fecha.localeCompare(a.fecha));
+      const lista = DB.cobros.filter((c) => (UI.teso.anulados || !c.anulado) && (verSin || compDeCargo(c.cargo) !== 'sin')).sort((a, b) => b.fecha.localeCompare(a.fecha));
       cuerpo = '<div class="toolbar"><div class="filtros"><label class="check"><input type="checkbox" id="f-anulados"' + (UI.teso.anulados ? ' checked' : '') + '>Ver anulados</label></div></div><div class="tabla-wrap"><table><thead><tr><th>Fecha</th><th>Obra</th><th>Comprobante</th><th>Medio</th><th class="num">Importe</th><th>Cargado por</th><th></th></tr></thead><tbody>' + lista.map((c) => { const cg = M.cargo(c.cargo); return '<tr class="' + (!M.cobroVale(c) ? 'anulado' : '') + '"><td>' + fFecha(c.fecha) + '</td><td>' + esc(M.obra(c.obra).nombre) + '</td><td>' + esc(cg ? cg.nombre : '') + '</td><td>' + esc(medioTxt(c)) + '</td><td class="num"><b>' + fmt(c.importe, c.mon) + '</b></td><td>' + persona(c.creado.por) + '</td><td>' + (c.anulado ? badge('Anulado') : '<button class="btn sm ghost" data-accion="anular-cobro" data-id="' + c.id + '">Anular</button>') + '</td></tr>'; }).join('') + '</tbody></table></div>';
     } else if (tab === 'pagos') {
       const lista = DB.pagos.filter((x) => UI.teso.anulados || !x.anulado).sort((a, b) => b.fecha.localeCompare(a.fecha));
@@ -782,7 +870,7 @@
       const lista = DB.gastos.filter((g) => UI.teso.anulados || !g.anulado).sort((a, b) => b.fecha.localeCompare(a.fecha));
       cuerpo = '<div class="toolbar"><div class="filtros"><span class="suave">Gastos a cargo de Momo, que no son de ninguna obra (alquiler, servicios, movilidad).</span></div><div class="acciones"><button class="btn primary" data-accion="nuevo-gasto">' + ic('plus') + 'Nuevo gasto</button></div></div><div class="tabla-wrap"><table><thead><tr><th>Fecha</th><th>Rubro</th><th>Concepto</th><th>Medio</th><th class="num">Importe</th><th>Cargado por</th></tr></thead><tbody>' + lista.map((g) => '<tr><td>' + fFecha(g.fecha) + '</td><td>' + badge(g.rubro) + '</td><td>' + esc(g.desc) + '</td><td>' + esc({ transferencia: 'Transferencia', efectivo: 'Efectivo', tarjeta: 'Tarjeta' }[g.medio] || g.medio) + '</td><td class="num"><b>' + fmt(g.importe) + '</b></td><td>' + persona(g.creado.por) + '</td></tr>').join('') + '</tbody></table></div>';
     }
-    return '<div class="encabezado"><div><h1>Tesorería</h1><p>La plata de todas las obras junta. Cobros y pagos se cargan en cada obra y acá se ven sumados, con bancos, cheques y gastos del estudio.</p></div></div>' + tabs + cuerpo;
+    return '<div class="encabezado"><div><h1>Tesorería</h1><p>La plata de todas las obras junta. Cobros y pagos se cargan en cada obra y acá se ven sumados' + (verSaldos ? ', con bancos, cheques y gastos del estudio.' : '. Los saldos de los bancos los ven los socios.') + '</p></div><div class="acciones"><span class="badge" title="Cotización Banco Nación, se actualiza sola">' + ic('currency-dollar') + 'Dólar BNA ' + esc(fmt(DB.config.dolar.venta)) + '</span></div></div>' + tabs + cuerpo;
   }
 
   /* ================= FACTURACIÓN (ARCA simulado en la maqueta) ================= */
@@ -891,7 +979,7 @@
   /* ================= CONFIGURACIÓN ================= */
   function vConfig(p) {
     const tab = p[1] || 'cac'; migas([['Configuración', '#/config']]);
-    const tabs = '<nav class="tabs">' + [['cac', 'Índices CAC', 'chart-line-up'], ['rubros', 'Rubros', 'list-numbers'], ['equipo', 'Equipo y perfiles', 'users'], ['general', 'Valores por defecto', 'sliders-horizontal']].map((t) => '<a href="#/config/' + t[0] + '"' + (t[0] === tab ? ' aria-current="page"' : '') + '>' + ic(t[2]) + t[1] + '</a>').join('') + '</nav>';
+    const tabs = '<nav class="tabs">' + [['cac', 'Índices CAC', 'chart-line-up'], ['rubros', 'Rubros', 'list-numbers'], ['equipo', 'Equipo y accesos', 'users'], ['general', 'Dólar y valores', 'sliders-horizontal']].map((t) => '<a href="#/config/' + t[0] + '"' + (t[0] === tab ? ' aria-current="page"' : '') + '>' + ic(t[2]) + t[1] + '</a>').join('') + '</nav>';
     let c = '';
     if (tab === 'cac') {
       const base = M.indiceBase(); const lista = DB.indicesCAC.slice().sort((a, b) => b.mes.localeCompare(a.mes));
@@ -902,13 +990,20 @@
     } else if (tab === 'rubros') {
       c = '<div class="toolbar"><div class="filtros"><span class="suave">La plantilla de rubros de la planilla de obra. Cada presupuesto nuevo arranca con esta lista.</span></div><div class="acciones"><button class="btn primary" data-accion="nuevo-rubro">' + ic('plus') + 'Agregar rubro</button></div></div><div class="tabla-wrap"><table><thead><tr><th>N°</th><th>Rubro</th><th class="num">Ítems en presupuestos</th><th class="num">Proveedores</th></tr></thead><tbody>' + DB.rubros.map((r) => '<tr><td>' + esc(r.num) + '</td><td>' + esc(r.nombre) + '</td><td class="num">' + DB.presupuestos.reduce((s, p) => s + p.items.filter((i) => i.rubro === r.id).length, 0) + '</td><td class="num">' + DB.proveedores.filter((p) => p.rubros.includes(r.id)).length + '</td></tr>').join('') + '</tbody></table></div>';
     } else if (tab === 'equipo') {
-      const filas = [['Presupuestos: ver precios', 1, 1, 1], ['Presupuestos: ver costos y proveedores', 1, 1, 0], ['Presupuestos: editar borradores', 1, 1, 0], ['Presupuestos: aprobar (congela el contrato)', 1, 0, 0], ['Certificados: cargar avance', 1, 1, 1], ['Certificados: emitir', 1, 1, 0], ['Márgenes y ganancia', 1, 0, 0], ['Comprobantes sin factura', 1, 0, 0], ['Cobros, pagos y cheques', 1, 1, 0], ['Caja chica de obra', 1, 1, 1], ['Tareas', 1, 1, 1], ['Configuración', 1, 1, 0]];
-      const ok = (v) => v ? '<span class="badge b-ok">' + ic('check') + 'Sí</span>' : '<span class="badge">No</span>';
-      c = '<div class="grilla-2b"><div class="tabla-wrap"><table><thead><tr><th>Persona</th><th>Perfil</th><th>Mail</th></tr></thead><tbody>' + DB.equipo.map((u) => '<tr><td>' + persona(u.id) + '</td><td>' + badge(PERFIL_TXT[u.perfil]) + '</td><td>' + esc(u.mail) + '</td></tr>').join('') + '</tbody></table></div><div class="aviso info">' + ic('shield-check') + '<div>Un usuario por persona: así cada carga queda firmada y las alertas le llegan a quien corresponde. En el sistema final los permisos se controlan en el servidor, no solo en la pantalla.</div></div></div>' +
-        '<div class="tabla-wrap"><table><thead><tr><th>Puede</th><th>Socios</th><th>Administración</th><th>Arquitectos</th></tr></thead><tbody>' + filas.map((f) => '<tr><td>' + esc(f[0]) + '</td><td>' + ok(f[1]) + '</td><td>' + ok(f[2]) + '</td><td>' + ok(f[3]) + '</td></tr>').join('') + '</tbody></table></div>';
+      const edit = puede('accesos'); const P = DB.permisos; const perfs = ['socio', 'adm', 'arq'];
+      const celda = (pf, k, l) => { const fijo = !edit || (pf === 'socio' && (k === 'accesos' || k === 'config')) || (pf !== 'socio' && k === 'accesos'); return '<td class="perm"><input type="checkbox" data-perm="' + pf + '|' + k + '"' + (P[pf][k] ? ' checked' : '') + (fijo ? ' disabled' : '') + ' aria-label="' + esc(PERFIL_TXT[pf] + ': ' + l) + '"></td>'; };
+      const gente = DB.equipo.map((u) => {
+        const act = u.activo !== false; const yoMismo = u.id === yo().id;
+        return '<tr class="' + (act ? '' : 'anulado') + '"><td>' + persona(u.id) + '</td><td>' + (edit && !yoMismo ? '<select class="input" data-perfil-de="' + u.id + '" aria-label="Perfil de ' + esc(u.nombre) + '">' + opciones(perfs.map((pf) => [pf, PERFIL_TXT[pf]]), u.perfil) + '</select>' : badge(PERFIL_TXT[u.perfil])) + '</td><td>' + esc(u.mail) + '</td><td>' + (act ? badge('Con acceso', 'b-ok') : badge('Sin acceso', 'b-bad')) + '</td><td>' + (yoMismo ? '<span class="tenue">Vos</span>' : edit ? '<button type="button" class="btn sm' + (act ? ' peligro' : '') + '" data-accion="acceso-persona" data-id="' + u.id + '">' + (act ? 'Sacar acceso' : 'Devolver acceso') + '</button>' : '') + '</td></tr>';
+      }).join('');
+      c = '<div class="aviso info">' + ic('shield-check') + '<div>' + (edit ? 'Los socios dan y sacan accesos: cada casilla aplica a todo el perfil al instante. ' : 'Los accesos los manejan los socios. ') + 'Un usuario por persona, así cada carga queda firmada. En el sistema final los permisos se controlan también en el servidor.</div></div>' +
+        '<div class="seccion-h"><h2>Personas</h2>' + (edit ? '<button class="btn sm" data-accion="nueva-persona">' + ic('plus') + 'Agregar persona</button>' : '') + '</div><div class="tabla-wrap"><table><thead><tr><th>Persona</th><th>Perfil</th><th>Mail</th><th>Acceso</th><th></th></tr></thead><tbody>' + gente + '</tbody></table></div>' +
+        '<div class="sp"></div><div class="seccion-h"><h2>Qué puede hacer cada perfil</h2></div><div class="tabla-wrap"><table class="tabla-perm"><thead><tr><th>Puede</th>' + perfs.map((pf) => '<th class="perm">' + esc(PERFIL_TXT[pf]) + '</th>').join('') + '</tr></thead><tbody>' + PERM_FILAS.map(([k, l]) => '<tr><td>' + esc(l) + '</td>' + perfs.map((pf) => celda(pf, k, l)).join('') + '</tr>').join('') + '<tr><td>Tareas, reuniones y carga de avance</td>' + perfs.map(() => '<td class="perm">' + ic('check') + '</td>').join('') + '</tr></tbody></table></div>';
     } else {
-      const g = DB.config;
-      c = '<div class="card"><div class="card-b"><div class="fila-2"><div class="campo"><label for="cf-hon">Honorarios por defecto (%)</label><input class="input" id="cf-hon" value="' + fmtInput(g.honorarios) + '" inputmode="decimal"><span class="ayuda">Cada obra puede tener el suyo.</span></div><div class="campo"><label for="cf-split">Ajuste CAC: parte mano de obra (%)</label><input class="input" id="cf-split" value="' + fmtInput(g.splitMO) + '" inputmode="decimal"><span class="ayuda">El resto se ajusta por materiales.</span></div><div class="campo"><label for="cf-iva">IVA (%)</label><input class="input" id="cf-iva" value="' + fmtInput(g.iva) + '" inputmode="decimal"></div><div class="campo"><label for="cf-tc">Dólar de referencia para los totales</label><input class="input monto" id="cf-tc" value="' + fmtInput(g.tcRef) + '" inputmode="decimal"><span class="ayuda">Solo para ponderar el avance. Los importes en dólares nunca se suman a pesos.</span></div></div></div><div class="m-f"><button class="btn primary" data-accion="guardar-config">Guardar</button></div></div>' +
+      const g = DB.config; const d = g.dolar; let cuando = '-';
+      try { if (d.fecha) cuando = new Date(d.fecha).toLocaleString('es-AR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }); } catch (er) { /* nada */ }
+      c = '<div class="card"><div class="card-h"><h2>Dólar</h2><span class="sub">Se actualiza solo con la cotización del Banco Nación</span><div class="der"><button class="btn sm" data-accion="actualizar-dolar">' + ic('arrows-clockwise') + 'Actualizar ahora</button></div></div><div class="card-b"><div class="dolar-box"><div><span class="l">Vendedor (el que usa el sistema)</span><b>' + esc(fmt(d.venta)) + '</b></div><div><span class="l">Comprador</span><b>' + (d.compra ? esc(fmt(d.compra)) : '-') + '</b></div><div><span class="l">Actualizado</span><b>' + esc(cuando) + '</b></div></div><p class="tenue m0">Se usa para ponderar el avance y como referencia. Los importes en dólares nunca se suman a pesos.</p></div></div><div class="sp"></div>' +
+        '<div class="card"><div class="card-h"><h2>Valores por defecto</h2></div><div class="card-b"><div class="fila-2"><div class="campo"><label for="cf-split">Ajuste CAC: parte mano de obra (%)</label><input class="input" id="cf-split" value="' + fmtInput(g.splitMO) + '" inputmode="decimal"><span class="ayuda">El resto se ajusta por materiales.</span></div><div class="campo"><label for="cf-iva">IVA (%)</label><input class="input" id="cf-iva" value="' + fmtInput(g.iva) + '" inputmode="decimal"></div><div class="campo"><label for="cf-drive">Carpeta de Google Drive</label><input class="input" id="cf-drive" value="' + esc(g.drive) + '"><span class="ayuda">Donde se guardan los PDF y planillas que se exportan desde el sistema.</span></div><div class="campo"><span class="lbl">Honorarios</span><span class="suave">No hay un porcentaje fijo: se define en cada presupuesto.</span></div></div></div><div class="m-f"><button class="btn primary" data-accion="guardar-config">Guardar</button></div></div>' +
         '<div class="sp"></div><div class="card"><div class="card-h"><h2>Datos de esta maqueta</h2></div><div class="card-b"><p class="suave m0">Todo lo que cargues queda guardado en este navegador. Para volver a los datos de ejemplo:</p></div><div class="m-f"><button class="btn peligro" data-accion="restablecer">' + ic('arrow-counter-clockwise') + 'Restablecer datos de ejemplo</button></div></div>';
     }
     return '<div class="encabezado"><div><h1>Configuración</h1><p>Listas y valores que usa todo el sistema. Se editan acá, sin tocar código.</p></div></div>' + tabs + c;
@@ -922,18 +1017,18 @@
       '<div class="campo"><label for="ob-nombre">Nombre de la obra</label><input class="input" id="ob-nombre" value="' + esc(o ? o.nombre : '') + '" placeholder="Ej.: Marca · Local Recoleta"></div>' +
       '<div class="fila-2"><div class="campo"><label for="ob-cli">Cliente</label><select class="input" id="ob-cli">' + opciones(clientes, o ? o.cliente : '', 'Elegí un cliente') + '</select><span class="ayuda"><a href="#" data-accion="nuevo-cliente" data-volver="obra">Cargar cliente nuevo</a></span></div><div class="campo"><label for="ob-dir">Dirección</label><input class="input" id="ob-dir" value="' + esc(o ? o.dir : '') + '"></div></div>' +
       '<div class="fila-3"><div class="campo"><label for="ob-est">Estado</label><select class="input" id="ob-est">' + opciones(Object.entries(ESTADO_OBRA).map(([k, v]) => [k, v[0]]), o ? o.estado : 'presupuesto') + '</select></div><div class="campo"><label for="ob-ini">Inicio</label><input class="input" type="date" id="ob-ini" value="' + esc(o ? o.inicio : '') + '"></div><div class="campo"><label for="ob-fin">Fin estimado</label><input class="input" type="date" id="ob-fin" value="' + esc(o ? o.fin : '') + '"><span class="ayuda">Opcional.</span></div></div>' +
-      '<div class="fila-3"><div class="campo"><label for="ob-hon">Honorarios %</label><input class="input" id="ob-hon" inputmode="decimal" value="' + fmtInput(o ? o.honorarios : g.honorarios) + '"></div><div class="campo"><label for="ob-split">CAC: % mano de obra</label><input class="input" id="ob-split" inputmode="decimal" value="' + fmtInput(o ? o.splitMO : g.splitMO) + '"></div><div class="campo"><label for="ob-ant">Anticipo %</label><input class="input" id="ob-ant" inputmode="decimal" value="' + fmtInput(o ? o.anticipo.pct : 30) + '"><span class="ayuda">Se descuenta en cada certificado.</span></div></div>' +
+      '<div class="fila-2"><div class="campo"><label for="ob-split">CAC: % mano de obra</label><input class="input" id="ob-split" inputmode="decimal" value="' + fmtInput(o ? o.splitMO : g.splitMO) + '"></div><div class="campo"><label for="ob-ant">Anticipo %</label><input class="input" id="ob-ant" inputmode="decimal" value="' + fmtInput(o ? o.anticipo.pct : 30) + '"><span class="ayuda">Se descuenta en cada certificado.</span></div></div>' +
       '<div class="campo"><label for="ob-resp">Responsable</label><select class="input" id="ob-resp">' + opciones(DB.equipo.map((u) => [u.id, u.nombre + ' · ' + PERFIL_TXT[u.perfil]]), o ? o.resp : 'u3') + '</select></div>' +
       '</div><div class="m-f"><button class="btn" data-accion="cerrar-modal">Cancelar</button><button class="btn primary" id="ob-ok">' + (o ? 'Guardar' : 'Crear obra') + '</button></div>', (m) => {
       $('#ob-ok', m).addEventListener('click', () => {
-        const err = []; const nombre = val(m, '#ob-nombre'); const hon = parseNum(val(m, '#ob-hon')), split = parseNum(val(m, '#ob-split')), ant = parseNum(val(m, '#ob-ant'));
+        const err = []; const nombre = val(m, '#ob-nombre'); const split = parseNum(val(m, '#ob-split')), ant = parseNum(val(m, '#ob-ant'));
         if (!nombre) err.push('nombre'); if (!val(m, '#ob-cli')) err.push('cliente'); if (!val(m, '#ob-dir')) err.push('dirección');
         if (DB.obras.some((x) => x.id !== id && sinAcentos(x.nombre) === sinAcentos(nombre))) err.push('ya existe una obra con ese nombre');
-        if (!(hon >= 0 && hon <= 100)) err.push('honorarios'); if (!(split >= 0 && split <= 100)) err.push('% mano de obra'); if (!(ant >= 0 && ant <= 100)) err.push('anticipo');
+        if (!(split >= 0 && split <= 100)) err.push('% mano de obra'); if (!(ant >= 0 && ant <= 100)) err.push('anticipo');
         if (val(m, '#ob-est') === 'curso' && !val(m, '#ob-ini')) err.push('fecha de inicio');
         if (val(m, '#ob-fin') && val(m, '#ob-ini') && val(m, '#ob-fin') < val(m, '#ob-ini')) err.push('el fin es anterior al inicio');
         if (!mostrarErrores(m, err)) return;
-        const datos = { nombre, cliente: val(m, '#ob-cli'), dir: val(m, '#ob-dir'), estado: val(m, '#ob-est'), inicio: val(m, '#ob-ini'), fin: val(m, '#ob-fin'), honorarios: hon, splitMO: split, resp: val(m, '#ob-resp') };
+        const datos = { nombre, cliente: val(m, '#ob-cli'), dir: val(m, '#ob-dir'), estado: val(m, '#ob-est'), inicio: val(m, '#ob-ini'), fin: val(m, '#ob-fin'), splitMO: split, resp: val(m, '#ob-resp') };
         if (o) { Object.assign(o, datos); o.anticipo.pct = ant; log('Editó los datos de la obra', o.id); guardar(); cerrarModal(); render(); toast('Obra guardada.'); return; }
         const nueva = Object.assign({ id: nid('o'), num: ++DB.contadores.obra, anticipo: { pct: ant, fecha: '', comp: '' } }, datos);
         DB.obras.push(nueva); log('Creó la obra ' + nombre, nueva.id); guardar(); cerrarModal(); location.hash = '#/obra/' + nueva.id + '/presupuesto'; toast('Obra creada. Ahora armá el presupuesto.');
@@ -1003,6 +1098,7 @@
       '<div class="fila-4"><div class="campo"><label for="it-costo">Costo unitario</label><input class="input der monto" id="it-costo" inputmode="decimal" value="' + (i ? fmtInput(i.costo) : '') + '"></div><div class="campo"><label for="it-iibb">% IIBB</label><input class="input der" id="it-iibb" inputmode="decimal" value="' + (i ? fmtInput(i.iibb || 0) : '0') + '"></div><div class="campo"><label for="it-interno">% interno</label><input class="input der" id="it-interno" inputmode="decimal" value="' + (i ? fmtInput(i.interno) : '') + '"></div><div class="campo"><label for="it-venta">Precio unitario</label><input class="input der monto" id="it-venta" inputmode="decimal" value="' + (i ? fmtInput(i.venta) : '') + '"></div></div>' +
       '<span class="ayuda">Como en el sistema actual: precio = costo × (1 + % IIBB + % interno). También podés escribir el precio y se recalcula el % interno.</span>' +
       '<label class="check"><input type="checkbox" id="it-solo"' + (i && i.soloCosto ? ' checked' : '') + '>Solo costo: suma al costo de la obra pero no se le cobra al cliente</label>' +
+      '<label class="check"><input type="checkbox" id="it-directo"' + (i && i.directo ? ' checked' : '') + '>Lo paga el cliente directo al proveedor: cuenta para la obra, pero no suma honorarios ni pasa por Momo</label>' +
       '<div class="campo"><label for="it-nota">Detalle (lo que antes iba en el comentario de la celda)</label><textarea class="input" id="it-nota" rows="2" placeholder="Ej.: incluye carpeta, demolición de escalera, alquiler de puntales">' + esc(i ? i.nota || '' : '') + '</textarea></div>' +
       '<div class="total-modal"><span>Total del ítem</span><b id="it-total">-</b></div>' +
       '</div><div class="m-f"><button class="btn" data-accion="cerrar-modal">Cancelar</button><button class="btn primary" id="it-ok">Guardar ítem</button></div>', (m) => {
@@ -1022,19 +1118,21 @@
         const el = e.target.closest('[data-cotelegir]'); if (el) { const c = cot[Number(el.dataset.cotelegir)]; if (!c.prov || !(c.monto > 0)) { toast('Completá proveedor y costo de esa cotización.', 'warning'); return; } $('#it-prov', m).value = c.prov; $('#it-costo', m).value = fmtInput(c.monto); desdeCosto(); pintarCot(); }
       });
       $('#it-rubro', m).addEventListener('change', () => { const v = $('#it-prov', m).value; setHTML($('#it-prov', m), provOpts(val(m, '#it-rubro'))); $('#it-prov', m).value = v; });
-      const total = () => { const solo = $('#it-solo', m).checked; const t = num(m, '#it-cant') * (solo ? num(m, '#it-costo') : num(m, '#it-venta')); $('#it-total', m).textContent = Number.isFinite(t) ? fmt(t, val(m, '#it-mon')) + (solo ? ' de costo' : '') : '-'; };
+      const total = () => { const solo = $('#it-solo', m).checked; const t = num(m, '#it-cant') * (solo ? num(m, '#it-costo') : num(m, '#it-venta')); $('#it-total', m).textContent = Number.isFinite(t) ? fmt(t, val(m, '#it-mon')) + (solo ? ' de costo' : $('#it-directo', m).checked ? ' que paga el cliente directo' : '') : '-'; };
       const desdeCosto = () => { const c = num(m, '#it-costo'), ib = parseNum(val(m, '#it-iibb')) || 0, g = parseNum(val(m, '#it-interno')); if (Number.isFinite(c) && Number.isFinite(g)) $('#it-venta', m).value = fmtInput(r2(c * (1 + ib / 100 + g / 100))); total(); };
       ['#it-costo', '#it-iibb', '#it-interno'].forEach((s) => $(s, m).addEventListener('input', desdeCosto));
       $('#it-venta', m).addEventListener('input', () => { const c = num(m, '#it-costo'), v = num(m, '#it-venta'), ib = parseNum(val(m, '#it-iibb')) || 0; if (c > 0 && Number.isFinite(v)) $('#it-interno', m).value = fmtInput(r2((v / c - 1) * 100 - ib)); total(); });
-      const solo = () => { const on = $('#it-solo', m).checked; ['#it-iibb', '#it-interno', '#it-venta'].forEach((s) => { $(s, m).disabled = on; }); total(); };
-      $('#it-solo', m).addEventListener('change', solo); ['#it-cant', '#it-mon'].forEach((s) => $(s, m).addEventListener('input', total)); solo();
+      const modo = () => { const so = $('#it-solo', m).checked, di = $('#it-directo', m).checked; ['#it-iibb', '#it-interno', '#it-venta'].forEach((s) => { $(s, m).disabled = so; }); ['#it-costo', '#it-iibb', '#it-interno'].forEach((s) => { if (di) $(s, m).disabled = true; else if (s === '#it-costo') $(s, m).disabled = false; }); if (di) $('#it-venta', m).disabled = false; total(); };
+      $('#it-solo', m).addEventListener('change', () => { if ($('#it-solo', m).checked) $('#it-directo', m).checked = false; modo(); });
+      $('#it-directo', m).addEventListener('change', () => { if ($('#it-directo', m).checked) $('#it-solo', m).checked = false; modo(); });
+      ['#it-cant', '#it-mon'].forEach((s) => $(s, m).addEventListener('input', total)); modo();
       $('#it-ok', m).addEventListener('click', () => {
-        const err = []; const sc = $('#it-solo', m).checked; const cant = num(m, '#it-cant'), costo = num(m, '#it-costo'), venta = sc ? 0 : num(m, '#it-venta');
+        const err = []; const sc = $('#it-solo', m).checked; const di = $('#it-directo', m).checked; const cant = num(m, '#it-cant'), costo = di ? 0 : num(m, '#it-costo'), venta = sc ? 0 : num(m, '#it-venta');
         if (!val(m, '#it-desc')) err.push('descripción'); if (!(cant > 0)) err.push('cantidad'); if (!(costo >= 0)) err.push('costo');
-        if (!sc && !(venta > 0)) err.push('precio al cliente'); if (!sc && costo > 0 && venta < costo) err.push('el precio está por debajo del costo');
+        if (!sc && !(venta > 0)) err.push(di ? 'importe que paga el cliente' : 'precio al cliente'); if (!sc && !di && costo > 0 && venta < costo) err.push('el precio está por debajo del costo');
         if (cot.some((c) => !c.prov || !(c.monto > 0))) err.push('cotizaciones completas (o quitá las vacías)');
         if (!mostrarErrores(m, err)) return;
-        const datos = { rubro: val(m, '#it-rubro'), desc: val(m, '#it-desc'), unidad: val(m, '#it-unidad'), cant, costo, venta, iibb: sc ? 0 : (parseNum(val(m, '#it-iibb')) || 0), interno: sc ? 0 : (parseNum(val(m, '#it-interno')) || 0), soloCosto: sc, prov: val(m, '#it-prov'), mon: val(m, '#it-mon'), nota: val(m, '#it-nota'), cotizaciones: cot };
+        const datos = { rubro: val(m, '#it-rubro'), desc: val(m, '#it-desc'), unidad: val(m, '#it-unidad'), cant, costo, venta, iibb: sc || di ? 0 : (parseNum(val(m, '#it-iibb')) || 0), interno: sc || di ? 0 : (parseNum(val(m, '#it-interno')) || 0), soloCosto: sc, directo: di, prov: val(m, '#it-prov'), mon: val(m, '#it-mon'), nota: val(m, '#it-nota'), cotizaciones: cot };
         UI.ultimoRubro = datos.rubro;
         if (i) Object.assign(i, datos); else p.items.push(Object.assign({ id: nid('i') }, datos));
         guardar(); cerrarModal(); render(); toast('Ítem guardado.');
@@ -1047,14 +1145,14 @@
     abrirModal(cabModal('Cotizaciones · ' + i.desc) + '<div class="m-b"><div class="tabla-wrap"><table><thead><tr><th>Proveedor</th><th>Condiciones</th><th class="num">Costo unit.</th><th class="num">Diferencia</th><th></th></tr></thead><tbody>' + i.cotizaciones.slice().sort((a, b) => a.monto - b.monto).map((c) => '<tr><td><b>' + esc((M.prov(c.prov) || {}).razon) + '</b></td><td class="wrap">' + esc(c.nota || '') + '</td><td class="num">' + fmt(c.monto, i.mon) + '</td><td class="num">' + (c.monto === min ? badge('Más barata', 'b-ok') : '+' + pct((c.monto / min - 1) * 100)) + '</td><td>' + (c.prov === i.prov ? badge('Elegida', 'b-ink', 'check') : '') + '</td></tr>').join('') + '</tbody></table></div>' +
       (p.estado === 'borrador' && puede('editarPres') ? '<p class="suave">Para cambiar la elegida, editá el ítem.</p>' : '<p class="suave">El presupuesto está aprobado: la elección quedó fija en el contrato.</p>') + '</div><div class="m-f">' + (p.estado === 'borrador' && puede('editarPres') ? '<button class="btn" data-accion="editar-item" data-id="' + i.id + '">' + ic('pencil-simple') + 'Editar ítem</button>' : '') + '<button class="btn primary" data-accion="cerrar-modal">Listo</button></div>', null, true);
   }
-  function modalCobro(obraId, cargoId) {
+  function modalCobro(obraId, cargoId, cta) {
     const verSin = puede('sin');
     const obras = obraId ? [M.obra(obraId)] : DB.obras;
     const cargos = []; obras.forEach((o) => M.cargos(o.id).filter((c) => verSin || c.comp !== 'sin').forEach((c) => { const e = M.estadoCargo(c); M.MON.forEach((k) => { if (e.saldo[k] > 0.5) cargos.push({ key: c.id + '|' + k, c, mon: k, saldo: e.saldo[k], obra: o }); }); }));
     if (!cargos.length) { toast('No hay comprobantes con saldo para cobrar.', 'info'); return; }
-    const sel0 = cargos.find((x) => x.c.id === cargoId) || cargos[0];
+    const sel0 = cargos.find((x) => x.c.id === cargoId) || (cta && cargos.find((x) => M.ctaDe(x.c) === cta)) || cargos[0];
     abrirModal(cabModal('Registrar cobro') + '<div class="m-b">' +
-      '<div class="campo"><label for="cb-cargo">Qué se cobra</label><select class="input" id="cb-cargo">' + opciones(cargos.map((x) => [x.key, (obraId ? '' : x.obra.nombre + ' · ') + x.c.nombre + ' · saldo ' + fmt(x.saldo, x.mon)]), sel0.key) + '</select></div>' +
+      '<div class="campo"><label for="cb-cargo">Qué se cobra</label><select class="input" id="cb-cargo">' + opciones(cargos.map((x) => [x.key, (obraId ? '' : x.obra.nombre + ' · ') + x.c.nombre + (verSin ? ' · ' + ctaNombre(M.ctaDe(x.c)) : '') + ' · debe ' + fmt(x.saldo, x.mon)]), sel0.key) + '</select></div>' +
       '<div class="fila-2"><div class="campo"><label for="cb-imp">Importe</label><input class="input der monto" id="cb-imp" inputmode="decimal"><span class="ayuda" id="cb-saldo"></span></div><div class="campo"><label for="cb-fecha">Fecha</label><input class="input" type="date" id="cb-fecha" value="' + hoy() + '"></div></div>' +
       '<div class="campo"><span class="lbl">Medio</span><div class="chips" id="cb-medio">' + [['transferencia', 'Transferencia'], ['efectivo', 'Efectivo'], ['cheque', 'Cheque'], ['echeq', 'E-cheq']].map((x, k) => '<button type="button" class="chip" data-medio="' + x[0] + '" aria-pressed="' + (k === 0) + '">' + x[1] + '</button>').join('') + '</div></div>' +
       '<div id="cb-banco-w" class="campo"><label for="cb-banco">Banco donde entra</label><select class="input" id="cb-banco">' + opciones(DB.bancos.map((b) => [b, b]), 'Banco Galicia') + '</select></div>' +
@@ -1075,7 +1173,7 @@
         const cb = { id: nid('cb'), obra: x.obra.id, cargo: x.c.id, fecha: val(m, '#cb-fecha'), importe: imp, mon: x.mon, medio, creado: creado() };
         if (medio === 'transferencia') cb.banco = val(m, '#cb-banco');
         if (esCh) { const ch = { id: nid('ch'), tipo: 'tercero', numero: val(m, '#cb-chn'), banco: val(m, '#cb-chb'), librador: M.cliente(x.obra.cliente).razon, importe: imp, emision: val(m, '#cb-fecha'), pago: val(m, '#cb-chf'), estado: 'cartera' }; DB.cheques.push(ch); cb.cheque = ch.id; }
-        DB.cobros.push(cb); log('Registró un cobro de ' + fmt(imp, x.mon) + ' por ' + x.c.nombre, x.obra.id); guardar(); cerrarModal(); cerrarDrawer(); render(); toast('Cobro registrado. El estado del comprobante se actualizó solo.');
+        DB.cobros.push(cb); log('Registró un cobro de ' + fmt(imp, x.mon) + ' por ' + x.c.nombre, x.obra.id, x.c.comp === 'sin'); guardar(); cerrarModal(); cerrarDrawer(); render(); toast('Cobro registrado. El estado del comprobante se actualizó solo.');
       });
     });
   }
@@ -1121,29 +1219,169 @@
       });
     });
   }
-  function modalCaja(obraId, tipo) {
-    abrirModal(cabModal(tipo === 'gasto' ? 'Gasto de caja chica' : 'Reponer caja chica') + '<div class="m-b"><div class="campo"><label for="cj-desc">Concepto</label><input class="input" id="cj-desc" placeholder="' + (tipo === 'gasto' ? 'Ej.: flete, ferretería, volquete' : 'Reposición') + '"></div><div class="fila-2"><div class="campo"><label for="cj-imp">Importe</label><input class="input der monto" id="cj-imp" inputmode="decimal"></div><div class="campo"><label for="cj-fecha">Fecha</label><input class="input" type="date" id="cj-fecha" value="' + hoy() + '"></div></div><div class="campo"><label for="cj-resp">Responsable</label><select class="input" id="cj-resp">' + opciones(DB.equipo.map((u) => [u.id, u.nombre]), M.obra(obraId).resp) + '</select></div>' + (tipo === 'gasto' ? '<p class="tenue">Saldo actual: ' + fmt(M.cajaSaldo(obraId)) + '. Suma al costo real de la obra.</p>' : '') + '</div><div class="m-f"><button class="btn" data-accion="cerrar-modal">Cancelar</button><button class="btn primary" id="cj-ok">Guardar</button></div>', (m) => {
+  const origenTxt = (o) => !o || o === 'estudio' ? 'Del estudio' : o.startsWith('socio:') ? 'Plata personal de ' + ((M.usuario(o.slice(6)) || {}).nombre || '') : o.startsWith('obra:') ? 'De la obra ' + ((M.obra(o.slice(5)) || {}).nombre || '') : o;
+  function modalCaja(tipo) {
+    const gasto = tipo === 'gasto'; const saldo = M.cajaSaldo();
+    const obras = DB.obras.filter((o) => o.estado === 'curso' || o.estado === 'presupuesto');
+    const origenes = [['estudio', 'Del estudio (efectivo de Momo)']].concat(activos().filter((u) => u.perfil === 'socio').map((u) => ['socio:' + u.id, 'Plata personal de ' + u.nombre])).concat(obras.map((o) => ['obra:' + o.id, 'De la obra ' + o.nombre]));
+    abrirModal(cabModal(gasto ? 'Gasto de caja chica' : 'Reponer caja chica') + '<div class="m-b">' +
+      (gasto ? '<div class="campo"><label for="cj-imputa">Es para</label><select class="input" id="cj-imputa">' + opciones([['oficina', 'Gastos de oficina (no es de una obra)']].concat(obras.map((o) => [o.id, 'Obra: ' + o.nombre])), 'oficina') + '</select><span class="ayuda">Si es de una obra, suma a su costo real.</span></div>'
+        : '<div class="campo"><label for="cj-origen">De dónde sale la plata</label><select class="input" id="cj-origen">' + opciones(origenes, 'estudio') + '</select><span class="ayuda">Si la pone un socio de su bolsillo, queda registrado como aporte suyo.</span></div>') +
+      '<div class="campo"><label for="cj-desc">Concepto</label><input class="input" id="cj-desc" placeholder="' + (gasto ? 'Ej.: flete, ferretería, cadetería' : 'Opcional') + '"></div><div class="fila-2"><div class="campo"><label for="cj-imp">Importe</label><input class="input der monto" id="cj-imp" inputmode="decimal"></div><div class="campo"><label for="cj-fecha">Fecha</label><input class="input" type="date" id="cj-fecha" value="' + hoy() + '"></div></div><div class="campo"><label for="cj-resp">Responsable</label><select class="input" id="cj-resp">' + opciones(activos().map((u) => [u.id, u.nombre]), UI.usuario) + '</select></div>' + (gasto ? '<p class="tenue">Saldo de la caja: ' + fmt(saldo) + '.</p>' : '') + '</div><div class="m-f"><button class="btn" data-accion="cerrar-modal">Cancelar</button><button class="btn primary" id="cj-ok">Guardar</button></div>', (m) => {
       $('#cj-ok', m).addEventListener('click', () => {
-        const imp = num(m, '#cj-imp'); const err = []; if (!val(m, '#cj-desc') && tipo === 'gasto') err.push('concepto'); if (!(imp > 0)) err.push('importe');
+        const imp = num(m, '#cj-imp'); const err = []; if (!val(m, '#cj-desc') && gasto) err.push('concepto'); if (!(imp > 0)) err.push('importe'); else if (gasto && imp > saldo + 0.5) err.push('no alcanza el saldo de la caja (' + fmt(saldo) + '): primero reponela');
         if (!mostrarErrores(m, err)) return;
-        DB.caja.push({ id: nid('cc'), obra: obraId, fecha: val(m, '#cj-fecha'), tipo, desc: val(m, '#cj-desc') || 'Reposición', importe: imp, resp: val(m, '#cj-resp'), creado: creado() });
-        log((tipo === 'gasto' ? 'Cargó un gasto de caja chica: ' : 'Repuso la caja chica: ') + (val(m, '#cj-desc') || fmt(imp)), obraId); guardar(); cerrarModal(); render(); toast('Caja chica actualizada.');
+        const mov = { id: nid('cc'), fecha: val(m, '#cj-fecha'), tipo, desc: val(m, '#cj-desc') || 'Reposición', importe: imp, resp: val(m, '#cj-resp'), creado: creado() };
+        if (gasto) mov.imputa = val(m, '#cj-imputa'); else mov.origen = val(m, '#cj-origen');
+        DB.caja.push(mov); const obraLog = gasto ? (mov.imputa !== 'oficina' ? mov.imputa : '') : (mov.origen.startsWith('obra:') ? mov.origen.slice(5) : '');
+        log((gasto ? 'Cargó un gasto de caja chica: ' + mov.desc : 'Repuso la caja chica con ' + fmt(imp) + ' (' + origenTxt(mov.origen).toLowerCase() + ')'), obraLog); guardar(); cerrarModal(); render(); toast('Caja chica actualizada.');
       });
     });
   }
+  /* ================= CAJA CHICA (una sola, del estudio) ================= */
+  function vCaja() {
+    migas([['Caja chica', '#/caja']]);
+    const f = UI.caja || (UI.caja = { imputa: '' }); const saldo = M.cajaSaldo(); const mes = hoy().slice(0, 7);
+    const vivos = DB.caja.filter((c) => !c.anulado);
+    const gastMes = vivos.filter((c) => c.tipo === 'gasto' && c.fecha.slice(0, 7) === mes).reduce((s, c) => s + c.importe, 0);
+    const aport = M.cajaAportes(); const totAp = Object.values(aport).reduce((s, v) => s + v, 0);
+    const destino = (c) => c.tipo === 'reposicion' ? origenTxt(c.origen) : (!c.imputa || c.imputa === 'oficina' ? 'Gastos de oficina' : 'Obra: ' + ((M.obra(c.imputa) || {}).nombre || ''));
+    const lista = M.cajaMovs().filter((c) => !f.imputa || (f.imputa === 'reposicion' ? c.tipo === 'reposicion' : c.tipo === 'gasto' && (c.imputa || 'oficina') === f.imputa));
+    const filas = lista.map((c) => '<tr class="' + (c.anulado ? 'anulado' : '') + '"><td>' + fFecha(c.fecha) + '</td><td class="wrap">' + esc(c.desc) + '</td><td>' + (c.tipo === 'gasto' ? 'Gasto' : badge('Reposición', 'b-ok')) + '</td><td>' + esc(destino(c)) + '</td><td>' + persona(c.resp) + '</td><td class="num"><b>' + (c.tipo === 'gasto' ? '-' : '+') + fmt(c.importe) + '</b></td><td>' + (c.anulado ? badge('Anulado') : (c.tipo === 'reposicion' && !puede('plata') ? '' : '<button class="btn sm ghost" data-accion="anular-caja" data-id="' + c.id + '">Anular</button>')) + '</td></tr>').join('');
+    const opts = [['', 'Todos los movimientos'], ['reposicion', 'Reposiciones'], ['oficina', 'Gastos de oficina']].concat(DB.obras.filter((o) => o.estado !== 'archivada' || vivos.some((c) => c.imputa === o.id)).map((o) => [o.id, 'Obra: ' + o.nombre]));
+    const apTxt = Object.keys(aport).map((u) => ((M.usuario(u) || {}).nombre || '') + ' ' + fmt(aport[u])).join(' · ');
+    return '<div class="encabezado"><div><h1>Caja chica</h1><p>Una sola caja del estudio, que arranca en $ 0. Se repone con plata del estudio, de una obra o de los socios, y cada gasto se imputa a una obra o a la oficina.</p></div><div class="acciones">' + (puede('plata') ? '<button class="btn" data-accion="nueva-caja" data-tipo="reposicion">' + ic('arrow-circle-up') + 'Reponer</button>' : '') + '<button class="btn primary" data-accion="nueva-caja" data-tipo="gasto">' + ic('plus') + 'Cargar gasto</button></div></div>' +
+      '<div class="resumen-grid">' + cifraH('Saldo de la caja', esc(fmt(saldo)), 'Reposiciones menos gastos') + cifraH('Gastado este mes', esc(fmt(gastMes)), 'En obras y oficina') + cifraH('Puesto por los socios', esc(fmt(totAp)), apTxt || 'Nadie puso plata propia todavía') + '</div>' +
+      '<div class="toolbar"><div class="filtros"><select class="input" id="f-caja" aria-label="Filtrar movimientos">' + opciones(opts, f.imputa) + '</select></div><div class="acciones">' + btnDrive('Caja chica / Movimientos.xlsx') + '</div></div>' +
+      (filas ? '<div class="tabla-wrap"><table><thead><tr><th>Fecha</th><th>Concepto</th><th>Tipo</th><th>Imputación</th><th>Responsable</th><th class="num">Importe</th><th></th></tr></thead><tbody>' + filas + '</tbody></table></div>' : '<div class="card">' + vacio('wallet', 'Sin movimientos con ese filtro.') + '</div>');
+  }
+  /* ================= SEGUROS ================= */
+  const SEG_TIPOS = [['ap', 'Personas: equipo del estudio', 'users-three'], ['temporal', 'Personas: temporales de obra', 'hard-hat'], ['auto', 'Autos', 'car'], ['oficina', 'Oficina', 'storefront']];
+  const segTipo = (k) => (SEG_TIPOS.find((t) => t[0] === k) || [k, k])[1];
+  function textoPedido(q) {
+    const pr = DB.config.productor; const o = q.obra && M.obra(q.obra);
+    return 'Hola' + (pr.nombre ? ' ' + pr.nombre.split(' ')[0] : '') + ', te escribo de Momo Arquitectura. Necesitamos cobertura de ' + segTipo(q.tipo).toLowerCase() + (o ? ' para la obra ' + o.nombre + ' (' + o.dir + ')' : '') + '.\n' +
+      'Vigencia: del ' + fFecha(q.desde) + ' al ' + fFecha(q.hasta) + '.\n' + ((q.personas || []).length ? 'Personas:\n' + q.personas.map((p) => '- ' + p[0] + (p[1] ? ', DNI ' + p[1] : '')).join('\n') + '\n' : '') + (q.detalle ? 'Detalle: ' + q.detalle + '\n' : '') + 'Gracias.';
+  }
+  function urlPedido(q, canal) {
+    const pr = DB.config.productor; const txt = textoPedido(q);
+    if (canal === 'Mail') return 'mailto:' + (pr.mail || '') + '?subject=' + encodeURIComponent('Pedido de cobertura · ' + segTipo(q.tipo)) + '&body=' + encodeURIComponent(txt);
+    let tel = String(pr.tel || '').replace(/\D/g, ''); if (tel.length === 10) tel = '549' + tel;
+    return 'https://wa.me/' + tel + '?text=' + encodeURIComponent(txt);
+  }
+  function vSeguros() {
+    migas([['Seguros', '#/seguros']]);
+    const vivos = DB.seguros.filter((s) => !s.baja && !(s.reemplazo && M.dias(s.hasta) < 0)); const est = (s) => M.estadoSeguro(s);
+    const venc = vivos.filter((s) => est(s).k === 'vencido').length, porv = vivos.filter((s) => est(s).k === 'porvencer').length;
+    const pend = DB.solicitudesSeguro.filter((q) => q.estado === 'enviada'); const pr = DB.config.productor;
+    const kpis = '<div class="kpis" data-stagger>' + kpi('shield-check', 'Pólizas vigentes', String(vivos.filter((s) => ['vigente', 'porvencer', 'futuro'].includes(est(s).k)).length), 'personas, autos y oficina') + kpi('clock', 'Por vencer', String(porv), 'en los próximos 30 días', porv > 0) + kpi('shield-warning', 'Vencidas', String(venc), venc ? 'renovar o dar de baja' : 'ninguna', venc > 0) + kpi('paper-plane-tilt', 'Pedidos al productor', String(pend.length), pend.length ? 'esperando la póliza' : 'nada pendiente') + '</div>';
+    const pedidos = pend.length ? '<div class="card"><div class="card-h"><h2>Pedidos enviados al productor</h2><span class="sub">Cuando llega la póliza, se carga y reemplaza a la anterior</span></div><div class="card-b"><ul class="alertas">' + pend.map((q) => { const o = q.obra && M.obra(q.obra); return '<li><span class="ic">' + ic('paper-plane-tilt') + '</span><div><div class="t">' + esc(segTipo(q.tipo) + (o ? ' · ' + o.nombre : '')) + '</div><div class="s">' + esc('Del ' + fFecha(q.desde) + ' al ' + fFecha(q.hasta) + ((q.personas || []).length ? ' · ' + q.personas.length + (q.personas.length === 1 ? ' persona' : ' personas') : '') + ' · pedido por ' + q.canal + ' ' + fRel(q.creado.ts)) + '</div></div><div class="acc-fila"><a class="btn sm ghost" href="' + esc(urlPedido(q, q.canal)) + '" target="_blank" rel="noopener">Reenviar</a><button type="button" class="btn sm" data-accion="cargar-poliza" data-sol="' + q.id + '">Llegó la póliza</button></div></li>'; }).join('') + '</ul></div></div><div class="sp"></div>' : '';
+    const grupos = SEG_TIPOS.map(([k, t, i]) => {
+      const l = vivos.filter((s) => s.tipo === k).sort((a, b) => a.hasta.localeCompare(b.hasta)); if (!l.length) return '';
+      return '<div class="seccion-h"><h2>' + ic(i) + ' ' + esc(t) + '</h2></div><div class="tabla-wrap"><table><thead><tr><th>Cobertura</th><th>Póliza</th><th>Vigencia</th><th>Estado</th><th></th></tr></thead><tbody>' + l.map((s) => { const e = est(s); const pedido = pend.some((q) => q.renueva ? q.renueva === s.id : q.tipo === s.tipo && (q.obra || '') === (s.obra || '')); const renovada = s.reemplazo && DB.seguros.find((y) => y.id === s.reemplazo); return '<tr><td class="wrap"><b>' + esc(s.desc) + '</b><span class="sec">' + esc(s.cubre || '') + ((s.personas || []).length ? ': ' + esc(s.personas.map((p) => p[0]).join(', ')) : '') + '</span></td><td>' + esc(s.aseguradora) + '<span class="sec">N° ' + esc(s.poliza) + '</span></td><td>' + fFecha(s.desde) + ' al ' + fFecha(s.hasta) + '</td><td>' + badge(e.txt, e.cls) + (pedido ? ' ' + badge('Renovación pedida', 'b-info') : '') + (renovada ? ' ' + badge('Renovada desde el ' + fFecha(renovada.desde), 'b-ok') : '') + '</td><td><div class="acc-fila">' + (pedido || renovada ? '' : '<button type="button" class="btn sm" data-accion="pedir-seguro" data-renueva="' + s.id + '">' + (e.k === 'vencido' || e.k === 'porvencer' ? 'Renovar' : 'Pedir cambio') + '</button>') + (e.k === 'vencido' ? '<button type="button" class="btn sm ghost" data-accion="baja-seguro" data-id="' + s.id + '">Dar de baja</button>' : '') + '</div></td></tr>'; }).join('') + '</tbody></table></div><div class="sp"></div>';
+    }).join('');
+    const prCard = '<div class="card"><div class="card-h"><h2>Productor de seguros</h2><span class="sub">Los pedidos le llegan directo por WhatsApp o mail</span><div class="der"><button class="btn sm" data-accion="editar-productor">' + ic('pencil-simple') + 'Editar</button></div></div><div class="card-b">' + (pr.nombre || pr.tel || pr.mail ? '<dl class="kv"><dt>Nombre</dt><dd>' + esc(pr.nombre || '-') + '</dd><dt>WhatsApp</dt><dd>' + esc(pr.tel || '-') + '</dd><dt>Mail</dt><dd>' + esc(pr.mail || '-') + '</dd></dl>' : '<div class="aviso warn">' + ic('warning') + '<div>Falta cargar el contacto del productor para que los pedidos le lleguen directo.</div></div>') + '</div></div>';
+    return '<div class="encabezado"><div><h1>Seguros</h1><p>Personas (equipo fijo y temporales de cada obra), autos y oficina, con sus vigencias. Los pedidos de cobertura salen de acá directo al productor.</p></div><div class="acciones"><button class="btn primary" data-accion="pedir-seguro">' + ic('paper-plane-tilt') + 'Pedir cobertura</button></div></div>' + (pr.nombre || pr.tel || pr.mail ? '' : '<div class="aviso warn">' + ic('warning') + '<div>Falta cargar el contacto del productor de seguros: sin eso, los pedidos se abren para elegir a quién mandarlos. <button type="button" class="btn sm" data-accion="editar-productor">Cargar contacto</button></div></div>') + kpis + pedidos + grupos + prCard;
+  }
+  const parsePersonas = (txt) => txt.split(/\n+/).map((l) => l.trim()).filter(Boolean).map((l) => { const mm = l.match(/^(.*?)[\s,;\-–]*(?:DNI\s*)?([\d.]{7,11})\s*$/i); return mm ? [mm[1].trim(), mm[2]] : [l, '']; });
+  function modalPedidoSeguro(renuevaId) {
+    const ant = renuevaId ? DB.seguros.find((s) => s.id === renuevaId) : null; const pr = DB.config.productor;
+    const obras = DB.obras.filter((o) => o.estado === 'curso' || o.estado === 'presupuesto');
+    const desde0 = ant && M.dias(ant.hasta) >= 0 ? ant.hasta : hoy();
+    abrirModal(cabModal(ant ? 'Renovar: ' + ant.desc : 'Pedir cobertura') + '<div class="m-b">' +
+      '<div class="fila-2"><div class="campo"><label for="ps-tipo">Qué hay que asegurar</label><select class="input" id="ps-tipo">' + opciones(SEG_TIPOS.map((t) => [t[0], t[1]]), ant ? ant.tipo : 'temporal') + '</select></div><div class="campo" id="ps-obra-w"><label for="ps-obra">Obra</label><select class="input" id="ps-obra">' + opciones(obras.map((o) => [o.id, o.nombre]), ant ? ant.obra : '', 'Elegí la obra') + '</select></div></div>' +
+      '<div class="fila-2"><div class="campo"><label for="ps-desde">Desde</label><input class="input" type="date" id="ps-desde" value="' + esc(desde0) + '"></div><div class="campo"><label for="ps-hasta">Hasta</label><input class="input" type="date" id="ps-hasta" value="' + esc(ant ? (() => { const d = new Date(desde0 + 'T12:00:00'); d.setFullYear(d.getFullYear() + (ant.tipo === 'temporal' ? 0 : 1)); if (ant.tipo === 'temporal') d.setMonth(d.getMonth() + 2); return d.toISOString().slice(0, 10); })() : '') + '"></div></div>' +
+      '<div class="campo" id="ps-pers-w"><label for="ps-pers">Personas (nombre y DNI, una por renglón)</label><textarea class="input" id="ps-pers" rows="3" placeholder="Ramón Gauna, 30.118.442">' + esc(ant && ant.personas ? ant.personas.map((p) => p[0] + (p[1] ? ', ' + p[1] : '')).join('\n') : '') + '</textarea></div>' +
+      '<div class="campo"><label for="ps-det">Detalle</label><input class="input" id="ps-det" value="' + esc(ant ? 'Renovación de la póliza ' + ant.poliza : '') + '" placeholder="Ej.: patente y modelo, suma asegurada, tareas en altura"></div>' +
+      '<div class="campo"><span class="lbl">Enviar por</span><div class="chips" id="ps-canal"><button type="button" class="chip" data-canal="WhatsApp" aria-pressed="true">' + ic('whatsapp-logo') + 'WhatsApp</button><button type="button" class="chip" data-canal="Mail" aria-pressed="false">' + ic('envelope-simple') + 'Mail</button></div><span class="ayuda">' + (pr.nombre || pr.tel || pr.mail ? 'Le llega a ' + esc(pr.nombre || 'el productor') + ' con todos los datos armados.' : 'Todavía no está cargado el contacto del productor: se abre el mensaje para elegir a quién mandarlo.') + '</span></div>' +
+      '</div><div class="m-f"><button class="btn" data-accion="cerrar-modal">Cancelar</button><button class="btn primary" id="ps-ok">' + ic('paper-plane-tilt') + 'Enviar pedido</button></div>', (m) => {
+      let canal = 'WhatsApp';
+      const vis = () => { const t = val(m, '#ps-tipo'); $('#ps-obra-w', m).hidden = t !== 'temporal'; $('#ps-pers-w', m).hidden = !(t === 'temporal' || t === 'ap'); };
+      $('#ps-tipo', m).addEventListener('change', vis); vis();
+      $('#ps-canal', m).addEventListener('click', (ev) => { const b = ev.target.closest('[data-canal]'); if (!b) return; canal = b.dataset.canal; $$('[data-canal]', m).forEach((y) => y.setAttribute('aria-pressed', String(y === b))); });
+      $('#ps-ok', m).addEventListener('click', () => {
+        const tipo = val(m, '#ps-tipo'); const err = []; const pers = parsePersonas($('#ps-pers', m).value);
+        if (tipo === 'temporal' && !val(m, '#ps-obra')) err.push('obra'); if (!val(m, '#ps-desde')) err.push('desde'); if (!val(m, '#ps-hasta')) err.push('hasta');
+        if (val(m, '#ps-desde') && val(m, '#ps-hasta') && val(m, '#ps-hasta') < val(m, '#ps-desde')) err.push('el hasta es anterior al desde');
+        if ((tipo === 'temporal' || tipo === 'ap') && !pers.length) err.push('al menos una persona');
+        if (!mostrarErrores(m, err)) return;
+        const q = { id: nid('ss'), tipo, obra: tipo === 'temporal' ? val(m, '#ps-obra') : '', desde: val(m, '#ps-desde'), hasta: val(m, '#ps-hasta'), personas: tipo === 'temporal' || tipo === 'ap' ? pers : [], detalle: val(m, '#ps-det'), estado: 'enviada', canal, creado: creado() };
+        if (ant) q.renueva = ant.id;
+        DB.solicitudesSeguro.push(q); log('Pidió cobertura al productor: ' + segTipo(tipo) + ' (' + canal + ')', q.obra); guardar(); cerrarModal(); render();
+        window.open(urlPedido(q, canal), '_blank', 'noopener');
+        toast('Pedido armado y abierto en ' + canal + '. Cuando llegue la póliza, cargala desde Seguros.', 'paper-plane-tilt');
+      });
+    });
+  }
+  function modalPoliza(solId) {
+    const q = DB.solicitudesSeguro.find((x) => x.id === solId); const o = q.obra && M.obra(q.obra);
+    abrirModal(cabModal('Cargar póliza') + '<div class="m-b"><p class="suave">' + esc(segTipo(q.tipo) + (o ? ' · ' + o.nombre : '')) + '. Queda vigente y reemplaza a la anterior.</p><div class="fila-2"><div class="campo"><label for="po-ase">Aseguradora</label><input class="input" id="po-ase" value="Federación Patronal"></div><div class="campo"><label for="po-num">N° de póliza</label><input class="input" id="po-num"></div></div><div class="fila-2"><div class="campo"><label for="po-desde">Desde</label><input class="input" type="date" id="po-desde" value="' + esc(q.desde) + '"></div><div class="campo"><label for="po-hasta">Hasta</label><input class="input" type="date" id="po-hasta" value="' + esc(q.hasta) + '"></div></div><div class="campo"><label for="po-cubre">Qué cubre</label><input class="input" id="po-cubre" value="' + esc((q.personas || []).length ? q.personas.length + (q.personas.length === 1 ? ' persona' : ' personas') : '') + '"></div></div><div class="m-f"><button class="btn" data-accion="cerrar-modal">Cancelar</button><button class="btn primary" id="po-ok">Guardar póliza</button></div>', (m) => {
+      $('#po-ok', m).addEventListener('click', () => {
+        const err = []; if (!val(m, '#po-ase')) err.push('aseguradora'); if (!val(m, '#po-num')) err.push('número de póliza'); if (!val(m, '#po-desde') || !val(m, '#po-hasta')) err.push('vigencia');
+        if (val(m, '#po-desde') && val(m, '#po-hasta') && val(m, '#po-hasta') <= val(m, '#po-desde')) err.push('el hasta tiene que ser posterior al desde');
+        if (!mostrarErrores(m, err)) return;
+        const s = { id: nid('sg'), tipo: q.tipo, desc: segTipo(q.tipo) + (o ? ' · ' + o.nombre : ''), obra: q.obra || '', aseguradora: val(m, '#po-ase'), poliza: val(m, '#po-num'), desde: val(m, '#po-desde'), hasta: val(m, '#po-hasta'), cubre: val(m, '#po-cubre'), personas: q.personas || [] };
+        DB.seguros.forEach((x) => { if (!x.baja && (x.id === q.renueva || (!q.renueva && x.tipo === q.tipo && (x.obra || '') === (q.obra || '') && M.estadoSeguro(x).k === 'vencido'))) { if (M.dias(x.hasta) < 0) x.baja = creado(); else x.reemplazo = s.id; } });
+        DB.seguros.push(s); q.estado = 'recibida'; q.seguro = s.id; log('Cargó la póliza ' + s.poliza + ' (' + s.desc + ')', s.obra); guardar(); cerrarModal(); render(); toast('Póliza cargada. Vigente hasta el ' + fFecha(s.hasta) + '.', 'shield-check');
+      });
+    });
+  }
+  function modalProductor() {
+    const pr = DB.config.productor;
+    abrirModal(cabModal('Productor de seguros') + '<div class="m-b"><div class="campo"><label for="pd-nom">Nombre</label><input class="input" id="pd-nom" value="' + esc(pr.nombre) + '"></div><div class="fila-2"><div class="campo"><label for="pd-tel">WhatsApp</label><input class="input" id="pd-tel" inputmode="tel" value="' + esc(pr.tel) + '" placeholder="11 5555-5555"></div><div class="campo"><label for="pd-mail">Mail</label><input class="input" id="pd-mail" type="email" value="' + esc(pr.mail) + '"></div></div></div><div class="m-f"><button class="btn" data-accion="cerrar-modal">Cancelar</button><button class="btn primary" id="pd-ok">Guardar</button></div>', (m) => {
+      $('#pd-ok', m).addEventListener('click', () => {
+        if (val(m, '#pd-mail') && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val(m, '#pd-mail'))) { mostrarErrores(m, ['mail válido']); return; }
+        DB.config.productor = { nombre: val(m, '#pd-nom'), tel: val(m, '#pd-tel'), mail: val(m, '#pd-mail') }; log('Actualizó el contacto del productor de seguros'); guardar(); cerrarModal(); render(); toast('Productor guardado.');
+      });
+    });
+  }
+  function modalPersona() {
+    abrirModal(cabModal('Agregar persona') + '<div class="m-b"><div class="fila-2"><div class="campo"><label for="pe-nom">Nombre</label><input class="input" id="pe-nom"></div><div class="campo"><label for="pe-ape">Apellido</label><input class="input" id="pe-ape"></div></div><div class="fila-2"><div class="campo"><label for="pe-mail">Mail</label><input class="input" id="pe-mail" type="email"></div><div class="campo"><label for="pe-perf">Perfil</label><select class="input" id="pe-perf">' + opciones([['arq', PERFIL_TXT.arq], ['adm', PERFIL_TXT.adm]].concat(perfil() === 'socio' ? [['socio', PERFIL_TXT.socio]] : []), 'arq') + '</select></div></div><p class="tenue">En el sistema final le llega un mail para crear su contraseña.</p></div><div class="m-f"><button class="btn" data-accion="cerrar-modal">Cancelar</button><button class="btn primary" id="pe-ok">Agregar</button></div>', (m) => {
+      $('#pe-ok', m).addEventListener('click', () => {
+        const err = []; const mail = val(m, '#pe-mail'); if (!val(m, '#pe-nom')) err.push('nombre'); if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) err.push('mail válido'); else if (DB.equipo.some((u) => u.mail === mail)) err.push('ese mail ya tiene usuario');
+        if (!mostrarErrores(m, err)) return;
+        const u = { id: nid('u'), nombre: val(m, '#pe-nom'), apellido: val(m, '#pe-ape'), perfil: val(m, '#pe-perf'), mail, activo: true };
+        DB.equipo.push(u); log('Dio acceso a ' + u.nombre + ' como ' + PERFIL_TXT[u.perfil]); guardar(); cerrarModal(); pintarVerComo(); render(); toast(u.nombre + ' ya tiene acceso.', 'user');
+      });
+    });
+  }
+  /* dólar Banco Nación (vendedor), automático */
+  function actualizarDolar(manual) {
+    if (!window.fetch) return;
+    fetch('https://dolarapi.com/v1/dolares/oficial', { cache: 'no-store' }).then((r) => { if (!r.ok) throw new Error('http'); return r.json(); }).then((d) => {
+      const v = Number(d.venta), c = Number(d.compra); if (!(v > 0)) throw new Error('dato');
+      const cambio = v !== DB.config.dolar.venta;
+      DB.config.dolar = { compra: c > 0 ? c : 0, venta: v, fecha: d.fechaActualizacion || new Date().toISOString(), fuente: 'Banco Nación' }; DB.config.tcRef = v; guardar();
+      if (manual) toast('Dólar Banco Nación vendedor: ' + fmt(v) + '.', 'currency-dollar');
+      if (manual || (cambio && /^#\/tesoreria/.test(location.hash))) render();
+    }).catch(() => { if (manual) toast('No se pudo traer la cotización ahora. Queda la última: ' + fmt(DB.config.dolar.venta) + '.', 'warning'); });
+  }
   function modalTarea(id, obraId) {
-    const t = id ? DB.tareas.find((x) => x.id === id) : null;
-    abrirModal(cabModal(t ? 'Editar tarea' : 'Nueva tarea') + '<div class="m-b"><div class="campo"><label for="ta-tit">Tarea</label><input class="input" id="ta-tit" value="' + esc(t ? t.titulo : '') + '" placeholder="Qué hay que hacer"></div><div class="fila-2"><div class="campo"><label for="ta-obra">Obra</label><select class="input" id="ta-obra">' + opciones([['', 'General (sin obra)']].concat(DB.obras.filter((o) => o.estado !== 'archivada').map((o) => [o.id, o.nombre])), t ? t.obra : (obraId || '')) + '</select></div><div class="campo"><label for="ta-resp">Responsable</label><select class="input" id="ta-resp">' + opciones(DB.equipo.map((u) => [u.id, u.nombre + ' · ' + PERFIL_TXT[u.perfil]]), t ? t.resp : UI.usuario) + '</select></div></div><div class="fila-2"><div class="campo"><label for="ta-vence">Vence</label><input class="input" type="date" id="ta-vence" value="' + esc(t ? t.vence : '') + '"></div><div class="campo"><label for="ta-col">Columna</label><select class="input" id="ta-col">' + opciones(COLS, t ? t.col : 'pendiente') + '</select></div></div><div id="ta-dup"></div></div><div class="m-f">' + (t ? '<button class="btn peligro izq" id="ta-del">' + ic('trash') + 'Eliminar</button>' : '') + '<button class="btn" data-accion="cerrar-modal">Cancelar</button><button class="btn primary" id="ta-ok">Guardar</button></div>', (m) => {
+    const t = id ? DB.tareas.find((x) => x.id === id) : null; let tipo = t && t.tipo === 'reunion' ? 'reunion' : 'tarea';
+    const part = new Set(t && t.participantes ? t.participantes : [UI.usuario]);
+    abrirModal(cabModal(t ? (tipo === 'reunion' ? 'Editar reunión' : 'Editar tarea') : 'Nueva tarea o reunión') + '<div class="m-b"><div class="segmentado" id="ta-tipo" role="group" aria-label="Tipo"><button type="button" data-tipo="tarea" aria-pressed="' + (tipo === 'tarea') + '">' + ic('check-square') + 'Tarea</button><button type="button" data-tipo="reunion" aria-pressed="' + (tipo === 'reunion') + '">' + ic('calendar-dots') + 'Reunión</button></div>' +
+      '<div class="campo"><label for="ta-tit">Qué</label><input class="input" id="ta-tit" value="' + esc(t ? t.titulo : '') + '" placeholder="Qué hay que hacer, o de qué es la reunión"></div><div class="fila-2"><div class="campo"><label for="ta-obra">Obra</label><select class="input" id="ta-obra">' + opciones([['', 'General (sin obra)']].concat(DB.obras.filter((o) => o.estado !== 'archivada').map((o) => [o.id, o.nombre])), t ? t.obra : (obraId || '')) + '</select></div><div class="campo"><label for="ta-resp">Responsable</label><select class="input" id="ta-resp">' + opciones(activos().map((u) => [u.id, u.nombre + ' · ' + PERFIL_TXT[u.perfil]]), t ? t.resp : UI.usuario) + '</select></div></div><div class="fila-2"><div class="campo"><label for="ta-vence">Fecha</label><input class="input" type="date" id="ta-vence" value="' + esc(t ? t.vence : '') + '"></div><div class="campo" id="ta-col-w"' + (tipo === 'reunion' ? ' hidden' : '') + '><label for="ta-col">Estado</label><select class="input" id="ta-col">' + opciones(COLS, t ? t.col : 'pendiente') + '</select></div></div>' +
+      '<div id="ta-reu"' + (tipo === 'reunion' ? '' : ' hidden') + '><div class="fila-3"><div class="campo"><label for="ta-hora">Hora</label><input class="input" type="time" id="ta-hora" value="' + esc((t && t.hora) || '10:00') + '"></div><div class="campo"><label for="ta-dur">Duración</label><select class="input" id="ta-dur">' + opciones([[30, '30 minutos'], [60, '1 hora'], [90, '1 hora y media'], [120, '2 horas']], (t && t.duracion) || 60) + '</select></div><div class="campo"><label for="ta-lugar">Lugar</label><input class="input" id="ta-lugar" value="' + esc((t && t.lugar) || '') + '" placeholder="Dirección o videollamada"></div></div><div class="campo"><span class="lbl">Participantes</span><div class="chips" id="ta-part">' + activos().map((u) => '<button type="button" class="chip" data-part="' + u.id + '" aria-pressed="' + part.has(u.id) + '">' + esc(u.nombre) + '</button>').join('') + '</div><span class="ayuda">Al agendarla, Google Calendar los invita por mail.</span></div><div class="campo"><label for="ta-inv">Invitados de afuera (mails)</label><input class="input" id="ta-inv" value="' + esc((t && t.invitados) || '') + '" placeholder="cliente@empresa.com, proveedor@mail.com"></div></div>' +
+      '<div id="ta-dup"></div></div><div class="m-f">' + (t ? '<button class="btn peligro izq" id="ta-del">' + ic('trash') + 'Eliminar</button>' : '') + '<button class="btn" data-accion="cerrar-modal">Cancelar</button><button class="btn" id="ta-ok">Guardar</button><button class="btn primary" id="ta-ok-cal"' + (tipo === 'reunion' ? '' : ' hidden') + '>' + ic('calendar-plus') + 'Guardar y agendar</button></div>', (m) => {
       const dup = () => { const tit = sinAcentos(val(m, '#ta-tit')); const d = tit && DB.tareas.find((x) => x.id !== id && x.col !== 'hecha' && x.obra === val(m, '#ta-obra') && sinAcentos(x.titulo) === tit); setHTML($('#ta-dup', m), d ? '<div class="aviso warn">' + ic('copy') + '<div>Ya hay una tarea abierta igual en esta obra (a cargo de ' + esc((M.usuario(d.resp) || {}).nombre) + '). Evitá duplicarla.</div></div>' : ''); return d; };
       $('#ta-tit', m).addEventListener('input', dup); $('#ta-obra', m).addEventListener('change', dup);
-      if (t) $('#ta-del', m).addEventListener('click', () => { DB.tareas = DB.tareas.filter((x) => x.id !== id); log('Eliminó la tarea "' + t.titulo + '"', t.obra); guardar(); cerrarModal(); render(); toast('Tarea eliminada.'); });
-      $('#ta-ok', m).addEventListener('click', () => {
-        const err = []; if (!val(m, '#ta-tit')) err.push('tarea'); if (dup()) err.push('ya existe una tarea igual abierta');
+      $('#ta-tipo', m).addEventListener('click', (ev) => { const b = ev.target.closest('[data-tipo]'); if (!b) return; tipo = b.dataset.tipo; $$('[data-tipo]', m).forEach((y) => y.setAttribute('aria-pressed', String(y === b))); $('#ta-reu', m).hidden = tipo !== 'reunion'; $('#ta-col-w', m).hidden = tipo === 'reunion'; $('#ta-ok-cal', m).hidden = tipo !== 'reunion'; $('#ta-ok', m).classList.toggle('primary', tipo !== 'reunion'); });
+      if (tipo !== 'reunion') $('#ta-ok', m).classList.add('primary');
+      $('#ta-part', m).addEventListener('click', (ev) => { const b = ev.target.closest('[data-part]'); if (!b) return; const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on)); if (on) part.add(b.dataset.part); else part.delete(b.dataset.part); });
+      if (t) $('#ta-del', m).addEventListener('click', () => { DB.tareas = DB.tareas.filter((x) => x.id !== id); log('Eliminó la tarea "' + t.titulo + '"', t.obra); guardar(); cerrarModal(); render(); toast('Eliminada.'); });
+      const guardarTarea = (agendar) => {
+        const reu = tipo === 'reunion'; const err = []; if (!val(m, '#ta-tit')) err.push(reu ? 'de qué es la reunión' : 'tarea'); if (dup()) err.push('ya existe una tarea igual abierta');
+        if (reu && !val(m, '#ta-vence')) err.push('fecha de la reunión'); if (reu && !val(m, '#ta-hora')) err.push('hora');
+        const inv = reu ? val(m, '#ta-inv').split(/[\s,;]+/).filter(Boolean) : []; if (inv.some((x) => !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x))) err.push('revisá los mails de los invitados');
         if (!mostrarErrores(m, err)) return;
-        const datos = { titulo: val(m, '#ta-tit'), obra: val(m, '#ta-obra'), resp: val(m, '#ta-resp'), vence: val(m, '#ta-vence'), col: val(m, '#ta-col') };
-        if (t) { Object.assign(t, datos); log('Editó la tarea "' + datos.titulo + '"', datos.obra); } else { DB.tareas.push(Object.assign({ id: nid('t'), creado: creado() }, datos)); log('Creó la tarea "' + datos.titulo + '" para ' + (M.usuario(datos.resp) || {}).nombre, datos.obra); }
-        guardar(); cerrarModal(); render(); toast('Tarea guardada.');
-      });
+        const datos = { tipo, titulo: val(m, '#ta-tit'), obra: val(m, '#ta-obra'), resp: val(m, '#ta-resp'), vence: val(m, '#ta-vence'), col: val(m, '#ta-col') };
+        if (reu) Object.assign(datos, { hora: val(m, '#ta-hora'), duracion: Number(val(m, '#ta-dur')) || 60, lugar: val(m, '#ta-lugar'), participantes: Array.from(part), invitados: inv.join(', ') });
+        if (t) { const cambio = reu && (t.vence !== datos.vence || t.hora !== datos.hora); Object.assign(t, datos); if (!reu) { delete t.hora; delete t.duracion; delete t.lugar; delete t.participantes; delete t.invitados; delete t.cal; } if (cambio) t.cal = false; log('Editó ' + (reu ? 'la reunión' : 'la tarea') + ' "' + datos.titulo + '"', datos.obra); }
+        let tt = t; if (!t) { tt = Object.assign({ id: nid('t'), creado: creado() }, datos); DB.tareas.push(tt); log('Creó ' + (reu ? 'la reunión' : 'la tarea') + ' "' + datos.titulo + '" para ' + (M.usuario(datos.resp) || {}).nombre, datos.obra); }
+        if (reu && agendar) { window.open(urlCalendar(tt), '_blank', 'noopener'); tt.cal = true; log('Abrió en Google Calendar: ' + tt.titulo, tt.obra); }
+        guardar(); cerrarModal(); render(); toast(reu ? (agendar ? 'Se abrió Google Calendar con la reunión armada: tocá Guardar ahí para que quede.' : 'Reunión guardada. Tocá Agendar para sumarla a Google Calendar.') : 'Tarea guardada.', reu ? 'calendar-plus' : 'check-circle');
+      };
+      $('#ta-ok', m).addEventListener('click', () => guardarTarea(false)); $('#ta-ok-cal', m).addEventListener('click', () => guardarTarea(true));
     });
   }
   function modalIndice() {
@@ -1173,11 +1411,12 @@
     const p = DB.presupuestos.find((x) => x.id === presId); const o = M.obra(p.obra); const cli = M.cliente(o.cliente); const t = M.totPres(p);
     const conImportes = modo === '1', costos = modo === 'costos';
     const ncols = costos ? 7 : conImportes ? 5 : 3;
-    const filas = DB.rubros.map((r) => ({ r, items: p.items.filter((i) => i.rubro === r.id) })).filter((x) => x.items.length).map((x) => '<tr class="rubro"><td colspan="' + ncols + '">' + esc(x.r.num + '. ' + x.r.nombre) + '</td></tr>' + x.items.map((i, k) => '<tr><td>' + esc(x.r.num + '.' + (k + 1) + ' ' + i.desc) + (costos && i.nota ? '<span class="sec">' + esc(i.nota) + '</span>' : '') + '</td><td>' + esc(i.unidad) + '</td><td class="num">' + fmtInput(i.cant) + '</td>' +
+    const filas = DB.rubros.map((r) => ({ r, items: p.items.filter((i) => i.rubro === r.id) })).filter((x) => x.items.length).map((x) => '<tr class="rubro"><td colspan="' + ncols + '">' + esc(x.r.num + '. ' + x.r.nombre) + '</td></tr>' + x.items.map((i, k) => '<tr><td>' + esc(x.r.num + '.' + (k + 1) + ' ' + i.desc) + (i.directo ? '<span class="sec">Lo paga el cliente directo al proveedor</span>' : '') + (costos && i.nota ? '<span class="sec">' + esc(i.nota) + '</span>' : '') + '</td><td>' + esc(i.unidad) + '</td><td class="num">' + fmtInput(i.cant) + '</td>' +
       (costos ? '<td>' + esc((M.prov(i.prov) || {}).razon || 'Sin asignar') + '</td><td class="num">' + fmt(i.costo, i.mon) + '</td><td class="num">' + fmt(i.cant * i.costo, i.mon) + '</td><td class="num">' + fmt(i.cant * i.venta, i.mon) + '</td>' : conImportes ? '<td class="num">' + fmt(i.venta, i.mon) + '</td><td class="num">' + fmt(i.cant * i.venta, i.mon) + '</td>' : '') + '</tr>').join('')).join('');
-    const tot = (k) => !t[k].venta && !t[k].costo ? '' : '<div class="desglose">' + (costos ? '<span>Costo total</span><span class="r">' + fmt(t[k].costo, k) + '</span>' : '') + '<span>Subtotal</span><span class="r">' + fmt(t[k].venta, k) + '</span><span>Honorarios ' + o.honorarios + '%</span><span class="r">' + fmt(t[k].hon, k) + '</span><span class="sep"></span><span class="total">Total</span><span class="r total">' + fmt(t[k].total, k) + '</span>' + (costos ? '<span class="nota">Ganancia prevista ' + fmt(t[k].total - t[k].costo, k) + '</span>' : '') + '</div>';
-    const titulo = costos ? 'Planilla de costos' : conImportes ? 'Presupuesto para el cliente' : 'Presupuesto sin importes';
-    abrirDrawer('<div class="d-h"><div><h2>' + titulo + '</h2><div class="sub">' + esc(o.nombre) + ' · versión ' + p.version + (costos ? ' · uso interno' : '') + '</div></div><div class="der no-print"><button class="btn sm" data-accion="imprimir">' + ic('printer') + 'Imprimir</button><button class="btn sm icon ghost" data-accion="cerrar-drawer" aria-label="Cerrar">' + ic('x') + '</button></div></div><div class="d-b"><div class="doc imprimible"><div class="doc-cab"><img class="logo" src="' + esc($('.brand .logo').getAttribute('src')) + '" alt="MOMO"><div><h3>' + esc(o.nombre) + '</h3><div class="s">' + esc(cli.razon) + ' · ' + esc(o.dir) + '</div></div><div class="der">' + fLarga(p.fecha) + '<br>Obra ' + o.num + ' · v' + p.version + '</div></div><table><thead><tr><th>Ítem</th><th>Unidad</th><th class="num">Cant.</th>' + (costos ? '<th>Proveedor</th><th class="num">Costo unit.</th><th class="num">Costo total</th><th class="num">Precio total</th>' : conImportes ? '<th class="num">Precio unit.</th><th class="num">Total</th>' : '') + '</tr></thead><tbody>' + filas + '</tbody></table>' + (conImportes || costos ? '<div class="sp"></div>' + bloquesTotales([tot('ARS'), tot('USD')]) : '') + '</div></div>');
+    const hon = M.honDe(p);
+    const tot = (k) => !t[k].venta && !t[k].costo && !t[k].directo ? '' : '<div class="desglose">' + (costos ? '<span>Costo total</span><span class="r">' + fmt(t[k].costo, k) + '</span>' : '') + '<span>Subtotal</span><span class="r">' + fmt(t[k].venta, k) + '</span><span>Honorarios ' + (hon == null ? 'a definir' : hon + '%') + '</span><span class="r">' + fmt(t[k].hon, k) + '</span><span class="sep"></span><span class="total">Total</span><span class="r total">' + fmt(t[k].total, k) + '</span>' + (t[k].directo ? '<span>Pagos directos del cliente al proveedor</span><span class="r">' + fmt(t[k].directo, k) + '</span><span class="nota">No suman honorarios.</span>' : '') + (costos ? '<span class="nota">Ganancia prevista ' + fmt(t[k].total - t[k].costo, k) + '</span>' : '') + '</div>';
+    const titulo = (conImportes && M.honDe(p) == null ? 'BORRADOR · ' : '') + (costos ? 'Planilla de costos' : conImportes ? 'Presupuesto para el cliente' : 'Presupuesto sin importes');
+    abrirDrawer('<div class="d-h"><div><h2>' + titulo + '</h2><div class="sub">' + esc(o.nombre) + ' · versión ' + p.version + (costos ? ' · uso interno' : '') + '</div></div><div class="der no-print">' + btnDrive(carpetaObra(o) + ' / Presupuestos / ' + titulo + ' v' + p.version + '.pdf', 'Drive') + '<button class="btn sm" data-accion="imprimir">' + ic('printer') + 'Imprimir</button><button class="btn sm icon ghost" data-accion="cerrar-drawer" aria-label="Cerrar">' + ic('x') + '</button></div></div><div class="d-b"><div class="doc imprimible"><div class="doc-cab"><img class="logo" src="' + esc($('.brand .logo').getAttribute('src')) + '" alt="MOMO"><div><h3>' + esc(o.nombre) + '</h3><div class="s">' + esc(cli.razon) + ' · ' + esc(o.dir) + '</div></div><div class="der">' + fLarga(p.fecha) + '<br>Obra ' + o.num + ' · v' + p.version + '</div></div><table><thead><tr><th>Ítem</th><th>Unidad</th><th class="num">Cant.</th>' + (costos ? '<th>Proveedor</th><th class="num">Costo unit.</th><th class="num">Costo total</th><th class="num">Precio total</th>' : conImportes ? '<th class="num">Precio unit.</th><th class="num">Total</th>' : '') + '</tr></thead><tbody>' + filas + '</tbody></table>' + (conImportes || costos ? '<div class="sp"></div>' + bloquesTotales([tot('ARS'), tot('USD')]) : '') + '</div></div>');
   }
   /* ================= buscador rápido (Ctrl+K): abre al instante, se usa con teclado ================= */
   let palItems = [], palActivo = 0;
@@ -1186,6 +1425,8 @@
     DB.obras.forEach((o) => it.push({ g: 'Obras', i: 'buildings', t: o.nombre, s: 'Obra ' + o.num + ' · ' + ESTADO_OBRA[o.estado][0], ir: '#/obra/' + o.id }));
     DB.clientes.filter((c) => !c.archivado).forEach((c) => it.push({ g: 'Clientes', i: 'user', t: c.razon, s: c.cuit ? 'CUIT ' + cuitFmt(c.cuit) : c.iva, fn: () => { location.hash = '#/clientes'; setTimeout(() => verCliente(c.id), 80); } }));
     DB.proveedores.filter((p) => !p.archivado).forEach((p) => it.push({ g: 'Proveedores', i: 'toolbox', t: p.razon, s: p.rubros.map((r) => M.rubro(r).nombre).join(', '), fn: () => { location.hash = '#/proveedores'; setTimeout(() => verProveedor(p.id), 80); } }));
+    if (puede('caja')) it.push({ g: 'Secciones', i: 'wallet', t: 'Caja chica', s: 'Saldo ' + fmt(M.cajaSaldo()), ir: '#/caja' });
+    if (puede('seguros')) it.push({ g: 'Secciones', i: 'shield-check', t: 'Seguros', s: 'Pólizas y pedidos al productor', ir: '#/seguros' });
     return it.filter((x) => coincide(x.t + ' ' + x.s, q)).slice(0, 12);
   }
   function pintarPaleta() {
@@ -1259,7 +1500,7 @@
           const esC = a === 'borrar-cliente'; const x = esC ? M.cliente(id) : M.prov(id);
           confirmar('Eliminar ' + x.razon, 'No tiene nada asociado, así que se puede eliminar del todo.', 'Eliminar', () => { if (esC) DB.clientes = DB.clientes.filter((c) => c.id !== id); else DB.proveedores = DB.proveedores.filter((c) => c.id !== id); log('Eliminó a ' + x.razon); guardar(); cerrarDrawer(); render(); toast('Eliminado.'); }, true); return;
         }
-        case 'armar-presupuesto': { const p = { id: nid('pr'), obra: id, version: 1, estado: 'borrador', fecha: hoy(), items: [] }; DB.presupuestos.push(p); log('Arrancó el presupuesto', id); guardar(); render(); modalItem(p.id, null); return; }
+        case 'armar-presupuesto': { const p = { id: nid('pr'), obra: id, version: 1, estado: 'borrador', fecha: hoy(), honorarios: null, items: [] }; DB.presupuestos.push(p); log('Arrancó el presupuesto', id); guardar(); render(); modalItem(p.id, null); return; }
         case 'ver-version': UI.presVer = id; render(); return;
         case 'nuevo-item': modalItem(id, null); return;
         case 'editar-item': { const p = DB.presupuestos.find((x) => x.items.some((i) => i.id === id)); modalItem(p.id, id); return; }
@@ -1267,34 +1508,59 @@
         case 'aprobar-pres': {
           const p = DB.presupuestos.find((x) => x.id === id); const o = M.obra(p.obra);
           if (!p.items.length) { toast('El presupuesto no tiene ítems.', 'warning'); return; }
+          const hiw = $('#pr-hon'); if (hiw && hiw.value.trim() !== '' && parseNum(hiw.value) !== M.honDe(p)) { toast('Cambiaste los honorarios y no los guardaste: tocá Guardar antes de aprobar.', 'warning'); hiw.focus(); return; }
+          if (M.honDe(p) == null) { toast('Definí los honorarios de este presupuesto antes de aprobarlo.', 'warning'); const hi = $('#pr-hon'); if (hi) hi.focus(); return; }
           confirmar('Aprobar presupuesto', 'Queda congelado como contrato original de ' + o.nombre + ': ya no se edita. Los cambios entran como demasías y economías en los certificados. ' + (M.presAprobado(o.id) ? 'La versión aprobada anterior pasa a reemplazada.' : 'La obra pasa a En curso.'), 'Aprobar', () => {
             const ant = M.presAprobado(o.id); if (ant) ant.estado = 'reemplazado';
             p.estado = 'aprobado'; p.aprobado = creado(); if (o.estado === 'presupuesto') { o.estado = 'curso'; o.inicio = o.inicio || hoy(); }
-            if (o.anticipo.pct > 0 && !o.anticipo.fecha) { const cli = M.cliente(o.cliente); o.anticipo.fecha = hoy(); o.anticipo.comp = cli.iva === 'Responsable inscripto' ? 'A' : 'B'; o.anticipo.fe = nuevoFE(DB, o.anticipo.comp, o.anticipo.fecha); }
-            UI.presVer = null; log('Aprobó el presupuesto versión ' + p.version, o.id); guardar(); render(); toast('Presupuesto aprobado. ' + (o.anticipo.pct ? 'Se generó el anticipo del ' + o.anticipo.pct + '% en la cuenta del cliente.' : ''), 'seal-check');
+            const antNuevo = o.anticipo.pct > 0 && !o.anticipo.fecha; if (antNuevo) { const cli = M.cliente(o.cliente); o.anticipo.fecha = hoy(); o.anticipo.comp = cli.iva === 'Responsable inscripto' ? 'A' : 'B'; o.anticipo.fe = nuevoFE(DB, o.anticipo.comp, o.anticipo.fecha); M.congelarAnticipo(o.id); }
+            UI.presVer = null; log('Aprobó el presupuesto versión ' + p.version, o.id); guardar(); render(); toast('Presupuesto aprobado. ' + (antNuevo ? 'Se generó el anticipo del ' + o.anticipo.pct + '% en la cuenta del cliente.' : ''), 'seal-check');
           }); return;
         }
-        case 'nueva-version': { const p = DB.presupuestos.find((x) => x.id === id); const n = { id: nid('pr'), obra: p.obra, version: M.presDe(p.obra).length + 1, estado: 'borrador', fecha: hoy(), items: p.items.map((i) => Object.assign({}, i)) }; DB.presupuestos.push(n); UI.presVer = n.id; log('Abrió la versión ' + n.version + ' del presupuesto', p.obra); guardar(); render(); toast('Versión ' + n.version + ' en borrador, copiada de la aprobada.'); return; }
+        case 'nueva-version': { const p = DB.presupuestos.find((x) => x.id === id); const n = { id: nid('pr'), obra: p.obra, version: M.presDe(p.obra).length + 1, estado: 'borrador', fecha: hoy(), honorarios: p.honorarios, items: p.items.map((i) => Object.assign({}, i)) }; DB.presupuestos.push(n); UI.presVer = n.id; log('Abrió la versión ' + n.version + ' del presupuesto', p.obra); guardar(); render(); toast('Versión ' + n.version + ' en borrador, copiada de la aprobada.'); return; }
         case 'imprimir-pres': imprimirPresupuesto(id, ac.dataset.importes); return;
-        case 'ver-cert': verCert(id); return;
+        case 'ver-cert': UI.certDoc = 'cert'; verCert(id); return;
+        case 'cert-doc': UI.certDoc = ac.dataset.doc; verCert(id); return;
+        case 'guardar-hon': {
+          const p = DB.presupuestos.find((x) => x.id === id); const v = $('#pr-hon').value.trim(); const n = v === '' ? null : parseNum(v);
+          if (n != null && !(Number.isFinite(n) && n >= 0 && n <= 100)) { toast('Honorarios: un número entre 0 y 100.', 'warning'); return; }
+          p.honorarios = n; log('Puso honorarios ' + (n == null ? 'sin definir' : n + '%') + ' en el presupuesto versión ' + p.version, p.obra); guardar(); render(); toast(n == null ? 'Honorarios sin definir.' : 'Honorarios del ' + fmtInput(n) + '% para este presupuesto.'); return;
+        }
+        case 'enviar-cert': { const c = M.cert(id); c.enviado = creado(); log('Mandó al cliente el certificado N° ' + c.num + ' con sus 4 documentos', c.obra); guardar(); setTimeout(() => { render(); verCert(id); }, 60); toast('Se abrió el mail para el cliente. Queda marcado como enviado.', 'paper-plane-tilt'); return; }
+        case 'aprobar-cert': {
+          const c = M.cert(id); const o = M.obra(c.obra); const cli = M.cliente(o.cliente); const letra = cli.iva === 'Responsable inscripto' ? 'A' : 'B';
+          const totAp = (comp) => { const k = M.calcCert(Object.assign({}, c, { comp })); return doble({ ARS: k.mon.ARS.total, USD: k.mon.USD.total }) + (comp === 'sin' ? '' : ' con IVA'); };
+          abrirModal(cabModal('Aprobado por el cliente') + '<div class="m-b"><p>' + esc(cli.razon) + ' aprobó el ' + certNombre(c) + '. Desde ahora entra a su cuenta y la deuda figura hasta que se cobre. ¿Cómo sigue?</p><div class="chips" id="ap-comp"><button type="button" class="chip" data-comp="' + letra + '" aria-pressed="true">Factura ' + letra + ' · cuenta A · ' + esc(totAp(letra)) + '</button>' + (puede('sin') ? '<button type="button" class="chip" data-comp="sin" aria-pressed="false">Sin factura · cuenta B · ' + esc(totAp('sin')) + '</button>' : '') + '</div><p class="tenue" id="ap-arca">La factura electrónica sale de ARCA en la etapa de integración. En esta maqueta se simula.</p></div><div class="m-f"><button class="btn" data-accion="cerrar-modal">Cancelar</button><button class="btn primary" id="ap-ok">' + ic('seal-check') + 'Confirmar</button></div>', (m) => {
+            let comp = letra; $('#ap-comp', m).addEventListener('click', (ev) => { const b = ev.target.closest('[data-comp]'); if (!b) return; comp = b.dataset.comp; $$('[data-comp]', m).forEach((y) => y.setAttribute('aria-pressed', String(y === b))); $('#ap-arca', m).hidden = comp === 'sin'; });
+            $('#ap-ok', m).addEventListener('click', () => {
+              c.aprobado = creado(); c.comp = comp; if (comp !== 'sin') c.fe = nuevoFE(DB, comp, hoy());
+              log('Registró la aprobación del certificado N° ' + c.num + ' (' + (comp === 'sin' ? 'sin factura, cuenta B' : 'factura ' + comp + ', cuenta A') + ')', c.obra, comp === 'sin'); guardar(); cerrarModal(); render(); UI.certDoc = 'op'; verCert(c.id);
+              toast(c.fe ? 'Factura ' + c.comp + ' ' + c.fe.pv + '-' + c.fe.nro + ' autorizada por ARCA (simulado). Entró a la cuenta A.' : 'Entró a la cuenta B, sin factura.', 'seal-check');
+            });
+          }); return;
+        }
         case 'anular-cert': {
           const c = M.cert(id); if (M.cobrosDe(c.id).some((x) => !x.anulado)) { toast('Tiene cobros: primero hay que anularlos.', 'warning'); return; }
-          confirmar('Anular ' + certNombre(c), 'Se anula y el avance que tenía vuelve a quedar pendiente. Queda en la historia como anulado.', 'Anular certificado', () => { if (c.fe) { const cg = M.cargo(c.id); const nc = nuevoFE(DB, c.comp, hoy()); M.MON.forEach((k) => { if (!cg.importes[k]) return; DB.notasCredito.push({ fecha: c.fecha, obra: c.obra, tipo: 'Factura ' + c.comp, numero: c.fe.pv + '-' + c.fe.nro, cae: c.fe.cae, vto: c.fe.vto, mon: k, neto: r2(cg.importes[k] - cg.iva[k]), iva: cg.iva[k], total: cg.importes[k], concepto: certNombre(c), estado: 'Anulada' }); DB.notasCredito.push({ fecha: hoy(), obra: c.obra, tipo: 'Nota de crédito ' + c.comp, numero: nc.pv + '-' + nc.nro, cae: nc.cae, vto: nc.vto, mon: k, neto: -r2(cg.importes[k] - cg.iva[k]), iva: -cg.iva[k], total: -cg.importes[k], concepto: 'Anula ' + certNombre(c) }); }); } c.estado = 'anulado'; c.anulado = creado(); log('Anuló el certificado N° ' + c.num, c.obra); guardar(); cerrarDrawer(); render(); toast('Certificado anulado.'); }, true); return;
+          confirmar('Anular ' + certNombre(c), 'Se anula y el avance que tenía vuelve a quedar pendiente. Queda en la historia como anulado.', 'Anular certificado', () => { if (c.fe) { const cg = M.cargo(c.id); const nc = nuevoFE(DB, c.comp, hoy()); M.MON.forEach((k) => { if (!cg.importes[k]) return; DB.notasCredito.push({ fecha: cg.fecha, obra: c.obra, tipo: 'Factura ' + c.comp, numero: c.fe.pv + '-' + c.fe.nro, cae: c.fe.cae, vto: c.fe.vto, mon: k, neto: r2(cg.importes[k] - cg.iva[k]), iva: cg.iva[k], total: cg.importes[k], concepto: certNombre(c), estado: 'Anulada' }); DB.notasCredito.push({ fecha: hoy(), obra: c.obra, tipo: 'Nota de crédito ' + c.comp, numero: nc.pv + '-' + nc.nro, cae: nc.cae, vto: nc.vto, mon: k, neto: -r2(cg.importes[k] - cg.iva[k]), iva: -cg.iva[k], total: -cg.importes[k], concepto: 'Anula ' + certNombre(c) }); }); } c.estado = 'anulado'; c.anulado = creado(); log('Anuló el certificado N° ' + c.num, c.obra); guardar(); cerrarDrawer(); render(); toast('Certificado anulado.'); }, true); return;
         }
         case 'ver-completos': UI.verCompletos = !UI.verCompletos; render(); return;
-        case 'agregar-ed': UI.certDraft.ed.push({ id: nid('ed'), tipo: 'demasia', desc: '', cant: 1, mo: 0, mat: 0, precio: 0, costo: 0, prov: '', mon: 'ARS' }); setHTML($('#ce-ed'), edHtml(UI.certDraft)); refrescarCert(); return;
-        case 'pasar-demasia': { const a = DB.aDefinir.find((x) => x.id === id); UI.certDraft.ed.push({ id: nid('ed'), tipo: 'demasia', desc: a.desc, cant: 1, mo: 0, mat: 0, precio: 0, costo: a.estimado, prov: a.prov, mon: a.mon, origen: a.id }); setHTML($('#ce-ed'), edHtml(UI.certDraft)); refrescarCert(); toast('Pasó a demasías. Falta poner el precio al cliente.', 'pencil-simple'); return; }
+        case 'agregar-ed': UI.certDraft.ed.push({ id: nid('ed'), tipo: 'demasia', desc: '', cant: 1, mo: 0, mat: 0, precio: 0, costo: 0, prov: '', mon: 'ARS', ok: false }); setHTML($('#ce-ed'), edHtml(UI.certDraft)); refrescarCert(); return;
+        case 'pasar-demasia': { const a = DB.aDefinir.find((x) => x.id === id); UI.certDraft.ed.push({ id: nid('ed'), tipo: 'demasia', desc: a.desc, cant: 1, mo: 0, mat: 0, precio: 0, costo: a.estimado, prov: a.prov, mon: a.mon, origen: a.id, ok: false }); setHTML($('#ce-ed'), edHtml(UI.certDraft)); refrescarCert(); toast('Pasó a demasías. Falta poner el precio al cliente.', 'pencil-simple'); return; }
         case 'quitar-ed': UI.certDraft.ed.splice(Number(ac.dataset.i), 1); setHTML($('#ce-ed'), edHtml(UI.certDraft)); refrescarCert(); return;
+        case 'guardar-ed': {
+          const e2 = UI.certDraft.ed[Number(ac.dataset.i)]; const falta = [];
+          if (!e2.desc.trim()) falta.push('descripción'); if (!(e2.cant > 0)) falta.push('cantidad'); if (!(e2.precio > 0)) falta.push('mano de obra o materiales');
+          if (falta.length) { toast('Falta completar: ' + falta.join(', ') + '.', 'warning'); return; }
+          e2.ok = true; setHTML($('#ce-ed'), edHtml(UI.certDraft)); refrescarCert(); toast((e2.tipo === 'demasia' ? 'Demasía' : 'Economía') + ' guardada en el certificado.'); return;
+        }
+        case 'editar-ed': UI.certDraft.ed[Number(ac.dataset.i)].ok = false; setHTML($('#ce-ed'), edHtml(UI.certDraft)); refrescarCert(); return;
         case 'guardar-cert': { const c = persistirCert('borrador'); location.hash = '#/obra/' + c.obra + '/certificados'; toast('Borrador guardado. ' + (puede('emitir') ? 'Emitilo cuando esté revisado.' : 'Lo revisa y emite Administración.')); return; }
         case 'emitir-cert': {
-          const d = UI.certDraft; const o = M.obra(d.obra); const cli = M.cliente(o.cliente); const letra = cli.iva === 'Responsable inscripto' ? 'A' : 'B';
-          if (M.erroresCert(d).length) return;
-          abrirModal(cabModal('Emitir certificado N° ' + d.num) + '<div class="m-b"><p>Queda con fecha fija y entra a la cuenta de ' + esc(cli.razon) + '. ¿Con qué comprobante?</p><div class="chips" id="em-comp"><button type="button" class="chip" data-comp="' + letra + '" aria-pressed="true">Factura ' + letra + '</button>' + (puede('sin') ? '<button type="button" class="chip" data-comp="sin" aria-pressed="false">Sin factura</button>' : '') + '</div><p class="tenue">La factura electrónica sale de ARCA en la etapa de integración. En esta maqueta se registra el comprobante.</p></div><div class="m-f"><button class="btn" data-accion="cerrar-modal">Cancelar</button><button class="btn primary" id="em-ok">' + ic('seal-check') + 'Emitir</button></div>', (m) => {
-            let comp = letra; $('#em-comp', m).addEventListener('click', (ev) => { const b = ev.target.closest('[data-comp]'); if (!b) return; comp = b.dataset.comp; $$('[data-comp]', m).forEach((x) => x.setAttribute('aria-pressed', String(x === b))); });
-            $('#em-ok', m).addEventListener('click', () => { const c = persistirCert('emitido', comp); cerrarModal(); location.hash = '#/obra/' + c.obra + '/certificados'; setTimeout(() => verCert(c.id), 60); toast(c.fe ? 'Factura ' + c.comp + ' ' + c.fe.pv + '-' + c.fe.nro + ' autorizada por ARCA (simulado). CAE ' + c.fe.cae + '.' : 'Certificado emitido y cargado en la cuenta del cliente.', 'seal-check'); });
-          }); return;
+          const d = UI.certDraft; if (M.erroresCert(d).length) return;
+          confirmar('Emitir certificado N° ' + d.num, 'Queda con fecha fija y se arman los 4 documentos para el cliente: certificado, economías y demasías, ajuste CAC y orden de pago. Entra a la cuenta del cliente cuando lo apruebe.', 'Emitir', () => { const c = persistirCert('emitido'); location.hash = '#/obra/' + c.obra + '/certificados'; setTimeout(() => { UI.certDoc = 'cert'; verCert(c.id); }, 60); toast('Certificado emitido. Mandáselo al cliente para que lo apruebe.', 'seal-check'); });
+          return;
         }
-        case 'nuevo-cobro': modalCobro(ac.dataset.obra, ac.dataset.cargo); return;
+        case 'nuevo-cobro': modalCobro(ac.dataset.obra, ac.dataset.cargo, ac.dataset.cta); return;
         case 'nuevo-pago': modalPago(ac.dataset.obra, ac.dataset.prov); return;
         case 'anular-pago': {
           const p = DB.pagos.find((x) => x.id === id);
@@ -1313,8 +1579,27 @@
           const c = M.cheque(id); const cb = DB.cobros.find((x) => x.cheque === id);
           confirmar('Cheque rechazado', 'El cheque ' + c.banco + ' N° ' + c.numero + ' por ' + fmt(c.importe) + ' pasa a rechazado. ' + (cb ? 'El comprobante que pagaba (' + (M.cargo(cb.cargo) || {}).nombre + ') vuelve a quedar con saldo en la cuenta del cliente, automáticamente.' : ''), 'Marcar rechazado', () => { c.estado = 'rechazado'; c.rechazo = hoy(); log('Marcó rechazado el cheque ' + c.banco + ' N° ' + c.numero, cb ? cb.obra : ''); guardar(); render(); toast('Cheque rechazado. La deuda del cliente se reabrió.', 'warning'); }, true); return;
         }
-        case 'nueva-caja': modalCaja(ac.dataset.obra, ac.dataset.tipo); return;
-        case 'anular-caja': { const c = DB.caja.find((x) => x.id === id); confirmar('Anular movimiento', 'Deja de contar en el saldo y en el costo de la obra.', 'Anular', () => { c.anulado = creado(); log('Anuló un movimiento de caja chica: ' + c.desc, c.obra); guardar(); render(); }, true); return; }
+        case 'nueva-caja': modalCaja(ac.dataset.tipo); return;
+        case 'anular-caja': { const c = DB.caja.find((x) => x.id === id); if (c.tipo === 'reposicion' && M.cajaSaldo() - c.importe < -0.5) { toast('Si se anula esta reposición la caja queda en negativo: anulá antes los gastos que pagó.', 'warning'); return; } confirmar('Anular movimiento', 'Deja de contar en el saldo de la caja' + (c.imputa && c.imputa !== 'oficina' ? ' y en el costo de la obra' : '') + '. Queda visible como anulado.', 'Anular', () => { c.anulado = creado(); log('Anuló un movimiento de caja chica: ' + c.desc, c.imputa && c.imputa !== 'oficina' ? c.imputa : ''); guardar(); render(); }, true); return; }
+        case 'f-cta': UI.cta = ac.dataset.v; render(); return;
+        case 'todos-avisos': UI.todosAvisos = !UI.todosAvisos; render(); return;
+        case 'excel-cta': { const o = M.obra(ac.dataset.obra); const cc = M.ctaCte(o.id, ac.dataset.cta); descargarCSV('momo-cuenta-' + ac.dataset.cta + '-obra-' + o.num, ['Fecha', 'Movimiento', 'Moneda', 'Debe', 'Pagos', 'Saldo'], cc.filas.map((y) => [y.fecha, y.tipo === 'cargo' ? y.cargo.nombre + ' · ' + compTxt(y.cargo.comp) : 'Pago ' + medioTxt(y.cobro) + ' · ' + y.cargo.nombre, y.mon, y.debe, y.haber, y.saldo])); toast('Excel descargado.'); return; }
+        case 'drive': aDrive(ac.dataset.ruta); return;
+        case 'agendar': { const t = DB.tareas.find((y) => y.id === id); if (t && !t.cal) { t.cal = true; log('Abrió en Google Calendar: ' + t.titulo, t.obra); guardar(); toast('Se abrió Google Calendar con la reunión armada: tocá Guardar ahí para que quede.', 'calendar-plus'); setTimeout(render, 400); } return; }
+        case 'pedir-seguro': modalPedidoSeguro(ac.dataset.renueva); return;
+        case 'cargar-poliza': modalPoliza(ac.dataset.sol); return;
+        case 'editar-productor': modalProductor(); return;
+        case 'baja-seguro': { const s = DB.seguros.find((y) => y.id === id); confirmar('Dar de baja', s.desc + ' (póliza ' + s.poliza + ') deja de figurar en Seguros. Queda en la historia.', 'Dar de baja', () => { s.baja = creado(); log('Dio de baja el seguro ' + s.desc, s.obra); guardar(); render(); toast('Seguro dado de baja.'); }, true); return; }
+        case 'actualizar-dolar': actualizarDolar(true); return;
+        case 'nueva-persona': modalPersona(); return;
+        case 'acceso-persona': {
+          const u = M.usuario(id); if (!puede('accesos') || u.id === yo().id) return;
+          if (u.activo !== false && u.perfil === 'socio' && !activos().some((y) => y.perfil === 'socio' && y.id !== u.id)) { toast('Tiene que quedar al menos un socio con acceso.', 'warning'); return; }
+          const sacar = u.activo !== false;
+          const hacer = () => { u.activo = !sacar; log((sacar ? 'Sacó el acceso a ' : 'Devolvió el acceso a ') + u.nombre); guardar(); pintarVerComo(); render(); toast(sacar ? u.nombre + ' ya no puede entrar. Todo lo que cargó queda firmado.' : u.nombre + ' vuelve a entrar al sistema.', 'user'); };
+          if (sacar) confirmar('Sacar acceso a ' + u.nombre, 'No va a poder entrar al sistema. Lo que cargó queda firmado con su nombre y se puede devolver el acceso cuando quieras.', 'Sacar acceso', hacer, true); else hacer();
+          return;
+        }
         case 'nuevo-adefinir': modalADefinir(ac.dataset.obra); return;
         case 'sumar-costo': modalCosto(ac.dataset.obra); return;
         case 'ver-ficha': verFicha(ac.dataset.obra, ac.dataset.prov); return;
@@ -1332,11 +1617,11 @@
           }); return;
         }
         case 'guardar-config': {
-          const h = parseNum($('#cf-hon').value), s = parseNum($('#cf-split').value), iva = parseNum($('#cf-iva').value), tc = parseNum($('#cf-tc').value);
-          if (![h, s, iva, tc].every((x) => Number.isFinite(x) && x >= 0) || h > 100 || s > 100) { toast('Revisá los valores: números entre 0 y 100.', 'warning'); return; }
-          Object.assign(DB.config, { honorarios: h, splitMO: s, iva, tcRef: tc }); log('Cambió los valores por defecto'); guardar(); render(); toast('Guardado. Aplica a obras nuevas.'); return;
+          const s = parseNum($('#cf-split').value), iva = parseNum($('#cf-iva').value); const drive = $('#cf-drive').value.trim();
+          if (![s, iva].every((y) => Number.isFinite(y) && y >= 0 && y <= 100)) { toast('Revisá los valores: números entre 0 y 100.', 'warning'); return; }
+          Object.assign(DB.config, { splitMO: s, iva, drive: drive || 'Momo / Sistema' }); log('Cambió los valores por defecto'); guardar(); render(); toast('Guardado.'); return;
         }
-        case 'restablecer': confirmar('Restablecer datos de ejemplo', 'Se borra todo lo cargado en esta maqueta y vuelve la base de ejemplo.', 'Restablecer', () => { DB = normalizar(window.MOMO_SEED()); M.usar(DB); M.resolverAutos(); guardar(); location.hash = '#/inicio'; render(true); toast('Base de ejemplo restablecida.'); }, true); return;
+        case 'restablecer': confirmar('Restablecer datos de ejemplo', 'Se borra todo lo cargado en esta maqueta y vuelve la base de ejemplo.', 'Restablecer', () => { DB = normalizar(window.MOMO_SEED()); M.usar(DB); M.resolverAutos(); congelar(); if (!M.usuario(UI.usuario)) UI.usuario = 'u1'; pintarVerComo(); guardar(); location.hash = '#/inicio'; render(true); toast('Base de ejemplo restablecida.'); }, true); return;
       }
     }
     if (ir && !e.target.closest('a[href], button')) { location.hash = ir.dataset.ir; }
@@ -1346,7 +1631,9 @@
   let tBusq;
   document.addEventListener('input', (e) => {
     const t = e.target;
-    if (t.dataset.pct && UI.certDraft) { const v = t.value.trim() === '' ? 0 : parseNum(t.value); UI.certDraft.avances[t.dataset.pct] = Number.isFinite(v) ? v : 0; t.classList.toggle('invalido', !Number.isFinite(v)); refrescarCert(); return; }
+    if (t.dataset.pct && UI.certDraft) {
+      let v = t.value.trim() === '' ? 0 : parseNum(t.value); const dd = UI.certDraft;
+      if (Number.isFinite(v)) { const max = r2(100 - M.acumAnterior(dd.obra, t.dataset.pct, dd.num)); if (v > max) { v = max; t.value = fmtInput(max); toast('No puede pasar del 100% acumulado: queda en ' + fmtInput(max) + '%.', 'warning'); } else if (v < 0) { v = 0; t.value = ''; } } UI.certDraft.avances[t.dataset.pct] = Number.isFinite(v) ? v : 0; t.classList.toggle('invalido', !Number.isFinite(v)); refrescarCert(); return; }
     if (t.dataset.edc && UI.certDraft) { const k = Number(t.closest('[data-ed]').dataset.ed); const campo = t.dataset.edc; const e2 = UI.certDraft.ed[k]; e2[campo] = ['cant', 'precio', 'costo', 'mo', 'mat'].includes(campo) ? (parseNum(t.value) || 0) : t.value; if (campo === 'mo' || campo === 'mat') e2.precio = r2((e2.mo || 0) + (e2.mat || 0)); const tt = $('[data-edtot="' + k + '"]'); if (tt) setHTML(tt, 'Precio unitario al cliente: <b>' + esc(fmt(e2.precio, e2.mon)) + '</b> · total ' + esc(fmt(e2.precio * e2.cant, e2.mon))); refrescarCert(); return; }
     const deb = (fn) => { clearTimeout(tBusq); tBusq = setTimeout(() => { const id = t.id; const pos = t.selectionStart; fn(); const el = document.getElementById(id); if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch (er) { /* nada */ } } }, 160); };
     if (t.id === 'f-obras-q') deb(() => { UI.obras.q = t.value; render(); });
@@ -1362,6 +1649,17 @@
     if (t.id === 'f-tareas-obra') { UI.tareas.obra = t.value; render(); return; }
     if (t.id === 'f-prov-rubro') { UI.proveedores.rubro = t.value; render(); return; }
     if (t.id === 'f-anulados') { UI.teso.anulados = t.checked; render(); return; }
+    if (t.id === 'f-caja') { UI.caja = { imputa: t.value }; render(); return; }
+    if (t.dataset.perm) {
+      const [pf, k] = t.dataset.perm.split('|'); if (!puede('accesos') || (pf === 'socio' && (k === 'accesos' || k === 'config')) || (pf !== 'socio' && k === 'accesos') || (pf === 'socio' && perfil() !== 'socio')) { t.checked = !t.checked; return; }
+      DB.permisos[pf][k] = t.checked ? 1 : 0; log((t.checked ? 'Dio' : 'Sacó') + ' el permiso "' + (PERM_FILAS.find((y) => y[0] === k) || [k, k])[1] + '" al perfil ' + PERFIL_TXT[pf]); guardar(); render(); toast('Permiso actualizado para ' + PERFIL_TXT[pf] + '.', 'shield-check'); return;
+    }
+    if (t.dataset.perfilDe) {
+      const u = M.usuario(t.dataset.perfilDe); if (!puede('accesos')) return;
+      if (u.perfil === 'socio' && t.value !== 'socio' && !activos().some((y) => y.perfil === 'socio' && y.id !== u.id)) { t.value = 'socio'; toast('Tiene que quedar al menos un socio con acceso.', 'warning'); return; }
+      if ((t.value === 'socio' || u.perfil === 'socio') && perfil() !== 'socio') { t.value = u.perfil; toast('Solo un socio puede dar o sacar el perfil de socio.', 'warning'); return; }
+      u.perfil = t.value; log('Cambió el perfil de ' + u.nombre + ' a ' + PERFIL_TXT[u.perfil]); guardar(); pintarVerComo(); render(); toast(u.nombre + ' ahora es ' + PERFIL_TXT[u.perfil] + '.', 'user'); return;
+    }
   });
   document.addEventListener('focusout', (e) => { const t = e.target; if ((t.dataset.pct || ['cant', 'precio', 'costo', 'mo', 'mat'].includes(t.dataset.edc)) && t.value.trim() !== '') { const v = parseNum(t.value); if (Number.isFinite(v)) t.value = fmtInput(v); } });
   document.addEventListener('keydown', (e) => {
@@ -1377,7 +1675,8 @@
   window.addEventListener('hashchange', () => { cerrarDrawer(); cerrarModal(); cerrarPaleta(); $('#app').classList.remove('menu-abierto'); render(true); });
 
   cargar();
-  if (!M.usuario(UI.usuario)) UI.usuario = 'u1';
+  if (!M.usuario(UI.usuario) || M.usuario(UI.usuario).activo === false) UI.usuario = yo().id;
   pintarVerComo();
   render(true);
+  actualizarDolar(false);
 })();
