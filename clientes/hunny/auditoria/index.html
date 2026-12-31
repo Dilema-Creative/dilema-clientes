@@ -7,64 +7,123 @@
 <title>Hunny · Auditoría</title>
 <style>
   body{margin:0;background:#fbf8f1;color:#1d1b16;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
-  main{max-width:720px;margin:0 auto;padding:48px 20px 80px}
+  main{max-width:760px;margin:0 auto;padding:48px 20px 80px}
   h1{font-size:28px;line-height:1.2;margin:0 0 4px}
-  .fecha{color:#7a7366;margin:0 0 40px;font-size:14px}
-  h2{font-size:19px;margin:40px 0 12px;padding-top:24px;border-top:1px solid #e6dfd0}
-  h3{font-size:16px;margin:24px 0 8px}
+  .fecha{color:#7a7366;margin:0 0 8px;font-size:14px}
+  nav{font-size:14px;margin:0 0 32px}
+  nav a{color:#8a5a12;margin-right:14px}
+  h2{font-size:21px;margin:48px 0 12px;padding-top:28px;border-top:1px solid #e6dfd0}
+  h3{font-size:16px;margin:28px 0 8px}
   ul,ol{padding-left:20px;margin:0 0 12px}
   li{margin:4px 0}
+  figure{margin:16px 0 24px}
+  figure img{display:block;width:100%;height:auto;border:1px solid #e6dfd0;border-radius:6px;background:#fff}
+  figcaption{font-size:13px;color:#7a7366;margin-top:6px}
+  .dos{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+  .angosta{max-width:380px}
   table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0 12px}
   td{padding:6px 0;border-bottom:1px solid #eee6d6}
   td:last-child{text-align:right;font-variant-numeric:tabular-nums}
   footer{margin-top:56px;color:#7a7366;font-size:13px}
+  @media (max-width:560px){.dos{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <main>
 <h1>Hunny · Auditoría</h1>
-<p class="fecha">Tienda, Instagram, competencia y armado de Meta · 30/12/2026</p>
+<p class="fecha">30/12/2026</p>
+<nav><a href="#accesos">Accesos</a><a href="#tienda">Tienda</a><a href="#instagram">Instagram</a><a href="#competidores">Competidores</a></nav>
 
-<h2>Orden</h2>
+<h2 id="accesos">Accesos</h2>
+<p>Lo que hay que tener armado para medir y poner publicidad en Meta.</p>
 <ol>
-  <li><b>Mañana:</b> peso en el nombre, ícono de IG en la tienda, responder el "Info" del reel del mate, bio con envíos + retiro gratis.</li>
-  <li><b>Esta semana:</b> resolver el envío, armar Meta (guía abajo), completar la página del producto.</li>
-  <li><b>Después:</b> primera prueba de publicidad.</li>
+  <li><b>Instagram:</b> cuenta profesional de Empresa, categoría de alimentos.</li>
+  <li><b>Página de Facebook</b> "Hunny", creada desde un Facebook personal: logo, bio, link a la tienda.</li>
+  <li><b>Portfolio comercial</b> en business.facebook.com, con verificación en dos pasos y dos administradores.</li>
+  <li><b>Página e Instagram</b> agregados al portfolio. El WhatsApp no se agrega al portfolio (complica el WhatsApp Business actual): solo se vincula a la página y al IG.</li>
+  <li><b>Cuenta publicitaria</b> dentro del portfolio, en pesos argentinos y hora de Buenos Aires.</li>
+  <li><b>Tiendanube conectado a Meta:</b> Instagram y Facebook → Conectar con Meta. Crea píxel, API de conversiones y catálogo. Sin pegar el píxel a mano además.</li>
+  <li><b>Ventas por transferencia:</b> Tiendanube → Configuración → Códigos externos → Conversiones para Google y Facebook → "La orden es marcada como paga". Esas órdenes se marcan pagas a mano para que Meta las cuente.</li>
+  <li><b>Prueba:</b> Administrador de eventos → píxel → Probar eventos. Tienen que llegar "Ver contenido" y "Agregar al carrito".</li>
+  <li><b>Dominio</b> hunnyonline.com verificado (Seguridad de la marca → Dominios) y Google Analytics 4.</li>
+  <li><b>Publicidad</b> desde el Administrador de anuncios, objetivo Ventas. El botón "Promocionar" de Instagram no optimiza a compras.</li>
+  <li><b>Accesos a terceros</b> por Configuración → Socios, nunca con contraseñas.</li>
 </ol>
 
-<h2>Lo principal</h2>
-<ul>
-  <li><b>Envío más caro que el frasco:</b> frasco $6.000 + envío CABA $8.025 = $14.025. Destacar retiro gratis en Palermo (está cargado pero no se ve), precio fijo por moto en CABA, packs x2/x3. Envío gratis solo con el margen calculado.</li>
-  <li><b>No figura el peso</b> en ningún lado. En Tiendanube está cargado 0,25 kg para envíos: confirmar que incluya frasco y caja.</li>
-  <li><b>Sin píxel de Meta ni Google Analytics:</b> no se mide nada.</li>
-  <li><b>La tienda no tiene link a Instagram.</b></li>
-</ul>
+<h2 id="tienda">Tienda</h2>
 
-<h2>Tienda</h2>
-<h3>Urgente</h3>
+<h3>Precio, envío y producto</h3>
+<div class="dos">
+  <figure><img src="img/producto-envio.jpg" alt="Página del producto con precio y costo de envío"><figcaption>Frasco $6.000, envío a CABA $8.025.</figcaption></figure>
+  <div>
+    <ul>
+      <li>El envío cuesta más que el frasco: una compra de un frasco sale $14.025.</li>
+      <li>El retiro gratis en Palermo está cargado pero solo aparece al calcular el envío.</li>
+      <li>Opciones: retiro gratis visible debajo del precio, precio fijo por moto en CABA, packs x2 y x3. Envío gratis solo con el margen calculado.</li>
+      <li>No figura el peso en ningún lado. En Tiendanube hay 0,25 kg cargados para cotizar envíos: confirmar que incluya frasco y caja.</li>
+      <li>Nombre "MIEL CON LIMON" en mayúsculas y sin tilde; título en Google "Miel saborizada". Propuesta: "Miel con limón · XXX g | Hunny".</li>
+      <li>"Sabor: Limón" con una sola opción.</li>
+    </ul>
+  </div>
+</div>
+
+<h3>Página del producto</h3>
 <ul>
-  <li>Nombre "MIEL CON LIMON" y título en Google "Miel saborizada" → "Miel con limón · XXX g | Hunny".</li>
   <li>Falta: peso, ingredientes, conservación y duración, origen de la miel.</li>
-  <li>Explicar "REVOLVEME!": se separa porque no lleva espesantes ni aditivos.</li>
-  <li>Medios de pago: el footer muestra logos de tarjetas, pero en el producto solo aparece transferencia. Unificar. Mostrar el descuento por transferencia si lo hay.</li>
-  <li>Portada en celu sin texto ni botón → "Miel con ralladura de limón. 100% natural. [Comprar]".</li>
-</ul>
-<h3>Después</h3>
-<ul>
-  <li>Fotos: sumar miel chorreando de la cuchara, una en uso, una con el frasco en la mano, un video corto.</li>
-  <li>Texto "En Hunny creemos..." está dentro de una imagen → pasarlo a texto.</li>
-  <li>Las 3 fotos iguales del frasco ocupan dos pantallas en celu → 3 fotos de uso.</li>
-  <li>Sección "Cómo se usa": mate, té, tostadas, yogur, quesos.</li>
-  <li>Footer: 3 columnas con los mismos links → páginas de Envíos y pagos, Nuestra historia, Preguntas frecuentes.</li>
-  <li>URL "miel-con-limon-final-a1ron" → "miel-con-limon" (con redirección si el link ya circuló).</li>
-  <li>Título de la tienda "Tienda Online de HUNNY" → "Hunny | Miel con limón 100% natural, sin aditivos".</li>
-  <li>"Sabor: Limón" con una sola opción: sacarlo hasta que haya más sabores.</li>
-  <li>Mail de carrito abandonado (si el plan lo incluye). Página de gracias invitando al IG.</li>
-  <li>Reseñas cuando estén las primeras.</li>
+  <li>La etiqueta dice "REVOLVEME!" y la página no lo explica. La ralladura se separa porque no lleva espesantes ni aditivos: sin explicación parece un defecto, explicado es un argumento.</li>
+  <li>Cuatro fotos de estudio. Faltan: miel chorreando de la cuchara, producto en uso, frasco en la mano (tamaño) y un video corto.</li>
+  <li>URL "miel-con-limon-final-a1ron" → "miel-con-limon", con redirección desde la vieja.</li>
 </ul>
 
-<h2>Instagram</h2>
-<p>9 publicaciones (diciembre), 140 seguidores. 8 son reels con gente real.</p>
+<h3>Medios de pago</h3>
+<figure><img src="img/medios-pago.jpg" alt="Detalle de medios de pago con solo transferencia"><figcaption>"Ver medios de pago" en el producto: solo transferencia.</figcaption></figure>
+<ul>
+  <li>El pie de página muestra logos de Visa, Mastercard, Naranja, Cabal; el producto solo lista transferencia. Unificar.</li>
+  <li>Si hay descuento por transferencia, mostrarlo junto al precio.</li>
+</ul>
+
+<h3>Portada en el celular</h3>
+<div class="dos">
+  <figure><img src="img/portada-celu.jpg" alt="Portada en celular"><figcaption>Primera pantalla: logo y frasco, sin texto ni botón.</figcaption></figure>
+  <figure><img src="img/frascos-celu.jpg" alt="Fotos del frasco en celular"><figcaption>Tres fotos del mismo frasco: casi dos pantallas.</figcaption></figure>
+</div>
+<ul>
+  <li>Primera pantalla sin mensaje. Propuesta: "Miel con ralladura de limón. 100% natural. [Comprar]".</li>
+  <li>Las tres fotos del frasco (frente, dorso, frente) → tres fotos de uso: mate, tostada, yogur.</li>
+  <li>Falta una sección "Cómo se usa" (mate, té, tostadas, yogur, quesos) con fotos reales.</li>
+  <li>Las escenas armadas (flores, piedra, limones) se repiten. Rinde más lo real de los reels.</li>
+</ul>
+
+<h3>Texto dentro de imagen</h3>
+<figure class="angosta"><img src="img/texto-imagen.jpg" alt="Bloque de texto dentro de una imagen"><figcaption>Google no lo lee y en el celu queda chico.</figcaption></figure>
+<ul><li>Pasarlo a texto real.</li></ul>
+
+<h3>Pie de página</h3>
+<figure><img src="img/footer.jpg" alt="Pie de página de la tienda"><figcaption>Tres columnas con los mismos tres links. Sin Instagram.</figcaption></figure>
+<ul>
+  <li>"Cómo comprar", "Sobre nosotros" y "Conocé más" repiten Inicio, Productos, Contacto. Faltan páginas de Envíos y pagos, Nuestra historia, Preguntas frecuentes.</li>
+  <li>No hay link a Instagram en toda la tienda.</li>
+</ul>
+
+<h3>Medición y Google</h3>
+<ul>
+  <li>Sin píxel de Meta ni Google Analytics.</li>
+  <li>Título de la tienda "Tienda Online de HUNNY" y descripción "Comprá productos de HUNNY por internet". Propuesta: "Hunny | Miel con limón 100% natural, sin aditivos".</li>
+  <li>Pantalla de pago estándar de Tiendanube, sin problemas. Suman: mail de carrito abandonado (según plan) e invitación al IG en la página de gracias.</li>
+  <li>Sin reseñas.</li>
+</ul>
+
+<h2 id="instagram">Instagram</h2>
+<figure><img src="img/ig-perfil.jpg" alt="Perfil de Instagram de Hunny"><figcaption>@hunnyinfusiones al 30/12.</figcaption></figure>
+<ul>
+  <li>9 publicaciones (todas de diciembre), 140 seguidores. 8 son reels con gente real usando el producto.</li>
+  <li>Bio sin envíos, retiro ni llamada al link.</li>
+  <li>Una sola destacada ("Puntos de venta"). Faltan: Cómo se usa, Envíos y pagos, Opiniones, Preguntas.</li>
+  <li>Confirmar que sea cuenta profesional de Empresa.</li>
+</ul>
+
+<h3>Vistas por reel</h3>
+<figure><img src="img/ig-vistas.jpg" alt="Grilla de reels con vistas"><figcaption>Pestaña de reels.</figcaption></figure>
 <table>
   <tr><td>Mates con miel</td><td>5.114</td></tr>
   <tr><td>Tostadas francesas</td><td>2.358</td></tr>
@@ -76,60 +135,55 @@
   <tr><td>Tostada</td><td>443</td></tr>
 </table>
 <ul>
-  <li>El del mate duplica al resto → más de mate: mate cocido, tereré con limón, dulce vs. amargo.</li>
-  <li>Confirmar cuenta profesional de Empresa.</li>
-  <li>Destacadas: sumar Cómo se usa, Envíos y pagos, Opiniones, Preguntas.</li>
-  <li>Responder todos los "info" con precio y link.</li>
-  <li>Los textos no dicen dónde comprar ni precio → "Link en la bio · envíos a todo el país".</li>
-  <li>3 o 4 posteos por semana parejos, no 4 el mismo día.</li>
+  <li>El del mate duplica al segundo. Líneas para repetir: mate cocido, tereré con limón, dulce vs. amargo.</li>
+  <li>Comentario "Info" sin respuesta en el reel del mate.</li>
+  <li>Los textos cierran con "Probala y después nos contás", sin precio ni dónde comprar.</li>
+  <li>4 reels subidos el mismo día.</li>
 </ul>
 
-<h2>Competencia (Biblioteca de Anuncios de Meta, 30/12)</h2>
+<h2 id="competidores">Competidores</h2>
+
+<h3>Marcas de referencia</h3>
+<figure><img src="img/sin-anuncios.jpg" alt="Biblioteca de anuncios sin resultados"><figcaption>Biblioteca de Anuncios de Meta: Thank You Bees sin anuncios activos.</figcaption></figure>
 <ul>
-  <li>Aleluya: 0 anuncios activos.</li>
-  <li>Beepure (188 mil seguidores): 0 anuncios activos.</li>
-  <li>Thank You Bees: 0 anuncios activos.</li>
+  <li>Aleluya: sin anuncios activos.</li>
+  <li>Beepure (188 mil seguidores): sin anuncios activos.</li>
+  <li>Thank You Bees: sin anuncios activos.</li>
   <li>BOA: cuenta no encontrada.</li>
-  <li>Sí pautan en Argentina: productores con "miel pura", baldes y WhatsApp (Miel Pura de San Pedro, Sierras Pampas Miel, ApiMiel MdP, Sabores del Panal).</li>
-  <li>Lo más parecido: Club del Picante, Hot Honey (peperoncino + ralladura de limón), 50/285/750 g.</li>
+</ul>
+
+<h3>Quién pauta miel en Argentina</h3>
+<figure><img src="img/ar-miel-pura.jpg" alt="Anuncios de miel en Argentina"><figcaption>Miel Pura de San Pedro: baldes, descuento por retiro, a WhatsApp.</figcaption></figure>
+<figure><img src="img/ar-sierras.jpg" alt="Anuncios de Sierras Pampas Miel"><figcaption>Sierras Pampas Miel: miel cremosa y venta a hoteles y cafeterías.</figcaption></figure>
+<ul>
+  <li>Productores con mensaje genérico ("miel pura", baldes, WhatsApp): Miel Pura de San Pedro, Sierras Pampas Miel, ApiMiel MdP, Sabores del Panal.</li>
+  <li>Lo más parecido: Club del Picante, Hot Honey (peperoncino + ralladura de limón), en 50, 285 y 750 g.</li>
   <li>Nadie comunica "miel con sabor para todos los días".</li>
 </ul>
+
 <h3>EE.UU.</h3>
+<figure><img src="img/huckle.jpg" alt="Anuncios de Huckle Bee Farms"><figcaption>Huckle Bee Farms, miel infusionada: ~430 anuncios activos.</figcaption></figure>
 <ul>
-  <li><b>Huckle Bee Farms</b> (miel infusionada, ~430 anuncios activos): precio contra la cafetería ("el latte de US$7 por US$0,50"), formato prueba, cajas regalo, reseñas y origen en cada anuncio.</li>
-  <li><b>Mike's Hot Honey:</b> una receta por anuncio; pizzerías que la nombran en su propia publicidad.</li>
+  <li>Precio contra la cafetería: "el latte de US$7 lo hacés en casa por US$0,50".</li>
+  <li>Lo de temporada todo el año: "Starbucks trae el Peppermint Mocha dos meses; un frasco lo hace todo el año".</li>
+  <li>Formato prueba (frasquito de US$3,75), cajas regalo de cuatro sabores.</li>
+  <li>Reseñas y origen en cada anuncio: "4,9 estrellas, 35.000+ clientes", granja familiar.</li>
 </ul>
-<h3>Para Hunny</h3>
+<figure><img src="img/mikes.jpg" alt="Anuncios con Mike's Hot Honey"><figcaption>Mike's Hot Honey: pizzerías que la nombran en su publicidad y recetas propias.</figcaption></figure>
 <ul>
-  <li>Reel del mate como primer anuncio.</li>
+  <li>Una receta completa por anuncio.</li>
+  <li>Otros negocios que la nombran en sus anuncios.</li>
+</ul>
+
+<h3>Ideas de anuncios para Hunny</h3>
+<ul>
+  <li>Reel del mate.</li>
   <li>Contra la cafetería: precio del frasco ÷ cucharadas (≈20 g c/u). Ej.: 200 g = 10 cucharadas = $600 c/u.</li>
   <li>Recetas de verano: limonada, tereré, yogur con frutas, tostadas francesas.</li>
   <li>"¿Por qué dice REVOLVEME?": se separa porque es natural.</li>
   <li>Cafeterías y brunch que la usen y la nombren.</li>
+  <li>Pack prueba y pack regalo.</li>
 </ul>
-
-<h2>Primera prueba de publicidad</h2>
-<ul>
-  <li>Con peso, envío y píxel resueltos.</li>
-  <li>Desde el Administrador de anuncios, no con "Promocionar". Objetivo Ventas, buscando compras.</li>
-  <li>Argentina, +18, sin intereses.</li>
-  <li>Monto chico por día, 7 días sin tocar.</li>
-  <li>Se mide con ventas reales en Tiendanube.</li>
-</ul>
-
-<h2>Armado de Meta</h2>
-<ol>
-  <li>IG → cuenta profesional → Empresa, categoría de alimentos.</li>
-  <li>Página de Facebook "Hunny" desde el Facebook personal: logo, bio, link.</li>
-  <li>business.facebook.com → crear portfolio comercial "Hunny". Verificación en dos pasos. Segunda persona como administradora.</li>
-  <li>Sumar la página y el IG al portfolio. El WhatsApp no se agrega al portfolio: solo se vincula a la página y al IG.</li>
-  <li>Configuración → Cuentas publicitarias → Crear. Pesos argentinos, hora de Buenos Aires. Tarjeta propia.</li>
-  <li>Tiendanube → Instagram y Facebook → Conectar con Meta (crea píxel, API de conversiones y catálogo). No pegar el píxel a mano además.</li>
-  <li>Tiendanube → Configuración → Códigos externos → Conversiones para Google y Facebook → "La orden es marcada como paga". Las ventas por transferencia se marcan pagas a mano.</li>
-  <li>Administrador de eventos → píxel → Probar eventos: tienen que llegar "Ver contenido" y "Agregar al carrito".</li>
-  <li>Después: verificar dominio (Seguridad de la marca → Dominios) y Google Analytics 4.</li>
-  <li>Accesos a terceros siempre por Configuración → Socios, nunca contraseñas.</li>
-</ol>
 
 <footer>Dilema creative</footer>
 </main>
