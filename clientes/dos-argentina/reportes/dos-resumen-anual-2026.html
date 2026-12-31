@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DOS Argentina 2026 · Resumen anual · Dilema creative</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#0A1F36">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* Dilema · resumen anual DOS Argentina · estética de la casa (base: propuesta Italmen) */
+  :root{color-scheme:light;
+    --bg:#F4EFE6;--bg-2:#EFE8D9;--surface:#FAF6EE;--line:#D9CFBC;--line-2:#C9BCA4;
+    --text:#14161A;--muted:#5E564C;--accent:#2F7D5E;--sage:#3E9470;--navy:#0E2A47;
+    --r:14px;--ease:cubic-bezier(.23,1,.32,1);
+    --font:'DM Sans',system-ui,sans-serif;--serif:'Cormorant Garamond',Georgia,serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+  .dark{--line:rgba(244,239,230,.16);--text:#F4EFE6;--muted:rgba(244,239,230,.8);--accent:#6DBE97;--sage:#6DBE97;color:var(--text)}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--text);font:16px/1.6 var(--font);font-variant-numeric:lining-nums;-webkit-font-smoothing:antialiased;overflow-x:clip;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+  h1,h2,h3,.n{font-family:var(--serif);font-weight:500;letter-spacing:-.02em;line-height:1.02;text-wrap:balance}
+  h1 em,h2 em{font-style:italic;color:var(--sage)}
+  h2{font-size:clamp(38px,4.8vw,62px);max-width:22ch;margin-bottom:18px}
+  h3{font-size:30px;line-height:1.12;margin-bottom:8px}
+  .n{font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.03em;line-height:.95}
+  .lead{font-size:18px;color:var(--muted);max-width:58ch}
+  .eyebrow{font:400 13px/1.4 var(--mono);color:var(--accent);margin-bottom:18px}
+  section{padding:104px 0}
+  .band{background:var(--bg-2)}
+
+  .lockup{font-weight:700;letter-spacing:-.02em;font-size:18px;white-space:nowrap}
+  .lockup em{font:italic 500 1.12em var(--serif);color:#6DBE97;margin-left:2px}
+  .lockup sup{color:#6DBE97;font:.6em var(--mono)}
+  nav{position:fixed;top:14px;left:0;right:0;z-index:20;padding:0 16px}
+  nav>div{max-width:1180px;margin:0 auto;height:54px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(14,42,71,.94);border:1px solid rgba(255,255,255,.1);border-radius:999px}
+  nav span:last-child{font:400 13px var(--mono);color:var(--muted)}
+
+  /* Hero */
+  .hero{padding:138px 0 0;background:radial-gradient(900px 560px at 88% 12%,rgba(79,162,126,.2),transparent 62%),radial-gradient(700px 500px at 0 100%,rgba(111,193,226,.09),transparent 60%),linear-gradient(180deg,#0A1F36,#0E2A47)}
+  .hero-g{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:64px;align-items:center}
+  .hero h1{font-size:clamp(50px,6.6vw,92px);line-height:.98;margin-bottom:24px}
+  .hero p.sub{font-size:19px;color:var(--muted);max-width:42ch}
+  .cien{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;max-width:420px;justify-self:end;width:100%}
+  .dots{position:relative;aspect-ratio:1}
+  .dots i{position:absolute;inset:0;background:radial-gradient(circle,rgba(244,239,230,.2) 0 36%,transparent 39%) 0 0/10% 10%}
+  .dots i{background-size:calc(100%/10) calc(100%/10)}
+  .dots i+i{background-image:radial-gradient(circle,#6DBE97 0 36%,transparent 39%);clip-path:polygon(0 0,100% 0,100% 90%,50% 90%,50% 100%,0 100%)}
+  .cien p{font-size:16px;line-height:1.45;color:var(--muted)}
+  .cien b{color:var(--text);font-weight:600}
+  .facts{margin-top:68px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .facts div{padding:30px 24px 44px 0}
+  .facts div+div{padding-left:24px;border-left:1px solid var(--line)}
+  .facts .n{font-size:clamp(46px,5vw,64px);display:block;margin-bottom:12px}
+  .facts span:last-child{display:block;font-size:15px;line-height:1.45;color:var(--muted);max-width:32ch}
+
+  /* Vías de contacto */
+  .vias{margin-top:48px;display:grid;grid-template-columns:132fr 83fr 31fr;gap:6px}
+  .via{border-radius:var(--r);padding:24px;min-height:210px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-width:0}
+  .via .n{font-size:clamp(50px,6.4vw,88px)}
+  .via span:last-child{font-size:16px;font-weight:500;line-height:1.35}
+  .v1{background:var(--accent);color:#fff}.v2{background:var(--navy);color:#F4EFE6}.v3{background:#BFDCCB;color:#0E2A47}
+  .note{margin-top:20px;font-size:14px;line-height:1.55;color:var(--muted);max-width:84ch}
+
+  /* Lo que quedó armado */
+  .bento{margin-top:48px;display:grid;grid-template-columns:1.15fr 1fr;gap:16px}
+  .tile{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:30px 30px 32px;min-width:0}
+  .tile p{font-size:16px;color:var(--muted);max-width:46ch}
+  .t1{grid-row:1/3;background:linear-gradient(160deg,#13365A,#0A1F36);border:0;display:flex;flex-direction:column;justify-content:space-between;gap:36px;padding:36px}
+  .t1 h3{font-size:clamp(32px,3.4vw,44px)}
+  .t1 ul{list-style:none}
+  .t1 li{font-family:var(--serif);font-size:25px;line-height:1.2;padding:12px 0;border-top:1px solid var(--line)}
+  .t2{background:radial-gradient(420px 260px at 100% 0,rgba(79,162,126,.26),transparent 70%),var(--surface)}
+  .t2 .n{font-size:72px;color:var(--accent);display:block;margin-bottom:14px}
+
+  /* Noviembre */
+  .comp{margin-top:52px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px}
+  .comp h3{padding-bottom:16px;border-bottom:1px solid var(--line-2);margin-bottom:24px}
+  .mes{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:16px;align-items:center;min-height:72px}
+  .mes>span:first-child{font-size:16px;color:var(--muted)}
+  .mes .n{font-size:44px;color:var(--muted)}
+  .mes.nov .n{font-size:64px;color:var(--accent)}
+  .mes.nov>span:first-child{color:var(--text);font-weight:600}
+  .bar{display:block;height:26px;border-radius:6px;background:var(--line-2)}
+  .nov .bar{background:var(--accent)}
+
+  /* Diciembre */
+  .dic{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:72px;align-items:end}
+  .dic .huge{font-size:clamp(130px,19vw,250px);color:var(--accent);line-height:.8;margin-left:-.04em}
+  .dic .cap{margin-top:26px;font-size:18px;max-width:34ch;line-height:1.45}
+  .dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line-2)}
+  .dos div{padding:24px 20px 26px 0}.dos div+div{padding-left:24px;border-left:1px solid var(--line-2)}
+  .dos .n{font-size:64px;display:block;margin-bottom:10px}
+  .dos span:last-child{font-size:16px;color:var(--muted)}
+  .hecho{list-style:none;border-top:1px solid var(--line-2)}
+  .hecho li{position:relative;padding:16px 0 16px 34px;border-bottom:1px solid var(--line);font-size:16px;line-height:1.5}
+  .hecho li::before{content:'';position:absolute;left:4px;top:1.55em;width:15px;height:8px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
+
+  footer{background:#081829;padding:48px 0 56px}
+  footer .wrap{display:grid;grid-template-columns:auto minmax(0,72ch);gap:32px 64px;justify-content:space-between;align-items:start}
+  footer .lockup{font-size:26px}
+  footer p{font-size:14px;line-height:1.6;color:var(--muted)}
+
+  @media (prefers-reduced-motion:no-preference){
+    .js .rv{opacity:0;transform:translateY(20px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+    .js .rv.in{opacity:1;transform:none}
+    .js .bar{transform:scaleX(0);transform-origin:0 50%;transition:transform 1s var(--ease) .2s}
+    .js .in .bar{transform:none}
+    .dots i+i{animation:llenar 1.3s var(--ease) .25s both}
+    @keyframes llenar{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+  }
+  @media (max-width:960px){
+    .hero-g,.dic{grid-template-columns:minmax(0,1fr);gap:44px}
+    .cien{justify-self:start;max-width:none;grid-template-columns:minmax(0,220px) minmax(0,1fr);align-items:center}
+    .bento,.comp{grid-template-columns:minmax(0,1fr)}
+    .t1{grid-row:auto}.comp{gap:44px}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 18px}section{padding:72px 0}.hero{padding:104px 0 0}
+    nav span:last-child{font-size:13px}
+    .hero p.sub,.lead{font-size:17px}
+    .cien{grid-template-columns:minmax(0,132px) minmax(0,1fr);gap:18px}
+    .facts{margin-top:44px;grid-template-columns:minmax(0,1fr)}
+    .facts div,.facts div+div{padding:20px 0;border-left:0;display:grid;grid-template-columns:128px minmax(0,1fr);gap:16px;align-items:center}
+    .facts div+div{border-top:1px solid var(--line)}
+    .facts .n{margin:0}
+    .vias{grid-template-columns:minmax(0,1fr)}
+    .via{min-height:0;flex-direction:row;align-items:center;justify-content:space-between;gap:16px}
+    .v1{padding-block:44px}.v2{padding-block:28px}.v3{padding-block:14px}
+    .via span:last-child{text-align:right}
+    .tile,.t1{padding:26px 22px}
+    .mes{grid-template-columns:82px minmax(0,1fr) auto;gap:10px}
+    .mes .n{font-size:34px}.mes.nov .n{font-size:46px}.dos .n{font-size:50px}
+    footer .wrap{grid-template-columns:minmax(0,1fr)}
+  }
+  @media print{nav{display:none}section{padding:40px 0;break-inside:avoid}.hero{padding-top:40px}.rv,.bar{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="dark"><span class="lockup">Dilema <em>creative</em><sup>*</sup></span><span>DOS Argentina, 2026</span></div></nav>
+
+<header class="hero dark">
+  <div class="wrap">
+    <div class="hero-g">
+      <div>
+        <h1>Quien buscó a DOS, <em>encontró a DOS</em></h1>
+        <p class="sub">Este fue el 2026 de DOS Argentina en Google: presencia firme cuando los buscan por su nombre y anuncios separados por servicio para salir a buscar empresas nuevas.</p>
+      </div>
+      <figure class="cien">
+        <div class="dots" role="img" aria-label="95 de 100 puntos encendidos"><i></i><i></i></div>
+        <figcaption><p><b>95 de cada 100 veces</b> que alguien buscó a DOS por su nombre, en los días, horarios y zonas de la campaña, el anuncio estuvo ahí.</p></figcaption>
+      </figure>
+    </div>
+    <div class="facts">
+      <div class="rv"><span class="n" data-n="246">246</span><span>contactos en el año desde los anuncios</span></div>
+      <div class="rv"><span class="n" data-n="120">120</span><span>llegaron por la campaña de marca, la que atiende a quienes buscan a DOS por su nombre</span></div>
+      <div class="rv"><span class="n">$1.229</span><span>costó en promedio cada contacto de marca</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <h2 class="rv">246 contactos, <em>por tres caminos</em></h2>
+    <p class="lead rv">Así se comunicaron con DOS quienes llegaron desde un anuncio de Google.</p>
+    <div class="vias rv">
+      <div class="via v1"><span class="n">132</span><span>por el botón de WhatsApp</span></div>
+      <div class="via v2"><span class="n">83</span><span>por el mail del sitio</span></div>
+      <div class="via v3"><span class="n">31</span><span>por el formulario</span></div>
+    </div>
+    <p class="note">Puede haber personas buscando trabajo entre estos contactos. El próximo paso es revisar juntos cuáles fueron empresas pidiendo un servicio.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="rv">Lo que queda <em>armado</em></h2>
+    <p class="lead rv">Así llega la cuenta de Google a 2027.</p>
+    <div class="bento">
+      <article class="tile t1 dark rv">
+        <div><h3>Cuatro líneas de servicio, con sus propios anuncios</h3><p>Quien busca un servicio ve un anuncio de ese servicio y llega a esa parte del sitio.</p></div>
+        <ul><li>Outsourcing y tercerización</li><li>Personal y servicios eventuales</li><li>Búsqueda y selección</li><li>Consultora de RRHH</li></ul>
+      </article>
+      <article class="tile t2 rv"><span class="n">+2.300</span><h3>Términos que ya no pagamos</h3><p>Nombres de otras consultoras y preguntas generales sobre recursos humanos. La lista se revisa y se actualiza.</p></article>
+      <article class="tile rv"><h3>Las búsquedas de DOS, aparte</h3><p>Desde noviembre, las búsquedas con el nombre de la empresa las atiende solo la campaña de marca, que es la más económica.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="eyebrow">Noviembre</div>
+    <h2 class="rv">De 5 a 10 contactos, <em>con menos inversión</em></h2>
+    <p class="lead rv">Así cerró noviembre la campaña de marca, contra octubre. Ese mes, además, dejamos las búsquedas con el nombre de DOS solo en esa campaña.</p>
+    <div class="comp">
+      <div class="rv"><h3>Contactos</h3>
+        <div class="mes"><span>Octubre</span><span class="bar" style="width:50%"></span><span class="n">5</span></div>
+        <div class="mes nov"><span>Noviembre</span><span class="bar"></span><span class="n">10</span></div>
+      </div>
+      <div class="rv"><h3>Inversión</h3>
+        <div class="mes"><span>Octubre</span><span class="bar"></span><span class="n">$23.371</span></div>
+        <div class="mes nov"><span>Noviembre</span><span class="bar" style="width:22.2%"></span><span class="n">$5.186</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="dic">
+      <div>
+        <div class="eyebrow">Diciembre</div>
+        <h2 class="rv">Cerramos el año <em>bien presentes</em></h2>
+        <div class="n huge rv" style="margin-top:44px">94%</div>
+        <p class="cap">de las veces que buscaron a DOS por su nombre, en los días, horarios y zonas de la campaña, el anuncio apareció. En línea con el resto del año.</p>
+      </div>
+      <div>
+        <div class="dos rv">
+          <div><span class="n">6</span><span>contactos por la campaña de marca, hasta el 30/12</span></div>
+          <div><span class="n">$892</span><span>costó cada uno (promedio del año: $1.229)</span></div>
+        </div>
+        <ul class="hecho rv">
+          <li>Estrenamos anuncios nuevos en los servicios principales.</li>
+          <li>Cambiamos los anuncios que aparecen cuando buscan a DOS por su nombre.</li>
+          <li>Pausamos los anuncios de administración de personal, como les anticipamos en el reporte de noviembre.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .gx{position:relative;overflow:hidden;padding:104px 0 96px;color:#F4EFE6;background:radial-gradient(620px 520px at 74% 46%,rgba(109,190,151,.26),transparent 68%),linear-gradient(180deg,#0E2A47,#0A1F36);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .gx *{box-sizing:border-box}
+  .gx-in{max-width:1200px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:48px;align-items:center}
+  .gx h2{margin:0 0 22px;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(46px,6vw,84px);line-height:1;letter-spacing:-.025em;color:#F4EFE6;text-wrap:balance}
+  .gx h2 em{font-style:italic;color:#6DBE97}
+  .gx-p{margin:0;max-width:40ch;font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:rgba(244,239,230,.82)}
+  .gx-btn{margin-top:36px;display:inline-flex;align-items:center;gap:14px;min-height:58px;padding:0 30px;border-radius:999px;background:#FAF6EE;color:#0E2A47;font:600 17px/1 'DM Sans',system-ui,sans-serif;text-decoration:none;transition:transform .2s cubic-bezier(.23,1,.32,1),background .2s}
+  .gx-btn:hover{background:#fff;transform:translateY(-2px)}
+  .gx-btn:active{transform:scale(.98)}
+  .gx-btn:focus-visible{outline:3px solid #6DBE97;outline-offset:4px}
+  .gx-btn svg{transition:transform .2s cubic-bezier(.23,1,.32,1)}
+  .gx-btn:hover svg{transform:translateX(4px)}
+  .gx-sign{margin:26px 0 0;font:400 14px/1.5 'DM Sans',system-ui,sans-serif;color:rgba(244,239,230,.68)}
+  .gx-art{display:block;width:100%;max-width:520px;height:auto;margin:0 auto;overflow:visible}
+  .gx-art g{transform-box:fill-box;transform-origin:50% 50%}
+  .gx-lid{transform:translate(-14px,-236px) rotate(-9deg);transition:transform 1.1s cubic-bezier(.2,1.25,.35,1)}
+  .gx-card{transform:rotate(2deg);transition:transform 1.1s cubic-bezier(.2,1.1,.3,1) .16s}
+  .gx-glow{transition:opacity .9s ease .1s}
+  .gx-conf>*{transform-box:fill-box;transform-origin:50% 50%;transition:transform 1.2s cubic-bezier(.16,1,.3,1) .12s,opacity .4s ease .12s}
+  .gx.cerrada .gx-lid{transform:none}
+  .gx.cerrada .gx-card{transform:translateY(150px)}
+  .gx.cerrada .gx-glow{opacity:0}
+  .gx.cerrada .gx-conf>*{opacity:0;transform:translate(var(--x),var(--y)) scale(.2)}
+  .gx-in:has(.gx-btn:hover) .gx-lid{transform:translate(-20px,-256px) rotate(-14deg);transition-duration:.5s}
+  @media (max-width:860px){.gx{padding:76px 0 72px}.gx-in{grid-template-columns:minmax(0,1fr);gap:20px;padding:0 18px}.gx-art{order:-1;max-width:340px}}
+  @media (prefers-reduced-motion:reduce){.gx *{transition:none!important}}
+</style>
+<section class="gx" id="regalo">
+  <div class="gx-in">
+    <div>
+      <h2>Gracias por <em>este año juntos</em></h2>
+      <p class="gx-p">Para cerrar 2026 les preparamos un regalo. Es para disfrutarlo fuera del trabajo.</p>
+      <a class="gx-btn" href="{{LINK_BIGBOX}}" target="_blank" rel="noopener">Abrir el regalo
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+      </a>
+      <p class="gx-sign">Con cariño, el equipo de Dilema</p>
+    </div>
+    <svg class="gx-art" viewBox="0 0 560 640" role="img" aria-label="Caja de regalo abierta con una tarjeta que dice Para ustedes, DOS Argentina, que lo disfruten">
+      <defs>
+        <linearGradient id="gxBox" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4FA27E"/><stop offset="1" stop-color="#2A7052"/></linearGradient>
+        <linearGradient id="gxLid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#63B892"/><stop offset="1" stop-color="#37876A"/></linearGradient>
+        <linearGradient id="gxShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#06241A" stop-opacity=".45"/><stop offset="1" stop-color="#06241A" stop-opacity="0"/></linearGradient>
+        <radialGradient id="gxGlow"><stop offset="0" stop-color="#FFF3D2" stop-opacity=".6"/><stop offset="1" stop-color="#FFF3D2" stop-opacity="0"/></radialGradient>
+      </defs>
+      <ellipse cx="280" cy="604" rx="214" ry="16" fill="#04101D" opacity=".5"/>
+      <ellipse class="gx-glow" cx="280" cy="350" rx="250" ry="210" fill="url(#gxGlow)"/>
+      <g class="gx-conf" aria-hidden="true">
+        <rect x="70" y="236" width="12" height="22" rx="2" fill="#6DBE97" style="--x:200px;--y:140px"/>
+        <circle cx="112" cy="162" r="7" fill="#F4EFE6" style="--x:165px;--y:215px"/>
+        <rect x="42" y="330" width="18" height="9" rx="2" fill="#E9C98A" style="--x:225px;--y:45px"/>
+        <circle cx="100" cy="312" r="5" fill="#6FC1E2" style="--x:175px;--y:65px"/>
+        <rect x="58" y="110" width="10" height="18" rx="2" fill="#E9C98A" style="--x:215px;--y:260px"/>
+        <rect x="474" y="246" width="12" height="22" rx="2" fill="#E9C98A" style="--x:-200px;--y:130px"/>
+        <circle cx="452" cy="196" r="6" fill="#6DBE97" style="--x:-175px;--y:180px"/>
+        <rect x="498" y="150" width="20" height="9" rx="2" fill="#F4EFE6" style="--x:-225px;--y:225px"/>
+        <circle cx="510" cy="332" r="7" fill="#6FC1E2" style="--x:-230px;--y:45px"/>
+        <rect x="456" y="322" width="9" height="18" rx="2" fill="#F4EFE6" style="--x:-180px;--y:50px"/>
+        <circle cx="470" cy="84" r="5" fill="#E9C98A" style="--x:-190px;--y:290px"/>
+      </g>
+      <path d="M130 370h300l20 32H110z" fill="#0C2F24"/>
+      <g class="gx-card">
+        <rect x="152" y="206" width="256" height="232" rx="10" fill="#FFFDF8"/>
+        <rect x="162" y="216" width="236" height="212" rx="5" fill="none" stroke="#D9CFBC"/>
+        <text x="280" y="290" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-style="italic" font-weight="500" font-size="48" letter-spacing="-1" fill="#2F7D5E">Para ustedes</text>
+        <text x="280" y="332" text-anchor="middle" font-family="DM Sans,system-ui,sans-serif" font-weight="600" font-size="20" fill="#0E2A47">DOS Argentina</text>
+        <text x="280" y="360" text-anchor="middle" font-family="DM Sans,system-ui,sans-serif" font-size="15" fill="#5E564C">que lo disfruten</text>
+      </g>
+      <rect x="110" y="400" width="340" height="200" rx="8" fill="url(#gxBox)"/>
+      <rect x="110" y="400" width="340" height="44" rx="8" fill="url(#gxShade)"/>
+      <rect x="256" y="400" width="48" height="200" fill="#F4EFE6"/>
+      <rect x="256" y="400" width="48" height="36" fill="url(#gxShade)" opacity=".5"/>
+      <g class="gx-lid">
+        <path d="M280 364C250 300 184 292 178 326c-5 30 50 42 102 38z" fill="#F4EFE6"/>
+        <path d="M280 364c30-64 96-72 102-38 5 30-50 42-102 38z" fill="#F4EFE6"/>
+        <path d="M268 360c-20-32-58-44-66-29-6 14 30 30 66 29zM292 360c20-32 58-44 66-29 6 14-30 30-66 29z" fill="#CFC5B2"/>
+        <rect x="94" y="362" width="372" height="56" rx="8" fill="url(#gxLid)"/>
+        <rect x="254" y="362" width="52" height="56" fill="#FFFDF8"/>
+        <rect x="261" y="342" width="38" height="28" rx="9" fill="#FFFDF8" stroke="#D9CFBC"/>
+      </g>
+    </svg>
+  </div>
+</section>
+<script>
+{
+  const caja = document.querySelector('.gx');
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    caja.classList.add('cerrada');
+    const abrir = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { setTimeout(() => caja.classList.remove('cerrada'), 350); abrir.disconnect(); }
+    }), { threshold: .35 });
+    abrir.observe(caja.querySelector('.gx-art'));
+    addEventListener('beforeprint', () => caja.classList.remove('cerrada'));
+  }
+}
+</script>
+
+
+<footer class="dark">
+  <div class="wrap">
+    <span class="lockup">Dilema <em>creative</em><sup>*</sup></span>
+    <p>Datos de Google Ads, del 1 de enero al 30 de diciembre de 2026; los anuncios salieron desde el 25 de febrero. Contacto: clic en WhatsApp o en el mail del sitio, o formulario enviado, que Google contó como conversión después de un anuncio. Una misma persona puede sumar más de uno. Presencia: porcentaje estimado por Google de las búsquedas con el nombre de DOS en las que apareció el anuncio, sobre las que podía aparecer según días, horarios y zonas de la campaña, de marzo a diciembre.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const raiz = document.documentElement;
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    raiz.classList.add('js');
+    const contar = nodo => {
+      const fin = +nodo.dataset.n; let t0;
+      const paso = t => { t0 ??= t; const p = Math.min((t - t0) / 1100, 1);
+        nodo.textContent = Math.round(fin * (1 - (1 - p) ** 4)).toLocaleString('es-AR');
+        if (p < 1) requestAnimationFrame(paso); };
+      requestAnimationFrame(paso);
+    };
+    const ver = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      e.target.querySelectorAll('[data-n]').forEach(contar);
+      ver.unobserve(e.target);
+    }), { threshold: .15 });
+    document.querySelectorAll('.rv').forEach(n => ver.observe(n));
+  }
+}
+</script>
+</body>
+</html>
