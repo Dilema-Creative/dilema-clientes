@@ -280,10 +280,39 @@
     footer .wrap{grid-template-columns:minmax(0,1fr)}
   }
   @media print{nav{display:none}section{padding:38px 0;break-inside:avoid}.hero{padding-top:40px}.rv{opacity:1!important;transform:none!important}}
+
+  /* menu, Excel y campanas */
+  nav .lk{display:flex;gap:20px;list-style:none;margin:0 auto}
+  nav .lk a{font-size:14px;color:var(--muted);text-decoration:none;padding:8px 0;transition:color .2s}
+  nav .lk a:hover{color:var(--text)}
+  .xls{font:600 14px/1 var(--font);min-height:36px;padding:0 16px;border-radius:999px;border:0;background:#FAF6EE;color:#0E2A47;cursor:pointer;white-space:nowrap;transition:background .2s,transform .2s}
+  .xls:hover{background:#fff}.xls:active{transform:scale(.98)}
+  .xls:focus-visible,nav a:focus-visible,.cb:focus-visible{outline:2px solid #6DBE97;outline-offset:3px}
+  footer .xls{min-height:44px;margin-top:20px;padding:0 20px}
+  section[id]{scroll-margin-top:60px}
+  .camp td small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+  .camp .cb{font:600 14px/1.35 var(--font);color:var(--text);background:none;border:0;padding:4px 0;cursor:pointer;text-align:left;display:inline-flex;gap:10px;align-items:baseline}
+  .camp .cb::before{content:'+';font:500 16px/1 var(--mono);color:var(--accent);width:10px}
+  .camp .cb[aria-expanded=true]::before{content:'-'}
+  .camp tr.st td{background:var(--bg-2);font-weight:600}
+  .camp tr.st td:first-child{padding-left:36px}
+  .camp tr.an td:first-child{padding-left:52px;max-width:360px;overflow-wrap:anywhere;color:var(--muted)}
+  .camp th{white-space:nowrap}
+  .camp th:first-child,.camp td:first-child{min-width:210px}
+  .tops{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
+  .topc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+  .topc h3{margin-bottom:10px}.topc ol{list-style:none}
+  .topc li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.35}
+  .topc li:first-child{border-top:0}.topc .tn{min-width:0;overflow-wrap:anywhere}
+  .topc small{display:block;font-size:13px;color:var(--muted)}.topc b{font-weight:600;color:var(--accent);white-space:nowrap}
+  .topc p{font-size:13px;color:var(--muted);margin-top:8px}
+  @media (max-width:960px){nav .lk{display:none}.tops{grid-template-columns:1fr}}
+  @media (max-width:640px){nav .yr{display:none}}
+  @media print{.xls{display:none}}
 </style>
 </head>
 <body>
-<nav><div class="dark"><span class="lockup">Dilema <em>creative</em><sup>*</sup></span><span>Frizata, 2026</span></div></nav>
+<nav aria-label="Secciones"><div class="dark"><span class="lockup">Dilema <em>creative</em><sup>*</sup></span><ul class="lk"><li><a href="#ano">El año</a></li><li><a href="#diciembre">Diciembre</a></li><li><a href="#embudo">Embudo y sitio</a></li><li><a href="#campanas">Campañas</a></li><li><a href="#contenido">Contenido</a></li><li><a href="#balance">Balance</a></li><li><a href="#plan">2027</a></li></ul><button type="button" class="xls">Descargar Excel</button></div></nav>
 
 <header class="hero dark">
   <div class="wrap">
@@ -414,17 +443,48 @@
       En las campañas de venta, de cada 100 clics la cantidad que termina en compra pasó de 1,39 en octubre a 1,86 en noviembre, el mejor registro desde junio. Con dos eventos y promociones en todas las piezas, la gente que entró compró más seguido y en noviembre el ticket se mantuvo firme. Hubo menos clics que en junio y julio, y aun así más compras por clic. En diciembre, con Black Friday solo los primeros días, se mantuvo en 1,79, el segundo mejor registro desde junio.
     </div>
 
+    <div class="sub-h">A cuánta gente llegó Meta</div>
+    <p class="note">Desde noviembre casi toda la inversión va a campañas que venden, por eso el alcance es más chico que en agosto, septiembre y octubre, cuando había campañas de alcance.</p>
+    <div class="tbl-wrap rv" tabindex="0" role="region" aria-label="Toda la cuenta de Meta"><table class="data"><thead><tr><th>Toda la cuenta de Meta</th><th>Jun</th><th>Jul</th><th>Ago</th><th>Sep</th><th>Oct</th><th>Nov</th><th>Dic</th></tr></thead><tbody><tr><td>Impresiones</td><td>6.241.273</td><td>4.707.076</td><td>4.334.114</td><td>6.004.552</td><td>5.444.223</td><td>3.934.053</td><td>3.022.371</td></tr><tr><td>Alcance</td><td>1.638.001</td><td>714.921</td><td>1.313.125</td><td>2.364.045</td><td>2.048.490</td><td>738.705</td><td>549.824</td></tr><tr><td>Frecuencia</td><td>3,81</td><td>6,58</td><td>3,30</td><td>2,54</td><td>2,66</td><td>5,33</td><td>5,50</td></tr><tr><td>Compras por clic en Meta</td><td>628</td><td>550</td><td>532</td><td>486</td><td>517</td><td>787</td><td>617</td></tr></tbody></table></div>
+
     <div class="sub-h">Las visitas al sitio</div>
     <p class="note">Sesiones por mes según Google Analytics 4. El sitio tocó piso en septiembre y en noviembre tuvo su mejor mes desde junio, con los usuarios nuevos creciendo por segundo mes seguido. Diciembre, al día 30, lleva 68.331 sesiones: 25% menos que noviembre, con 28% menos de inversión en Meta y Google.</p>
     <div class="ga4bars rv">
       <div class="ga4-t">Sesiones por mes · Google Analytics 4</div>
       <div class="mbars" id="ga4bars"></div>
     </div>
+    <div class="tbl-wrap rv" tabindex="0" role="region" aria-label="El sitio"><table class="data"><thead><tr><th>El sitio</th><th>Jun</th><th>Jul</th><th>Ago</th><th>Sep</th><th>Oct</th><th>Nov</th><th>Dic</th></tr></thead><tbody><tr><td>Sesiones</td><td>104.720</td><td>84.035</td><td>73.328</td><td>68.116</td><td>69.901</td><td>91.279</td><td>68.331</td></tr><tr><td>Usuarios</td><td>62.411</td><td>49.548</td><td>45.782</td><td>41.774</td><td>47.487</td><td>67.202</td><td>51.273</td></tr><tr><td>Usuarios nuevos</td><td>48.670</td><td>38.941</td><td>36.314</td><td>33.314</td><td>39.608</td><td>58.737</td><td>42.876</td></tr></tbody></table></div>
+    <div class="sub-h">De dónde vino la gente</div>
+    <div class="tbl-wrap rv" tabindex="0" role="region" aria-label="Sesiones por canal"><table class="data"><thead><tr><th>Sesiones por canal</th><th>Jun</th><th>Jul</th><th>Ago</th><th>Sep</th><th>Oct</th><th>Nov</th><th>Dic</th></tr></thead><tbody><tr><td>Meta Ads</td><td>72.184</td><td>56.705</td><td>42.280</td><td>39.660</td><td>35.383</td><td>36.937</td><td>30.593</td></tr><tr><td>Performance Max y Demand Gen</td><td>9.261</td><td>7.470</td><td>9.660</td><td>9.265</td><td>12.677</td><td>30.107</td><td>22.310</td></tr><tr><td>Google, búsqueda paga</td><td>3.753</td><td>3.394</td><td>3.698</td><td>3.741</td><td>3.251</td><td>2.671</td><td>1.850</td></tr><tr><td>Directo</td><td>6.567</td><td>5.307</td><td>6.255</td><td>6.217</td><td>8.832</td><td>6.521</td><td>4.570</td></tr><tr><td>Búsqueda orgánica</td><td>3.836</td><td>3.635</td><td>3.281</td><td>2.640</td><td>3.004</td><td>3.808</td><td>2.737</td></tr><tr><td>Redes orgánicas</td><td>5.539</td><td>3.816</td><td>3.606</td><td>2.861</td><td>3.565</td><td>3.940</td><td>2.324</td></tr><tr><td>Email</td><td>3.582</td><td>3.294</td><td>3.282</td><td>2.518</td><td>1.889</td><td>5.409</td><td>2.944</td></tr></tbody></table></div>
+    <p class="note">En diciembre entraron 42.876 usuarios nuevos, más que en octubre (39.608) y con menos inversión. Diciembre va del 1 al 30.</p>
   </div>
 </section>
 
 <!-- ===================== CONTENIDO ===================== -->
-<section id="contenido">
+<section id="campanas">
+  <div class="wrap">
+    <div class="eyebrow">Diciembre por dentro</div>
+    <h2 class="rv">Campaña por campaña, <em>como todos los meses</em></h2>
+    <p class="lead rv">Meta y Google del 1 al 30 de diciembre. Tocá una campaña de Meta para ver sus conjuntos y cada anuncio.</p>
+    <div class="sub-h">Meta Ads</div>
+    <div class="tbl-wrap rv" tabindex="0" role="region" aria-label="Campañas de Meta en diciembre"><table class="data camp" id="tcamp"><thead><tr><th>Campaña</th><th>Inversión</th><th>Compras</th><th>Facturación</th><th>Retorno</th><th>Retorno nov</th><th>Costo por compra</th><th>CTR</th></tr></thead><tbody></tbody></table></div>
+    <p class="note">Hubo además 8 compras de campañas que ya estaban en pausa, por anuncios vistos en noviembre. El guion (-) indica que la campaña no corrió en noviembre o que no busca compras.</p>
+    <div class="tops">
+      <div class="topc rv"><h3>Los 5 con más compras</h3><ol><li><span class="tn">AlwaysOn-Sep26 AP V2<small>Catálogo</small></span><b>343 compras</b></li><li><span class="tn">Placa Promo40k-Diciembre 18-12 | VG-INT<small>Ventas General</small></span><b>73 compras</b></li><li><span class="tn">UGC Carne-LlevoEntrada 03-12 Farming020a365<small>Farming 020 a 365</small></span><b>71 compras</b></li><li><span class="tn">Post Simple Rebozados 19-10 HO<small>HomeOffice</small></span><b>68 compras</b></li><li><span class="tn">UGC NuevasPapas 17-09 AdvPlus | VG-ADV<small>Ventas General</small></span><b>46 compras</b></li></ol></div>
+      <div class="topc rv"><h3>Los 5 con mejor retorno</h3><ol><li><span class="tn">UGC Maca-Wok PubliExistente 25-11 | VG-INT<small>Ventas General</small></span><b>19,5x</b></li><li><span class="tn">UGC PubliExistente 27-07 | VG-ADV<small>Ventas General</small></span><b>18,8x</b></li><li><span class="tn">BF VL Img Aprovecha-Credito<small>Black Friday</small></span><b>18,7x</b></li><li><span class="tn">Post Simple Rebozados 04-09 | VG-ADV<small>Ventas General</small></span><b>17,0x</b></li><li><span class="tn">Reel - Viandas 24-09 AdvPlus | VG-ADV<small>Ventas General</small></span><b>15,9x</b></li></ol><p>Entre los que llegaron a 5 compras.</p></div>
+    </div>
+    <div class="callout rv"><div class="ck">Lectura de Meta</div>Las cuatro campañas de siempre cerraron por encima de 9x, con el objetivo en 8,5x. <b>Catálogo</b> fue la que más compras trajo (343) y mejoró contra noviembre: de 10,38x a 10,51x, sin Cyber Monday y con Black Friday solo los primeros días. <b>Catálogo Córdoba</b> cerró en 5,5x: se lanzó en diciembre para abrir esa zona.</div>
+    <div class="sub-h">Google Ads</div>
+    <div class="tbl-wrap rv" tabindex="0" role="region" aria-label="Campañas de Google en diciembre"><table class="data camp"><thead><tr><th>Campaña</th><th>Inversión</th><th>Compras</th><th>Valor de compra</th><th>Retorno</th><th>Costo por compra</th><th>Clics</th></tr></thead><tbody><tr><td>PMax Clientes<small>Vuelve a traer a quienes ya compraron</small></td><td>$2.061.947</td><td>565</td><td>$73.541.775</td><td>35,7x</td><td>$3.649</td><td>8.816</td></tr><tr><td>PMax Nuevos<small>Busca clientes nuevos</small></td><td>$685.206</td><td>35</td><td>$4.778.882</td><td>7,0x</td><td>$19.577</td><td>14.895</td></tr><tr><td>Demand Gen<small>Descubrimiento</small></td><td>$303.060</td><td>19</td><td>$2.286.247</td><td>7,5x</td><td>$15.951</td><td>9.664</td></tr><tr><td>Búsqueda de marca<small>Quien busca Frizata</small></td><td>$232.499</td><td>140</td><td>$17.148.060</td><td>73,8x</td><td>$1.661</td><td>1.126</td></tr><tr><td>YouTube<small>Hace conocer la marca</small></td><td>$96.827</td><td>-</td><td>-</td><td>-</td><td>-</td><td>12</td></tr></tbody></table></div>
+    <div class="callout rv"><div class="ck">Lectura de Google</div>Google cerró en <b>28,9x, su mejor retorno desde junio</b>, con 759 compras. PMax Clientes pasó de 24,5x a 35,7x y la búsqueda de marca de 63,9x a 73,8x, apareciendo en más del 99% de las búsquedas de Frizata. PMax Nuevos bajó de 11,0x a 7,0x en un mes sin eventos fuertes: su trabajo es traer clientes nuevos.</div>
+    <div class="callout rv"><div class="ck">TikTok</div>En diciembre estuvo en pausa. Vuelve en enero con el cumpleaños.</div>
+    <div class="sub-h">La campaña de catálogo, mes a mes</div>
+    <p class="note">Catálogo general, sin Córdoba. Diciembre tuvo el mejor retorno y el costo por compra más bajo desde junio.</p>
+    <div class="tbl-wrap rv" tabindex="0" role="region" aria-label="Catálogo"><table class="data"><thead><tr><th>Catálogo</th><th>Jun</th><th>Jul</th><th>Ago</th><th>Sep</th><th>Oct</th><th>Nov</th><th>Dic</th></tr></thead><tbody><tr><td>Inversión</td><td>$6.507.058</td><td>$6.047.730</td><td>$4.572.597</td><td>$4.412.627</td><td>$4.338.005</td><td>$4.940.378</td><td>$4.244.381</td></tr><tr><td>Compras</td><td>380</td><td>289</td><td>300</td><td>230</td><td>258</td><td>370</td><td>343</td></tr><tr><td>Compras por clic</td><td>204</td><td>161</td><td>159</td><td>124</td><td>149</td><td>212</td><td>221</td></tr><tr><td>Retorno</td><td>8,20x</td><td>6,52x</td><td>9,04x</td><td>7,07x</td><td>8,28x</td><td>10,38x</td><td class="up">10,51x</td></tr><tr><td>Costo por compra</td><td>$17.124</td><td>$20.926</td><td>$15.242</td><td>$19.185</td><td>$16.814</td><td>$13.352</td><td class="up">$12.374</td></tr></tbody></table></div>
+  </div>
+</section>
+
+<section class="band" id="contenido">
   <div class="wrap">
     <div class="eyebrow">El contenido que más vendió</div>
     <h2 class="rv">Las personas reales <em>son lo que más vende</em></h2>
@@ -476,7 +536,7 @@
 </section>
 
 <!-- ===================== QUÉ CAMBIÓ ===================== -->
-<section class="band" id="cambio">
+<section id="cambio">
   <div class="wrap">
     <div class="eyebrow">Qué cambió este año</div>
     <h2 class="rv">Los momentos en que <em>la cuenta mejoró</em></h2>
@@ -514,7 +574,7 @@
 </section>
 
 <!-- ===================== BALANCE ===================== -->
-<section id="balance">
+<section class="band" id="balance">
   <div class="wrap">
     <div class="eyebrow">El balance, sin vueltas</div>
     <h2 class="rv">Qué dejó 2026 y <em>qué nos llevamos a 2027</em></h2>
@@ -545,7 +605,7 @@
 </section>
 
 <!-- ===================== PLAN 2027 ===================== -->
-<section class="band" id="plan">
+<section id="plan">
   <div class="wrap">
     <div class="eyebrow">El plan de enero a marzo</div>
     <h2 class="rv">Arrancamos 2027 <em>con el pie derecho</em></h2>
@@ -706,7 +766,7 @@
 <footer class="dark">
   <div class="wrap">
     <span class="lockup">Dilema <em>creative</em><sup>*</sup></span>
-    <p>Pedidos, clientes nuevos y kilos: cierres de Frizata. Inversión y retorno: Meta Ads y Google Ads. Visitas al sitio: Google Analytics 4. Gestión de Dilema desde el 1 de abril de 2026. Diciembre: pedidos y clientes nuevos al 27, inversión, retorno, anuncios y visitas del 1 al 30. En Google, las compras se cuentan por día de compra.</p>
+    <p>Pedidos, clientes nuevos y kilos: cierres de Frizata. Inversión y retorno: Meta Ads y Google Ads. Visitas al sitio: Google Analytics 4. Gestión de Dilema desde el 1 de abril de 2026. Diciembre: pedidos y clientes nuevos al 27, inversión, retorno, anuncios y visitas del 1 al 30. En Google, las compras se cuentan por día de compra.<br><button type="button" class="xls">Descargar los datos en Excel</button></p>
   </div>
 </footer>
 
@@ -827,7 +887,7 @@ const gMax=Math.max(...DATA.ga4.map(d=>d.v)), gMin=Math.min(...DATA.ga4.map(d=>d
 DATA.ga4.forEach(d=>{
   const col=el('div','mcol');
   col.append(el('div','mval',Math.round(d.v/1000)+'k'));
-  const bar=el('div','mbar'+(d.v===gMin?' lo':''));bar.dataset.h=(d.v/gMax*100).toFixed(1);
+  const bar=el('div','mbar'+(d.v===gMin?' lo':''));bar.dataset.h=(d.v/gMax*74).toFixed(1);
   col.append(bar, el('div','mlbl',d.m));gWrap.append(col);
 });
 
@@ -945,6 +1005,49 @@ showQ(0);paintBars(null);
     abrir.observe(caja.querySelector('.gx-art'));
     addEventListener('beforeprint',()=>caja.classList.remove('cerrada'));
   }
+}
+</script>
+<script>
+{
+  const CAMPANAS = [{"n":"HomeOffice","t":"Público abierto","d":[4435290,290,40426823,1.48],"nov":11.29,"s":[{"n":"Pu-BROAD-HomeOffice","d":[4435290,290,40426823,1.48],"a":[["Post Simple_Rebozados_19-10_HO",907135,68,9105139,0.97],["UGC_HomeOffice_largo_19-10_HO",746247,38,4743449,1.46],["UGC_Ribs-Duquesa_30-10_HO",643174,40,5319055,1.25],["UGC_Manu-Rutina_03-12_HO",442020,37,5786850,2.61],["UGC_Joa-Pizza_02-11_HO",380758,31,4171759,1.29],["UGC_PapasCroqueta-Supremitas_08-10_HomeOffice",246702,11,2449380,1.48],["UGC_Renata-PizzaPortena_03-12_HO",209876,15,2214610,2.23],["UGC_CazuelaMerluza_19-10_HO",195856,14,1889455,2.56],["UGC_Pizza-DiciembreEnvio_18-12_HO",186646,9,1209637,1.95],["UGC_Lasagna-Viaje_30-10_HO",136277,9,1133650,1.46],["UGC_Abuelo-Rabas_01-10_HomeOffice",135803,9,1106090,2.42],["UGC_Chicas-Viandas_18-12_HO",125437,5,799150,1.93],["UGC_DíaConmigo_24-09_HomeOffice",37760,2,349250,1.7],["UGC_Lasagna-Bodegon_30-10_HO",21265,2,149350,1.39],["Reel_Almuerzo Corto_19-10_HO",16520,0,0,1.06],["UGC - Comida Proteica_24-09_HO",3812,0,0,1.69]]}]},{"n":"Catálogo","t":"Todos los productos","d":[4244381,343,44629266,2.82],"nov":10.38,"s":[{"n":"Pu-BROAD-Cat_AllProducts","d":[4244381,343,44629266,2.82],"a":[["AlwaysOn-Sep26_AP_V2",4244381,343,44629266,2.82]]}]},{"n":"Farming 020 a 365","t":"Quienes ya compraron","d":[3471489,248,31801010,2.77],"nov":11.96,"s":[{"n":"DC | s2H - Rmk - Cv | Pu 020a365","d":[3471489,248,31801010,2.77],"a":[["UGC_Carne-LlevoEntrada_03-12_Farming020a365",1017797,71,8879371,1.99],["Post Simple_Volcanes-NuevosPostres_17-12_Farming020a365",521962,24,3784277,1.37],["UGC_Ribs-Duquesa_30-10_Farming020a365",457289,40,5049197,3.89],["UGC_Nuggets-Choclo_02-11_Farming020a365",449746,31,3768299,5.51],["UGC_Volcanes-UstedesLoPedian_17-12_Farming020a365",425924,31,3368902,2.06],["UGC_Bastoncitos-Mozzarella_03-12_Farming020a365",277952,30,3963714,1.64],["UGC_Lasagna-Bodegon_30-10_Farming020a365",243026,12,2037260,5.07],["UGC_Karen_Chipa_19-10_Farming020a365",77794,9,949990,2.93]]}]},{"n":"Ventas General","t":"Gente nueva","d":[3451814,260,33025963,3.47],"nov":10.88,"s":[{"n":"VG | Intereses","d":[2253322,163,20474542,2.83],"a":[["UGC_NuevasPapas_17-09_AdvPlus | VG-INT",814458,38,5061681,3.61],["Placa_Promo40k-Diciembre_18-12 | VG-INT",774657,73,8976146,1.79],["Placa_CreditoJumanji-Mision_18-12 | VG-INT",139837,11,1518370,2.05],["UGC_Maca-Wok_PubliExistente_25-11 | VG-INT",123576,17,2406696,1.19],["UGC_Carne-POVNavidad_18-12 | VG-INT",97452,5,202250,1.82],["UGC_Joa-Pizza_02-11 | VG-INT",54895,1,47640,6.68],["Post Simple_Rebozados_04-09 | VG-INT",52365,3,188980,4.98],["UGC_PubliExistente 27-07 | VG-INT",38605,4,588670,5.49],["UGC_Milanesa-Congelada_18-12 | VG-INT",29590,3,389740,2.67],["UGC_Manu-Rutina_16-12 | VG-INT",26442,3,436830,5.27],["Colab_GastonPedano-FreezerLleno_22-12 | VG-INT",24141,3,324990,2.17],["Carrusel_A_TragosSinAlcohol_22-09 | VG-INT",13786,1,271850,2.22],["Reel - Viandas_24-09_AdvPlus | VG-INT",10439,0,0,4.09],["UGC_Ribs-Duquesa_16-12 | VG-INT",9909,0,0,8.09],["UGC_Nuggets-Choclo_02-11 | VG-INT",9303,1,60700,10.77],["UGC_Supremitas-Papas_04-09 | VG-INT",9205,0,0,7.25],["Reel_Almuerzo Corto_04-09 | VG-INT",8621,0,0,1.69],["UGC_Abuelo-Rabas_01-10_PspAdv | VG-INT",8198,0,0,6.67],["UGC_Rolls Pollo_Nati_24-09_ADV+ | VG-INT",4549,0,0,7.9],["UGC_DíaConmigo_17-09_AdvPlus | VG-INT",3292,0,0,10.07]]},{"n":"VG | ADV+","d":[1198492,97,12551421,4.84],"a":[["UGC_NuevasPapas_17-09_AdvPlus | VG-ADV",763646,46,5619329,4.75],["Reel - Viandas_24-09_AdvPlus | VG-ADV",225038,25,3588044,4.79],["UGC_PubliExistente 27-07 | VG-ADV",78562,13,1475942,5.29],["Post Simple_Rebozados_04-09 | VG-ADV",45889,6,779770,3.86],["UGC_Joa-Pizza_02-11 | VG-ADV",35372,2,361240,8.54],["Carrusel_A_TragosSinAlcohol_22-09 | VG-ADV",23715,2,170486,2.82],["UGC_Supremitas-Papas_04-09 | VG-ADV",11336,2,369770,3.53],["UGC_Rolls Pollo_Nati_24-09_ADV+ | VG-ADV",7648,1,186840,5.97],["UGC_Abuelo-Rabas_01-10_PspAdv | VG-ADV",3519,0,0,4.88],["Reel_Almuerzo Corto_04-09 | VG-ADV",2442,0,0,2.06],["UGC_Nuggets-Choclo_02-11 | VG-ADV",905,0,0,8.65],["UGC_DíaConmigo_17-09_AdvPlus | VG-ADV",422,0,0,6.82]]}]},{"n":"Catálogo Córdoba","t":"Lanzada en diciembre","d":[783773,34,4292692,2.4],"nov":null,"s":[{"n":"Pu-BROAD-Cat_Cordoba","d":[783773,34,4292692,2.4],"a":[["AlwaysOn-Cordoba_Dic26_V2",783773,34,4292692,2.4]]}]},{"n":"Black Friday","t":"Primeros días del mes","d":[241626,21,3184607,1.37],"nov":null,"s":[{"n":"BF | ADV+ | CABA-PBA-CBA-ROS","d":[241626,21,3184607,1.37],"a":[["BF_VL_Img_Aprovecha-Credito",125574,13,2346642,1.44],["BF_VL_Img_Milanesa-Credito",87690,7,774715,1.32],["BF_VL_Img_Picada-Credito",28362,1,63250,1.1]]}]},{"n":"Jumanji","t":"Visitas, no busca compras","d":[147427,0,0,1.26],"nov":null,"s":[{"n":"LPV | CABA+40km | Sorteo Jumanji","d":[75591,0,0,3.15],"a":[["Placa_SorteoJumanji-AvantPremiere_18-12 | Trafico",75591,0,0,3.15]]},{"n":"LPV | AMBA+ROS+CBA | Oficial Jumanji","d":[71836,0,0,0.68],"a":[["Placa_JumanjiOficial-Rinos_18-12 | Trafico",71836,0,0,0.68]]}]}], GOOGLE = [["PMax Clientes","Vuelve a traer a quienes ya compraron",2061947,565,73541775,8816,330770],["PMax Nuevos","Busca clientes nuevos",685206,35,4778882,14895,260418],["Demand Gen","Descubrimiento",303060,19,2286247,9664,234317],["Búsqueda de marca","Quien busca Frizata",232499,140,17148060,1126,2840],["YouTube","Hace conocer la marca",96827,0,0,12,66278]], MESES = [["Toda la cuenta","","","","","","",""],["Inversión en Meta",24600000,22700000,18000000,19000000,19000000,21800000,16800000],["Compras en Meta",1189.0,1065.0,1051.0,938.0,1047.0,1567.0,1204.0],["Retorno de Meta",6.97,6.65,8.16,7.22,7.83,10.33,9.43],["Costo por compra en Meta",20692.0,21304.0,17089.0,20275.0,18126.0,13894.0,13933.0],["Inversión en Google",7300000,5400000,4900000,5400000,5400000,6100000,3400000],["Compras en Google",909.0,794.0,819.0,778.0,800.0,918.0,759.0],["Retorno de Google",17.63,20.98,23.43,20.97,20.51,21.92,28.93],["Retorno de las dos juntas",9.41,9.39,11.45,10.26,10.65,12.86,12.7],["Clics",123245.0,102616.0,71573.0,67715.0,75489.0,84066.0,67445.0],["CTR",2.56,2.36,2.45,2.32,2.62,2.7,2.57],["Compras por cada 100 clics",0.96,1.04,1.47,1.39,1.39,1.86,1.79],["Ticket promedio",144308.0,141693.0,139394.0,146391.0,141935.0,143467.0,131382.0],["","","","","","","",""],["Alcance y frecuencia de Meta","","","","","","",""],["Impresiones",6241273.0,4707076.0,4334114.0,6004552.0,5444223.0,3934053.0,3022371.0],["Alcance",1638001.0,714921.0,1313125.0,2364045.0,2048490.0,738705.0,549824.0],["Frecuencia",3.81,6.58,3.3,2.54,2.66,5.33,5.5],["Compras por clic en Meta",628.0,550.0,532.0,486.0,517.0,787.0,617.0],["","","","","","","",""],["Catálogo","","","","","","",""],["Inversión",6507058.0,6047730.0,4572597.0,4412627.0,4338005.0,4940378.0,4244381.0],["Compras",380.0,289.0,300.0,230.0,258.0,370.0,343.0],["Compras por clic",204.0,161.0,159.0,124.0,149.0,212.0,221.0],["Retorno",8.2,6.52,9.04,7.07,8.28,10.38,10.51],["Costo por compra",17124.0,20926.0,15242.0,19185.0,16814.0,13352.0,12374.0],["","","","","","","",""],["Sitio (Google Analytics 4)","","","","","","",""],["Sesiones",104720.0,84035.0,73328.0,68116.0,69901.0,91279.0,68331.0],["Usuarios",62411.0,49548.0,45782.0,41774.0,47487.0,67202.0,51273.0],["Usuarios nuevos",48670.0,38941.0,36314.0,33314.0,39608.0,58737.0,42876.0],["","","","","","","",""],["Sesiones por canal","","","","","","",""],["Meta Ads",72184.0,56705.0,42280.0,39660.0,35383.0,36937.0,30593.0],["Performance Max y Demand Gen",9261.0,7470.0,9660.0,9265.0,12677.0,30107.0,22310.0],["Google, búsqueda paga",3753.0,3394.0,3698.0,3741.0,3251.0,2671.0,1850.0],["Directo",6567.0,5307.0,6255.0,6217.0,8832.0,6521.0,4570.0],["Búsqueda orgánica",3836.0,3635.0,3281.0,2640.0,3004.0,3808.0,2737.0],["Redes orgánicas",5539.0,3816.0,3606.0,2861.0,3565.0,3940.0,2324.0],["Email",3582.0,3294.0,3282.0,2518.0,1889.0,5409.0,2944.0]];
+  const n0 = v => Math.round(v).toLocaleString('es-AR'), n2 = v => v.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const fila = (clase, nombre, d, nov) => {
+    const tr = document.createElement('tr'); if (clase) tr.className = clase;
+    const td = document.createElement('td'); td.append(nombre); tr.append(td);
+    const [g, c, f, ctr] = d;
+    ['$' + n0(g), c ? n0(c) : '-', f ? '$' + n0(f) : '-', f ? n2(f / g) + 'x' : '-', nov ? n2(nov) + 'x' : clase ? '' : '-', c ? '$' + n0(g / c) : '-', n2(ctr) + '%'].forEach(t => { const x = document.createElement('td'); x.textContent = t; tr.append(x); });
+    return tr;
+  };
+  const tb = document.querySelector('#tcamp tbody');
+  CAMPANAS.forEach(c => {
+    const b = document.createElement('button'), s = document.createElement('span'), t = document.createElement('small');
+    b.type = 'button'; b.className = 'cb'; b.setAttribute('aria-expanded', 'false'); t.textContent = c.t; s.append(c.n, t); b.append(s);
+    tb.append(fila('', b, c.d, c.nov)); const hijas = [];
+    c.s.forEach(x => { hijas.push(fila('st', x.n, x.d)); x.a.forEach(a => hijas.push(fila('an', a[0], a.slice(1)))); });
+    hijas.forEach(h => { h.hidden = true; tb.append(h); });
+    b.onclick = () => { const ab = b.getAttribute('aria-expanded') === 'true'; b.setAttribute('aria-expanded', String(!ab)); hijas.forEach(h => h.hidden = ab); };
+  });
+  // Bajar sin tocar la URL: ahi viaja la clave del regalo
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('nav .lk a').forEach(a => a.onclick = e => { e.preventDefault(); document.querySelector(a.getAttribute('href')).scrollIntoView({ behavior: quieto ? 'auto' : 'smooth' }); });
+  const cargar = () => window.XLSX ? Promise.resolve() : new Promise((ok, mal) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js'; s.onload = ok; s.onerror = mal; document.head.append(s); });
+  const div = (a, b) => b ? Math.round(a / b * 100) / 100 : '';
+  document.querySelectorAll('.xls').forEach(btn => btn.onclick = async () => {
+    const txt = btn.textContent; btn.disabled = true; btn.textContent = 'Armando el Excel...';
+    try {
+      await cargar();
+      const wb = XLSX.utils.book_new(), hoja = (n, f, w) => { const ws = XLSX.utils.aoa_to_sheet(f); ws['!cols'] = f[0].map((_, i) => ({ wch: i ? 15 : w || 34 })); XLSX.utils.book_append_sheet(wb, ws, n); };
+      hoja('Mes a mes', [['Frizata 2026 (diciembre: 1 al 30)', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'], ...MESES], 42);
+      hoja('Diciembre, pedidos', [['Al 27/12', 'Real', 'Plan'], ['Pedidos', 1553, 1550], ['Clientes nuevos', 213, 200], ['Recompra', 1340, 1350]]);
+      const cab = ['Inversión', 'Compras', 'Facturación', 'Retorno', 'Costo por compra', 'CTR %'], v = d => [d[0], d[1], d[2], div(d[2], d[0]), d[1] ? Math.round(d[0] / d[1]) : '', d[3]];
+      hoja('Meta, campañas', [['Campaña', ...cab], ...CAMPANAS.map(c => [c.n, ...v(c.d)])]);
+      hoja('Meta, conjuntos', [['Conjunto', 'Campaña', ...cab], ...CAMPANAS.flatMap(c => c.s.map(s => [s.n, c.n, ...v(s.d)]))], 46);
+      hoja('Meta, anuncios', [['Anuncio', 'Campaña', 'Conjunto', ...cab], ...CAMPANAS.flatMap(c => c.s.flatMap(s => s.a.map(a => [a[0], c.n, s.n, ...v(a.slice(1))])))], 58);
+      hoja('Google, campañas', [['Campaña', 'Inversión', 'Compras', 'Valor de compra', 'Retorno', 'Costo por compra', 'Clics', 'Impresiones'], ...GOOGLE.map(g => [g[0], g[2], g[3], g[4], div(g[4], g[2]), g[3] ? Math.round(g[2] / g[3]) : '', g[5], g[6]])]);
+      XLSX.writeFile(wb, 'Frizata_Resumen_2026.xlsx'); btn.textContent = txt;
+    } catch { btn.textContent = 'No se pudo descargar, probá de nuevo'; }
+    btn.disabled = false;
+  });
 }
 </script>
 </body>
