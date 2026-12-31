@@ -385,7 +385,10 @@
   .gx h2{margin:0 0 22px;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(46px,6vw,84px);line-height:1;letter-spacing:-.025em;color:#F4EFE6;text-wrap:balance}
   .gx h2 em{font-style:italic;color:#6DBE97}
   .gx-p{margin:0;max-width:40ch;font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:rgba(244,239,230,.82)}
-  .gx-mail{margin-top:36px;max-width:34ch;padding:18px 22px;border:1px solid rgba(250,246,238,.38);border-radius:14px;color:#FAF6EE;font:500 17px/1.45 'DM Sans',system-ui,sans-serif}
+  .gx-btn[hidden],.gx-falta[hidden]{display:none}
+  .gx-art.abre{cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .gx-art.abre:hover .gx-lid{transform:translate(-20px,-256px) rotate(-14deg);transition-duration:.5s}
+  .gx-falta{margin:36px 0 0;max-width:36ch;font:500 16px/1.5 'DM Sans',system-ui,sans-serif;color:#FAF6EE}
   .gx-btn{margin-top:36px;display:inline-flex;align-items:center;gap:14px;min-height:58px;padding:0 30px;border-radius:999px;background:#FAF6EE;color:#0E2A47;font:600 17px/1 'DM Sans',system-ui,sans-serif;text-decoration:none;transition:transform .2s cubic-bezier(.23,1,.32,1),background .2s}
   .gx-btn:hover{background:#fff;transform:translateY(-2px)}
   .gx-btn:active{transform:scale(.98)}
@@ -412,9 +415,11 @@
     <div>
       <h2>Gracias por <em>este 2026</em></h2>
       <p class="gx-p">Para cerrar 2026 les preparamos un regalo. Es para disfrutarlo fuera del trabajo.</p>
+      <a class="gx-btn" target="_blank" rel="noopener noreferrer" hidden>Abrir el regalo<svg width="20" height="20" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M221.66 133.66l-72 72a8 8 0 0 1-11.32-11.32L196.69 136H40a8 8 0 0 1 0-16h156.69l-58.35-58.34a8 8 0 0 1 11.32-11.32l72 72a8 8 0 0 1 0 11.32z"/></svg></a>
+      <p class="gx-falta" hidden>El regalo se abre desde el link completo que les mandamos.</p>
       <p class="gx-sign">Con cariño, el equipo de Dilema</p>
     </div>
-    <svg class="gx-art" viewBox="0 0 560 640" role="img" aria-label="Caja de regalo abierta con una tarjeta que dice Para ustedes, López Taibo, que lo disfruten">
+    <svg class="gx-art" viewBox="0 0 560 640" role="img" aria-label="Caja de regalo abierta con una tarjeta que dice Para ustedes y el logo de López Taibo">
       <defs>
         <linearGradient id="gxBox" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4FA27E"/><stop offset="1" stop-color="#2A7052"/></linearGradient>
         <linearGradient id="gxLid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#63B892"/><stop offset="1" stop-color="#37876A"/></linearGradient>
@@ -440,9 +445,8 @@
       <g class="gx-card">
         <rect x="152" y="206" width="256" height="232" rx="10" fill="#FFFDF8"/>
         <rect x="162" y="216" width="236" height="212" rx="5" fill="none" stroke="#D9CFBC"/>
-        <text x="280" y="290" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-style="italic" font-weight="500" font-size="48" letter-spacing="-1" fill="#2F7D5E">Para ustedes</text>
-        <text x="280" y="332" text-anchor="middle" font-family="DM Sans,system-ui,sans-serif" font-weight="600" font-size="20" fill="#0E2A47">López Taibo</text>
-        <text x="280" y="360" text-anchor="middle" font-family="DM Sans,system-ui,sans-serif" font-size="15" fill="#5E564C">que lo disfruten</text>
+        <text x="280" y="262" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-style="italic" font-weight="500" font-size="42" letter-spacing="-1" fill="#2F7D5E">Para ustedes</text>
+        <image href="data:image/png;base64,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" x="178.0" y="310.0" width="204.0" height="47.9"/>
       </g>
       <rect x="110" y="400" width="340" height="200" rx="8" fill="url(#gxBox)"/>
       <rect x="110" y="400" width="340" height="44" rx="8" fill="url(#gxShade)"/>
@@ -459,6 +463,34 @@
     </svg>
   </div>
 </section>
+<script>
+{
+  // El link del regalo va cifrado. La clave viaja en el link del reporte: #r=...
+  const cifrado = 'DOd0k+FCpTqChxsp0aRwehzbruXh4T0u5Tmrgmuu56ApeX7m0NUJERiFsNIzSxRWwVtz73krqwSaUGh8quXf5PL8QlzB6Leq0YFWA5oMCRbUSEWHjUGjyoLLXvIuYWUFXySEOQ==';
+  const boton = document.querySelector('.gx-btn'), falta = document.querySelector('.gx-falta');
+  const guardado = 'regalo:' + location.pathname;
+  const abrirCon = async clave => {
+    const d = Uint8Array.from(atob(cifrado), c => c.charCodeAt(0));
+    const k = await crypto.subtle.importKey('raw', Uint8Array.from(clave.match(/../g), h => parseInt(h, 16)), 'AES-GCM', false, ['decrypt']);
+    const url = new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: d.slice(0, 12) }, k, d.slice(12)));
+    if (!/^https:\/\/www\.bigbox\.com\.ar\/unboxing\/[0-9a-f-]{36}\/$/.test(url)) throw new Error('link');
+    boton.href = url; boton.hidden = false; falta.hidden = true;
+    // Tocar la caja abre lo mismo que el boton
+    const arte = document.querySelector('.gx-art');
+    arte.classList.add('abre'); arte.onclick = () => boton.click();
+    try { localStorage.setItem(guardado, clave); } catch {}
+  };
+  const probar = async () => {
+    if (!boton.hidden) return;
+    const claves = [(location.hash.match(/[#&]r=([0-9a-f]{32})/i) || [])[1]];
+    try { claves.push(localStorage.getItem(guardado)); } catch {}
+    for (const c of claves) if (c) try { return await abrirCon(c); } catch {}
+    falta.hidden = false;
+  };
+  probar();
+  addEventListener('hashchange', probar);
+}
+</script>
 <script>
 {
   const caja = document.querySelector('.gx');
